@@ -474,3 +474,26 @@ export function scraps(g, x, y, t, t0, n = 10, cols = [PAL.cap, PAL.jakL, PAL.ed
   for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + (R() - .5) * 2.6, v = 500 + R() * 600, px = x + Math.cos(a) * v * d, py = y + Math.sin(a) * v * d + 1400 * d * d, s = 10 + R() * 14;
     g.save(); g.translate(px, py); g.rotate(d * (R() * 16 - 8)); g.globalAlpha = 1 - d / .9; g.fillStyle = cols[i % cols.length]; g.fillRect(-s / 2, -s / 3, s, s * .66); g.restore(); }
 }
+
+// ---------- comic fight cloud: a jagged paper dust cloud with fists, feet and stars poking out ----------
+export function fightCloud(g, x, y, t, t0, t1, s = 1) {
+  if (t < t0 || t > t1 + .18) return;
+  const inK = eOut5((t - t0) / .16), outK = clamp((t - t1) / .18), sc = s * (inK * (1 + .25 * (1 - inK))) * (1 - outK * .6), wob = Math.floor(t * 12);
+  if (sc <= .02) return;
+  g.save(); g.translate(x + (hash(wob) - .5) * 14, y + (hash(wob + 7) - .5) * 10); g.scale(sc, sc); g.globalAlpha = 1 - outK;
+  // limbs poking out (paper sticks with mitten ends), flipping every 2 frames
+  for (let i = 0; i < 6; i++) { const a = i / 6 * 6.283 + hash(wob * 3 + i) * .8, L = 230 + hash(wob + i * 9) * 60;
+    g.save(); g.rotate(a); sheet(g, rrP(-14, 120, 28, L - 120, 12), i % 2 ? PAL.nutD : PAL.nut, { sh: 2, edge: 5 });
+    const m = new Path2D(); m.ellipse(0, L, 26, 26, 0, 0, 7); sheet(g, m, PAL.nutL, { sh: 2, edge: 5 }); g.restore(); }
+  // who is in there: a bunny ear and a red crest poke out of the top
+  g.save(); g.translate(70, -200); g.rotate(.25 + (hash(wob) - .5) * .2); const ear = new Path2D(); ear.ellipse(0, -60, 30, 100, 0, 0, 7); sheet(g, ear, PAL.white, { sh: 2 });
+  const ei = new Path2D(); ei.ellipse(0, -56, 14, 72, 0, 0, 7); g.fillStyle = '#E3A8A0'; g.fill(ei); g.restore();
+  for (const [cx, an, c] of [[-110, -.4, PAL.red], [-86, -.1, PAL.brass], [-62, .2, PAL.red]]) { g.save(); g.translate(cx, -175); g.rotate(an + (hash(wob + cx) - .5) * .3); sheet(g, polyP([[-12, 0], [0, -80], [12, 0]]), c, { sh: 2, edge: 5 }); g.restore(); }
+  const pts = []; const n = 22;
+  for (let i = 0; i < n; i++) { const a = i / n * 6.283, r = (i % 2 ? 175 : 215) + hash(wob * 5 + i) * 30; pts.push([Math.cos(a) * r * 1.15, Math.sin(a) * r * .9]); }
+  sheet(g, pathOf(pts), PAL.white, { sh: 6, edge: 8, hair: 3 });
+  g.save(); g.strokeStyle = 'rgba(42,33,26,.35)'; g.lineWidth = 4; for (let i = 0; i < 5; i++) { const a = hash(wob + i * 13) * 6.28, r = 40 + i * 22; g.beginPath(); g.arc(0, 0, r, a, a + 1.6); g.stroke(); } g.restore();
+  for (let i = 0; i < 4; i++) { const a = hash(wob * 7 + i) * 6.28, r = 90 + hash(i + wob) * 60; star(g, Math.cos(a) * r, Math.sin(a) * r * .7, 28, i % 2 ? PAL.brass : PAL.red); }
+  g.restore();
+}
+function star(g, x, y, r, col) { const p = []; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283 - Math.PI / 2, rr = i % 2 ? r * .45 : r; p.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr]); } sheet(g, pathOf(p), col, { sh: 2, edge: 4 }); }

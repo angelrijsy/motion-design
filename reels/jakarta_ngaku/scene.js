@@ -36,22 +36,23 @@ let K = {};
 function timing() {
   const t = (w, n = 1) => T(w, n), e = (w, n = 1) => E(w, n);
   K = {
-    slap: t('ngaku') + .12, punya: t('punya') - .06, pull: t('dia', 1), sciss: t('cek'),
-    // regions: [pop, tear, slip]
-    slawi: { cam: t('teh') - .3, dash: t('botol'), cut0: t('keluarga'), cut1: t('slawi') - .12, pop: t('mulai'), tear: t('slawi'), slip: e('slawi') + .06, year: t('1940') },
-    malang: { cam: t('mie') - .28, pop: t('gacoan'), tear: t('lahir', 1), slip: t('malang') },
-    klaten: { cam: t('sepatu') - .25, pop: t('aerostreet'), tear: t('klaten') - .05, slip: t('klaten') + .14 },
-    bandung: { cam: t('eiger') - .2, pop: t('eiger') + .05, tear: t('bandung') - .05, slip: t('bandung') + .14 },
-    surabaya: { cam: t('kapal') - .2, pop: t('api'), tear: t('surabaya') - .05, slip: t('surabaya') + .16 },
-    jak: { cam: t('oke') - .3, slip: t('jakarta', 2), puff: t('poin') },
-    score: { cam: t('skor') - .35, d0: t('daerah', 1), j0: t('jakarta', 4) },
-    drop: { t0: t('tapi'), t1: t('kacang', 1) },
+    // hook: the patch slams on 'Gacoan', Jakarta shouts on 'rame', the voice contradicts him on 'Bukan dari Jakarta'
+    slap: t('gacoan') - .05, punya: t('rame') - .06, pull: t('jakarta', 1),
+    malang: { cam: t('lahirnya') - .3, pop: t('lahirnya'), tear: t('malang') - .05, slip: t('malang') + .14, year: t('2016') },
+    slawi: { cam: t('teh', 1) - .3, dash: t('botol'), cut0: t('keluarga'), cut1: t('slawi') - .12, pop: t('jualan'), tear: t('slawi'), slip: e('slawi') + .06, year: t('1940') },
+    klaten: { cam: t('aerostreet') - .3, pop: t('aerostreet') + .05, tear: t('klaten') - .05, slip: t('klaten') + .14 },
+    bandung: { cam: t('eiger') - .25, pop: t('eiger') + .05, tear: t('bandung') - .05, slip: t('bandung') + .14 },
+    surabaya: { cam: t('kapal') - .25, pop: t('api'), tear: t('surabaya') - .05, slip: t('surabaya') + .16 },
+    jak: { cam: t('jakarta', 2) - .3, slip: t('kopi'), puff: t('kenangan') },
+    score: { cam: t('skor') - .35, d0: t('daerah', 1), j0: t('jakarta', 3) },
+    drop: { t0: t('bukan', 2), t1: t('kacang', 1) },
     nut: { garuda: t('garuda'), kelinci: t('kelinci', 1), big: t('raksasa'), pin: t('pati'), slip: t('rebutan'), tug: t('katom'), stamp0: t('mahkamah'), stampHit: t('agung') + .05,
-      tearK: t('kelinci', 2), win: t('menang'), proud: t('daftarin'), year: t('2008'), peace: t('damai') },
-    etal: { cam: t('jakarta', 5) - .35, shop: t('etalase'), pull: t('dapurnya') },
-    end: { cam: t('kota') - .3, q: t('nyumbang'), sc: t('brand', 2), cut: e('apa') + .4 },
+      tearK: t('pemenangnya'), win: t('kelinci', 2), proud: t('daftarin'), year: t('2008'), peace: t('damai') },
+    etal: { cam: t('jadi') - .35, shop: t('etalase'), pull: t('dapurnya') },
+    end: { cam: t('kota') - .3, q: t('nyumbang'), sc: t('brand', 1), cut: e('apa') + .4 },
   };
-  K.tears = [['slawi', K.slawi.tear], ['malang', K.malang.tear], ['klaten', K.klaten.tear], ['bandung', K.bandung.tear], ['surabaya', K.surabaya.tear]];
+  K.sciss = K.slawi.cam + .45;
+  K.tears = [['malang', K.malang.tear], ['slawi', K.slawi.tear], ['klaten', K.klaten.tear], ['bandung', K.bandung.tear], ['surabaya', K.surabaya.tear]];
 }
 
 // ---------------- Jakarta's big patch over Java ----------------
@@ -78,20 +79,20 @@ function camera(t) {
     { t: 0, ...view(J[0] + 120, J[1] - 140, 1.12) },
     { t: k.slap - .05, ...view(J[0] + 110, J[1] - 150, 1.2), e: ease.out },
     { t: k.punya + .45, ...view(J[0] + 150, J[1] - 220, 1.28), e: ease.out },
-    { t: k.pull + .55, ...wide, e: ease.inOutExpo },
-    { t: k.sciss + .1, ...view(990, 900, .64), e: ease.out },
-    { t: k.slawi.cam, ...view(980, 900, .66), e: ease.inOut },
-    { t: k.slawi.cam + .45, ...onCity('slawi', 1.5), e: ease.inOutExpo },
-    { t: k.slawi.year + .6, ...onCity('slawi', 1.56, 20), e: ease.inOut },
-    { t: k.malang.cam, ...onCity('slawi', 1.56, 0), e: ease.inOut },
+    { t: k.pull + .45, ...wide, e: ease.inOutExpo },
+    { t: k.malang.cam, ...view(1000, 890, .63), e: ease.out },
     { t: k.malang.cam + .45, ...onCity('malang', 1.5), e: ease.inOutExpo },
-    { t: k.klaten.cam, ...onCity('malang', 1.54, 30), e: ease.inOut },
+    { t: k.malang.year + .5, ...onCity('malang', 1.56, 90), e: ease.inOut },
+    { t: k.slawi.cam, ...onCity('malang', 1.56, 80), e: ease.inOut },
+    { t: k.slawi.cam + .45, ...onCity('slawi', 1.5), e: ease.inOutExpo },
+    { t: k.slawi.year + .6, ...onCity('slawi', 1.56, 90), e: ease.inOut },
+    { t: k.klaten.cam, ...onCity('slawi', 1.56, 80), e: ease.inOut },
     { t: k.klaten.cam + .4, ...onCity('klaten', 1.5), e: ease.inOutExpo },
-    { t: k.bandung.cam, ...onCity('klaten', 1.52, 30), e: ease.inOut },
+    { t: k.bandung.cam, ...onCity('klaten', 1.52, 130), e: ease.inOut },
     { t: k.bandung.cam + .38, ...onCity('bandung', 1.5), e: ease.inOutExpo },
-    { t: k.surabaya.cam, ...onCity('bandung', 1.52, 30), e: ease.inOut },
-    { t: k.surabaya.cam + .42, ...onCity('surabaya', 1.5, 20), e: ease.inOutExpo },
-    { t: k.jak.cam, ...onCity('surabaya', 1.5, 0), e: ease.inOut },
+    { t: k.surabaya.cam, ...onCity('bandung', 1.52, 130), e: ease.inOut },
+    { t: k.surabaya.cam + .42, ...onCity('surabaya', 1.5, 120), e: ease.inOutExpo },
+    { t: k.jak.cam, ...onCity('surabaya', 1.5, 110), e: ease.inOut },
     { t: k.jak.cam + .5, ...onCity('jakarta', 1.38, 60), e: ease.inOutExpo },
     { t: k.jak.puff + .5, ...onCity('jakarta', 1.46, 60), e: ease.out },
     { t: k.score.cam, ...onCity('jakarta', 1.46, 60), e: ease.inOut },
@@ -112,7 +113,7 @@ function camera(t) {
   // whip lean: a small counter-move before each expo whip is inherent in inOutExpo; add roll during whips
   const c = track(keys, t);
   const hits = [[k.slap, 26], [k.slawi.slip, 8], [k.malang.slip, 8], [k.klaten.slip, 7], [k.bandung.slip, 7], [k.surabaya.slip, 7], [k.jak.slip, 9],
-    [k.nut.pin, 6], [k.nut.stampHit, 30], [k.nut.win, 10], [k.nut.year, 6], [k.etal.shop, 10], [k.end.q, 9], [K.slawi.year, 5]];
+    [k.nut.pin, 6], [k.malang.year, 5], [k.nut.stampHit, 30], [k.nut.win, 10], [k.nut.year, 6], [k.etal.shop, 10], [k.end.q, 9], [K.slawi.year, 5]];
   const sh = C.shake(t, hits);
   return { x: c.x + sh.x / c.z, y: c.y + sh.y / c.z, z: c.z, r: (c.r || 0) + sh.r };
 }
@@ -147,6 +148,11 @@ function flap(g, t, key) {
   g.restore();
 }
 
+// year tag pasted top-left of the city shot, peeled off when the camera leaves
+function yearAt(g, t, city, yr, t0, tOut) {
+  if (t < t0 - .2 || t > tOut + .3) return; const [x, y] = XY[city], s = C.slap(t, t0), off = prog(t, tOut - .05, tOut + .3, ease.in);
+  if (s.on) C.yearTag(g, x - 110 - 300 * off, y - 500 - 500 * off, yr, s.sc * (1 + .3 * off), Math.max(s.h, off));
+}
 // brand slip with slap
 function brand(g, t, t0, x, y, txt, rot = -.04, size = 40) {
   const s = C.slap(t, t0); if (!s.on) return;
@@ -184,8 +190,8 @@ function drawP1(g, t) {
   }
   // brand slips (after each tear)
   brand(g, t, S.slip, sx + 10, sy - 6, 'TEH BOTOL', -.05);
-  if (t >= S.year - .2 && t < K.malang.cam + .3) { const s = C.slap(t, S.year), off = prog(t, K.malang.cam - .05, K.malang.cam + .3, ease.in);
-    if (s.on) C.yearTag(g, sx - 170 - 300 * off, sy - 500 - 500 * off, '1940', s.sc * (1 + .3 * off), Math.max(s.h, off)); }
+  yearAt(g, t, 'slawi', '1940', S.year, K.klaten.cam);
+  yearAt(g, t, 'malang', '2016', K.malang.year, K.slawi.cam);
   brand(g, t, K.malang.slip, XY.malang[0] + 20, XY.malang[1] + 34, 'MIE GACOAN', .04);
   brand(g, t, K.klaten.slip, XY.klaten[0], XY.klaten[1] + 10, 'AEROSTREET', -.03);
   brand(g, t, K.bandung.slip, XY.bandung[0] + 10, XY.bandung[1] + 4, 'EIGER', .05);
@@ -307,6 +313,8 @@ function drawP3(g, t) {
   }
   C.inkBurst(g, sx + 90, sy + 120, a, N.stampHit, 170, 16, 5);
   C.scraps(g, sx, sy, a, N.tearK, 12, [PAL.cap, PAL.capD, PAL.edge], 9);
+  // 'ricuh': a fight cloud over Pati that clears to reveal the two peanuts
+  C.fightCloud(g, px, py - 280, a, K.drop.t1 + .15, N.garuda - .12, 1.3);
   // peanuts
   const gr = popScale(a, N.garuda), kl = popScale(a, N.kelinci), big = a >= N.big ? 1 + .12 * C.eOut5((a - N.big) / .25) : 1;
   const tugK = tug && !torn ? 1 : 0, lose = a >= N.win ? C.eOut5((a - N.win) / .3) : 0, peace = a >= N.peace ? C.eOut5((a - N.peace) / .3) : 0;

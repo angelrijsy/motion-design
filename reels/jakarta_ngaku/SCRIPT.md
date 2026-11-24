@@ -1,18 +1,18 @@
-# Jakarta Ngaku-ngaku: full script
+# Jakarta Ngaku-ngaku: full script (v2)
 
-1. Jakarta ngaku semua brand gede itu punya dia. Kita cek, yuk.
-2. Teh botol? Keluarga Sosro mulai di Slawi, tahun 1940.
-3. Mie Gacoan? Lahir di Malang.
-4. Sepatu Aerostreet? Klaten. Eiger? Bandung. Kapal Api? Surabaya.
-5. Oke, Kopi Kenangan emang lahir di Jakarta. Satu poin buat Jakarta.
-6. Skor: daerah 5, Jakarta 1.
-7. Tapi babak paling gila itu soal kacang.
-8. Kacang Garuda sama Dua Kelinci. Dua raksasa, lahir di kabupaten yang sama: Pati.
-9. Saking deketnya, mereka rebutan satu kata: Katom. Kacang atom.
-10. Ribut sampai Mahkamah Agung. Dua Kelinci menang. Mereknya emang udah dia daftarin duluan.
+1. Mie Gacoan yang selalu rame itu? Bukan dari Jakarta.
+2. Lahirnya di Malang, tahun 2016.
+3. Teh botol? Keluarga Sosro mulai jualan teh di Slawi, tahun 1940.
+4. Aerostreet? Klaten. Eiger? Bandung. Kapal Api? Surabaya.
+5. Jakarta dapet satu: Kopi Kenangan.
+6. Skor sementara: daerah 5, Jakarta 1.
+7. Bukan cuma teh, atau kopi, ternyata kacang juga berhasil bikin ricuh.
+8. Kacang Garuda sama Dua Kelinci. Dua raksasa ini lahir di kabupaten yang sama. Pati.
+9. Saking deketnya, mereka sampe rebutan nama Katom, alias kacang atom.
+10. Mereka ribut sampai ke Mahkamah Agung. Pemenangnya? Dua Kelinci... yang ternyata udah daftarin merek itu duluan.
 11. Tahun 2008, mereka akhirnya damai.
-12. Jakarta itu "cuma" etalase. Dapurnya ada di daerah.
+12. Jadi Jakarta itu "cuma" etalase. Dapurnya? Ada di daerah.
 13. Kota lo nyumbang brand apa?
 
-Spoken: 114 words. Placeholder voice: Microsoft Edge TTS id-ID-ArdiNeural, rate +30% (53.1 s).
-For your own recording: read the lines above in order; numbers are said as words (sembilan belas empat puluh, lima, satu, dua ribu delapan).
+Spoken: 121 words, 53.8 s with the placeholder voice (Microsoft Edge TTS id-ID-ArdiNeural, rate +30%).
+For your own recording: read the lines in order; say numbers as words (dua ribu enam belas, sembilan belas empat puluh, lima, satu, dua ribu delapan).
