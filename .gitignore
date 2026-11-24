@@ -8,3 +8,4 @@ reels/.gate_blocks
 **/takes/
 __pycache__/
 **/stills/t*.png
+**/*.log
