@@ -6,17 +6,17 @@
  "passages": [
   "Malang ngasih kita Mie Gacoan yang selalu rame itu.",
   "Slawi ngasih kita Sosro, dari tahun {1940.|sembilan belas empat puluh.}",
-  "Klaten ngasih kita Aerostreet.",
+  "Klaten ngasih kita {Aerostreet.|Aerostrit.}",
   "Bandung ngasih kita Eiger.",
   "Surabaya ngasih kita Kapal Api.",
   "Jakarta ngasih apa? Kopi Kenangan.",
   "Nah, Kacang Garuda sama Dua Kelinci nih sempet bikin ricuh.",
   "Dua raksasa perkacangan ini sama-sama lahir di kabupaten Pati.",
   "Saking deketnya, mereka sampe rebutan nama Katom, alias kacang atom.",
-  "Mereka {ributtt|ribut} sampai ke Mahkamah Agung. Dan pemenangnya? Dua Kelinci... yang ternyata udah daftarin merek itu duluan.",
+  "Mereka ribut sampai ke Mahkamah Agung. Dan pemenangnya? Dua Kelinci... yang ternyata udah daftarin merek itu duluan.",
   "Tapi tahun {2008|dua ribu delapan} akhirnya mereka berdamai.",
   "Jadi Jakarta itu {\"cuma\"|cuma} etalase brands besar ini. Dapurnya? Ada di daerah.",
-  "Kota lo nyumbang brand apa?"
+  "Kota lo nyumbang brand apa? Komen di bawah."
  ],
  "voice": {
   "engine": "eleven",
@@ -50,5 +50,5 @@
   "https://m.jpnn.com/news/garuda-food-dua-kelinci-berdamai (JPNN 14 Jul 2008, full text read: 'kedua perusahaan asal Pati'; Dua Kelinci said Katom was registered by it first; Pengadilan Niaga Semarang ruled for Garuda end of 2007, MA kasasi ruled Dua Kelinci entitled; peace deed signed, Katom belongs to Dua Kelinci)",
   "https://www.tempo.co/hukum/garuda-dan-kelinci-berebut-katom-967429 (Tempo: Garuda vs Dua Kelinci over Katom; page blocks automated readers, seen via search snippet only)"
  ],
- "notes": "v3 script (user's wording, 'X ngasih kita Y' city chain). One accuracy fix: user line 2 'Tahun 1940, Slawi ngasih kita Teh botol Sosro' -> 'Slawi ngasih kita Sosro, dari tahun 1940' because in 1940 the Sosro family sold brewed tea (Teh Cap Botol) in Slawi; the bottled Teh Botol Sosro came 1969-74 (sinarsosro.id, Kontan). Lines 9-10 keep the earlier accuracy tweaks (name 'Katom'; registered first + won stated as two facts, no causal 'karena'), both from Kompas 14 Aug 2008 and JPNN 14 Jul 2008 read in full. Jakarta puppet is a cocky personification for entertainment only (ILUSTRASI tag); the score panel is a visual tally of the brands in this video, not a statistic."
+ "notes": "v3 script (user's wording, 'X ngasih kita Y' city chain). One accuracy fix: user line 2 'Tahun 1940, Slawi ngasih kita Teh botol Sosro' -> 'Slawi ngasih kita Sosro, dari tahun 1940' because in 1940 the Sosro family sold brewed tea (Teh Cap Botol) in Slawi; the bottled Teh Botol Sosro came 1969-74 (sinarsosro.id, Kontan). Lines 9-10 keep the earlier accuracy tweaks (name 'Katom'; registered first + won stated as two facts, no causal 'karena'), both from Kompas 14 Aug 2008 and JPNN 14 Jul 2008 read in full. Jakarta puppet is a cocky personification for entertainment only (ILUSTRASI tag); the score panel is a visual tally of the brands in this video, not a statistic. v5: Aerostreet keeps its real spelling on screen; the voice is told to say 'Aerostrit' (Indonesian reading). Score panel and Jakarta's PUNYA GUE!/MILIK JAKARTA claim removed at the user's request."
 }

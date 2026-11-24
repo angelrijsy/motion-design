@@ -5,12 +5,11 @@ const { PAL } = C;
 const BASE = new URL('./', import.meta.url).href;
 
 // ---------------- world layout (page units) ----------------
-const PAGE = { x: 0, y: 0, w: 2000, h: 3600 };
+const PAGE = { x: 0, y: 0, w: 2000, h: 2990 };
 const P1 = { x: 80, y: 80, w: 1840, h: 1420 };     // Java: the turf war
-const P2 = { x: 80, y: 1570, w: 1840, h: 540 };    // score
-const P3 = { x: 80, y: 2180, w: 1840, h: 1340 };   // Pati: the peanut fight
+const P3 = { x: 80, y: 1570, w: 1840, h: 1340 };   // Pati: the peanut fight
 const M1 = { lon0: 105, lat0: -7.3, x0: 130, y0: 900, s: 168, latc: 0, lonA: 104, lonB: 117, latA: -10, latB: -4, grat: 1 };
-const M3 = { lon0: 111.04, lat0: -6.75, x0: 1000, y0: 3150, s: 1150, latc: 0, lonA: 110, lonB: 112, latA: -7.4, latB: -6, grat: .25 };
+const M3 = { lon0: 111.04, lat0: -6.75, x0: 1000, y0: 2540, s: 1150, latc: 0, lonA: 110, lonB: 112, latA: -7.4, latB: -6, grat: .25 };
 let MAP1, MAP3, JAVA;
 
 const CITY = {
@@ -44,12 +43,11 @@ function timing() {
     bandung: { cam: t('bandung') - .3, pop: t('ngasih', 4), tear: t('eiger') - .05, slip: t('eiger') + .16 },
     surabaya: { cam: t('surabaya') - .3, pop: t('ngasih', 5), tear: t('kapal') - .05, slip: t('api') },
     jak: { cam: t('jakarta', 1) - .3, slip: t('kopi'), puff: t('kenangan') },
-    score: { cam: e('kenangan') + .05, d0: e('kenangan') + .45, j0: e('kenangan') + .95 },
     drop: { t0: t('nah'), t1: t('garuda') },
     nut: { garuda: t('garuda'), kelinci: t('kelinci', 1), cloud0: t('sempet'), cloud1: t('raksasa') - .1, big: t('raksasa'), pin: t('pati'), slip: t('rebutan'), tug: t('katom'), stamp0: t('mahkamah'), stampHit: t('agung') + .05,
       tearK: t('pemenangnya'), win: t('kelinci', 2), proud: t('daftarin'), year: t('2008'), peace: t('berdamai') },
     etal: { cam: t('jadi') - .35, shop: t('etalase'), pull: t('dapurnya') },
-    end: { cam: t('kota') - .3, q: t('nyumbang'), sc: t('brand', 1), cut: e('apa', 2) + .4 },
+    end: { cam: t('kota') - .3, q: t('nyumbang'), sc: t('brand', 1), komen: t('komen'), cut: e('bawah') + .4 },
   };
   K.sciss = K.slawi.cam + .45;
   K.tears = [['malang', K.malang.tear], ['slawi', K.slawi.tear], ['klaten', K.klaten.tear], ['bandung', K.bandung.tear], ['surabaya', K.surabaya.tear]];
@@ -92,18 +90,16 @@ function camera(t) {
     { t: k.jak.cam, ...onCity('surabaya', 1.5, 110), e: ease.inOut },
     { t: k.jak.cam + .5, ...onCity('jakarta', 1.38, 60), e: ease.inOutExpo },
     { t: k.jak.puff + .5, ...onCity('jakarta', 1.46, 60), e: ease.out },
-    { t: k.score.cam, ...onCity('jakarta', 1.46, 60), e: ease.inOut },
-    { t: k.score.cam + .4, ...view(1000, 1850, .62), e: ease.inOutExpo },
-    { t: k.drop.t0 + .1, ...view(1000, 1860, .64), e: ease.out },
-    { t: k.drop.t1, ...view(1000, 2990, 1.12), e: ease.inOutExpo },
-    { t: k.nut.big, ...view(1000, 2970, 1.2), e: ease.out },
-    { t: k.nut.stamp0, ...view(980, 2950, 1.22), e: ease.inOut },
-    { t: k.nut.peace + .8, ...view(1000, 2970, 1.16), e: ease.inOut },
-    { t: k.etal.cam, ...view(1000, 2970, 1.16), e: ease.inOut },
+    { t: k.drop.t0, ...onCity('jakarta', 1.48, 60), e: ease.out },
+    { t: k.drop.t1, ...view(1000, 2380, 1.12), e: ease.inOutExpo },
+    { t: k.nut.big, ...view(1000, 2360, 1.2), e: ease.out },
+    { t: k.nut.stamp0, ...view(980, 2340, 1.22), e: ease.inOut },
+    { t: k.nut.peace + .8, ...view(1000, 2360, 1.16), e: ease.inOut },
+    { t: k.etal.cam, ...view(1000, 2360, 1.16), e: ease.inOut },
     { t: k.etal.cam + .5, ...onCity('jakarta', 1.3, 60), e: ease.inOutExpo },
     { t: k.etal.pull, ...onCity('jakarta', 1.32, 60), e: ease.out },
-    { t: k.etal.pull + .6, ...view(1000, 1800, .5), e: ease.inOutExpo },
-    { t: k.end.cam, ...view(1000, 1790, .51), e: ease.out },
+    { t: k.etal.pull + .6, ...view(1000, 1495, .6), e: ease.inOutExpo },
+    { t: k.end.cam, ...view(1000, 1490, .61), e: ease.out },
     { t: k.end.cam + .5, ...view(1500, 760, 1.12), e: ease.inOutExpo },
     { t: k.end.cut + 1, ...view(1540, 770, 1.18), e: ease.out },
   ];
@@ -168,7 +164,7 @@ function drawP1(g, t) {
   {
     const holes = K.tears.filter(([, tt]) => t >= tt).map(([k]) => HOLES[k]);
     g.save(); const c = [990, 880 - 160 * hAir]; g.translate(c[0], c[1]); g.scale(sl.sc, sl.sc); g.rotate(-.03 * hAir); g.translate(-990, -880);
-    C.landPatch(g, JAVA, holes, PAL.jak, { h: sl.h, dilate: 26, label: L => { if (!sl.land) return; L.save(); L.font = `700 40px ${C.F.print}`; L.letterSpacing = '16px'; L.fillStyle = 'rgba(251,246,232,.6)'; L.textAlign = 'center'; L.translate(1000, 980); L.rotate(.06); L.fillText('MILIK JAKARTA', 0, 0); L.restore(); } });
+    C.landPatch(g, JAVA, holes, PAL.jak, { h: sl.h, dilate: 26, });
     g.restore();
   }
   for (const k of ['jakarta', 'bandung', 'slawi', 'klaten', 'surabaya', 'malang']) if (shown(k)) {
@@ -208,7 +204,7 @@ function drawP1(g, t) {
     const pts = C.tornPoly(0, 0, 150, 120, 77, 40, .1); C.patch(g, pts, PAL.cap, { h: q.h });
     g.save(); g.setLineDash([14, 10]); g.lineWidth = 4; g.strokeStyle = PAL.ink; g.beginPath(); g.ellipse(0, 0, 112, 86, 0, 0, 7); g.stroke(); g.restore();
     g.font = `140px ${C.F.shout}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = PAL.red; g.fillText('?', 0, 10); g.restore();
-    const sd = C.slap(t, K.end.sc, .22); if (sd.on) C.scissors(g, bx - 170, by - 330, .6, .35 + .3 * Math.abs(Math.sin((t - K.end.sc) * 9)), 1.05 * sd.sc); }
+    const sd = C.slap(t, K.end.sc, .22), snap = t >= K.end.komen ? Math.abs(Math.sin((t - K.end.komen) * 14)) : .5; if (sd.on) C.scissors(g, bx - 170, by - 330, .6, .1 + .5 * snap, 1.05 * sd.sc); }
   g.restore();
 }
 function drawScissors(g, t) {
@@ -226,7 +222,7 @@ function drawScissors(g, t) {
 function drawJakarta(g, t) {
   const a = tp(t), [x, y] = XY.jakarta;
   // hook: arms up holding the patch, slam down on the slap, then shout PUNYA GUE
-  const down = prog(a, K.slap - .16, K.slap, ease.in), shout = a >= K.punya && a < K.malang.cam + .5;
+  const down = prog(a, K.slap - .16, K.slap, ease.in), shout = false;
   let st = { x: x - 10, y: y + 26, s: .62, f: 1, expr: 'smug', tag: true, legF: -.08, legB: .1 };
   st.tgtF = [lerp(80, 170, down), lerp(-640, -300, down)]; st.tgtB = [lerp(-80, -150, down), lerp(-640, -300, down)];
   st.lean = .06 * down - .04 * (1 - down);
@@ -245,7 +241,6 @@ function drawJakarta(g, t) {
     C.patch(g, C.tornPoly(0, 0, 46, 34, 60 + i, 22, .2), PAL.jak, { dash: false }); g.restore(); }
   // the patch held overhead before the slap (in the air: oversize + big shadow is drawn by the big patch itself)
   C.puppet(g, CH.jak, st);
-  if (shout) C.bubble(g, x + 300, y - 560, 'PUNYA GUE!', [x + 70, y - 330], { shout: true, size: 70, sc: C.slap(a, K.punya, .12).sc || 1 });
   if (a >= K.jak.slip && a < K.jak.puff + 1.0) C.bubble(g, x + 270, y - 500, 'SATU!', [x + 80, y - 360], { shout: true, size: 64, seed: 9, sc: C.slap(a, K.jak.slip, .12).sc || 1 });
   // shop window ("etalase") slapped around him
   const sw = C.slap(a, K.etal.shop, .2);
@@ -259,26 +254,6 @@ function drawJakarta(g, t) {
     g.restore(); }
 }
 
-// ---------------- draw: P2 score ----------------
-function drawP2(g, t) {
-  const S = K.score; g.save(); C.clipRect(g, P2);
-  g.fillStyle = PAL.page; g.fillRect(P2.x, P2.y, P2.w, P2.h);
-  g.strokeStyle = 'rgba(79,114,172,.22)'; g.lineWidth = 2; for (let y = P2.y + 60; y < P2.y + P2.h; y += 56) { g.beginPath(); g.moveTo(P2.x, y); g.lineTo(P2.x + P2.w, y); g.stroke(); }
-  g.strokeStyle = 'rgba(200,70,58,.35)'; g.beginPath(); g.moveTo(1000, P2.y); g.lineTo(1000, P2.y + P2.h); g.stroke();
-  // count: regions tick up on their tears, Pati adds two (in red) when the peanuts appear; Jakarta gets one
-  const dN = K.tears.filter(([, tt]) => t >= tt).length + (t >= K.nut.pin ? 2 : 0), jN = t >= K.jak.slip ? 1 : 0;
-  const lab = C.slap(t, S.cam + .25);
-  if (lab.on || t < S.cam) {
-    C.slip(g, 540, 1680, 'DAERAH', { size: 74, sc: lab.sc || 1, h: lab.h || 0, rot: -.03 });
-    C.slip(g, 1460, 1680, 'JAKARTA', { size: 74, sc: lab.sc || 1, h: lab.h || 0, rot: .03, fill: PAL.jakL });
-  }
-  const num = (cx, n, tLast, col) => { const k = C.eOut5((t - tLast) / .12), sc = 1 + .5 * (1 - clamp(k));
-    g.save(); g.translate(cx, 1900); g.scale(sc, sc); g.font = `700 230px ${C.F.print}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(String(n), 0, 0); g.restore(); };
-  const lastD = [...K.tears.map(([, tt]) => tt), K.nut.pin].filter(x => t >= x).pop() ?? -9;
-  if (t >= S.cam) { num(540, dN, Math.max(lastD, S.cam + .3), dN > 5 ? PAL.red : PAL.ink); num(1460, jN, Math.max(K.jak.slip, S.cam + .4), PAL.jakD); }
-  g.restore();
-}
-
 // ---------------- draw: P3 Pati ----------------
 function drawP3(g, t) {
   const N = K.nut, a = tp(t);
@@ -286,7 +261,7 @@ function drawP3(g, t) {
   g.save(); C.clipRect(g, P3);
   const [px, py] = MAP3.proj(...CITY.pati);
   C.place(g, MAP3, 111.04, -6.75, '', { dot: 10 });
-  C.scaleBar(g, 1560, 3440, 0.9 * 1150 / 10 * 1);
+  C.scaleBar(g, 1560, 2830, 0.9 * 1150 / 10 * 1);
   // pin PATI drops
   const pn = C.slap(a, N.pin, .2); if (pn.on) { C.slip(g, px, py - 620, 'PATI', { size: 64, sc: pn.sc, h: pn.h, rot: .02 }); }
   // the KATOM slip between them
@@ -334,8 +309,8 @@ function draw(g, t) {
   const c = camera(t);
   g.save(); g.translate(W / 2, H / 2); g.rotate(c.r); g.scale(c.z, c.z); g.translate(-c.x, -c.y);
   C.table(g); C.page(g, PAGE);
-  drawP2(g, t); drawP3(g, t); drawP1(g, t);
-  C.panelFrame(g, P1); C.panelFrame(g, P2); C.panelFrame(g, P3, 0);
+  drawP3(g, t); drawP1(g, t);
+  C.panelFrame(g, P1); C.panelFrame(g, P3, 0);
   C.paperGrain(g, PAGE.x, PAGE.y, PAGE.w, PAGE.h, .55);
   g.restore();
 }
