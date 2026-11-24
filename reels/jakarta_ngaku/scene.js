@@ -330,7 +330,7 @@ function drawP3(g, t) {
 
 // ---------------- frame ----------------
 function draw(g, t) {
-  if (t > K.end.cut) { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); return; }
+  t = Math.min(t, K.end.cut - 1 / 30);   // hard cut: never show black; the file is trimmed at the cut
   const c = camera(t);
   g.save(); g.translate(W / 2, H / 2); g.rotate(c.r); g.scale(c.z, c.z); g.translate(-c.x, -c.y);
   C.table(g); C.page(g, PAGE);
@@ -341,7 +341,7 @@ function draw(g, t) {
 }
 let CHUNKS = [];
 function overlay(g, t) {
-  if (t > K.end.cut) return;
+  t = Math.min(t, K.end.cut - 1 / 30);
   // caption box: current chunk
   let cur = null; for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], s = c[0].s - .05, e = (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1][0].s - .05, c.at(-1).e + .9) : c.at(-1).e + .9); if (t >= s && t < e) { cur = c; break; } }
   if (cur) C.captionBox(g, cur, t, W, 1650, { size: 60 });
