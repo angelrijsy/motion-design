@@ -1,0 +1,3 @@
+console: ['Failed to load resource: the server responded with a status of 404 (File not found)']
+3 frames -> /home/user/kit/examples/viktor_gratis/stills  contact sheet -> /home/user/kit/examples/viktor_gratis/stills/sheet.png
+viktor exit 0

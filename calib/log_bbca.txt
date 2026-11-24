@@ -1,0 +1,3 @@
+console: ['Failed to load resource: the server responded with a status of 404 (File not found)']
+4 frames -> /home/user/kit/examples/bbca_salim/stills  contact sheet -> /home/user/kit/examples/bbca_salim/stills/sheet.png
+bbca exit 0

@@ -10,8 +10,16 @@ import sys, subprocess, base64, time, pathlib, argparse
 from playwright.sync_api import sync_playwright
 
 
+def _chrome():
+    import os
+    for c in [os.environ.get("CHROME_PATH") or "", "/usr/bin/google-chrome", "/usr/bin/chromium", "/opt/pw-browsers/chromium"]:
+        if c and pathlib.Path(c).exists() and pathlib.Path(c).is_file(): return c
+    return None  # fall back to Playwright's own download
+
+
 def open_page(p, scene, mbk):
-    b = p.chromium.launch(args=["--disable-web-security", "--allow-file-access-from-files"])
+    b = p.chromium.launch(executable_path=_chrome(), args=["--disable-web-security", "--allow-file-access-from-files",
+        "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--no-sandbox"])
     pg = b.new_page(viewport={"width": 1920, "height": 1080})
     pg.on("console", lambda m: print("JS:", m.text))
     pg.on("pageerror", lambda e: print("PAGEERR:", e))
