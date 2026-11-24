@@ -13,12 +13,17 @@
   "Tapi babak paling gila itu soal kacang.",
   "Kacang Garuda sama Dua Kelinci. Dua raksasa, lahir di kabupaten yang sama: Pati.",
   "Saking deketnya, mereka rebutan satu kata: Katom. Kacang atom.",
-  "Ribut sampai Mahkamah Agung. Dua Kelinci menang, karena daftar mereknya duluan.",
+  "Ribut sampai Mahkamah Agung. Dua Kelinci menang. Mereknya emang udah dia daftarin duluan.",
   "Tahun {2008,|dua ribu delapan,} mereka akhirnya damai.",
-  "Jakarta itu cuma etalase. Dapurnya ada di daerah.",
-  "Terus, kota lo nyumbang apa?"
+  "Jakarta itu {\"cuma\"|cuma} etalase. Dapurnya ada di daerah.",
+  "Kota lo nyumbang brand apa?"
  ],
- "voice": {"engine": "eleven", "voice_id": "bIHbv24MWmeRgasZH58o", "model": "eleven_v3", "fallback_voice_id": "7QN34D2r3hCNwbOYIeK0"},
+ "voice": {
+  "engine": "eleven",
+  "voice_id": "bIHbv24MWmeRgasZH58o",
+  "model": "eleven_v3",
+  "fallback_voice_id": "7QN34D2r3hCNwbOYIeK0"
+ },
  "sources": [
   "https://sinarsosro.id/en/profile (official: Sosrodjojo family started in Slawi, Central Java, 1940, brewed tea 'Teh Cap Botol')",
   "https://industri.kontan.co.id/news/suka-minum-tehbotol-ini-sejarah-tehbotol-sosro-dan-kekayaan-pendirinya (Kontan: Slawi 1940; bottled idea 1969)",
@@ -40,9 +45,9 @@
   "https://finance.detik.com/berita-ekonomi-bisnis/d-5824211/sejarah-dua-kelinci-yang-pabriknya-kebakaran (Detik: Dua Kelinci from 1972, PT registered 1985 in Pati)",
   "https://www.liputan6.com/hot/read/5159309/profil-pt-dua-kelinci-perusahaan-bergerak-di-bidang-penyedia-makanan (Liputan6: Dua Kelinci, Pati)",
   "https://www.suaramerdeka.com/jawa-tengah/pr-041907020/pabrik-kacang-dua-kelinci-pati-terbakar-ini-sejarah-berdirinya-perusahaan (Suara Merdeka: Dua Kelinci founded in Pati)",
-  "https://nasional.kompas.com/read/2008/08/14/1147471/rebutan-katom-dua-kelinci-dan-garuda-akhirnya-damai (Kompas 14 Aug 2008: Katom dispute; MA cassation for Dua Kelinci; peace deed 2008, Katom belongs to Dua Kelinci)",
-  "https://www.tempo.co/hukum/garuda-dan-kelinci-berebut-katom-967429 (Tempo: Garuda vs Dua Kelinci over Katom)",
-  "https://m.jpnn.com/news/garuda-food-dua-kelinci-berdamai (JPNN: Garudafood and Dua Kelinci settle)"
+  "https://nasional.kompas.com/read/2008/08/14/1147471/rebutan-katom-dua-kelinci-dan-garuda-akhirnya-damai (Kompas 14 Aug 2008, full text read: Katom = kacang atom; both have factories in Pati; fought for years, to court and Mahkamah Agung; Dua Kelinci won the kasasi at MA; settled 2008)",
+  "https://m.jpnn.com/news/garuda-food-dua-kelinci-berdamai (JPNN 14 Jul 2008, full text read: 'kedua perusahaan asal Pati'; Dua Kelinci said Katom was registered by it first; Pengadilan Niaga Semarang ruled for Garuda end of 2007, MA kasasi ruled Dua Kelinci entitled; peace deed signed, Katom belongs to Dua Kelinci)",
+  "https://www.tempo.co/hukum/garuda-dan-kelinci-berebut-katom-967429 (Tempo: Garuda vs Dua Kelinci over Katom; page blocks automated readers, seen via search snippet only)"
  ],
- "notes": "Kompas/Tempo/JPNN hosts are blocked from this container: Katom facts cross-checked via search snippets of those three outlets, not a full-page read. Excluded for disagreement between sources: exact Katom filing dates (10 vs 14 days), Aerostreet daily output (5k/9k/18k)."
+ "notes": "Katom facts read in full from Kompas (14 Aug 2008) and JPNN (14 Jul 2008); Tempo blocks automated readers. Line 10 states 'won' and 'registered first' as two facts, not as cause and effect, because neither article states the causal link. Excluded for disagreement between sources: exact Katom filing dates (10 vs 14 days), Aerostreet daily output (5k/9k/18k). Jakarta puppet is a cocky personification for entertainment only: it wears a printed ILUSTRASI tag whenever it speaks, and its bubbles are never presented as facts. \"cuma\" is shown in quotes in the caption (user request) to mark the jab as playful."
 }

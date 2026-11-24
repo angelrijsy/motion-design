@@ -7,3 +7,4 @@ reels/.gate_blocks
 **/clip.mp4
 **/takes/
 __pycache__/
+**/stills/t*.png
