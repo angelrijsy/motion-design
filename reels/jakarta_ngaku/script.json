@@ -1,21 +1,21 @@
 {
  "slug": "jakarta_ngaku",
- "title": "Mie Gacoan bukan dari Jakarta. Terus brand gede lainnya?",
+ "title": "Malang ngasih Mie Gacoan. Jakarta ngasih apa?",
  "lang": "id",
  "style": "lemo comic-history (port, puppets drawn in code)",
  "passages": [
-  "Mie Gacoan yang selalu rame itu? Bukan dari Jakarta.",
-  "Lahirnya di Malang, tahun {2016.|dua ribu enam belas.}",
-  "Teh botol? Keluarga Sosro mulai jualan teh di Slawi, tahun {1940.|sembilan belas empat puluh.}",
-  "Aerostreet? Klaten. Eiger? Bandung. Kapal Api? Surabaya.",
-  "Jakarta dapet satu: Kopi Kenangan.",
-  "Skor sementara: daerah {5,|lima,} Jakarta {1.|satu.}",
-  "Bukan cuma teh, atau kopi, ternyata kacang juga berhasil bikin ricuh.",
-  "Kacang Garuda sama Dua Kelinci. Dua raksasa ini lahir di kabupaten yang sama. Pati.",
+  "Malang ngasih kita Mie Gacoan yang selalu rame itu.",
+  "Slawi ngasih kita Sosro, dari tahun {1940.|sembilan belas empat puluh.}",
+  "Klaten ngasih kita Aerostreet.",
+  "Bandung ngasih kita Eiger.",
+  "Surabaya ngasih kita Kapal Api.",
+  "Jakarta ngasih apa? Kopi Kenangan.",
+  "Nah, Kacang Garuda sama Dua Kelinci sempet bikin ricuh.",
+  "Dua raksasa ini sama-sama lahir di kabupaten Pati.",
   "Saking deketnya, mereka sampe rebutan nama Katom, alias kacang atom.",
   "Mereka ribut sampai ke Mahkamah Agung. Pemenangnya? Dua Kelinci... yang ternyata udah daftarin merek itu duluan.",
-  "Tahun {2008,|dua ribu delapan,} mereka akhirnya damai.",
-  "Jadi Jakarta itu {\"cuma\"|cuma} etalase. Dapurnya? Ada di daerah.",
+  "Tapi tahun {2008|dua ribu delapan} akhirnya mereka berdamai.",
+  "Jadi Jakarta itu {\"cuma\"|cuma} etalase brands besar ini. Dapurnya? Ada di daerah.",
   "Kota lo nyumbang brand apa?"
  ],
  "voice": {
@@ -50,5 +50,5 @@
   "https://m.jpnn.com/news/garuda-food-dua-kelinci-berdamai (JPNN 14 Jul 2008, full text read: 'kedua perusahaan asal Pati'; Dua Kelinci said Katom was registered by it first; Pengadilan Niaga Semarang ruled for Garuda end of 2007, MA kasasi ruled Dua Kelinci entitled; peace deed signed, Katom belongs to Dua Kelinci)",
   "https://www.tempo.co/hukum/garuda-dan-kelinci-berebut-katom-967429 (Tempo: Garuda vs Dua Kelinci over Katom; page blocks automated readers, seen via search snippet only)"
  ],
- "notes": "Hook rewritten (v2, user note: no misleading hook): the voice states a true, checkable surprise (Mie Gacoan was born in Malang, not Jakarta) while the Jakarta puppet visually claims everything; the contradiction is immediate and is paid off by the score and 'Jakarta cuma etalase'. Teh botol is NOT used as the hook because the ready-to-drink bottle came in 1969-74 (Kontan) and the family had moved to Jakarta by then (Detik); only the 1940 Slawi start of the family tea business is sourced, so line 3 says exactly that. Line 9: the trademark fought over was 'Katom' (Kompas, JPNN), so it reads 'rebutan nama Katom, alias kacang atom'. Line 10: Kompas/JPNN report Dua Kelinci registered first and won at the MA, but never state it won BECAUSE of that, so the line states both facts without 'karena'. Katom facts read in full from Kompas (14 Aug 2008) and JPNN (14 Jul 2008). Jakarta puppet is a cocky personification for entertainment only (ILUSTRASI tag)."
+ "notes": "v3 script (user's wording, 'X ngasih kita Y' city chain). One accuracy fix: user line 2 'Tahun 1940, Slawi ngasih kita Teh botol Sosro' -> 'Slawi ngasih kita Sosro, dari tahun 1940' because in 1940 the Sosro family sold brewed tea (Teh Cap Botol) in Slawi; the bottled Teh Botol Sosro came 1969-74 (sinarsosro.id, Kontan). Lines 9-10 keep the earlier accuracy tweaks (name 'Katom'; registered first + won stated as two facts, no causal 'karena'), both from Kompas 14 Aug 2008 and JPNN 14 Jul 2008 read in full. Jakarta puppet is a cocky personification for entertainment only (ILUSTRASI tag); the score panel is a visual tally of the brands in this video, not a statistic."
 }

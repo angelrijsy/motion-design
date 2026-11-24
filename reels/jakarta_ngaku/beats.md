@@ -1,21 +1,17 @@
-# Jakarta Ngaku-ngaku: beat table v2 (times from the aligned placeholder voice)
-
-Cast: JAKARTA (cocky slate-blue puppet, entertainment only, printed ILUSTRASI tag), region puppets (ochre/brick/sage/plum/teal), two peanut puppets (Garuda: red scarf + crest; Kelinci: long ears). Brands are typeset names on paper slips, no logos.
+# Jakarta Ngaku-ngaku: beat table v3 (times from the aligned placeholder voice)
 
 | t | line | on screen |
 |---|---|---|
-| 0.0–2.7 | Mie Gacoan yang selalu rame itu? Bukan dari Jakarta. | Jakarta's Java-shaped patch hangs in the air (shadow first), slams on 'Gacoan'; he shouts PUNYA GUE! (ILUSTRASI tag) |
-| 3.5–5.3 | Lahirnya di Malang, tahun 2016. | whip to Malang: puppet tears the patch, flings it at Jakarta, slip MIE GACOAN slaps down, year tag 2016 |
-| 6.2–10.0 | Teh botol? Keluarga Sosro mulai jualan teh di Slawi, tahun 1940. | Slawi: dotted line prints, scissors cut round it, farmer in caping tears it back, TEH BOTOL slip, year tag 1940 |
-| 11.0–18.2 | Aerostreet? Klaten. Eiger? Bandung. Kapal Api? Surabaya. | three fast whips: Klaten, Bandung, Surabaya, one tear + slip per word; Jakarta's blue scraps pile at his feet |
-| 18.9–20.7 | Jakarta dapet satu: Kopi Kenangan. | Jakarta pastes KOPI KENANGAN on his own patch, SATU! bubble, chest puff |
-| 21.4–24.0 | Skor sementara: daerah 5, Jakarta 1. | score panel: DAERAH 5 · JAKARTA 1 slap in |
-| 24.8–28.0 | Bukan cuma teh, atau kopi, ternyata kacang juga berhasil bikin ricuh. | diagonal drop to the Pati panel; on 'ricuh' a comic fight cloud (bunny ear + red crest poking out) |
-| 28.0–33.8 | Kacang Garuda sama Dua Kelinci. Dua raksasa ini lahir di kabupaten yang sama. Pati. | cloud clears: Garuda and Kelinci rise from the same dot, PATI slip drops |
-| 34.6–37.8 | Saking deketnya, mereka sampe rebutan nama Katom, alias kacang atom. | tug of war over the KATOM slip |
-| 38.3–44.0 | Mereka ribut sampai ke Mahkamah Agung. Pemenangnya? Dua Kelinci... yang ternyata udah daftarin merek itu duluan. | Supreme Court stamp crashes in from 3x; slip tears; SAH: DUA KELINCI; Garuda tumbles, Kelinci hops |
-| 44.7–46.8 | Tahun 2008, mereka akhirnya damai. | year tag 2008, handshake |
-| 47.5–51.6 | Jadi Jakarta itu "cuma" etalase. Dapurnya? Ada di daerah. | back to Jakarta: shop-window frame slaps around him; pull back to the whole page (score now 7 vs 1) |
-| 52.3–53.2 | Kota lo nyumbang brand apa? | push to Bali: blank '?' patch with a dotted line, scissors waiting; hard cut + 0.4 s |
-
-Native moves: cut along the dotted line, tear it back, stamp the papers, pin on the map. Last frame (map + scissors) loops to the first (map + patch).
+| 0.0–1.8 | Malang ngasih kita Mie Gacoan yang selalu rame itu. | frame 1: Jakarta's Java-shaped patch slams down, PUNYA GUE! (ILUSTRASI tag); whip to Malang, tear + MIE GACOAN slip |
+| 2.4–5.0 | Slawi ngasih kita Sosro, dari tahun 1940. | Slawi: dotted line, scissors cut, farmer tears it back, SOSRO slip, year tag 1940 |
+| 6.1–7.4 | Klaten ngasih kita Aerostreet. | Klaten: tear + AEROSTREET slip |
+| 8.3–9.4 | Bandung ngasih kita Eiger. | Bandung: tear + EIGER slip (shocked Jakarta in frame) |
+| 10.3–11.7 | Surabaya ngasih kita Kapal Api. | Surabaya: tear + KAPAL API slip |
+| 12.6–14.9 | Jakarta ngasih apa? Kopi Kenangan. | Jakarta pastes KOPI KENANGAN, SATU!; camera passes the score panel: DAERAH 5 · JAKARTA 1 |
+| 15.9–18.4 | Nah, Kacang Garuda sama Dua Kelinci sempet bikin ricuh. | diagonal drop to Pati: Garuda and Kelinci pop up, then a comic fight cloud on 'ricuh' |
+| 19.1–21.4 | Dua raksasa ini sama-sama lahir di kabupaten Pati. | cloud clears, PATI slip drops between them |
+| 22.2–25.7 | Saking deketnya, mereka sampe rebutan nama Katom, alias kacang atom. | tug of war over the KATOM slip |
+| 26.4–32.4 | Mereka ribut sampai ke Mahkamah Agung. Pemenangnya? Dua Kelinci... yang ternyata udah daftarin merek itu duluan. | Supreme Court stamp crashes in, slip tears, SAH: DUA KELINCI, Garuda tumbles |
+| 33.2–35.4 | Tapi tahun 2008 akhirnya mereka berdamai. | year tag 2008, handshake |
+| 36.2–41.3 | Jadi Jakarta itu "cuma" etalase brands besar ini. Dapurnya? Ada di daerah. | Jakarta in a shop-window frame; pull back to the whole page (score 7 vs 1) |
+| 42.0–43.0 | Kota lo nyumbang brand apa? | push to Bali: blank '?' patch, scissors waiting; hard cut |

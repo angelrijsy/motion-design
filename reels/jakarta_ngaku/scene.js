@@ -36,20 +36,20 @@ let K = {};
 function timing() {
   const t = (w, n = 1) => T(w, n), e = (w, n = 1) => E(w, n);
   K = {
-    // hook: the patch slams on 'Gacoan', Jakarta shouts on 'rame', the voice contradicts him on 'Bukan dari Jakarta'
-    slap: t('gacoan') - .05, punya: t('rame') - .06, pull: t('jakarta', 1),
-    malang: { cam: t('lahirnya') - .3, pop: t('lahirnya'), tear: t('malang') - .05, slip: t('malang') + .14, year: t('2016') },
-    slawi: { cam: t('teh', 1) - .3, dash: t('botol'), cut0: t('keluarga'), cut1: t('slawi') - .12, pop: t('jualan'), tear: t('slawi'), slip: e('slawi') + .06, year: t('1940') },
-    klaten: { cam: t('aerostreet') - .3, pop: t('aerostreet') + .05, tear: t('klaten') - .05, slip: t('klaten') + .14 },
-    bandung: { cam: t('eiger') - .25, pop: t('eiger') + .05, tear: t('bandung') - .05, slip: t('bandung') + .14 },
-    surabaya: { cam: t('kapal') - .25, pop: t('api'), tear: t('surabaya') - .05, slip: t('surabaya') + .16 },
-    jak: { cam: t('jakarta', 2) - .3, slip: t('kopi'), puff: t('kenangan') },
-    score: { cam: t('skor') - .35, d0: t('daerah', 1), j0: t('jakarta', 3) },
-    drop: { t0: t('bukan', 2), t1: t('kacang', 1) },
-    nut: { garuda: t('garuda'), kelinci: t('kelinci', 1), big: t('raksasa'), pin: t('pati'), slip: t('rebutan'), tug: t('katom'), stamp0: t('mahkamah'), stampHit: t('agung') + .05,
-      tearK: t('pemenangnya'), win: t('kelinci', 2), proud: t('daftarin'), year: t('2008'), peace: t('damai') },
+    // hook: Jakarta's patch is already slammed down at frame 0 and he shouts PUNYA GUE!, while the voice says Malang gave us Mie Gacoan
+    slap: .12, punya: .06, pull: t('yang', 1) - .4,
+    malang: { cam: t('yang', 1) - .4, pop: t('gacoan'), tear: t('rame'), slip: t('itu', 1) + .05 },
+    slawi: { cam: t('slawi') - .3, dash: t('slawi') + .1, cut0: t('ngasih', 2), cut1: t('sosro') - .12, pop: t('kita', 2), tear: t('sosro'), slip: e('sosro') + .06, year: t('1940') },
+    klaten: { cam: t('klaten') - .3, pop: t('ngasih', 3), tear: t('aerostreet') - .05, slip: t('aerostreet') + .2 },
+    bandung: { cam: t('bandung') - .3, pop: t('ngasih', 4), tear: t('eiger') - .05, slip: t('eiger') + .16 },
+    surabaya: { cam: t('surabaya') - .3, pop: t('ngasih', 5), tear: t('kapal') - .05, slip: t('api') },
+    jak: { cam: t('jakarta', 1) - .3, slip: t('kopi'), puff: t('kenangan') },
+    score: { cam: e('kenangan') + .05, d0: e('kenangan') + .45, j0: e('kenangan') + .95 },
+    drop: { t0: t('nah'), t1: t('garuda') },
+    nut: { garuda: t('garuda'), kelinci: t('kelinci', 1), cloud0: t('sempet'), cloud1: t('raksasa') - .1, big: t('raksasa'), pin: t('pati'), slip: t('rebutan'), tug: t('katom'), stamp0: t('mahkamah'), stampHit: t('agung') + .05,
+      tearK: t('pemenangnya'), win: t('kelinci', 2), proud: t('daftarin'), year: t('2008'), peace: t('berdamai') },
     etal: { cam: t('jadi') - .35, shop: t('etalase'), pull: t('dapurnya') },
-    end: { cam: t('kota') - .3, q: t('nyumbang'), sc: t('brand', 1), cut: e('apa') + .4 },
+    end: { cam: t('kota') - .3, q: t('nyumbang'), sc: t('brand', 1), cut: e('apa', 2) + .4 },
   };
   K.sciss = K.slawi.cam + .45;
   K.tears = [['malang', K.malang.tear], ['slawi', K.slawi.tear], ['klaten', K.klaten.tear], ['bandung', K.bandung.tear], ['surabaya', K.surabaya.tear]];
@@ -78,12 +78,9 @@ function camera(t) {
   const keys = [
     { t: 0, ...view(J[0] + 120, J[1] - 140, 1.12) },
     { t: k.slap - .05, ...view(J[0] + 110, J[1] - 150, 1.2), e: ease.out },
-    { t: k.punya + .45, ...view(J[0] + 150, J[1] - 220, 1.28), e: ease.out },
-    { t: k.pull + .45, ...wide, e: ease.inOutExpo },
-    { t: k.malang.cam, ...view(1000, 890, .63), e: ease.out },
-    { t: k.malang.cam + .45, ...onCity('malang', 1.5), e: ease.inOutExpo },
-    { t: k.malang.year + .5, ...onCity('malang', 1.56, 90), e: ease.inOut },
-    { t: k.slawi.cam, ...onCity('malang', 1.56, 80), e: ease.inOut },
+    { t: k.malang.cam, ...view(J[0] + 150, J[1] - 220, 1.28), e: ease.out },
+    { t: k.malang.cam + .5, ...onCity('malang', 1.5), e: ease.inOutExpo },
+    { t: k.slawi.cam - .1, ...onCity('malang', 1.56, 90), e: ease.inOut },
     { t: k.slawi.cam + .45, ...onCity('slawi', 1.5), e: ease.inOutExpo },
     { t: k.slawi.year + .6, ...onCity('slawi', 1.56, 90), e: ease.inOut },
     { t: k.klaten.cam, ...onCity('slawi', 1.56, 80), e: ease.inOut },
@@ -96,8 +93,8 @@ function camera(t) {
     { t: k.jak.cam + .5, ...onCity('jakarta', 1.38, 60), e: ease.inOutExpo },
     { t: k.jak.puff + .5, ...onCity('jakarta', 1.46, 60), e: ease.out },
     { t: k.score.cam, ...onCity('jakarta', 1.46, 60), e: ease.inOut },
-    { t: k.score.cam + .45, ...view(1000, 1850, .62), e: ease.inOutExpo },
-    { t: k.drop.t0, ...view(1000, 1860, .64), e: ease.out },
+    { t: k.score.cam + .4, ...view(1000, 1850, .62), e: ease.inOutExpo },
+    { t: k.drop.t0 + .1, ...view(1000, 1860, .64), e: ease.out },
     { t: k.drop.t1, ...view(1000, 2990, 1.12), e: ease.inOutExpo },
     { t: k.nut.big, ...view(1000, 2970, 1.2), e: ease.out },
     { t: k.nut.stamp0, ...view(980, 2950, 1.22), e: ease.inOut },
@@ -113,7 +110,7 @@ function camera(t) {
   // whip lean: a small counter-move before each expo whip is inherent in inOutExpo; add roll during whips
   const c = track(keys, t);
   const hits = [[k.slap, 26], [k.slawi.slip, 8], [k.malang.slip, 8], [k.klaten.slip, 7], [k.bandung.slip, 7], [k.surabaya.slip, 7], [k.jak.slip, 9],
-    [k.nut.pin, 6], [k.malang.year, 5], [k.nut.stampHit, 30], [k.nut.win, 10], [k.nut.year, 6], [k.etal.shop, 10], [k.end.q, 9], [K.slawi.year, 5]];
+    [k.nut.pin, 6], [k.nut.stampHit, 30], [k.nut.win, 10], [k.nut.year, 6], [k.etal.shop, 10], [k.end.q, 9], [K.slawi.year, 5]];
   const sh = C.shake(t, hits);
   return { x: c.x + sh.x / c.z, y: c.y + sh.y / c.z, z: c.z, r: (c.r || 0) + sh.r };
 }
@@ -189,9 +186,8 @@ function drawP1(g, t) {
     for (let i = 0; i <= Math.floor(n * cutK); i++) { const [x, y] = pts[i % n]; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore();
   }
   // brand slips (after each tear)
-  brand(g, t, S.slip, sx + 10, sy - 6, 'TEH BOTOL', -.05);
+  brand(g, t, S.slip, sx + 10, sy - 6, 'SOSRO', -.05, 46);
   yearAt(g, t, 'slawi', '1940', S.year, K.klaten.cam);
-  yearAt(g, t, 'malang', '2016', K.malang.year, K.slawi.cam);
   brand(g, t, K.malang.slip, XY.malang[0] + 20, XY.malang[1] + 34, 'MIE GACOAN', .04);
   brand(g, t, K.klaten.slip, XY.klaten[0], XY.klaten[1] + 10, 'AEROSTREET', -.03);
   brand(g, t, K.bandung.slip, XY.bandung[0] + 10, XY.bandung[1] + 4, 'EIGER', .05);
@@ -230,14 +226,14 @@ function drawScissors(g, t) {
 function drawJakarta(g, t) {
   const a = tp(t), [x, y] = XY.jakarta;
   // hook: arms up holding the patch, slam down on the slap, then shout PUNYA GUE
-  const down = prog(a, K.slap - .16, K.slap, ease.in), shout = a >= K.punya && a < K.pull + .6;
+  const down = prog(a, K.slap - .16, K.slap, ease.in), shout = a >= K.punya && a < K.malang.cam + .5;
   let st = { x: x - 10, y: y + 26, s: .62, f: 1, expr: 'smug', tag: true, legF: -.08, legB: .1 };
   st.tgtF = [lerp(80, 170, down), lerp(-640, -300, down)]; st.tgtB = [lerp(-80, -150, down), lerp(-640, -300, down)];
   st.lean = .06 * down - .04 * (1 - down);
   if (a > K.slap) { st.tgtF = [96, -232]; st.tgtB = [-96, -232]; st.lean = .02; }
   if (shout) { st.expr = 'shout'; st.mouth = .5 + .5 * Math.abs(Math.sin(a * 14)); st.tgtF = [250, -600]; st.tgtB = undefined; st.armB = [.25, .1]; st.lean = -.06; }
   // later: annoyed while his patch is torn, smug again for Kopi Kenangan, chest puff
-  if (a > K.pull + .6 && a < K.jak.cam + .3) { st.expr = 'shock'; st.tgtF = [150, -560]; st.tgtB = [-150, -560]; }
+  if (a > K.malang.cam + .5 && a < K.jak.cam + .3) { st.expr = 'shock'; st.tgtF = [150, -560]; st.tgtB = [-150, -560]; }
   if (a >= K.jak.cam + .3) { st.expr = 'smug'; const pf = a >= K.jak.puff ? spring(a, K.jak.puff, 1.6, 6) : 0;
     st.s = .62 * (1 + .08 * pf); st.lean = -.1 * pf; st.tgtF = a < K.jak.slip ? [200, -150] : [150, -420]; st.tgtB = [-110, -300]; st.armB = undefined;
     if (a >= K.jak.slip && a < K.jak.puff) { st.expr = 'happy'; } }
@@ -314,14 +310,15 @@ function drawP3(g, t) {
   C.inkBurst(g, sx + 90, sy + 120, a, N.stampHit, 170, 16, 5);
   C.scraps(g, sx, sy, a, N.tearK, 12, [PAL.cap, PAL.capD, PAL.edge], 9);
   // 'ricuh': a fight cloud over Pati that clears to reveal the two peanuts
-  C.fightCloud(g, px, py - 280, a, K.drop.t1 + .15, N.garuda - .12, 1.3);
+  C.fightCloud(g, px, py - 280, a, N.cloud0, N.cloud1, 1.6);
+  const inCloud = a >= N.cloud0 + .08 && a < N.cloud1 + .06;
   // peanuts
   const gr = popScale(a, N.garuda), kl = popScale(a, N.kelinci), big = a >= N.big ? 1 + .12 * C.eOut5((a - N.big) / .25) : 1;
   const tugK = tug && !torn ? 1 : 0, lose = a >= N.win ? C.eOut5((a - N.win) / .3) : 0, peace = a >= N.peace ? C.eOut5((a - N.peace) / .3) : 0;
-  if (gr) { const st = { x: px - 235 - 30 * tugK - 25 * lose + 70 * peace, y: py + 20, s: .9 * gr * big, f: 1, expr: lose && !peace ? 'shock' : peace ? 'happy' : tug ? 'angry' : 'determined',
+  if (gr && !inCloud) { const st = { x: px - 235 - 30 * tugK - 25 * lose + 70 * peace, y: py + 20, s: .9 * gr * big, f: 1, expr: lose && !peace ? 'shock' : peace ? 'happy' : tug ? 'angry' : 'determined',
       lean: -.16 * tugK - .3 * lose * (1 - peace) + .02 * peace, crestKick: lose * (1 - peace) * -.8, legF: -.1 - .1 * tugK, legB: .12 };
     st.tgtF = tug && !torn ? [160 + 30 * stretch, -360] : peace ? [230, -330] : [110, -270]; st.armB = [-.3, -.1]; C.puppet(g, CH.garuda, st); }
-  if (kl) { const st = { x: px + 235 + 30 * tugK - 70 * peace, y: py + 20, s: .9 * kl * big, f: -1, expr: lose && !peace ? 'happy' : peace ? 'happy' : tug ? 'angry' : 'determined',
+  if (kl && !inCloud) { const st = { x: px + 235 + 30 * tugK - 70 * peace, y: py + 20, s: .9 * kl * big, f: -1, expr: lose && !peace ? 'happy' : peace ? 'happy' : tug ? 'angry' : 'determined',
       lean: -.16 * tugK + .05 * lose, earFlop: tug ? Math.sin(a * 30) * .08 : 0, legF: -.1 - .1 * tugK, legB: .12, hop: a >= N.proud && a < N.year ? Math.abs(Math.sin((a - N.proud) * 10)) * 30 : 0 };
     st.tgtF = tug && !torn ? [160 + 30 * stretch, -360] : peace ? [230, -330] : lose ? [250, -520] : [110, -270]; st.armB = [-.3, -.1]; C.puppet(g, CH.kelinci, st); }
   // year tag 2008 + handshake glint
