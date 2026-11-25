@@ -1,16 +1,16 @@
 {
- "rounds": 2,
+ "rounds": 5,
  "scores": {
-  "hook_2s": 6,
-  "story_twist": 6,
-  "truth_labels": 7,
-  "motion_craft": 7,
+  "hook_2s": 7,
+  "story_twist": 7,
+  "truth_labels": 8,
+  "motion_craft": 8,
   "camera_one_take": 7,
-  "every_2s_new": 7,
-  "readability": 7,
-  "style_consistency": 8,
+  "every_2s_new": 8,
+  "readability": 6,
+  "style_consistency": 9,
   "audio_mix": 8,
-  "ending": 6
+  "ending": 7
  },
  "round_scores": {
   "r1": {
@@ -36,20 +36,61 @@
    "style_consistency": 8,
    "audio_mix": 8,
    "ending": 6
+  },
+  "r3": {
+   "hook_2s": 7,
+   "story_twist": 7,
+   "truth_labels": 8,
+   "motion_craft": 8,
+   "camera_one_take": 7,
+   "every_2s_new": 7,
+   "readability": 7,
+   "style_consistency": 9,
+   "audio_mix": 8,
+   "ending": 7
+  },
+  "r4": {
+   "hook_2s": 7,
+   "story_twist": 7,
+   "truth_labels": 8,
+   "motion_craft": 8,
+   "camera_one_take": 7,
+   "every_2s_new": 7,
+   "readability": 7,
+   "style_consistency": 9,
+   "audio_mix": 8,
+   "ending": 7
+  },
+  "r5": {
+   "hook_2s": 7,
+   "story_twist": 7,
+   "truth_labels": 8,
+   "motion_craft": 8,
+   "camera_one_take": 7,
+   "every_2s_new": 8,
+   "readability": 6,
+   "style_consistency": 9,
+   "audio_mix": 8,
+   "ending": 7
   }
  },
  "evidence": [
   "judge/t000.00.png",
-  "judge/t002.00.png",
-  "judge/t010.00.png",
-  "judge/t020.00.png",
+  "judge/t012.00.png",
+  "judge/t022.00.png",
   "judge/t030.00.png",
-  "judge/t040.00.png",
+  "judge/t036.00.png",
+  "judge/t042.00.png",
+  "judge/strip_etalase_flyin.png",
+  "judge/strip_end_flip.png",
   "judge/sheet.png"
  ],
  "round_log": [
   "r1 (fresh sub-agent judge, frames only): avg 6.7. hook_2s 5 (first 2 s on a small Jakarta + table edge while VO says Malang) -> open tight on the Malang tear, big MIE GACOAN slip by 'Gacoan'; every_2s_new 6 (Pati one locked two-shot ~16 s) -> camera move per line, MAHKAMAH AGUNG slip, push to the verdict; readability 6 (KATOM/SAH/PATI covered, slips under feet, scale bar under caption, ghosted text from 3-sample blur) -> slips drawn above limbs, re-spaced puppets, scale bar moved, crisp frames; truth_labels 7 -> ILUSTRASI tags on peanuts and the mock stamp, never mirrored.",
-  "r2 (new fresh judge): avg 6.9. hook_2s 6 (frame 1 a waving puppet, scale jump f3->f4) -> tear starts on frame 1, gentler pop, bigger MIE GACOAN; truth_labels 7 (KOPI KENANGAN slip sat east of Jakarta over the BANDUNG label = wrong geography; MA slip stacked on PATI; city puppets untagged) -> Jakarta holds his own slip above his head, 'MAHKAMAH AGUNG \u00b7 JAKARTA', ILUSTRASI on every puppet; ending 6 (held '?' frame) -> scissors cut the '?' on 'Komen', it flips to 'KOTA LO: ____'; every_2s_new 7 -> peanuts point at the Pati dot, flex on 'perkacangan', Garuda gets up before 2008; story_twist 6 -> Pati torn open on the overview map with GARUDA/DUA KELINCI slips so the feud ties back to 'dapurnya di daerah'."
+  "r2 (new fresh judge): avg 6.9. hook_2s 6 (frame 1 a waving puppet, scale jump f3->f4) -> tear starts on frame 1, gentler pop, bigger MIE GACOAN; truth_labels 7 (KOPI KENANGAN slip sat east of Jakarta over the BANDUNG label = wrong geography; MA slip stacked on PATI; city puppets untagged) -> Jakarta holds his own slip above his head, 'MAHKAMAH AGUNG \u00b7 JAKARTA', ILUSTRASI on every puppet; ending 6 (held '?' frame) -> scissors cut the '?' on 'Komen', it flips to 'KOTA LO: ____'; every_2s_new 7 -> peanuts point at the Pati dot, flex on 'perkacangan', Garuda gets up before 2008; story_twist 6 -> Pati torn open on the overview map with GARUDA/DUA KELINCI slips so the feud ties back to 'dapurnya di daerah'.",
+  "r3 (new fresh judge): avg 7.5, nothing below 7. readability 7 (slips covering their own city names, slips cropped) -> slips hang on strings below each city dot; story_twist 7 (etalase not shown) -> every regional slip flies into Jakarta's shop window on 'brands'; ending 7 -> KOTA LO lands on 'apa?' and holds ~1.5 s; hook -> mid-tear on frame 1.",
+  "r4 (new fresh judge): avg 7.5 (same). every_2s_new 7 (Pati one locked set) -> low-angle close on 'ribut', tight on the stamp, wide 2008; readability -> higher city framing, name slips kept on, full-map hold on 'Dapurnya?'; ending -> push in on KOTA LO.",
+  "r5 (new fresh judge): avg 7.5 (same; every_2s_new 8, readability 6). PLATEAU RULE: r3/r4/r5 within judge noise. Stopped grinding and reported to the human with options."
  ],
- "gaps": "pending round 2"
+ "gaps": "Plateau at 7.5 (gate needs 8). Readability 6: slips still clip at frame edges or under the caption on some whips (t000, t006-t012, t042); after the verdict the KATOM slip is shown torn ('KAT' + 'ATOM') and the ILUSTRASI tag near the stamp can read as labelling the real ruling as illustration; some frames show desk/page margin. Hook 7: big brand name and motion on frame 1 but no question/tension. Story 7 / ending 7: judges cap these on script structure (city list, ~18 s Pati feud tangent, comment-prompt ending instead of a twist) - client's script. Audio mix unheard (sync 0.06 s max drift)."
 }
