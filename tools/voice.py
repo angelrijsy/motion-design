@@ -71,6 +71,11 @@ def load(f, tempo=1.0):
     return np.frombuffer(raw, np.float32).copy()
 
 
+def trim_both(a, thr=.02):  # strip leading and trailing silence completely (per-line clips are joined with fixed gaps)
+    e = np.convolve(np.abs(a), np.ones(480) / 480, "same"); idx = np.where(e > thr * e.max())[0]
+    return a[max(0, idx[0] - 480): idx[-1] + 960] if len(idx) else a
+
+
 def trim(a):  # cut leading/trailing silence by energy; keep a 0.45 s tail so the last word is never clipped
     hop = 480; e = np.array([np.sqrt(np.mean(a[i:i + hop] ** 2)) for i in range(0, len(a) - hop, hop)])
     on = np.where(e > e.max() * 0.02)[0]
@@ -148,6 +153,8 @@ def main():
     ap.add_argument("--own-vo"); ap.add_argument("--aligner", choices=["eleven", "whisper"], default="eleven")
     ap.add_argument("--engine", choices=["eleven", "edge"], default="eleven", help="edge = free Microsoft Edge TTS placeholder")
     ap.add_argument("--edge-voice", default="id-ID-ArdiNeural"); ap.add_argument("--edge-rate", default="+8%")
+    ap.add_argument("--per-line", action="store_true", help="edge: one clip per passage, each time-stretched to the median syllable rate, even gaps")
+    ap.add_argument("--gap", type=float, default=.30, help="--per-line: silence between passages (s)")
     a = ap.parse_args()
     D = Path(a.dir); cfg = json.loads((D / "script.json").read_text())
     toks = [(pi, d, s) for pi, p in enumerate(cfg["passages"]) for d, s in parse(p)]
@@ -156,6 +163,24 @@ def main():
 
     if a.own_vo:
         src, tempo = Path(a.own_vo), 1.0
+    elif a.engine == "edge" and a.per_line:  # even pacing: every line at the same syllables/second, fixed gaps
+        lines = [" ".join(s for _, s in parse(p)) for p in cfg["passages"]]; clips = []
+        for i, ln in enumerate(lines):
+            f = D / f"takes/line_{i:02d}_{re.sub(r'[^0-9a-z]', '', a.edge_rate)}_{__import__("hashlib").md5(ln.encode()).hexdigest()[:8]}.mp3"  # cache keyed on rate + text
+            if not f.exists() or f.stat().st_size == 0: tts_edge(ln, a.edge_voice, f, a.edge_rate)
+            x = trim_both(load(f)); syl = max(1, len(re.findall(r"[aiueoœöAIUEO]+", ln)))
+            e = np.convolve(np.abs(x), np.ones(960) / 960, "same"); talk = np.mean(e > .06 * e.max()) * len(x) / SR  # speaking time, pauses excluded
+            clips.append([ln, x, syl / talk])
+        med = float(np.median([c[2] for c in clips])); parts = []
+        for ln, x, rate in clips:
+            k = float(np.clip(med / rate, .85, 1.18))  # stretch factor toward the median rate
+            if abs(k - 1) > .02:
+                x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "quiet", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={k:.4f}", "-f", "f32le", "-"],
+                                                 input=x.astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32)
+            print(f"  {rate:5.2f} syl/s -> atempo {k:.3f}  {ln[:50]}")
+            parts += [x, np.zeros(int(a.gap * SR), np.float32)]
+        src = D / "takes/edge_lines.wav"; sf.write(src, np.concatenate(parts[:-1]), SR); tempo = 1.0
+        print(f"per-line: median {med:.2f} syl/s, {len(lines)} lines")
     elif a.engine == "edge":  # one deterministic take; the speed comes from --edge-rate, so no atempo afterwards
         src, tempo = D / "takes/edge.mp3", 1.0
         if not src.exists() or src.stat().st_size == 0: tts_edge(spoken, a.edge_voice, src, a.edge_rate); print("edge tts ->", src, a.edge_voice, a.edge_rate)
