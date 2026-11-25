@@ -37,15 +37,14 @@ add(T("ngasih", 2), "type", .32, len=max(.3, T("sosro") - .12 - T("ngasih", 2)))
 add(T("1940"), "pop", .38)
 # Jakarta's one brand: slip thump + a small ding on SATU!
 add(T("kopi"), "stamp", .4); add(T("kenangan"), "ding", .26)
-# drop to Pati, the peanuts pop up, fight cloud (a few muffled pops, no bed), PATI slip
-add(T("nah"), "whoosh", .42, len=.7)
+# drop to Pati, the peanuts pop up, both point at the Pati dot, a short fight cloud, the court inset, Katom slip, verdict stamp, peace
+add(E("kenangan") + .15, "whoosh", .42, len=.7)
 add(T("garuda"), "boing", .3); add(T("kelinci"), "boing", .26)
-for i in range(4): add(T("sempet") + .08 + i * .17, "pop", .2)
-add(T("raksasa") - .1, "pop", .3); add(T("pati"), "stamp", .32)
-# Katom slip, the court stamp crash (biggest hit), tear, verdict, peace
-add(T("rebutan"), "pop", .3)
-add(T("mahkamah") - .05, "whoosh", .34, len=.45); add(T("agung") + .05, "stamp", .85)
-add(T("pemenangnya"), "zip", .4); add(T("kelinci", 2), "pop", .32)
+add(T("pati"), "stamp", .32)
+for i in range(3): add(T("sempet") + i * .17, "pop", .2)
+add(T("mahkamah") - .05, "stamp", .45)
+add(T("soal"), "pop", .3)
+add(T("menang") - .4, "whoosh", .34, len=.4); add(T("menang"), "stamp", .85)
 add(T("2008"), "pop", .32); add(T("berdamai"), "ding", .28)
 # Jakarta in the shop window, pull back to the page, the '?' patch, scissors snap on 'Komen'
 add(T("jadi") - .3 + .25, "whoosh", .32, len=.5); add(T("etalase"), "stamp", .45)
