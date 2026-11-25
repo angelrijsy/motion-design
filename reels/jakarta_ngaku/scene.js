@@ -111,10 +111,8 @@ function camera(t) {
     { t: k.etal.cam, ...view(1000, 2360, 1.16), e: ease.inOut },
     { t: k.etal.cam + .5, ...onCity('jakarta', 1.3, 60), e: ease.inOutExpo },
     { t: k.etal.pull, ...onCity('jakarta', 1.32, 60), e: ease.out },
-    { t: k.etal.pull + .5, ...view(1000, 790, .6), e: ease.inOutExpo },
-    { t: k.etal.daerah, ...view(1000, 795, .61), e: ease.out },
-    { t: k.etal.daerah + .5, ...view(1000, 1495, .6), e: ease.inOutExpo },
-    { t: k.end.cam, ...view(1000, 1490, .61), e: ease.out },
+    { t: k.etal.pull + .45, ...view(640, 900, .9), e: ease.inOutExpo },
+    { t: k.end.cam, ...view(1330, 920, .9), e: ease.inOut },
     { t: k.end.cam + .45, ...view(1520, 830, 1.0), e: ease.inOutExpo },
     { t: k.end.komen + .5, ...view(1560, 800, 1.06), e: ease.out },
     { t: k.end.komen + 1.0, ...view(1644, 690, 1.85), e: ease.inOutExpo },
@@ -125,7 +123,37 @@ function camera(t) {
   const hits = [[k.slap, 26], [k.slawi.slip, 8], [k.malang.slip, 8], [k.klaten.slip, 7], [k.bandung.slip, 7], [k.surabaya.slip, 7], [k.jak.slip, 9],
     [k.nut.pin, 6], [k.nut.stampHit, 30], [k.nut.win, 10], [k.nut.year, 6], [k.etal.shop, 10], [k.end.q, 9], [K.slawi.year, 5]];
   const sh = C.shake(t, hits);
-  return { x: c.x + sh.x / c.z, y: c.y + sh.y / c.z, z: c.z, r: (c.r || 0) + sh.r };
+  const v = safeFrame(clampToPage(c), t);
+  return { x: v.x + sh.x / c.z, y: v.y + sh.y / c.z, z: c.z, r: (c.r || 0) + sh.r };
+}
+// never show the desk: keep the view inside the page (centre it when the page is smaller than the view)
+function clampToPage(c) {
+  const hw = W / 2 / c.z, hh = H / 2 / c.z, o = { ...c };
+  o.x = PAGE.w > 2 * hw ? clamp(c.x, PAGE.x + hw, PAGE.x + PAGE.w - hw) : PAGE.x + PAGE.w / 2;
+  o.y = PAGE.h > 2 * hh ? clamp(c.y, PAGE.y + hh, PAGE.y + PAGE.h - hh) : PAGE.y + PAGE.h / 2;
+  return o;
+}
+// every slip that is being talked about (with a soft ramp in/out) must sit >= 60 px inside the frame and above the caption band
+const SAFE = { l: 60, r: W - 60, t: 70, b: 1560 };
+function spokenSlips(t) {
+  const out = [], add = (t0, t1, x, y, text, size) => { const w = Math.min(1, prog(t, t0 - .35, t0, ease.inOut), 1 - prog(t, t1, t1 + .35, ease.inOut)); if (w > 0) out.push({ x, y, hw: (text.length * .62 * size + 1.2 * size) / 2, hh: .9 * size, w }); };
+  const nextCam = [K.slawi.cam, K.klaten.cam, K.bandung.cam, K.surabaya.cam, K.jak.cam, K.drop.t0];
+  ['malang', 'slawi', 'klaten', 'bandung', 'surabaya'].forEach((k, i) => { const L = LAYOUT[k], [x, y] = XY[k]; add(K[k].slip, nextCam[i], x + L[0], y + L[1], L[2], L[4]); });
+  const [jx, jy] = XY.jakarta; add(K.jak.slip, K.drop.t0, jx + 150, jy - 470, 'KOPI KENANGAN', 36);
+  const [bx, by] = XY.bali; add(K.end.komen + .5, 99, bx - 200, by - 330, 'KOTA LO: ____', 44);
+  const [px, py] = MAP3.proj(...CITY.pati); add(K.nut.win, K.nut.year, px + 10, py - 150, 'SAH: DUA KELINCI', 44); add(K.nut.slip, K.nut.win, px, py - 300, 'KATOM', 72);
+  return out;
+}
+function safeFrame(c, t) {
+  let dx = 0, dy = 0;
+  for (const b of spokenSlips(t)) {
+    const sx0 = (b.x - b.hw - c.x) * c.z + W / 2, sx1 = (b.x + b.hw - c.x) * c.z + W / 2, sy0 = (b.y - b.hh - c.y) * c.z + H / 2, sy1 = (b.y + b.hh - c.y) * c.z + H / 2;
+    let nx = 0, ny = 0;
+    if (sx0 < SAFE.l) nx = (sx0 - SAFE.l) / c.z; else if (sx1 > SAFE.r) nx = (sx1 - SAFE.r) / c.z;
+    if (sy1 > SAFE.b) ny = (sy1 - SAFE.b) / c.z; else if (sy0 < SAFE.t) ny = (sy0 - SAFE.t) / c.z;
+    if (Math.abs(nx * b.w) > Math.abs(dx)) dx = nx * b.w; if (Math.abs(ny * b.w) > Math.abs(dy)) dy = ny * b.w;
+  }
+  return clampToPage({ ...c, x: c.x + dx, y: c.y + dy });
 }
 
 // ---------------- helpers ----------------
@@ -317,9 +345,7 @@ function drawP3(g, t) {
   if (slipOn.on && !torn) C.slip(g, sx + tremble, sy, 'KATOM', { size: 70 + 6 * stretch, sc: (slipOn.sc || 1) * (1 + .12 * stretch), h: slipOn.h, rot: -.02, pin: false });
   if (torn) { // two halves: Kelinci keeps the big one
     const k = C.eOut5((a - N.tearK) / .2);
-    g.save(); g.beginPath(); g.rect(sx - 400, sy - 200, 360 - 20 * k, 400); g.clip(); C.slip(g, sx - 60 * k, sy + 40 * k, 'KATOM', { size: 76, rot: -.02 - .5 * k, pin: false }); g.restore();
-    g.save(); g.beginPath(); g.rect(sx - 40, sy - 200, 500, 400); g.clip(); C.slip(g, sx + 40 * k, sy - 10 * k, 'KATOM', { size: 76, rot: -.02 + .06 * k, pin: false }); g.restore();
-    if (a >= N.win) { C.stampMark(g, sx - 50, sy + 190, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.04, 40); C.tagIlustrasi(g, sx - 120, sy + 118); }
+    // (drawn on top of the puppets further down: whole slip, pulled to Kelinci's side)
   }
   // stamp crashes in (3x oversize, ~4 frames)
   if (a >= N.stamp0 - .1 && a < N.win + .6) {
@@ -328,7 +354,7 @@ function drawP3(g, t) {
     C.stamp(g, sx + 90, sy + 160, h, sc * .9);
   }
   C.inkBurst(g, sx + 90, sy + 120, a, N.stampHit, 170, 16, 5);
-  C.scraps(g, sx, sy, a, N.tearK, 12, [PAL.cap, PAL.capD, PAL.edge], 9);
+  C.scraps(g, sx - 150, sy, a, N.tearK, 8, [PAL.cap, PAL.capD, PAL.edge], 9);
   for (const [nm, t0, dx] of [['GARUDA', N.garuda, -235], ['DUA KELINCI', N.kelinci, 235]]) { const s = C.slap(a, t0 + .28, .18); if (s.on && !(a >= N.cloud0 && a < N.cloud1 + .06)) C.slip(g, px + dx, py + 48, nm, { size: 40, sc: s.sc, h: s.h, rot: dx < 0 ? -.03 : .03 }); }
   // 'ricuh': a fight cloud over Pati that clears to reveal the two peanuts
   C.fightCloud(g, px, py - 280, a, N.cloud0, N.cloud1, 1.6);
@@ -345,7 +371,8 @@ function drawP3(g, t) {
     st.tgtF = pointK ? [150, -110] : flexK > .02 ? [40, -580] : tug && !torn ? [150, -360] : peace ? [230, -330] : lose ? [250, -520] : [70, -190]; st.armB = [-.3, -.1]; st.tag = true; C.puppet(g, CH.kelinci, st); }
   // text on top: the KATOM slip (before it tears) and the verdict stamp are never hidden behind a limb
   if (slipOn.on && !torn) C.slip(g, sx + tremble, sy, 'KATOM', { size: 70 + 6 * stretch, sc: (slipOn.sc || 1) * (1 + .12 * stretch), h: slipOn.h, rot: -.02, pin: false });
-  if (torn && a >= N.win) { C.stampMark(g, sx - 50, sy + 190, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.04, 40); C.tagIlustrasi(g, sx - 120, sy + 118); }
+  if (torn) { const k = C.eOut5((a - N.tearK) / .25); C.slip(g, sx + 40 * k, sy - 20 * k, 'KATOM', { size: 72, rot: -.02 + .05 * k, pin: false }); }
+  if (torn && a >= N.win) C.stampMark(g, sx + 10, sy + 150, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.03, 40);
   // year tag 2008 + handshake glint
   const y8 = C.slap(a, N.year); if (y8.on) C.yearTag(g, px - 300, py - 760, '2008', y8.sc, y8.h);
   if (a >= N.peace) { const k = C.eOut5((a - N.peace) / .3); g.save(); g.globalAlpha = 1 - k * .6; g.strokeStyle = PAL.brass; g.lineWidth = 6; g.lineCap = 'round';
