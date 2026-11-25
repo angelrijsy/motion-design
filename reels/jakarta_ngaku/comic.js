@@ -409,12 +409,12 @@ export function stamp(g, x, y, h, sc, label) {
 }
 export function stampMark(g, x, y, text, a = 1, rot = -.08, size = 54) {
   g.save(); g.translate(x, y); g.rotate(rot); g.globalAlpha = a; g.font = `700 ${size}px ${F.print}`; g.letterSpacing = '4px';
-  const tw = g.measureText(text).width; g.strokeStyle = PAL.red; g.lineWidth = 6; g.strokeRect(-tw / 2 - 26, -size * .9, tw + 52, size * 1.8);
+  const tw = g.measureText(text).width; g.strokeStyle = PAL.redD; g.lineWidth = 7; g.strokeRect(-tw / 2 - 26, -size * .9, tw + 52, size * 1.8);
   g.lineWidth = 2.5; g.strokeRect(-tw / 2 - 16, -size * .9 + 10, tw + 32, size * 1.8 - 20);
-  g.fillStyle = PAL.red; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, size * .06);
+  g.fillStyle = PAL.redD; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 0, size * .06);
   // ink breakup: knock out specks
   g.globalCompositeOperation = 'destination-out'; const R = rnd(text.length * 7 + 3);
-  for (let i = 0; i < 90; i++) { g.beginPath(); g.arc((R() - .5) * (tw + 60), (R() - .5) * size * 1.8, 1 + R() * 3.5, 0, 7); g.fill(); }
+  for (let i = 0; i < 45; i++) { g.beginPath(); g.arc((R() - .5) * (tw + 60), (R() - .5) * size * 1.8, 1 + R() * 2.2, 0, 7); g.fill(); }
   g.restore();
 }
 
@@ -436,7 +436,7 @@ export function captionBox(g, words, t, Wd, y, o = {}) {
   g.fillStyle = '#F6EBC4'; g.fillRect(-bw / 2, -bh / 2, bw, bh); g.lineWidth = 5; g.strokeStyle = PAL.ink; g.strokeRect(-bw / 2, -bh / 2, bw, bh);
   let x = -tw / 2; g.textBaseline = 'middle';
   let curI = -1; words.forEach((w, i) => { if (t >= w.s - .04) curI = i; });
-  words.forEach((w, i) => { const said = t >= w.s - .04; g.fillStyle = (i === curI && t < w.e + .25) ? PAL.red : said ? PAL.ink : 'rgba(42,33,26,.38)';
+  words.forEach((w, i) => { const said = t >= w.s - .04; g.fillStyle = (i === curI && t < w.e + .25) ? PAL.red : said ? PAL.ink : 'rgba(42,33,26,.58)';
     g.fillText(w.w, x, size * .04); x += ws[i] + sp; });
   g.restore();
 }

@@ -1,0 +1,55 @@
+{
+ "rounds": 2,
+ "scores": {
+  "hook_2s": 6,
+  "story_twist": 6,
+  "truth_labels": 7,
+  "motion_craft": 7,
+  "camera_one_take": 7,
+  "every_2s_new": 7,
+  "readability": 7,
+  "style_consistency": 8,
+  "audio_mix": 8,
+  "ending": 6
+ },
+ "round_scores": {
+  "r1": {
+   "hook_2s": 5,
+   "story_twist": 6,
+   "truth_labels": 7,
+   "motion_craft": 7,
+   "camera_one_take": 7,
+   "every_2s_new": 6,
+   "readability": 6,
+   "style_consistency": 8,
+   "audio_mix": 8,
+   "ending": 7
+  },
+  "r2": {
+   "hook_2s": 6,
+   "story_twist": 6,
+   "truth_labels": 7,
+   "motion_craft": 7,
+   "camera_one_take": 7,
+   "every_2s_new": 7,
+   "readability": 7,
+   "style_consistency": 8,
+   "audio_mix": 8,
+   "ending": 6
+  }
+ },
+ "evidence": [
+  "judge/t000.00.png",
+  "judge/t002.00.png",
+  "judge/t010.00.png",
+  "judge/t020.00.png",
+  "judge/t030.00.png",
+  "judge/t040.00.png",
+  "judge/sheet.png"
+ ],
+ "round_log": [
+  "r1 (fresh sub-agent judge, frames only): avg 6.7. hook_2s 5 (first 2 s on a small Jakarta + table edge while VO says Malang) -> open tight on the Malang tear, big MIE GACOAN slip by 'Gacoan'; every_2s_new 6 (Pati one locked two-shot ~16 s) -> camera move per line, MAHKAMAH AGUNG slip, push to the verdict; readability 6 (KATOM/SAH/PATI covered, slips under feet, scale bar under caption, ghosted text from 3-sample blur) -> slips drawn above limbs, re-spaced puppets, scale bar moved, crisp frames; truth_labels 7 -> ILUSTRASI tags on peanuts and the mock stamp, never mirrored.",
+  "r2 (new fresh judge): avg 6.9. hook_2s 6 (frame 1 a waving puppet, scale jump f3->f4) -> tear starts on frame 1, gentler pop, bigger MIE GACOAN; truth_labels 7 (KOPI KENANGAN slip sat east of Jakarta over the BANDUNG label = wrong geography; MA slip stacked on PATI; city puppets untagged) -> Jakarta holds his own slip above his head, 'MAHKAMAH AGUNG \u00b7 JAKARTA', ILUSTRASI on every puppet; ending 6 (held '?' frame) -> scissors cut the '?' on 'Komen', it flips to 'KOTA LO: ____'; every_2s_new 7 -> peanuts point at the Pati dot, flex on 'perkacangan', Garuda gets up before 2008; story_twist 6 -> Pati torn open on the overview map with GARUDA/DUA KELINCI slips so the feud ties back to 'dapurnya di daerah'."
+ ],
+ "gaps": "pending round 2"
+}
