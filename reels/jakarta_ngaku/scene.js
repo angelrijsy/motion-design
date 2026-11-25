@@ -43,9 +43,9 @@ function timing() {
     bandung: { cam: t('bandung') - .3, pop: t('bandung') + .1, tear: t('eiger') - .05, slip: t('eiger') + .16 },
     surabaya: { cam: t('surabaya') - .3, pop: t('surabaya') + .1, tear: t('kapal') - .05, slip: t('api') },
     jak: { cam: t('jakarta', 1) - .3, slip: t('kopi'), puff: t('kenangan') },
-    drop: { t0: e('kenangan') + .15, t1: t('garuda') },
-    nut: { garuda: t('garuda'), kelinci: t('kelinci', 1), point: t('duaduanya'), pin: t('pati'), big: t('pati'), flex: 99, saking: 99, getup: t('2008') - .5,
-      cloud0: t('sempet') - .05, cloud1: t('mahkamah') - .08, court: t('mahkamah') - .05, slip: t('katom') - .2, tug: t('katom') + .1, ribut: t('alias'),
+    drop: { t0: e('kenangan') + .1, t1: t('nah') + .45 },
+    nut: { garuda: t('nah') + .15, kelinci: t('kacang', 1) + .1, point: t('mereka', 1), pin: t('mereka', 1), big: 99, flex: 99, saking: 99, getup: t('2008') - .5,
+      cloud0: t('bikin') - .05, cloud1: e('ricuh') + .2, court: t('mahkamah') - .05, slip: t('katom') - .2, tug: t('katom') + .1, ribut: t('alias'),
       stamp0: t('menang') - .4, stampHit: t('menang') - .02, tearK: t('menang'), win: t('menang') + .02, proud: t('menang') + .35, year: t('2008'), peace: t('berdamai') },
     etal: { cam: t('jadi') - .35, shop: t('etalase'), brands: t('brands'), pull: t('dapurnya'), daerah: t('daerah', 1) },
     end: { cam: t('kota') - .45, q: t('kota') + .05, sc: t('kota') + .15, komen: t('nyumbang'), kw: t('komen'), bawah: t('bawah'), cut: e('bawah') + .4 },
@@ -90,10 +90,10 @@ function camera(t) {
     { t: k.jak.puff + .5, ...onCity('jakarta', 1.46, 60), e: ease.out },
     { t: k.drop.t0, ...onCity('jakarta', 1.48, 60), e: ease.out },
     { t: k.drop.t1, ...view(1000, 2380, 1.12), e: ease.inOutExpo },
-    { t: k.nut.point - .1, ...view(1000, 2370, 1.14), e: ease.out },
-    { t: k.nut.point + .3, ...view(1000, 2460, 1.42), e: ease.inOutExpo },
-    { t: k.nut.cloud0, ...view(1000, 2440, 1.44), e: ease.out },
-    { t: k.nut.cloud0 + .25, ...view(1000, 2300, 1.3), e: ease.inOutExpo },
+    { t: k.nut.cloud0 - .1, ...view(1000, 2370, 1.14), e: ease.out },
+    { t: k.nut.cloud0 + .25, ...view(1000, 2300, 1.34), e: ease.inOutExpo },
+    { t: k.nut.point - .05, ...view(1000, 2310, 1.3), e: ease.out },
+    { t: k.nut.point + .3, ...view(1000, 2450, 1.38), e: ease.inOutExpo },
     { t: k.nut.court + .3, ...view(1000, 1905, 1.3), e: ease.inOutExpo },
     { t: k.nut.slip - .05, ...view(1000, 1915, 1.32), e: ease.out },
     { t: k.nut.slip + .35, ...view(1000, 2290, 1.18), e: ease.inOutExpo },
@@ -114,8 +114,8 @@ function camera(t) {
     { t: k.end.komen + .9, ...view(1600, 720, 1.35), e: ease.inOutExpo },
     { t: k.end.komen + 1.2, ...view(1400, 920, .95), e: ease.inOutExpo },
     { t: k.end.kw, ...view(1420, 910, .98), e: ease.out },
-    { t: k.end.kw + .4, ...view(1644, 790, 2.0), e: ease.inOutExpo },
-    { t: k.end.cut + .2, ...view(1644, 790, 2.06), e: ease.out },
+    { t: k.end.kw + .4, ...view(1540, 780, 1.3), e: ease.inOutExpo },
+    { t: k.end.cut + .2, ...view(1545, 775, 1.34), e: ease.out },
   ];
   // whip lean: a small counter-move before each expo whip is inherent in inOutExpo; add roll during whips
   const c = track(keys, t);
@@ -139,7 +139,7 @@ function spokenSlips(t) {
   const nextCam = [K.slawi.cam, K.klaten.cam, K.bandung.cam, K.surabaya.cam, K.jak.cam, K.drop.t0];
   ['malang', 'slawi', 'klaten', 'bandung', 'surabaya'].forEach((k, i) => { const L = LAYOUT[k], [x, y] = XY[k]; add(K[k].slip, nextCam[i], x + L[0], y + L[1], L[2], L[4]); });
   const [jx, jy] = XY.jakarta; add(K.jak.slip, K.drop.t0, jx + 150, jy - 470, 'KOPI KENANGAN', 36);
-  const [bx, by] = XY.bali; add(K.end.komen + .5, 99, bx - 200, by - 330, 'KOTA LO: ____', 44);
+  const [bx, by] = XY.bali; add(K.end.komen + .5, 99, bx - 170, by - 430, 'KOTA LO: ____', 52);
   const [px, py] = MAP3.proj(...CITY.pati); add(K.nut.win, K.nut.year, px + 10, py - 150, 'SAH: DUA KELINCI', 44); add(K.nut.slip, K.nut.win, px, py - 300, 'KATOM', 72);
   return out;
 }
@@ -192,8 +192,8 @@ function yearAt(g, t, city, yr, t0, tOut) {
 }
 // slip layout: [dx, dy, text, rot, size]; dy > 0 hangs below the dot, dy < 0 floats above it (sea)
 const LAYOUT = { malang: [0, 125, 'MIE GACOAN', .03, 60], slawi: [0, 100, 'SOSRO', -.04, 46], klaten: [0, 100, 'AEROSTREET', -.03, 40],
-  bandung: [0, 100, 'EIGER', .04, 44], surabaya: [0, 82, 'KAPAL API', -.03, 40] };
-const LABEL_BELOW = { malang: 1, pati: 1 };
+  bandung: [0, 100, 'EIGER', .04, 44], surabaya: [-20, -118, 'KAPAL API', -.03, 40] };
+const LABEL_BELOW = { malang: 1, pati: 1, surabaya: 1 };
 function hung(g, t, t0, key, x, y, L) {
   const s = C.slap(t, t0); if (!s.on) return; const sx = x + L[0], sy = y + L[1];
   if (s.land) { g.save(); g.strokeStyle = PAL.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y + (LABEL_BELOW[key] && L[1] > 0 ? 58 : 0)); g.lineTo(sx, sy - Math.sign(L[1]) * L[4] * .85); g.stroke(); g.restore(); }
@@ -249,7 +249,7 @@ function drawP1(g, t) {
   windowDisplay(g, t);
   // the "?" patch for the viewer's city (ending)
   const q = C.slap(t, K.end.q, .24);
-  if (q.on) { const [bx, by] = XY.bali, cx = bx - 200, cy = by - 330, E0 = K.end.komen;
+  if (q.on) { const [bx, by] = XY.bali, cx = bx - 170, cy = by - 430, E0 = K.end.komen;
     const cutK = prog(t, E0, E0 + .45, ease.inOut), flip = prog(t, E0 + .48, E0 + .78, ease.inOut), back = flip > .5;
     g.save(); g.translate(cx, cy); g.scale(q.sc * Math.max(.03, Math.abs(Math.cos(flip * Math.PI))), q.sc); g.rotate(-.06);
     if (!back) { const pts = C.tornPoly(0, 0, 150, 120, 77, 40, .1); C.patch(g, pts, PAL.cap, { h: Math.max(q.h, .6 * Math.sin(flip * Math.PI)) });
@@ -355,13 +355,13 @@ function drawP3(g, t) {
   }
   C.inkBurst(g, sx + 90, sy + 120, a, N.stampHit, 170, 16, 5);
   C.scraps(g, sx - 150, sy, a, N.tearK, 8, [PAL.cap, PAL.capD, PAL.edge], 9);
-  for (const [nm, t0, dx] of [['GARUDA', N.garuda, -235], ['DUA KELINCI', N.kelinci, 235]]) { const s = C.slap(a, t0 + .28, .18); if (s.on && !(a >= N.cloud0 && a < N.cloud1 + .06)) C.slip(g, px + dx, py + 48, nm, { size: 40, sc: s.sc, h: s.h, rot: dx < 0 ? -.03 : .03 }); }
+  for (const [nm, t0, dx] of [['GARUDA', N.garuda, -275], ['DUA KELINCI', N.kelinci, 275]]) { const s = C.slap(a, t0 + .28, .18); if (s.on && !(a >= N.cloud0 && a < N.cloud1 + .06)) C.slip(g, px + dx, py + 48, nm, { size: 36, sc: s.sc, h: s.h, rot: dx < 0 ? -.03 : .03 }); }
   // 'ricuh': a fight cloud over Pati that clears to reveal the two peanuts
   C.fightCloud(g, px, py - 280, a, N.cloud0, N.cloud1, 1.6);
   const inCloud = a >= N.cloud0 + .08 && a < N.cloud1 + .06;
   // peanuts
   const gr = popScale(a, N.garuda), kl = popScale(a, N.kelinci), big = a >= N.big ? 1 + .12 * C.eOut5((a - N.big) / .25) : 1;
-  const pointK = a >= N.point && a < N.cloud0 ? 1 : 0, flexK = a >= N.flex && a < N.point ? Math.max(0, Math.sin((a - N.flex) * 9)) : 0, up = a >= N.getup ? C.eOut5((a - N.getup) / .4) : 0;
+  const pointK = a >= N.point && a < N.court ? 1 : 0, flexK = a >= N.flex && a < N.point ? Math.max(0, Math.sin((a - N.flex) * 9)) : 0, up = a >= N.getup ? C.eOut5((a - N.getup) / .4) : 0;
   const tugK = tug && !torn ? 1 : 0, lose = a >= N.win ? C.eOut5((a - N.win) / .3) : 0, peace = a >= N.peace ? C.eOut5((a - N.peace) / .3) : 0;
   if (gr && !inCloud) { const st = { x: px - 235 - 75 * tugK - 20 * lose + 70 * peace, y: py + 20, s: .9 * gr * big * (1 + .05 * flexK), f: 1, expr: lose && !peace && up < .5 ? 'shock' : (peace || up > .5) ? 'happy' : tug ? 'angry' : 'determined',
       lean: -.16 * tugK - .3 * lose * (1 - peace) * (1 - up) + .02 * peace, crestKick: lose * (1 - peace) * -.8, legF: -.1 - .1 * tugK, legB: .12 };

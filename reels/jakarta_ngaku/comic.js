@@ -437,7 +437,7 @@ export function captionBox(g, words, t, Wd, y, o = {}) {
   g.fillStyle = '#F6EBC4'; g.fillRect(-bw / 2, -bh / 2, bw, bh); g.lineWidth = 5; g.strokeStyle = PAL.ink; g.strokeRect(-bw / 2, -bh / 2, bw, bh);
   let x = -tw / 2; g.textBaseline = 'middle';
   let curI = -1; words.forEach((w, i) => { if (t >= w.s - .04) curI = i; });
-  words.forEach((w, i) => { const said = t >= w.s - .04; g.fillStyle = (i === curI && t < w.e + .25) ? PAL.red : said ? PAL.ink : 'rgba(42,33,26,.58)';
+  words.forEach((w, i) => { const said = t >= w.s - .04; g.fillStyle = (i === curI && t < w.e + .25) ? PAL.red : said ? PAL.ink : 'rgba(42,33,26,.78)';
     g.fillText(w.w, x, size * .04); x += ws[i] + sp; });
   g.restore();
 }
