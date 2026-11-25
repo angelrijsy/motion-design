@@ -37,16 +37,16 @@ function timing() {
   K = {
     // hook: Jakarta's patch is already slammed down at frame 0 and he shouts PUNYA GUE!, while the voice says Malang gave us Mie Gacoan
     slap: -1, punya: -1, pull: -1,
-    malang: { cam: -1, pop: 0, tear: -.06, slip: .45 },
+    malang: { cam: -1, pop: 0, tear: -.06, slip: .1 },
     slawi: { cam: t('slawi') - .3, dash: t('slawi') + .1, cut0: t('ngasih', 2), cut1: t('sosro') - .12, pop: t('kita', 2), tear: t('sosro'), slip: e('sosro') + .06, year: t('1940') },
     klaten: { cam: t('klaten') - .3, pop: t('klaten') + .1, tear: t('aerostreet') - .05, slip: t('aerostreet') + .2 },
     bandung: { cam: t('bandung') - .3, pop: t('bandung') + .1, tear: t('eiger') - .05, slip: t('eiger') + .16 },
     surabaya: { cam: t('surabaya') - .3, pop: t('surabaya') + .1, tear: t('kapal') - .05, slip: t('api') },
     jak: { cam: t('jakarta', 1) - .3, slip: t('kopi'), puff: t('kenangan') },
     drop: { t0: t('nah'), t1: t('garuda') },
-    nut: { point: t('lahir'), saking: t('saking'), flex: t('perkacangan'), getup: t('2008') - .5, garuda: t('garuda'), kelinci: t('kelinci', 1), cloud0: t('sempet'), cloud1: t('raksasa') - .1, big: t('raksasa'), pin: t('pati'), slip: t('rebutan'), tug: t('katom'), stamp0: t('mahkamah'), stampHit: t('agung') + .05,
+    nut: { point: t('lahir'), saking: t('saking'), ribut: t('ribut'), flex: t('perkacangan'), getup: t('2008') - .5, garuda: t('garuda'), kelinci: t('kelinci', 1), cloud0: t('sempet'), cloud1: t('raksasa') - .1, big: t('raksasa'), pin: t('pati'), slip: t('rebutan'), tug: t('katom'), stamp0: t('mahkamah'), stampHit: t('agung') + .05,
       tearK: t('pemenangnya'), win: t('kelinci', 2), proud: t('daftarin'), year: t('2008'), peace: t('berdamai') },
-    etal: { cam: t('jadi') - .35, shop: t('etalase'), brands: t('brands'), pull: t('dapurnya') },
+    etal: { cam: t('jadi') - .35, shop: t('etalase'), brands: t('brands'), pull: t('dapurnya'), daerah: t('daerah', 1) },
     end: { cam: t('kota') - .45, q: t('kota') + .05, sc: t('kota') + .15, komen: t('nyumbang'), cut: e('bawah') + .4 },
   };
   K.sciss = K.slawi.cam + .45;
@@ -69,7 +69,7 @@ function buildPatch() {
 
 // ---------------- camera ----------------
 const view = (cx, cy, z, r = 0) => ({ x: cx, y: cy, z, r });
-const onCity = (k, z = 1.5, dx = 110) => { const [x, y] = XY[k]; return view(x + dx, y - 190 / z - 40, z); };
+const onCity = (k, z = 1.5, dx = 110) => { const [x, y] = XY[k]; return view(x + dx, y - 100 / z, z); };
 function camera(t) {
   const k = K, J = XY.jakarta;
   const wide = view(1000, 880, .6);
@@ -96,10 +96,12 @@ function camera(t) {
     { t: k.nut.saking + .4, ...view(1060, 2300, 1.08), e: ease.inOutExpo },
     { t: k.nut.slip - .1, ...view(1000, 2310, 1.06), e: ease.out },
     { t: k.nut.tug + .35, ...view(1000, 2250, 1.5), e: ease.inOutExpo },
-    { t: k.nut.stamp0 - .05, ...view(1000, 2230, 1.5), e: ease.out },
+    { t: k.nut.ribut - .05, ...view(1000, 2230, 1.5), e: ease.out },
+    { t: k.nut.ribut + .25, ...view(1000, 2290, 1.85, .07), e: ease.inOutExpo },
+    { t: k.nut.stamp0 - .05, ...view(1000, 2280, 1.9, .07), e: ease.out },
     { t: k.nut.stamp0 + .25, ...view(1000, 2060, 1.3), e: ease.inOutExpo },
     { t: k.nut.stampHit - .02, ...view(1000, 2260, 1.24), e: ease.inOutExpo },
-    { t: k.nut.tearK, ...view(1000, 2290, 1.2), e: ease.out },
+    { t: k.nut.tearK + .05, ...view(990, 2420, 1.85), e: ease.inOutExpo },
     { t: k.nut.win + .25, ...view(990, 2330, 1.26), e: ease.inOutExpo },
     { t: k.nut.proud, ...view(1000, 2330, 1.28), e: ease.out },
     { t: k.nut.proud + .35, ...view(1180, 2310, 1.5), e: ease.inOutExpo },
@@ -109,10 +111,14 @@ function camera(t) {
     { t: k.etal.cam, ...view(1000, 2360, 1.16), e: ease.inOut },
     { t: k.etal.cam + .5, ...onCity('jakarta', 1.3, 60), e: ease.inOutExpo },
     { t: k.etal.pull, ...onCity('jakarta', 1.32, 60), e: ease.out },
-    { t: k.etal.pull + .6, ...view(1000, 1495, .6), e: ease.inOutExpo },
+    { t: k.etal.pull + .5, ...view(1000, 790, .6), e: ease.inOutExpo },
+    { t: k.etal.daerah, ...view(1000, 795, .61), e: ease.out },
+    { t: k.etal.daerah + .5, ...view(1000, 1495, .6), e: ease.inOutExpo },
     { t: k.end.cam, ...view(1000, 1490, .61), e: ease.out },
-    { t: k.end.cam + .45, ...view(1470, 830, 1.0), e: ease.inOutExpo },
-    { t: k.end.cut + 1, ...view(1500, 820, 1.06), e: ease.out },
+    { t: k.end.cam + .45, ...view(1520, 830, 1.0), e: ease.inOutExpo },
+    { t: k.end.komen + .5, ...view(1560, 800, 1.06), e: ease.out },
+    { t: k.end.komen + 1.0, ...view(1644, 690, 1.85), e: ease.inOutExpo },
+    { t: k.end.cut + 1, ...view(1644, 685, 1.9), e: ease.out },
   ];
   // whip lean: a small counter-move before each expo whip is inherent in inOutExpo; add roll during whips
   const c = track(keys, t);
@@ -313,7 +319,7 @@ function drawP3(g, t) {
     const k = C.eOut5((a - N.tearK) / .2);
     g.save(); g.beginPath(); g.rect(sx - 400, sy - 200, 360 - 20 * k, 400); g.clip(); C.slip(g, sx - 60 * k, sy + 40 * k, 'KATOM', { size: 76, rot: -.02 - .5 * k, pin: false }); g.restore();
     g.save(); g.beginPath(); g.rect(sx - 40, sy - 200, 500, 400); g.clip(); C.slip(g, sx + 40 * k, sy - 10 * k, 'KATOM', { size: 76, rot: -.02 + .06 * k, pin: false }); g.restore();
-    if (a >= N.win) { C.stampMark(g, sx - 50, sy + 190, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.04, 40); C.tagIlustrasi(g, sx + 150, sy + 228); }
+    if (a >= N.win) { C.stampMark(g, sx - 50, sy + 190, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.04, 40); C.tagIlustrasi(g, sx - 120, sy + 118); }
   }
   // stamp crashes in (3x oversize, ~4 frames)
   if (a >= N.stamp0 - .1 && a < N.win + .6) {
@@ -323,7 +329,7 @@ function drawP3(g, t) {
   }
   C.inkBurst(g, sx + 90, sy + 120, a, N.stampHit, 170, 16, 5);
   C.scraps(g, sx, sy, a, N.tearK, 12, [PAL.cap, PAL.capD, PAL.edge], 9);
-  for (const [nm, t0, dx] of [['GARUDA', N.garuda, -235], ['DUA KELINCI', N.kelinci, 235]]) { const s = C.slap(a, t0 + .28, .18); if (s.on && a < N.cloud0 + .1) C.slip(g, px + dx, py + 150, nm, { size: 40, sc: s.sc, h: s.h, rot: dx < 0 ? -.03 : .03 }); }
+  for (const [nm, t0, dx] of [['GARUDA', N.garuda, -235], ['DUA KELINCI', N.kelinci, 235]]) { const s = C.slap(a, t0 + .28, .18); if (s.on && !(a >= N.cloud0 && a < N.cloud1 + .06)) C.slip(g, px + dx, py + 48, nm, { size: 40, sc: s.sc, h: s.h, rot: dx < 0 ? -.03 : .03 }); }
   // 'ricuh': a fight cloud over Pati that clears to reveal the two peanuts
   C.fightCloud(g, px, py - 280, a, N.cloud0, N.cloud1, 1.6);
   const inCloud = a >= N.cloud0 + .08 && a < N.cloud1 + .06;
@@ -339,7 +345,7 @@ function drawP3(g, t) {
     st.tgtF = pointK ? [150, -110] : flexK > .02 ? [40, -580] : tug && !torn ? [150, -360] : peace ? [230, -330] : lose ? [250, -520] : [70, -190]; st.armB = [-.3, -.1]; st.tag = true; C.puppet(g, CH.kelinci, st); }
   // text on top: the KATOM slip (before it tears) and the verdict stamp are never hidden behind a limb
   if (slipOn.on && !torn) C.slip(g, sx + tremble, sy, 'KATOM', { size: 70 + 6 * stretch, sc: (slipOn.sc || 1) * (1 + .12 * stretch), h: slipOn.h, rot: -.02, pin: false });
-  if (torn && a >= N.win) { C.stampMark(g, sx - 50, sy + 190, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.04, 40); C.tagIlustrasi(g, sx + 150, sy + 228); }
+  if (torn && a >= N.win) { C.stampMark(g, sx - 50, sy + 190, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.04, 40); C.tagIlustrasi(g, sx - 120, sy + 118); }
   // year tag 2008 + handshake glint
   const y8 = C.slap(a, N.year); if (y8.on) C.yearTag(g, px - 300, py - 760, '2008', y8.sc, y8.h);
   if (a >= N.peace) { const k = C.eOut5((a - N.peace) / .3); g.save(); g.globalAlpha = 1 - k * .6; g.strokeStyle = PAL.brass; g.lineWidth = 6; g.lineCap = 'round';
