@@ -9,3 +9,4 @@ reels/.gate_blocks
 __pycache__/
 **/stills/t*.png
 **/*.log
+**/_review/
