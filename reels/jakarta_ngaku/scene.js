@@ -196,7 +196,7 @@ const LAYOUT = { malang: [0, 125, 'MIE GACOAN', .03, 60], slawi: [0, 100, 'SOSRO
 const LABEL_BELOW = { malang: 1, pati: 1 };
 function hung(g, t, t0, key, x, y, L) {
   const s = C.slap(t, t0); if (!s.on) return; const sx = x + L[0], sy = y + L[1];
-  if (s.land) { g.save(); g.strokeStyle = PAL.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y); g.lineTo(sx, sy - Math.sign(L[1]) * L[4] * .85); g.stroke(); g.restore(); }
+  if (s.land) { g.save(); g.strokeStyle = PAL.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y + (LABEL_BELOW[key] && L[1] > 0 ? 58 : 0)); g.lineTo(sx, sy - Math.sign(L[1]) * L[4] * .85); g.stroke(); g.restore(); }
   C.slip(g, sx, sy, L[2], { size: L[4], sc: s.sc, h: s.h, rot: L[3] });
 }
 // brand slip with slap
@@ -361,14 +361,14 @@ function drawP3(g, t) {
   const inCloud = a >= N.cloud0 + .08 && a < N.cloud1 + .06;
   // peanuts
   const gr = popScale(a, N.garuda), kl = popScale(a, N.kelinci), big = a >= N.big ? 1 + .12 * C.eOut5((a - N.big) / .25) : 1;
-  const pointK = a >= N.point && a < N.slip ? 1 : 0, flexK = a >= N.flex && a < N.point ? Math.max(0, Math.sin((a - N.flex) * 9)) : 0, up = a >= N.getup ? C.eOut5((a - N.getup) / .4) : 0;
+  const pointK = a >= N.point && a < N.cloud0 ? 1 : 0, flexK = a >= N.flex && a < N.point ? Math.max(0, Math.sin((a - N.flex) * 9)) : 0, up = a >= N.getup ? C.eOut5((a - N.getup) / .4) : 0;
   const tugK = tug && !torn ? 1 : 0, lose = a >= N.win ? C.eOut5((a - N.win) / .3) : 0, peace = a >= N.peace ? C.eOut5((a - N.peace) / .3) : 0;
   if (gr && !inCloud) { const st = { x: px - 235 - 75 * tugK - 20 * lose + 70 * peace, y: py + 20, s: .9 * gr * big * (1 + .05 * flexK), f: 1, expr: lose && !peace && up < .5 ? 'shock' : (peace || up > .5) ? 'happy' : tug ? 'angry' : 'determined',
       lean: -.16 * tugK - .3 * lose * (1 - peace) * (1 - up) + .02 * peace, crestKick: lose * (1 - peace) * -.8, legF: -.1 - .1 * tugK, legB: .12 };
-    st.tgtF = pointK ? [150, -110] : flexK > .02 ? [40, -580] : tug && !torn ? [150, -360] : peace ? [230, -330] : [70, -190]; st.armB = [-.3, -.1]; st.tag = true; C.puppet(g, CH.garuda, st); }
+    st.tgtF = pointK ? [95, -70] : flexK > .02 ? [40, -580] : tug && !torn ? [150, -360] : peace ? [230, -330] : [70, -190]; st.armB = [-.3, -.1]; st.tag = true; C.puppet(g, CH.garuda, st); }
   if (kl && !inCloud) { const st = { x: px + 235 + 75 * tugK + 85 * lose - 70 * peace, y: py + 20, s: .9 * kl * big * (1 + .05 * flexK), f: -1, expr: lose && !peace ? 'happy' : peace ? 'happy' : tug ? 'angry' : 'determined',
       lean: -.16 * tugK + .05 * lose, earFlop: tug ? Math.sin(a * 30) * .08 : 0, legF: -.1 - .1 * tugK, legB: .12, hop: a >= N.proud && a < N.year ? Math.abs(Math.sin((a - N.proud) * 10)) * 30 : 0 };
-    st.tgtF = pointK ? [150, -110] : flexK > .02 ? [40, -580] : tug && !torn ? [150, -360] : peace ? [230, -330] : lose ? [250, -520] : [70, -190]; st.armB = [-.3, -.1]; st.tag = true; C.puppet(g, CH.kelinci, st); }
+    st.tgtF = pointK ? [95, -70] : flexK > .02 ? [40, -580] : tug && !torn ? [150, -360] : peace ? [230, -330] : lose ? [250, -520] : [70, -190]; st.armB = [-.3, -.1]; st.tag = true; C.puppet(g, CH.kelinci, st); }
   // text on top: the KATOM slip (before it tears) and the verdict stamp are never hidden behind a limb
   if (slipOn.on && !torn) C.slip(g, sx + tremble, sy, 'KATOM', { size: 70 + 6 * stretch, sc: (slipOn.sc || 1) * (1 + .12 * stretch), h: slipOn.h, rot: -.02, pin: false });
   if (torn) { const k = C.eOut5((a - N.tearK) / .25); C.slip(g, sx + 40 * k, sy - 20 * k, 'KATOM', { size: 72, rot: -.02 + .05 * k, pin: false }); }

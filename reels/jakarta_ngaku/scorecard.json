@@ -1,16 +1,16 @@
 {
- "rounds": 6,
+ "rounds": 9,
  "scores": {
   "hook_2s": 7,
   "story_twist": 7,
-  "truth_labels": 8,
+  "truth_labels": 9,
   "motion_craft": 7,
-  "camera_one_take": 7,
-  "every_2s_new": 6,
+  "camera_one_take": 8,
+  "every_2s_new": 8,
   "readability": 7,
-  "style_consistency": 9,
+  "style_consistency": 8,
   "audio_mix": 8,
-  "ending": 6
+  "ending": 7
  },
  "round_scores": {
   "r1": {
@@ -84,6 +84,42 @@
    "style_consistency": 9,
    "audio_mix": 8,
    "ending": 6
+  },
+  "r7": {
+   "hook_2s": 7,
+   "story_twist": 7,
+   "truth_labels": 8,
+   "motion_craft": 7,
+   "camera_one_take": 8,
+   "every_2s_new": 8,
+   "readability": 7,
+   "style_consistency": 8,
+   "audio_mix": 8,
+   "ending": 7
+  },
+  "r8": {
+   "hook_2s": 8,
+   "story_twist": 7,
+   "truth_labels": 8,
+   "motion_craft": 8,
+   "camera_one_take": 8,
+   "every_2s_new": 8,
+   "readability": 7,
+   "style_consistency": 9,
+   "audio_mix": 8,
+   "ending": 7
+  },
+  "r9": {
+   "hook_2s": 7,
+   "story_twist": 7,
+   "truth_labels": 9,
+   "motion_craft": 7,
+   "camera_one_take": 8,
+   "every_2s_new": 8,
+   "readability": 7,
+   "style_consistency": 8,
+   "audio_mix": 8,
+   "ending": 7
   }
  },
  "evidence": [
@@ -94,10 +130,6 @@
   "judge/t030.00.png",
   "judge/t032.00.png",
   "judge/t036.00.png",
-  "judge/strip_court.png",
-  "judge/strip_etalase_flyin.png",
-  "judge/strip_kitchens_pan.png",
-  "judge/strip_end_flip.png",
   "judge/sheet.png"
  ],
  "round_log": [
@@ -106,7 +138,10 @@
   "r3 (new fresh judge): avg 7.5, nothing below 7. readability 7 (slips covering their own city names, slips cropped) -> slips hang on strings below each city dot; story_twist 7 (etalase not shown) -> every regional slip flies into Jakarta's shop window on 'brands'; ending 7 -> KOTA LO lands on 'apa?' and holds ~1.5 s; hook -> mid-tear on frame 1.",
   "r4 (new fresh judge): avg 7.5 (same). every_2s_new 7 (Pati one locked set) -> low-angle close on 'ribut', tight on the stamp, wide 2008; readability -> higher city framing, name slips kept on, full-map hold on 'Dapurnya?'; ending -> push in on KOTA LO.",
   "r5 (new fresh judge): avg 7.5 (same; every_2s_new 8, readability 6). PLATEAU RULE: r3/r4/r5 within judge noise. Stopped grinding and reported to the human with options.",
-  "r6 (new fresh judge, after option-1 layout rebuild: camera clamped to the page, spoken slips kept in a safe frame, KATOM whole, no tag on the real ruling, kitchens pan on 'Dapurnya'): avg 7.2. readability 6->7, but every_2s_new 6 and ending 6 for this judge. Plateau confirmed (r3-r6: 7.5, 7.5, 7.5, 7.2). Stopped; reported to the human."
+  "r6 (new fresh judge, after option-1 layout rebuild: camera clamped to the page, spoken slips kept in a safe frame, KATOM whole, no tag on the real ruling, kitchens pan on 'Dapurnya'): avg 7.2. readability 6->7, but every_2s_new 6 and ending 6 for this judge. Plateau confirmed (r3-r6: 7.5, 7.5, 7.5, 7.2). Stopped; reported to the human.",
+  "v7 (user's tightened Pati script, 36.4 s). r7: avg 7.5, nothing below 7 -> PATI label on its beat, shop-window slips in two columns clear of the face, ending pull-back.",
+  "r8: avg 7.8 (best) -> Pati panel clears after the story leaves it, wider KATOM/stamp framing, larger shop-window slips, end push-in with a hit on 'bawah', last line captioned at the top, scale bar removed.",
+  "r9: avg 7.6 -> plateau (r7-r9 within noise; r8/r9 judges contradict on the ending: push-in vs wide). Fixed the one story bug r9 found (peanuts held hands before 'berdamai', giving away the peace) and the string through MALANG; stopped and delivered."
  ],
- "gaps": "Plateau ~7.2-7.5 (gate needs 8). every_2s_new 6: the Pati legal beats (~16 s) stay on one two-peanut set with props added; ending 6: last 1.6 s holds still on KOTA LO with neighbouring slips near the caption; readability 7: a few overlaps (etalase slips, pin strings across city names, panel gutters in frame). Story/ending also capped by script shape (city list, ~40% Pati detour, comment-prompt ending). Audio mix unheard (sync 0.06 s)."
+ "gaps": "Plateau ~7.5-7.8 (gate needs 8): judges keep trading readability/ending notes (label/slip collisions on fast moves, final framing taste). Story/ending capped by script shape (city list, Pati detour, comment-prompt CTA). 'Eiger' pronunciation is measured, not heard: 'Aig\u00ear' is the only spelling Whisper reads back as AIGER; user to confirm by ear (eiger_options clip). Audio mix unheard. 36.4 s is under the kit's 40 s guideline, by design of the tighter script."
 }
