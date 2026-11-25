@@ -200,10 +200,11 @@ function humanBody(g, ch, st) {
   pin(g, 0, shY - 14, 8);
 }
 export function tagIlustrasi(g, x, y) { // small printed label: this character is a dramatization
-  g.save(); g.translate(x, y); if (g.getTransform().a < 0) { g.scale(-1, 1); g.translate(-124, 0); } g.rotate(-.06);   // never mirror the text
-  sheet(g, rrP(0, 0, 124, 30, 3), PAL.cap, { sh: 2, edge: 4 });
-  g.fillStyle = PAL.red; g.beginPath(); g.arc(14, 15, 5, 0, 7); g.fill();
-  g.font = `700 17px ${F.print}`; g.letterSpacing = '2px'; g.fillStyle = PAL.ink; g.textBaseline = 'middle'; g.fillText('ILUSTRASI', 25, 16); g.restore();
+  g.save(); g.font = `700 24px ${F.print}`; g.letterSpacing = '2px'; const w = g.measureText('ILUSTRASI').width + 46;   // sized to its text: never clipped
+  g.translate(x, y); if (g.getTransform().a < 0) { g.scale(-1, 1); g.translate(-w, 0); } g.rotate(-.06);   // never mirror the text
+  sheet(g, rrP(0, 0, w, 40, 3), PAL.cap, { sh: 2, edge: 4 });
+  g.fillStyle = PAL.red; g.beginPath(); g.arc(17, 20, 6, 0, 7); g.fill();
+  g.fillStyle = PAL.ink; g.textBaseline = 'middle'; g.fillText('ILUSTRASI', 30, 21); g.restore();
 }
 function face(g, st, cx, cy, sc = 1, o = {}) {
   const ex = st.expr || 'neutral';
