@@ -1,14 +1,14 @@
 {
- "rounds": 9,
+ "rounds": 11,
  "scores": {
   "hook_2s": 7,
   "story_twist": 7,
   "truth_labels": 9,
-  "motion_craft": 7,
+  "motion_craft": 8,
   "camera_one_take": 8,
-  "every_2s_new": 8,
+  "every_2s_new": 7,
   "readability": 7,
-  "style_consistency": 8,
+  "style_consistency": 9,
   "audio_mix": 8,
   "ending": 7
  },
@@ -120,16 +120,43 @@
    "style_consistency": 8,
    "audio_mix": 8,
    "ending": 7
+  },
+  "r10": {
+   "hook_2s": 7,
+   "story_twist": 7,
+   "truth_labels": 8,
+   "motion_craft": 8,
+   "camera_one_take": 7,
+   "every_2s_new": 8,
+   "readability": 7,
+   "style_consistency": 9,
+   "audio_mix": 8,
+   "ending": 7
+  },
+  "r11": {
+   "hook_2s": 7,
+   "story_twist": 7,
+   "truth_labels": 9,
+   "motion_craft": 8,
+   "camera_one_take": 8,
+   "every_2s_new": 7,
+   "readability": 7,
+   "style_consistency": 9,
+   "audio_mix": 8,
+   "ending": 7
   }
  },
  "evidence": [
   "judge/t000.00.png",
   "judge/t012.00.png",
   "judge/t018.00.png",
-  "judge/t022.00.png",
+  "judge/t024.00.png",
   "judge/t030.00.png",
   "judge/t032.00.png",
-  "judge/t036.00.png",
+  "judge/t034.00.png",
+  "judge/strip_court.png",
+  "judge/strip_stamp_hit.png",
+  "judge/strip_end_flip.png",
   "judge/sheet.png"
  ],
  "round_log": [
@@ -141,7 +168,9 @@
   "r6 (new fresh judge, after option-1 layout rebuild: camera clamped to the page, spoken slips kept in a safe frame, KATOM whole, no tag on the real ruling, kitchens pan on 'Dapurnya'): avg 7.2. readability 6->7, but every_2s_new 6 and ending 6 for this judge. Plateau confirmed (r3-r6: 7.5, 7.5, 7.5, 7.2). Stopped; reported to the human.",
   "v7 (user's tightened Pati script, 36.4 s). r7: avg 7.5, nothing below 7 -> PATI label on its beat, shop-window slips in two columns clear of the face, ending pull-back.",
   "r8: avg 7.8 (best) -> Pati panel clears after the story leaves it, wider KATOM/stamp framing, larger shop-window slips, end push-in with a hit on 'bawah', last line captioned at the top, scale bar removed.",
-  "r9: avg 7.6 -> plateau (r7-r9 within noise; r8/r9 judges contradict on the ending: push-in vs wide). Fixed the one story bug r9 found (peanuts held hands before 'berdamai', giving away the peace) and the string through MALANG; stopped and delivered."
+  "r9: avg 7.6 -> plateau (r7-r9 within noise; r8/r9 judges contradict on the ending: push-in vs wide). Fixed the one story bug r9 found (peanuts held hands before 'berdamai', giving away the peace) and the string through MALANG; stopped and delivered.",
+  "v8 ('Eg\u00ear' by user's ear, line 7 per user, 35.9 s). r10: avg 7.6 -> verdict stamped on clear sand below KATOM, court card raised clear of the faces, ending re-staged wide over central+east Java with KOTA LO in clear sea and the caption kept in its bottom slot.",
+  "r11: avg 7.7 (5/10 criteria >= 8). Plateau r7-r11 (7.5-7.8). Most repeated remaining note: the blue patch has no on-screen meaning ('JAKARTA?' label) - the user removed the Jakarta-claim visuals earlier, so this is the user's call. Stopped and delivered."
  ],
- "gaps": "Plateau ~7.5-7.8 (gate needs 8): judges keep trading readability/ending notes (label/slip collisions on fast moves, final framing taste). Story/ending capped by script shape (city list, Pati detour, comment-prompt CTA). 'Eiger' pronunciation is measured, not heard: 'Aig\u00ear' is the only spelling Whisper reads back as AIGER; user to confirm by ear (eiger_options clip). Audio mix unheard. 36.4 s is under the kit's 40 s guideline, by design of the tighter script."
+ "gaps": "Plateau 7.5-7.8 (gate needs avg 8): hook/story/ending/readability/every_2s at 7. Judges keep asking for an on-screen meaning for the blue patch (user removed the claim), a stronger hook claim, fewer edge-clipped slips on pans, and a livelier last 1.6 s; script-level: Pati detour and comment-prompt ending. Eiger reading 'Eg\u00ear' chosen by the user by ear. Audio mix unheard (sync max drift 0.10 s). 35.9 s accepted by the user."
 }

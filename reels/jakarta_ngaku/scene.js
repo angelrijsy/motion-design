@@ -94,8 +94,8 @@ function camera(t) {
     { t: k.nut.cloud0 + .25, ...view(1000, 2300, 1.34), e: ease.inOutExpo },
     { t: k.nut.point - .05, ...view(1000, 2310, 1.3), e: ease.out },
     { t: k.nut.point + .3, ...view(1000, 2450, 1.38), e: ease.inOutExpo },
-    { t: k.nut.court + .3, ...view(1000, 1905, 1.3), e: ease.inOutExpo },
-    { t: k.nut.slip - .05, ...view(1000, 1915, 1.32), e: ease.out },
+    { t: k.nut.court + .3, ...view(1000, 1960, 1.2), e: ease.inOutExpo },
+    { t: k.nut.slip - .05, ...view(1000, 1970, 1.22), e: ease.out },
     { t: k.nut.slip + .35, ...view(1000, 2290, 1.18), e: ease.inOutExpo },
     { t: k.nut.ribut, ...view(1000, 2290, 1.24, .04), e: ease.out },
     { t: k.nut.stamp0 - .05, ...view(1000, 2300, 1.26, .04), e: ease.out },
@@ -109,13 +109,11 @@ function camera(t) {
     { t: k.etal.pull, ...onCity('jakarta', 1.32, 60), e: ease.out },
     { t: k.etal.pull + .45, ...view(640, 900, .9), e: ease.inOutExpo },
     { t: k.end.cam, ...view(1330, 920, .9), e: ease.inOut },
-    { t: k.end.cam + .45, ...view(1520, 830, 1.0), e: ease.inOutExpo },
+    { t: k.end.cam + .45, ...view(1480, 1010, 1.0), e: ease.inOutExpo },
     { t: k.end.komen + .5, ...view(1560, 800, 1.06), e: ease.out },
-    { t: k.end.komen + .9, ...view(1600, 720, 1.35), e: ease.inOutExpo },
-    { t: k.end.komen + 1.2, ...view(1400, 920, .95), e: ease.inOutExpo },
-    { t: k.end.kw, ...view(1420, 910, .98), e: ease.out },
-    { t: k.end.kw + .4, ...view(1540, 780, 1.3), e: ease.inOutExpo },
-    { t: k.end.cut + .2, ...view(1545, 775, 1.34), e: ease.out },
+    { t: k.end.komen + .9, ...view(1500, 1150, 1.25), e: ease.inOutExpo },
+    { t: k.end.komen + 1.25, ...view(1340, 1090, 1.08), e: ease.inOutExpo },
+    { t: k.end.cut + .2, ...view(1350, 1100, 1.13), e: ease.inOut },
   ];
   // whip lean: a small counter-move before each expo whip is inherent in inOutExpo; add roll during whips
   const c = track(keys, t);
@@ -139,8 +137,8 @@ function spokenSlips(t) {
   const nextCam = [K.slawi.cam, K.klaten.cam, K.bandung.cam, K.surabaya.cam, K.jak.cam, K.drop.t0];
   ['malang', 'slawi', 'klaten', 'bandung', 'surabaya'].forEach((k, i) => { const L = LAYOUT[k], [x, y] = XY[k]; add(K[k].slip, nextCam[i], x + L[0], y + L[1], L[2], L[4]); });
   const [jx, jy] = XY.jakarta; add(K.jak.slip, K.drop.t0, jx + 150, jy - 470, 'KOPI KENANGAN', 36);
-  const [bx, by] = XY.bali; add(K.end.komen + .5, 99, bx - 170, by - 430, 'KOTA LO: ____', 52);
-  const [px, py] = MAP3.proj(...CITY.pati); add(K.nut.win, K.nut.year, px + 10, py - 150, 'SAH: DUA KELINCI', 44); add(K.nut.slip, K.nut.win, px, py - 300, 'KATOM', 72);
+  const [bx, by] = XY.bali; add(K.end.komen + .5, 99, bx - 330, by + 230, 'KOTA LO: ____', 64);
+  const [px, py] = MAP3.proj(...CITY.pati); add(K.nut.win, K.nut.year, px, py - 72, 'SAH: DUA KELINCI', 44); add(K.nut.slip, K.nut.win, px, py - 300, 'KATOM', 72);
   return out;
 }
 function safeFrame(c, t) {
@@ -249,14 +247,14 @@ function drawP1(g, t) {
   windowDisplay(g, t);
   // the "?" patch for the viewer's city (ending)
   const q = C.slap(t, K.end.q, .24);
-  if (q.on) { const [bx, by] = XY.bali, cx = bx - 170, cy = by - 430, E0 = K.end.komen;
+  if (q.on) { const [bx, by] = XY.bali, cx = bx - 330, cy = by + 230, E0 = K.end.komen;
     const cutK = prog(t, E0, E0 + .45, ease.inOut), flip = prog(t, E0 + .48, E0 + .78, ease.inOut), back = flip > .5;
     g.save(); g.translate(cx, cy); g.scale(q.sc * Math.max(.03, Math.abs(Math.cos(flip * Math.PI))), q.sc); g.rotate(-.06);
     if (!back) { const pts = C.tornPoly(0, 0, 150, 120, 77, 40, .1); C.patch(g, pts, PAL.cap, { h: Math.max(q.h, .6 * Math.sin(flip * Math.PI)) });
       g.save(); g.setLineDash([14, 10]); g.lineWidth = 4; g.strokeStyle = PAL.ink; g.beginPath(); g.ellipse(0, 0, 112, 86, 0, 0, 7); g.stroke(); g.restore();
       if (cutK > 0) { g.save(); g.lineWidth = 7; g.strokeStyle = PAL.ink; g.beginPath(); g.ellipse(0, 0, 112, 86, 0, -Math.PI / 2, -Math.PI / 2 + cutK * Math.PI * 2); g.stroke(); g.restore(); }
       g.font = `140px ${C.F.shout}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = PAL.red; g.fillText('?', 0, 10);
-    } else { const hit = t >= K.end.bawah ? C.eOut5((t - K.end.bawah) / .18) : 1; C.slip(g, 0, 0, 'KOTA LO: ____', { size: 52, rot: 0, sc: 1 + .14 * (1 - hit), h: .4 * Math.sin(flip * Math.PI) }); }
+    } else { const hit = t >= K.end.bawah ? C.eOut5((t - K.end.bawah) / .18) : 1; C.slip(g, 0, 0, 'KOTA LO: ____', { size: 64, rot: 0, sc: 1 + .14 * (1 - hit), h: .4 * Math.sin(flip * Math.PI) }); }
     g.restore();
     // scissors: hover, then run once round the dotted line on 'Komen', then leave
     const sd = C.slap(t, K.end.sc, .22);
@@ -351,9 +349,9 @@ function drawP3(g, t) {
   if (a >= N.stamp0 - .1 && a < N.win + .6) {
     const h = a < N.stampHit ? 1 - C.eOut5(prog(a, N.stamp0 - .1, N.stampHit)) : prog(a, N.win + .15, N.win + .5, ease.in);
     const sc = a < N.stampHit ? 1 + 2 * (1 - prog(a, N.stamp0 - .1, N.stampHit)) : 1;
-    C.stamp(g, sx + 90, sy + 160, h, sc * .9);
+    C.stamp(g, sx, sy + 245, h, sc * .9);
   }
-  C.inkBurst(g, sx + 90, sy + 120, a, N.stampHit, 170, 16, 5);
+  C.inkBurst(g, sx, sy + 225, a, N.stampHit, 170, 16, 5);
   C.scraps(g, sx - 150, sy, a, N.tearK, 8, [PAL.cap, PAL.capD, PAL.edge], 9);
   for (const [nm, t0, dx] of [['GARUDA', N.garuda, -275], ['DUA KELINCI', N.kelinci, 275]]) { const s = C.slap(a, t0 + .28, .18); if (s.on && !(a >= N.cloud0 && a < N.cloud1 + .06)) C.slip(g, px + dx, py + 48, nm, { size: 36, sc: s.sc, h: s.h, rot: dx < 0 ? -.03 : .03 }); }
   // 'ricuh': a fight cloud over Pati that clears to reveal the two peanuts
@@ -372,7 +370,7 @@ function drawP3(g, t) {
   // text on top: the KATOM slip (before it tears) and the verdict stamp are never hidden behind a limb
   if (slipOn.on && !torn) C.slip(g, sx + tremble, sy, 'KATOM', { size: 70 + 6 * stretch, sc: (slipOn.sc || 1) * (1 + .12 * stretch), h: slipOn.h, rot: -.02, pin: false });
   if (torn) { const k = C.eOut5((a - N.tearK) / .25); C.slip(g, sx + 40 * k, sy - 20 * k, 'KATOM', { size: 72, rot: -.02 + .05 * k, pin: false }); }
-  if (torn && a >= N.win) C.stampMark(g, sx + 10, sy + 150, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.03, 40);
+  if (torn && a >= N.win) C.stampMark(g, sx, sy + 228, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.02, 40);
   courthouse(g, a, N.court, N.slip + .05, px, py);
   // year tag 2008 + handshake glint
   const y8 = C.slap(a, N.year); if (y8.on) C.yearTag(g, px - 300, py - 760, '2008', y8.sc, y8.h);
@@ -385,7 +383,7 @@ function drawP3(g, t) {
 function courthouse(g, a, t0, tOut, px, py) {
   const s = C.slap(a, t0, .2); if (!s.on) return;
   const out = clamp((a - tOut) / .35); if (out >= 1) return;   // a cutaway: peels off upward when the line moves on
-  const cx = px + 260 * out * out, cy = py - 640 - 1100 * out * out;
+  const cx = px + 260 * out * out, cy = py - 820 - 1100 * out * out;
   g.save(); g.translate(cx, cy); g.scale(s.sc * (1 + .15 * out), s.sc * (1 + .15 * out)); g.rotate(-.02 + .5 * out * out);
   if (s.h > .01) { g.save(); g.translate(30 + 30 * s.h, 40 + 30 * s.h); g.fillStyle = `rgba(30,18,8,${.2 + .1 * s.h})`; g.fillRect(-250, -260, 500, 520); g.restore(); }
   const card = new Path2D(); card.rect(-250, -260, 500, 520); C.sheet(g, card, PAL.page, { sh: s.h > .01 ? 0 : 5, edge: 8, hair: 2 });
@@ -416,7 +414,7 @@ function overlay(g, t) {
   t = Math.min(t, K.end.cut - 1 / 30);
   // caption box: current chunk
   let cur = null; for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], s = c[0].s - .05, e = (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1][0].s - .05, c.at(-1).e + .9) : c.at(-1).e + .9); if (t >= s && t < e) { cur = c; break; } }
-  if (cur) C.captionBox(g, cur, t, W, cur.some(w => /komen/i.test(w.w)) ? 300 : 1650, { size: 60 });   // the last line rides on open sea at the top
+  if (cur) C.captionBox(g, cur, t, W, 1650, { size: 60 });   // the last line rides on open sea at the top
   // warm vignette
   const v = g.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(60,30,10,0)'); v.addColorStop(1, 'rgba(40,20,8,.32)');
   g.fillStyle = v; g.fillRect(0, 0, W, H);
