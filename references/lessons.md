@@ -31,3 +31,10 @@
 ## Paper one-take
 - Keep in-world seals ≤1.6 units wide and let `seal()` auto-size (explicit size overflowed long words).
 - Never put a station behind a backdrop band; far "sky" objects with fog off are visible from everywhere, gate them by time.
+
+## Comic-history paper reel (reels/jakarta_ngaku, 2026-11-25)
+- 3-sample motion blur on fast camera whips printed whole frames (and text) twice: judges read it as double exposure. Render puppet reels with `blurSamples: 1` and sell speed with the whip and the scene instead.
+- Text must never sit behind a limb: draw story-critical slips (the word the line is about, a verdict stamp) AFTER the puppets, and check every slip against the frame/panel edge at its final camera key.
+- Map geography is a truth claim: a brand slip pinned 250 px east of Jakarta landed on the BANDUNG label and read as a Bandung brand. Pin each slip on its own city (or in the character's hand) and look at the label underneath.
+- Pronunciation without SSML (Edge TTS rejects <phoneme>): measure it. Praat (praat-parselmouth) on real reference words gives e pepet ~F2 1300-1500 Hz vs e taling ~2000-2400 Hz; the spelling 'Aigœr' gave 'Eiger' with e pepet. Calibrate on real words: bare syllables like 'pu.' get spelled out as letters.
+- Even pacing across lines: synthesise per line, measure syllables per second on SPEAKING time only (pauses excluded), stretch each line to the median rate, join with fixed gaps (tools/voice.py --per-line).
