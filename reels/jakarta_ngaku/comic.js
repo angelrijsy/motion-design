@@ -200,7 +200,7 @@ function humanBody(g, ch, st) {
   pin(g, 0, shY - 14, 8);
 }
 export function tagIlustrasi(g, x, y) { // small printed label: this character is a dramatization
-  g.save(); g.translate(x, y); g.rotate(-.06);
+  g.save(); g.translate(x, y); if (g.getTransform().a < 0) { g.scale(-1, 1); g.translate(-124, 0); } g.rotate(-.06);   // never mirror the text
   sheet(g, rrP(0, 0, 124, 30, 3), PAL.cap, { sh: 2, edge: 4 });
   g.fillStyle = PAL.red; g.beginPath(); g.arc(14, 15, 5, 0, 7); g.fill();
   g.font = `700 17px ${F.print}`; g.letterSpacing = '2px'; g.fillStyle = PAL.ink; g.textBaseline = 'middle'; g.fillText('ILUSTRASI', 25, 16); g.restore();

@@ -36,12 +36,12 @@ function timing() {
   const t = (w, n = 1) => T(w, n), e = (w, n = 1) => E(w, n);
   K = {
     // hook: Jakarta's patch is already slammed down at frame 0 and he shouts PUNYA GUE!, while the voice says Malang gave us Mie Gacoan
-    slap: .12, punya: .06, pull: t('yang', 1) - .4,
-    malang: { cam: t('yang', 1) - .4, pop: t('gacoan'), tear: t('rame'), slip: t('itu', 1) + .05 },
+    slap: -1, punya: -1, pull: -1,
+    malang: { cam: -1, pop: 0, tear: t('mie') - .05, slip: t('gacoan') },
     slawi: { cam: t('slawi') - .3, dash: t('slawi') + .1, cut0: t('ngasih', 2), cut1: t('sosro') - .12, pop: t('kita', 2), tear: t('sosro'), slip: e('sosro') + .06, year: t('1940') },
-    klaten: { cam: t('klaten') - .3, pop: t('ngasih', 3), tear: t('aerostreet') - .05, slip: t('aerostreet') + .2 },
-    bandung: { cam: t('bandung') - .3, pop: t('ngasih', 4), tear: t('eiger') - .05, slip: t('eiger') + .16 },
-    surabaya: { cam: t('surabaya') - .3, pop: t('ngasih', 5), tear: t('kapal') - .05, slip: t('api') },
+    klaten: { cam: t('klaten') - .3, pop: t('klaten') + .1, tear: t('aerostreet') - .05, slip: t('aerostreet') + .2 },
+    bandung: { cam: t('bandung') - .3, pop: t('bandung') + .1, tear: t('eiger') - .05, slip: t('eiger') + .16 },
+    surabaya: { cam: t('surabaya') - .3, pop: t('surabaya') + .1, tear: t('kapal') - .05, slip: t('api') },
     jak: { cam: t('jakarta', 1) - .3, slip: t('kopi'), puff: t('kenangan') },
     drop: { t0: t('nah'), t1: t('garuda') },
     nut: { garuda: t('garuda'), kelinci: t('kelinci', 1), cloud0: t('sempet'), cloud1: t('raksasa') - .1, big: t('raksasa'), pin: t('pati'), slip: t('rebutan'), tug: t('katom'), stamp0: t('mahkamah'), stampHit: t('agung') + .05,
@@ -74,11 +74,8 @@ function camera(t) {
   const k = K, J = XY.jakarta;
   const wide = view(1000, 880, .6);
   const keys = [
-    { t: 0, ...view(J[0] + 120, J[1] - 140, 1.12) },
-    { t: k.slap - .05, ...view(J[0] + 110, J[1] - 150, 1.2), e: ease.out },
-    { t: k.malang.cam, ...view(J[0] + 150, J[1] - 220, 1.28), e: ease.out },
-    { t: k.malang.cam + .5, ...onCity('malang', 1.5), e: ease.inOutExpo },
-    { t: k.slawi.cam - .1, ...onCity('malang', 1.56, 90), e: ease.inOut },
+    { t: 0, ...onCity('malang', 1.62, 120) },
+    { t: k.slawi.cam - .1, ...onCity('malang', 1.5, 100), e: ease.out },
     { t: k.slawi.cam + .45, ...onCity('slawi', 1.5), e: ease.inOutExpo },
     { t: k.slawi.year + .6, ...onCity('slawi', 1.56, 90), e: ease.inOut },
     { t: k.klaten.cam, ...onCity('slawi', 1.56, 80), e: ease.inOut },
@@ -92,9 +89,17 @@ function camera(t) {
     { t: k.jak.puff + .5, ...onCity('jakarta', 1.46, 60), e: ease.out },
     { t: k.drop.t0, ...onCity('jakarta', 1.48, 60), e: ease.out },
     { t: k.drop.t1, ...view(1000, 2380, 1.12), e: ease.inOutExpo },
-    { t: k.nut.big, ...view(1000, 2360, 1.2), e: ease.out },
-    { t: k.nut.stamp0, ...view(980, 2340, 1.22), e: ease.inOut },
-    { t: k.nut.peace + .8, ...view(1000, 2360, 1.16), e: ease.inOut },
+    { t: k.nut.cloud0 + .1, ...view(1000, 2300, 1.34), e: ease.out },
+    { t: k.nut.big + .1, ...view(1000, 2330, 1.02), e: ease.inOutExpo },
+    { t: k.nut.slip - .1, ...view(1000, 2310, 1.06), e: ease.out },
+    { t: k.nut.tug + .35, ...view(1000, 2250, 1.5), e: ease.inOutExpo },
+    { t: k.nut.stamp0 - .05, ...view(1000, 2230, 1.5), e: ease.out },
+    { t: k.nut.stamp0 + .25, ...view(1000, 2060, 1.3), e: ease.inOutExpo },
+    { t: k.nut.stampHit - .02, ...view(1000, 2260, 1.24), e: ease.inOutExpo },
+    { t: k.nut.tearK, ...view(1000, 2290, 1.2), e: ease.out },
+    { t: k.nut.win + .25, ...view(990, 2330, 1.26), e: ease.inOutExpo },
+    { t: k.nut.year - .1, ...view(990, 2330, 1.24), e: ease.out },
+    { t: k.nut.year + .4, ...view(1000, 2330, 1.06), e: ease.inOutExpo },
     { t: k.etal.cam, ...view(1000, 2360, 1.16), e: ease.inOut },
     { t: k.etal.cam + .5, ...onCity('jakarta', 1.3, 60), e: ease.inOutExpo },
     { t: k.etal.pull, ...onCity('jakarta', 1.32, 60), e: ease.out },
@@ -124,7 +129,7 @@ function regionPuppet(g, t, key, ch) {
   const exitK = clamp((a - life) / .25), sc = popScale(a, R.pop) * (1 - .9 * exitK * exitK);
   if (sc <= .02) return;
   const reach = prog(a, R.pop + .1, R.tear - .08, ease.out), yank = prog(a, R.tear - .06, R.tear + .1, ease.out);
-  const st = { x: x + 200, y: y + 40, s: .58 * sc, f: -1, expr: a < R.tear ? 'determined' : 'happy', hop: a > R.tear + .15 ? Math.abs(Math.sin((a - R.tear) * 9)) * 26 * clamp(1 - (a - R.tear - .15) / 1.2) : 0,
+  const st = { x: x + ({ bandung: 90, slawi: 210 }[key] ?? 235), y: y + 40, s: .58 * sc, f: -1, expr: a < R.tear ? 'determined' : 'happy', hop: a > R.tear + .15 ? Math.abs(Math.sin((a - R.tear) * 9)) * 26 * clamp(1 - (a - R.tear - .15) / 1.2) : 0,
     lean: -.12 * yank + .04 * reach, legF: -.12, legB: .1 };
   // reach for the flap edge, then yank up/back
   const fx = 250 + 70 * yank, fy = -170 - 250 * yank; // local (facing flipped): reach to the flap edge, yank up/back
@@ -155,7 +160,7 @@ function brand(g, t, t0, x, y, txt, rot = -.04, size = 40) {
 // ---------------- draw: P1 Java ----------------
 function drawP1(g, t) {
   C.drawMap(g, MAP1, P1, { gap: 9 });
-  C.compass(g, 1760, 300, .9); C.scaleBar(g, 1560, 1400, 0.9 * 168);
+  C.compass(g, 1760, 300, .9); C.scaleBar(g, 1610, 430, 0.9 * 168);
   // places visible once revealed
   const shown = k => k === 'jakarta' || (K[k] && t >= K[k].tear);
   g.save(); C.clipRect(g, P1);
@@ -182,12 +187,12 @@ function drawP1(g, t) {
     for (let i = 0; i <= Math.floor(n * cutK); i++) { const [x, y] = pts[i % n]; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); g.restore();
   }
   // brand slips (after each tear)
-  brand(g, t, S.slip, sx + 10, sy - 6, 'SOSRO', -.05, 46);
+  brand(g, t, S.slip, sx - 30, sy - 6, 'SOSRO', -.05, 46);
   yearAt(g, t, 'slawi', '1940', S.year, K.klaten.cam);
-  brand(g, t, K.malang.slip, XY.malang[0] + 20, XY.malang[1] + 34, 'MIE GACOAN', .04);
-  brand(g, t, K.klaten.slip, XY.klaten[0], XY.klaten[1] + 10, 'AEROSTREET', -.03);
-  brand(g, t, K.bandung.slip, XY.bandung[0] + 10, XY.bandung[1] + 4, 'EIGER', .05);
-  brand(g, t, K.surabaya.slip, XY.surabaya[0] + 40, XY.surabaya[1] - 60, 'KAPAL API', -.04);
+  brand(g, t, K.malang.slip, XY.malang[0] - 50, XY.malang[1] + 20, 'MIE GACOAN', .04, 50);
+  brand(g, t, K.klaten.slip, XY.klaten[0] - 70, XY.klaten[1] + 10, 'AEROSTREET', -.03);
+  brand(g, t, K.bandung.slip, XY.bandung[0] - 80, XY.bandung[1] + 40, 'EIGER', .05);
+  brand(g, t, K.surabaya.slip, XY.surabaya[0] - 60, XY.surabaya[1] - 70, 'KAPAL API', -.04);
   brand(g, t, K.jak.slip, XY.jakarta[0] + 250, XY.jakarta[1] + 60, 'KOPI KENANGAN', .03, 34);
   // flaps flung toward Jakarta
   for (const [k] of K.tears) flap(g, t, k);
@@ -263,7 +268,9 @@ function drawP3(g, t) {
   C.place(g, MAP3, 111.04, -6.75, '', { dot: 10 });
   C.scaleBar(g, 1560, 2830, 0.9 * 1150 / 10 * 1);
   // pin PATI drops
-  const pn = C.slap(a, N.pin, .2); if (pn.on) { C.slip(g, px, py - 620, 'PATI', { size: 64, sc: pn.sc, h: pn.h, rot: .02 }); }
+  const pn = C.slap(a, N.pin, .2); if (pn.on) { C.slip(g, px, py - 790, 'PATI', { size: 64, sc: pn.sc, h: pn.h, rot: .02 }); }
+  // the court gets its own slip, pinned above on 'Mahkamah'
+  const ma = C.slap(a, N.stamp0, .2); if (ma.on && a < N.year) C.slip(g, px, py - 915, 'MAHKAMAH AGUNG', { size: 54, sc: ma.sc, h: ma.h, rot: -.02, fill: PAL.capD });
   // the KATOM slip between them
   const tug = a >= N.tug, torn = a >= N.tearK;
   const sx = px, sy = py - 300;
@@ -274,7 +281,7 @@ function drawP3(g, t) {
     const k = C.eOut5((a - N.tearK) / .2);
     g.save(); g.beginPath(); g.rect(sx - 400, sy - 200, 360 - 20 * k, 400); g.clip(); C.slip(g, sx - 60 * k, sy + 40 * k, 'KATOM', { size: 76, rot: -.02 - .5 * k, pin: false }); g.restore();
     g.save(); g.beginPath(); g.rect(sx - 40, sy - 200, 500, 400); g.clip(); C.slip(g, sx + 40 * k, sy - 10 * k, 'KATOM', { size: 76, rot: -.02 + .06 * k, pin: false }); g.restore();
-    if (a >= N.win) C.stampMark(g, sx - 10, sy + 175, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.06, 38);
+    if (a >= N.win) { C.stampMark(g, sx - 50, sy + 190, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.04, 40); C.tagIlustrasi(g, sx + 110, sy + 250); }
   }
   // stamp crashes in (3x oversize, ~4 frames)
   if (a >= N.stamp0 - .1 && a < N.win + .6) {
@@ -290,12 +297,15 @@ function drawP3(g, t) {
   // peanuts
   const gr = popScale(a, N.garuda), kl = popScale(a, N.kelinci), big = a >= N.big ? 1 + .12 * C.eOut5((a - N.big) / .25) : 1;
   const tugK = tug && !torn ? 1 : 0, lose = a >= N.win ? C.eOut5((a - N.win) / .3) : 0, peace = a >= N.peace ? C.eOut5((a - N.peace) / .3) : 0;
-  if (gr && !inCloud) { const st = { x: px - 235 - 30 * tugK - 25 * lose + 70 * peace, y: py + 20, s: .9 * gr * big, f: 1, expr: lose && !peace ? 'shock' : peace ? 'happy' : tug ? 'angry' : 'determined',
+  if (gr && !inCloud) { const st = { x: px - 235 - 75 * tugK - 20 * lose + 70 * peace, y: py + 20, s: .9 * gr * big, f: 1, expr: lose && !peace ? 'shock' : peace ? 'happy' : tug ? 'angry' : 'determined',
       lean: -.16 * tugK - .3 * lose * (1 - peace) + .02 * peace, crestKick: lose * (1 - peace) * -.8, legF: -.1 - .1 * tugK, legB: .12 };
-    st.tgtF = tug && !torn ? [160 + 30 * stretch, -360] : peace ? [230, -330] : [110, -270]; st.armB = [-.3, -.1]; C.puppet(g, CH.garuda, st); }
-  if (kl && !inCloud) { const st = { x: px + 235 + 30 * tugK - 70 * peace, y: py + 20, s: .9 * kl * big, f: -1, expr: lose && !peace ? 'happy' : peace ? 'happy' : tug ? 'angry' : 'determined',
+    st.tgtF = tug && !torn ? [150, -360] : peace ? [230, -330] : [70, -190]; st.armB = [-.3, -.1]; st.tag = true; C.puppet(g, CH.garuda, st); }
+  if (kl && !inCloud) { const st = { x: px + 235 + 75 * tugK + 85 * lose - 70 * peace, y: py + 20, s: .9 * kl * big, f: -1, expr: lose && !peace ? 'happy' : peace ? 'happy' : tug ? 'angry' : 'determined',
       lean: -.16 * tugK + .05 * lose, earFlop: tug ? Math.sin(a * 30) * .08 : 0, legF: -.1 - .1 * tugK, legB: .12, hop: a >= N.proud && a < N.year ? Math.abs(Math.sin((a - N.proud) * 10)) * 30 : 0 };
-    st.tgtF = tug && !torn ? [160 + 30 * stretch, -360] : peace ? [230, -330] : lose ? [250, -520] : [110, -270]; st.armB = [-.3, -.1]; C.puppet(g, CH.kelinci, st); }
+    st.tgtF = tug && !torn ? [150, -360] : peace ? [230, -330] : lose ? [250, -520] : [70, -190]; st.armB = [-.3, -.1]; st.tag = true; C.puppet(g, CH.kelinci, st); }
+  // text on top: the KATOM slip (before it tears) and the verdict stamp are never hidden behind a limb
+  if (slipOn.on && !torn) C.slip(g, sx + tremble, sy, 'KATOM', { size: 70 + 6 * stretch, sc: (slipOn.sc || 1) * (1 + .12 * stretch), h: slipOn.h, rot: -.02, pin: false });
+  if (torn && a >= N.win) { C.stampMark(g, sx - 50, sy + 190, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.04, 40); C.tagIlustrasi(g, sx + 110, sy + 250); }
   // year tag 2008 + handshake glint
   const y8 = C.slap(a, N.year); if (y8.on) C.yearTag(g, px - 300, py - 760, '2008', y8.sc, y8.h);
   if (a >= N.peace) { const k = C.eOut5((a - N.peace) / .3); g.save(); g.globalAlpha = 1 - k * .6; g.strokeStyle = PAL.brass; g.lineWidth = 6; g.lineCap = 'round';
@@ -326,7 +336,7 @@ function overlay(g, t) {
 }
 
 startToon({
-  blurSamples: 3, shutter: .5,
+  blurSamples: 1, shutter: .5,
   build: async () => {
     await C.loadFonts(BASE); C.initPaper();
     const D = await (await fetch(BASE + 'data/java.json')).json();
