@@ -141,7 +141,7 @@ function spokenSlips(t) {
   const nextCam = [K.slawi.cam, K.klaten.cam, K.bandung.cam, K.surabaya.cam, K.jak.cam, K.drop.t0];
   ['malang', 'slawi', 'klaten', 'bandung', 'surabaya'].forEach((k, i) => { const L = LAYOUT[k], [x, y] = XY[k]; add(K[k].slip, nextCam[i], x + L[0], y + L[1], L[2], L[4]); });
   const [jx, jy] = XY.jakarta; add(K.jak.slip, K.drop.t0, jx + 150, jy - 470, 'KOPI KENANGAN', 36);
-  const [bx, by] = XY.bali; add(K.end.komen + .5, 99, bx - 330, by + 230, 'KOTA LO: ____', 64);
+  const [bx, by] = XY.bali; add(K.end.komen + .5, 99, bx - 330, by + 300, 'KOTA LO: ____', 64);
   const [px, py] = MAP3.proj(...CITY.pati); add(K.nut.win, K.nut.year, px, py - 72, 'SAH: DUA KELINCI', 44); add(K.nut.slip, K.nut.win, px, py - 300, 'KATOM', 72);
   return out;
 }
@@ -252,7 +252,7 @@ function drawP1(g, t) {
   hookPile(g, t);
   // the "?" patch for the viewer's city (ending)
   const q = C.slap(t, K.end.q, .24);
-  if (q.on) { const [bx, by] = XY.bali, cx = bx - 330, cy = by + 230, E0 = K.end.komen;
+  if (q.on) { const [bx, by] = XY.bali, cx = bx - 330, cy = by + 300, E0 = K.end.komen;
     const cutK = prog(t, E0, E0 + .45, ease.inOut), flip = prog(t, E0 + .48, E0 + .78, ease.inOut), back = flip > .5;
     g.save(); g.translate(cx, cy); g.scale(q.sc * Math.max(.03, Math.abs(Math.cos(flip * Math.PI))), q.sc); g.rotate(-.06);
     if (!back) { const pts = C.tornPoly(0, 0, 150, 120, 77, 40, .1); C.patch(g, pts, PAL.cap, { h: Math.max(q.h, .6 * Math.sin(flip * Math.PI)) });
@@ -263,7 +263,7 @@ function drawP1(g, t) {
     g.restore();
     // scissors: hover, then run once round the dotted line on 'Komen', then leave
     const sd = C.slap(t, K.end.sc, .22);
-    if (sd.on && t < E0 + .7) { let x = cx - 90, y = cy - 180, ang = .6, open = .35 + .3 * Math.abs(Math.sin((t - K.end.sc) * 9));
+    if (sd.on && t < E0 + .7) { let x = cx + 210, y = cy + 40, ang = 2.6, open = .35 + .3 * Math.abs(Math.sin((t - K.end.sc) * 9));
       if (t >= E0) { const a = -Math.PI / 2 + cutK * Math.PI * 2; x = cx + Math.cos(a) * 112; y = cy + Math.sin(a) * 86; ang = a + Math.PI; open = .15 + .4 * Math.abs(Math.sin(t * 24)); }
       const lv = prog(t, E0 + .45, E0 + .7, ease.in); C.scissors(g, x + 300 * lv, y - 400 * lv, ang, open, 1.05 * (sd.sc || 1)); } }
   g.restore();
@@ -290,6 +290,7 @@ function drawJakarta(g, t) {
   if (a > K.slap) { st.tgtF = [96, -232]; st.tgtB = [-96, -232]; st.lean = .02; }
   if (shout) { st.expr = 'shout'; st.mouth = .5 + .5 * Math.abs(Math.sin(a * 14)); st.tgtF = [250, -600]; st.tgtB = undefined; st.armB = [.25, .1]; st.lean = -.06; }
   // later: annoyed while his patch is torn, smug again for Kopi Kenangan, chest puff
+  if (a >= K.hook.q && a < K.hook.cuma + .1) { st.expr = 'smug'; st.tgtF = [210, 60]; st.lean = .04 * Math.sin((a - K.hook.q) * 5); }
   if (a >= K.hook.cuma + .1 && a <= K.malang.cam + .5) { st.expr = 'shock'; st.tgtF = [150, -560]; st.tgtB = [-150, -560]; }
   if (a > K.malang.cam + .5 && a < K.jak.cam + .3) { st.expr = 'shock'; st.tgtF = [150, -560]; st.tgtB = [-150, -560]; }
   if (a >= K.jak.cam + .3) { st.expr = 'smug'; const pf = a >= K.jak.puff ? spring(a, K.jak.puff, 1.6, 6) : 0;
@@ -332,15 +333,17 @@ function windowDisplay(g, t) {
 const PILE = ['MIE GACOAN', 'SOSRO', 'AEROSTREET', 'EIGER', 'KAPAL API', 'KOPI KENANGAN', 'GARUDA', 'DUA KELINCI'];
 function hookPile(g, t) {
   const H = K.hook; if (t > K.malang.cam + .6) return; const [jx, jy] = XY.jakarta;
-  PILE.forEach((txt, i) => {
-    const col = i % 2, row = i >> 1, x0 = jx + (col ? 480 : 80), y0 = jy + 110 + row * 115;
+  [...PILE.keys()].sort((p, q) => (PILE[p] === 'KOPI KENANGAN') - (PILE[q] === 'KOPI KENANGAN')).forEach(i => { const txt = PILE[i];
+    const col = i % 2, row = i >> 1, x0 = jx + (col ? 440 : 40), y0 = jy + 110 + row * 115;
+    const hang = t > H.q && t < H.cuma + .2 ? .05 * Math.sin((t - H.q) * 9 + i * 1.7) * Math.min(1, (t - H.q) * 3) : 0;
     const s = C.slap(t, H.pile + i * .07, .18); if (!s.on) return;
     const keep = txt === 'KOPI KENANGAN', tf = H.cuma + .15 + i * .05, f = keep ? 0 : clamp((t - tf) / .7), f2 = f * f;
     if (f >= 1) return;
     const mv = keep ? C.eOut5(clamp((t - H.cuma - .3) / .5)) : 0;
-    C.slip(g, x0 - 180 * mv + 1300 * f2, y0 - 260 * f + 200 * f2, txt, { size: 36, sc: s.sc * (keep && t > H.cuma ? 1 + .12 * C.eOut5(clamp((t - H.cuma) / .3)) : 1), h: Math.max(s.h, .5 * Math.sin(f * Math.PI)), rot: (i % 3 - 1) * .04 + 1.2 * f2 });
+    C.slip(g, x0 - 180 * mv + 1300 * f2, y0 - 70 * mv - 420 * f + 160 * f2, txt, { size: 36, sc: s.sc * (keep && t > H.cuma ? 1 + .12 * C.eOut5(clamp((t - H.cuma) / .3)) : 1), h: Math.max(s.h, .5 * Math.sin(f * Math.PI)), rot: (i % 3 - 1) * .04 + hang + 1.2 * f2 });
   });
-  const q = C.slap(t, H.q, .16); if (q.on && t < H.cuma + .4) C.stampMark(g, jx + 440, jy - 220, '?', 1 - clamp((t - H.cuma - .2) / .2), .08, 150);
+  const q = C.slap(t, H.q, .16); if (q.on && t < H.cuma + .4) { const fa = 1 - clamp((t - H.cuma - .2) / .2), sc = 1 + .5 * (1 - C.eOut5(clamp((t - H.q) / .16))); g.save(); g.translate(jx + 330, jy - 430); g.scale(sc, sc);
+    g.globalAlpha = .92 * fa; g.fillStyle = PAL.cap; g.fillRect(-235, -60, 470, 120); g.globalAlpha = 1; C.stampMark(g, 0, 0, 'JAKARTA?', fa, -.06, 62); g.restore(); }
 }
 // ---------------- draw: P3 Pati ----------------
 function drawP3(g, t) {
@@ -373,7 +376,7 @@ function drawP3(g, t) {
   }
   C.inkBurst(g, sx, sy + 225, a, N.stampHit, 170, 16, 5);
   C.scraps(g, sx - 150, sy, a, N.tearK, 8, [PAL.cap, PAL.capD, PAL.edge], 9);
-  for (const [nm, t0, dx] of [['GARUDA', N.garuda, -275], ['DUA KELINCI', N.kelinci, 275]]) { const s = C.slap(a, t0 + .28, .18); if (s.on && !(a >= N.cloud0 && a < N.cloud1 + .06)) C.slip(g, px + dx, py + 48, nm, { size: 36, sc: s.sc, h: s.h, rot: dx < 0 ? -.03 : .03 }); }
+  for (const [nm, t0, dx] of [['GARUDA', N.garuda, -265], ['DUA KELINCI', N.kelinci, 250]]) { const s = C.slap(a, t0 + .28, .18); if (s.on && !(a >= N.cloud0 && a < N.cloud1 + .06) && !(a >= N.court + .1 && a < N.slip + .05)) C.slip(g, px + dx, py + 48, nm, { size: 36, sc: s.sc, h: s.h, rot: dx < 0 ? -.03 : .03 }); }
   // 'ricuh': a fight cloud over Pati that clears to reveal the two peanuts
   C.fightCloud(g, px, py - 280, a, N.cloud0, N.cloud1, 1.6);
   const inCloud = a >= N.cloud0 + .08 && a < N.cloud1 + .06;
@@ -390,7 +393,7 @@ function drawP3(g, t) {
   // text on top: the KATOM slip (before it tears) and the verdict stamp are never hidden behind a limb
   if (slipOn.on && !torn) C.slip(g, sx + tremble, sy, 'KATOM', { size: 70 + 6 * stretch, sc: (slipOn.sc || 1) * (1 + .12 * stretch), h: slipOn.h, rot: -.02, pin: false });
   if (torn) { const k = C.eOut5((a - N.tearK) / .25); C.slip(g, sx + 40 * k, sy - 20 * k, 'KATOM', { size: 72, rot: -.02 + .05 * k, pin: false }); }
-  if (torn && a >= N.win) C.stampMark(g, sx, sy + 228, 'SAH: DUA KELINCI', clamp((a - N.win) / .05), -.02, 40);
+  if (torn && a >= N.win) { const va = clamp((a - N.win) / .05); g.save(); g.translate(sx, sy + 228); g.rotate(-.02); g.globalAlpha = .94 * va; g.fillStyle = PAL.cap; g.fillRect(-345, -40, 690, 80); g.restore(); C.stampMark(g, sx, sy + 228, 'SAH: DUA KELINCI', va, -.02, 40); }
   courthouse(g, a, N.court, N.slip + .05, px, py);
   // year tag 2008 + handshake glint
   const y8 = C.slap(a, N.year); if (y8.on) C.yearTag(g, px - 300, py - 760, '2008', y8.sc, y8.h);
@@ -448,7 +451,7 @@ startToon({
     MAP1 = C.makeMap(D.rings, M1); MAP3 = C.makeMap(D.detail, M3); JAVA = C.makeMap(D.java, M1).land;
     for (const k in CITY) XY[k] = MAP1.proj(...CITY[k]);
     timing(); buildPatch();
-    C.setIcons({ 'MIE GACOAN': 'bowl', 'SOSRO': 'bottle', 'AEROSTREET': 'shoe', 'EIGER': 'pack', 'KAPAL API': 'cup', 'KOPI KENANGAN': 'iced', 'GARUDA': 'peanut', 'DUA KELINCI': 'peanut' });
+    C.setIcons({ 'MIE GACOAN': 'bowl', 'SOSRO': 'tea', 'AEROSTREET': 'shoe', 'EIGER': 'pack', 'KAPAL API': 'cup', 'KOPI KENANGAN': 'iced', 'GARUDA': 'peanut', 'DUA KELINCI': 'peanut' });
     CHUNKS = C.chunkWords(window.WORDS_DATA.words, 22);
   },
   draw, overlay,

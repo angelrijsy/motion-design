@@ -150,7 +150,7 @@ function hint(g, t) {
 // ---- boot ----
 (async () => {
   await C.loadFonts(BASE); C.initPaper();
-  C.setIcons({ 'MIE GACOAN': 'bowl', 'SOSRO': 'bottle', 'AEROSTREET': 'shoe', 'EIGER': 'pack', 'KAPAL API': 'cup', 'KOPI KENANGAN': 'iced', 'GARUDA': 'peanut', 'DUA KELINCI': 'peanut' });
+  C.setIcons({ 'MIE GACOAN': 'bowl', 'SOSRO': 'tea', 'AEROSTREET': 'shoe', 'EIGER': 'pack', 'KAPAL API': 'cup', 'KOPI KENANGAN': 'iced', 'GARUDA': 'peanut', 'DUA KELINCI': 'peanut' });
   const D = await (await fetch(BASE + 'data/java.json')).json();
   MAP1 = C.makeMap(D.rings, M1); MAP3 = C.makeMap(D.detail, M3); JAVA = C.makeMap(D.java, M1).land;
   for (const k in CITY) XY[k] = MAP1.proj(...CITY[k]);

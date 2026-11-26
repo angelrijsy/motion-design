@@ -393,6 +393,13 @@ function brandIcon(g, kind, x, y, s) {
     sheet(g, (() => { const p = new Path2D(); p.rect(-14, -64, 28, 12); return p; })(), PAL.brass, { sh: 2, edge: 3 });
     sheet(g, (() => { const p = new Path2D(); p.rect(-24, 6, 48, 30); return p; })(), PAL.cap, { sh: 0, edge: 3 });
     g.save(); g.fillStyle = 'rgba(255,240,215,.35)'; g.fillRect(-18, -10, 6, 60); g.restore();
+  } else if (kind === 'tea') {
+    g.save(); g.strokeStyle = PAL.ink; g.lineWidth = 6; g.beginPath(); g.ellipse(-46, 6, 14, 20, 0, Math.PI * .5, Math.PI * 1.5); g.stroke(); g.restore();
+    const sp = new Path2D(); sp.moveTo(30, 0); sp.quadraticCurveTo(50, -2, 60, -26); sp.lineTo(66, -22); sp.quadraticCurveTo(58, 14, 32, 22); sp.closePath(); sheet(g, sp, '#7E5A3A', { sh: 2, edge: 4 });
+    const b = new Path2D(); b.ellipse(0, 10, 40, 36, 0, 0, 7); sheet(g, b, '#7E5A3A', { sh: 3, edge: 5, rim: 8, rimCol: 'rgba(255,220,170,.3)' });
+    sheet(g, (() => { const p = new Path2D(); p.ellipse(0, -24, 24, 8, 0, 0, 7); return p; })(), '#5E4028', { sh: 2, edge: 3 });
+    sheet(g, (() => { const p = new Path2D(); p.ellipse(0, -34, 8, 7, 0, 0, 7); return p; })(), PAL.brass, { sh: 2, edge: 3 });
+    g.save(); g.strokeStyle = 'rgba(90,70,50,.5)'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(66, -34); g.bezierCurveTo(58, -46, 74, -54, 66, -66); g.stroke(); g.restore();
   } else if (kind === 'shoe') {
     const u = new Path2D(); u.moveTo(-58, 18); u.lineTo(-58, -12); u.quadraticCurveTo(-50, -34, -26, -32); u.lineTo(-6, -14); u.quadraticCurveTo(30, -6, 54, 6); u.quadraticCurveTo(62, 12, 60, 20); u.closePath();
     sheet(g, u, PAL.white, { sh: 3, edge: 5 });
@@ -427,7 +434,7 @@ function brandIcon(g, kind, x, y, s) {
 function slip(g, x, y, text, o = {}) {
   const size = o.size || 46;
   g.save(); g.font = `700 ${size}px ${F.print}`; g.letterSpacing = (o.ls ?? 3) + 'px'; const tw = g.measureText(text).width; g.restore();
-  const icon = o.icon === false ? null : (o.icon || ICONS[text]), iw = icon ? size * 1.35 : 0;
+  const icon = o.icon === false ? null : (o.icon || ICONS[text]), iw = icon ? size * 1.55 : 0;
   const w = tw + size * 1.2 + iw, hgt = size * (icon ? 1.9 : 1.7);
   g.save(); g.translate(x, y); g.rotate(o.rot || 0); const sc = o.sc || 1; g.scale(sc, sc);
   const h = o.h || 0;
@@ -435,7 +442,7 @@ function slip(g, x, y, text, o = {}) {
   if (h > .01) { g.save(); g.translate(24 + 18 * h, 30 + 18 * h); g.fillStyle = `rgba(30,18,8,${.14 + .1 * h})`; g.fill(p); g.restore(); }
   sheet(g, p, o.fill || PAL.cap, { sh: h > .01 ? 0 : 3, edge: 6, rim: 8, rimCol: 'rgba(255,255,255,.3)' });
   g.save(); g.setLineDash([9, 7]); g.lineWidth = 2; g.strokeStyle = 'rgba(42,33,26,.45)'; g.strokeRect(-w / 2 + 9, -hgt / 2 + 9, w - 18, hgt - 18); g.restore();
-  if (icon) brandIcon(g, icon, -w / 2 + size * .55 + iw / 2 - size * .1, 0, size * 1.2);
+  if (icon) brandIcon(g, icon, -w / 2 + size * .5 + iw / 2 - size * .2, 0, size * 1.2);
   g.font = `700 ${size}px ${F.print}`; g.letterSpacing = (o.ls ?? 3) + 'px'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = o.col || PAL.ink;
   g.fillText(text, iw / 2, size * .06);
   if (o.under) { g.fillRect(-tw / 2, size * .55, tw, 3); }
@@ -731,7 +738,7 @@ function hint(g, t) {
 // ---- boot ----
 (async () => {
   await C.loadFonts(BASE); C.initPaper();
-  C.setIcons({ 'MIE GACOAN': 'bowl', 'SOSRO': 'bottle', 'AEROSTREET': 'shoe', 'EIGER': 'pack', 'KAPAL API': 'cup', 'KOPI KENANGAN': 'iced', 'GARUDA': 'peanut', 'DUA KELINCI': 'peanut' });
+  C.setIcons({ 'MIE GACOAN': 'bowl', 'SOSRO': 'tea', 'AEROSTREET': 'shoe', 'EIGER': 'pack', 'KAPAL API': 'cup', 'KOPI KENANGAN': 'iced', 'GARUDA': 'peanut', 'DUA KELINCI': 'peanut' });
   const D = JAVA_DATA;
   MAP1 = C.makeMap(D.rings, M1); MAP3 = C.makeMap(D.detail, M3); JAVA = C.makeMap(D.java, M1).land;
   for (const k in CITY) XY[k] = MAP1.proj(...CITY[k]);
