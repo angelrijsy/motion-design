@@ -1,17 +1,16 @@
-# Jakarta Ngaku-ngaku: beat table v3 (times from the aligned placeholder voice)
+# Jakarta Ngaku-ngaku: beat table v9 (times from the aligned voice)
 
 | t | line | on screen |
 |---|---|---|
-| 0.0–1.8 | Malang ngasih kita Mie Gacoan yang selalu rame itu. | frame 1: Jakarta's Java-shaped patch slams down, PUNYA GUE! (ILUSTRASI tag); whip to Malang, tear + MIE GACOAN slip |
-| 2.4–5.0 | Slawi ngasih kita Sosro, dari tahun 1940. | Slawi: dotted line, scissors cut, farmer tears it back, SOSRO slip, year tag 1940 |
-| 6.1–7.4 | Klaten ngasih kita Aerostreet. | Klaten: tear + AEROSTREET slip |
-| 8.3–9.4 | Bandung ngasih kita Eiger. | Bandung: tear + EIGER slip (shocked Jakarta in frame) |
-| 10.3–11.7 | Surabaya ngasih kita Kapal Api. | Surabaya: tear + KAPAL API slip |
-| 12.6–14.9 | Jakarta ngasih apa? Kopi Kenangan. | Jakarta pastes KOPI KENANGAN, SATU!; camera passes the score panel: DAERAH 5 · JAKARTA 1 |
-| 15.9–18.4 | Nah, Kacang Garuda sama Dua Kelinci sempet bikin ricuh. | diagonal drop to Pati: Garuda and Kelinci pop up, then a comic fight cloud on 'ricuh' |
-| 19.1–21.4 | Dua raksasa ini sama-sama lahir di kabupaten Pati. | cloud clears, PATI slip drops between them |
-| 22.2–25.7 | Saking deketnya, mereka sampe rebutan nama Katom, alias kacang atom. | tug of war over the KATOM slip |
-| 26.4–32.4 | Mereka ribut sampai ke Mahkamah Agung. Pemenangnya? Dua Kelinci... yang ternyata udah daftarin merek itu duluan. | Supreme Court stamp crashes in, slip tears, SAH: DUA KELINCI, Garuda tumbles |
-| 33.2–35.4 | Tapi tahun 2008 akhirnya mereka berdamai. | year tag 2008, handshake |
-| 36.2–41.3 | Jadi Jakarta itu "cuma" etalase brands besar ini. Dapurnya? Ada di daerah. | Jakarta in a shop-window frame; pull back to the whole page (score 7 vs 1) |
-| 42.0–43.0 | Kota lo nyumbang brand apa? | push to Bali: blank '?' patch, scissors waiting; hard cut |
+| 0.0-3.8 | Lo kira brand-brand ini lahir di Jakarta? Cuma satu yang bener. | Hook: all 8 brand slips (each with a drawn product prop) pin onto the sea by Jakarta; red '?' stamp on 'Jakarta?'; on 'Cuma' seven fly off east, only KOPI KENANGAN stays, Jakarta gasps |
+| 4.3-6.6 | Malang ngasih kita Mie Gacoan yang selalu rame itu. | whip to Malang, tear + MIE GACOAN slip (bowl) |
+| 7.1-9.9 | Slawi ngasih kita Sosro, dari tahun 1940. | Slawi: dotted line, scissors cut, SOSRO slip (bottle), year tag 1940 |
+| 10.8-12.2 | Klaten ngasih kita Aerostreet. | Klaten: tear + AEROSTREET slip (sneaker) |
+| 12.6-13.6 | Bandung ngasih kita Eiger. | Bandung: tear + EIGER slip (backpack) |
+| 14.1-15.8 | Surabaya ngasih kita Kapal Api. | Surabaya: tear + KAPAL API slip (cup) |
+| 16.3-18.9 | Jakarta ngasih apa? Kopi Kenangan. | Jakarta holds up KOPI KENANGAN (iced cup), chest puff |
+| 19.5-22.5 | Nah, Kacang Garuda sama Dua Kelinci sempet bikin ricuh. | drop to Pati: GARUDA and DUA KELINCI peanuts pop up, fight cloud on 'ricuh' |
+| 22.9-26.7 | Mereka sempet ribut ke Mahkamah Agung soal nama Katom, alias Kacang Atom. | courthouse inset 'Mahkamah Agung', KATOM slip between them |
+| 27.2-30.7 | Akhirnya Dua Kelinci menang, tapi 2008 mereka berdamai. | verdict stamp SAH: DUA KELINCI, year tag 2008, handshake on 'berdamai' |
+| 31.1-36.7 | Jadi Jakarta itu "cuma" etalase brands besar ini. Dapurnya? Ada di daerah. | Jakarta in a shop-window frame full of the regions' slips; pull back to the whole page |
+| 37.1-39.8 | Kota lo nyumbang brand apa? Komen di bawah. | '?' patch flips to KOTA LO: ____, hit on 'bawah' |

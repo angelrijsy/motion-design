@@ -193,7 +193,6 @@ function humanBody(g, ch, st) {
   sheet(g, tor, ch.coat, { sh: 4, rim: 14 });
   if (ch.tie) { sheet(g, polyP([[0, shY - 10], [14, shY + 16], [6, shY + 110], [0, shY + 126], [-6, shY + 110], [-14, shY + 16]]), ch.tie, { sh: 2, edge: 5 }); }
   if (ch.lapel) { g.save(); g.strokeStyle = 'rgba(42,33,26,.45)'; g.lineWidth = 3; g.beginPath(); g.moveTo(-40, shY - 16); g.lineTo(-6, shY + 70); g.moveTo(40, shY - 16); g.lineTo(6, shY + 70); g.stroke(); g.restore(); }
-  if (st.tag) tagIlustrasi(g, -60, hipY - 34);
   // head
   head(g, ch, st, 0, shY - 108);
   arm(g, 54, shY, armAngles(st, 'F', 54, shY), ch.coat, null, 108, 112, PAL.skin);
@@ -288,7 +287,6 @@ function peanutBody(g, ch, st) {
   if (ch.crest) { for (const [x, a, c] of [[-18, -.35, PAL.red], [6, 0, PAL.brass], [28, .3, PAL.red]]) { g.save(); g.translate(x, -548); g.rotate(a + (st.crestKick || 0));
       sheet(g, polyP([[-12, 0], [0, -86], [12, 0]]), c, { sh: 2, edge: 5 }); g.restore(); } }
   face(g, st, 4, -452, .9, { cheek: true });
-  if (st.tag) tagIlustrasi(g, -62, -250);
   arm(g, 86, -300, armAngles(st, 'F', 86, -300), PAL.nut, null, 100, 104, PAL.nutL, true);
 }
 
@@ -345,19 +343,70 @@ export function landPatch(g, shape, holes, fill, o = {}) {
   g.drawImage(LAYER, 0, 0); g.restore();
 }
 
+// ---------- product props (generic: bowl, bottle, sneaker, backpack, cup, iced cup, peanut). No logos, no trade dress. ----------
+let ICONS = {};
+export const setIcons = m => { ICONS = m; };
+export const iconFor = text => ICONS[text];
+export function brandIcon(g, kind, x, y, s) {
+  g.save(); g.translate(x, y); const k = s / 100; g.scale(k, k);
+  const P = pts => pathOf(pts), E = (cx, cy, rx, ry) => { const p = new Path2D(); p.ellipse(cx, cy, rx, ry, 0, 0, 7); return p; };
+  if (kind === 'bowl') {
+    g.save(); g.strokeStyle = '#8C6A44'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(-10, -48); g.lineTo(46, -8); g.moveTo(4, -52); g.lineTo(52, -16); g.stroke(); g.restore();
+    sheet(g, E(0, -2, 52, 14), PAL.cap, { sh: 0, edge: 4 });
+    g.save(); g.strokeStyle = '#E9C77E'; g.lineWidth = 5; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 12, -8); g.quadraticCurveTo(i * 12 + 6, -16, i * 12 + 10, -4); g.stroke(); } g.restore();
+    const b = new Path2D(); b.moveTo(-56, 0); b.lineTo(56, 0); b.bezierCurveTo(54, 40, 30, 52, 0, 52); b.bezierCurveTo(-30, 52, -54, 40, -56, 0); b.closePath(); sheet(g, b, PAL.red, { sh: 3, edge: 5, rim: 8 });
+    sheet(g, E(-22, -14, 10, 6), '#D63A2A', { sh: 0, edge: 3 });
+  } else if (kind === 'bottle') {
+    const b = new Path2D(); b.moveTo(-11, -56); b.lineTo(11, -56); b.lineTo(11, -34); b.bezierCurveTo(26, -24, 26, -10, 26, 0); b.lineTo(26, 50); b.quadraticCurveTo(26, 56, 18, 56); b.lineTo(-18, 56); b.quadraticCurveTo(-26, 56, -26, 50); b.lineTo(-26, 0); b.bezierCurveTo(-26, -10, -26, -24, -11, -34); b.closePath();
+    sheet(g, b, '#8A4B22', { sh: 3, edge: 5, rim: 8, rimCol: 'rgba(255,220,170,.35)' });
+    sheet(g, (() => { const p = new Path2D(); p.rect(-14, -64, 28, 12); return p; })(), PAL.brass, { sh: 2, edge: 3 });
+    sheet(g, (() => { const p = new Path2D(); p.rect(-24, 6, 48, 30); return p; })(), PAL.cap, { sh: 0, edge: 3 });
+    g.save(); g.fillStyle = 'rgba(255,240,215,.35)'; g.fillRect(-18, -10, 6, 60); g.restore();
+  } else if (kind === 'shoe') {
+    const u = new Path2D(); u.moveTo(-58, 18); u.lineTo(-58, -12); u.quadraticCurveTo(-50, -34, -26, -32); u.lineTo(-6, -14); u.quadraticCurveTo(30, -6, 54, 6); u.quadraticCurveTo(62, 12, 60, 20); u.closePath();
+    sheet(g, u, PAL.white, { sh: 3, edge: 5 });
+    sheet(g, P([[-62, 16], [64, 16], [62, 30], [-60, 30]]), PAL.ink, { sh: 0, edge: 4 });
+    g.save(); g.strokeStyle = PAL.ink; g.lineWidth = 3; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-20 + i * 9, -24 + i * 3); g.lineTo(-10 + i * 9, -14 + i * 3); g.stroke(); } g.restore();
+  } else if (kind === 'pack') {
+    sheet(g, (() => { const p = new Path2D(); p.roundRect(-40, -46, 80, 102, 16); return p; })(), '#6E7B3E', { sh: 3, edge: 5, rim: 8 });
+    sheet(g, (() => { const p = new Path2D(); p.roundRect(-40, -46, 80, 44, [16, 16, 8, 8]); return p; })(), '#55612D', { sh: 2, edge: 4 });
+    sheet(g, (() => { const p = new Path2D(); p.roundRect(-24, 16, 48, 30, 6); return p; })(), '#55612D', { sh: 2, edge: 4 });
+    g.save(); g.strokeStyle = PAL.ink; g.lineWidth = 5; g.beginPath(); g.arc(0, -46, 16, Math.PI, 0); g.stroke(); g.restore(); pin(g, 0, -12, 6);
+  } else if (kind === 'cup') {
+    sheet(g, E(0, 46, 58, 12), PAL.white, { sh: 3, edge: 4 });
+    const cp = new Path2D(); cp.moveTo(-38, -10); cp.lineTo(38, -10); cp.lineTo(30, 40); cp.lineTo(-30, 40); cp.closePath(); sheet(g, cp, PAL.white, { sh: 3, edge: 5, rim: 6, rimCol: 'rgba(0,0,0,.06)' });
+    g.save(); g.strokeStyle = PAL.ink; g.lineWidth = 5; g.beginPath(); g.ellipse(44, 12, 12, 15, 0, -1.4, 1.4); g.stroke(); g.restore();
+    sheet(g, E(0, -10, 38, 8), '#5A3520', { sh: 0, edge: 3 });
+    g.save(); g.strokeStyle = 'rgba(90,70,50,.55)'; g.lineWidth = 4; g.lineCap = 'round'; for (const dx of [-14, 4, 20]) { g.beginPath(); g.moveTo(dx, -24); g.bezierCurveTo(dx - 8, -36, dx + 8, -44, dx, -58); g.stroke(); } g.restore();
+  } else if (kind === 'iced') {
+    const cp = new Path2D(); cp.moveTo(-30, -26); cp.lineTo(30, -26); cp.lineTo(22, 56); cp.lineTo(-22, 56); cp.closePath(); sheet(g, cp, '#E8DCC4', { sh: 3, edge: 5 });
+    sheet(g, P([[-28, -6], [28, -6], [22, 56], [-22, 56]]), '#7A4A2A', { sh: 0, edge: 3 });
+    const lid = new Path2D(); lid.ellipse(0, -26, 34, 18, 0, Math.PI, 0); lid.closePath(); sheet(g, lid, 'rgba(240,236,226,1)', { sh: 2, edge: 4 });
+    g.save(); g.strokeStyle = PAL.red; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(6, -40); g.lineTo(20, -70); g.stroke(); g.restore();
+    g.save(); g.fillStyle = 'rgba(255,255,255,.45)'; g.fillRect(-14, 4, 8, 12); g.fillRect(4, 18, 8, 12); g.restore();
+  } else if (kind === 'peanut') {
+    const b = new Path2D(); b.moveTo(0, -56); b.bezierCurveTo(30, -56, 36, -28, 28, -12); b.bezierCurveTo(22, 0, 22, 6, 30, 18); b.bezierCurveTo(40, 44, 24, 58, 0, 58); b.bezierCurveTo(-24, 58, -40, 44, -30, 18); b.bezierCurveTo(-22, 6, -22, 0, -28, -12); b.bezierCurveTo(-36, -28, -30, -56, 0, -56); b.closePath();
+    sheet(g, b, PAL.nut, { sh: 3, edge: 5, rim: 8 });
+    g.save(); g.clip(b); g.strokeStyle = 'rgba(120,80,30,.4)'; g.lineWidth = 3; for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(-40, i * 18); g.lineTo(40, i * 18 + 10); g.stroke(); } g.restore();
+  }
+  g.restore();
+}
+
 // ---------- slip: small printed paper with a word (brand names, year tags, score) ----------
 export function slip(g, x, y, text, o = {}) {
   const size = o.size || 46;
   g.save(); g.font = `700 ${size}px ${F.print}`; g.letterSpacing = (o.ls ?? 3) + 'px'; const tw = g.measureText(text).width; g.restore();
-  const w = tw + size * 1.2, hgt = size * 1.7;
+  const icon = o.icon === false ? null : (o.icon || ICONS[text]), iw = icon ? size * 1.35 : 0;
+  const w = tw + size * 1.2 + iw, hgt = size * (icon ? 1.9 : 1.7);
   g.save(); g.translate(x, y); g.rotate(o.rot || 0); const sc = o.sc || 1; g.scale(sc, sc);
   const h = o.h || 0;
   const p = rrP(-w / 2, -hgt / 2, w, hgt, 4);
   if (h > .01) { g.save(); g.translate(24 + 18 * h, 30 + 18 * h); g.fillStyle = `rgba(30,18,8,${.14 + .1 * h})`; g.fill(p); g.restore(); }
   sheet(g, p, o.fill || PAL.cap, { sh: h > .01 ? 0 : 3, edge: 6, rim: 8, rimCol: 'rgba(255,255,255,.3)' });
   g.save(); g.setLineDash([9, 7]); g.lineWidth = 2; g.strokeStyle = 'rgba(42,33,26,.45)'; g.strokeRect(-w / 2 + 9, -hgt / 2 + 9, w - 18, hgt - 18); g.restore();
+  if (icon) brandIcon(g, icon, -w / 2 + size * .55 + iw / 2 - size * .1, 0, size * 1.2);
   g.font = `700 ${size}px ${F.print}`; g.letterSpacing = (o.ls ?? 3) + 'px'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = o.col || PAL.ink;
-  g.fillText(text, 0, size * .06);
+  g.fillText(text, iw / 2, size * .06);
   if (o.under) { g.fillRect(-tw / 2, size * .55, tw, 3); }
   if (o.pin !== false && h < .01) pin(g, 0, -hgt / 2 + 2, 8);
   g.restore();

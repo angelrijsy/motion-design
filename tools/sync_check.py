@@ -16,7 +16,15 @@ def main():
     spoken = " ".join(s for p in cfg["passages"] for _, s in voice.parse(p))
     wav = D / "_final_audio.wav"
     subprocess.run(["ffmpeg", "-y", "-v", "quiet", "-i", str(D / "final.mp4"), "-vn", "-ac", "1", "-ar", "48000", str(wav)], check=True)
-    real, _ = voice.align_eleven(wav, spoken) if a.aligner == "eleven" else voice.align_whisper(wav, spoken, cfg.get("lang", "id"))
+    if a.aligner == "eleven": real, _ = voice.align_eleven(wav, spoken); off = 0.0
+    else:  # SFX lead-ins fool Whisper's onsets in the mix: measure the film's audio offset against the clean voice, align words on the voice
+        import numpy as np
+        env = lambda f: (lambda x: np.sqrt(np.convolve(x ** 2, np.ones(160) / 160, "same")[::160]))(np.frombuffer(subprocess.run(
+            ["ffmpeg", "-v", "quiet", "-i", str(f), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True).stdout, np.float32))
+        ev, ef = env(D / "voice.wav"), env(wav); n = min(len(ev), len(ef)); ev, ef = ev[:n] - ev[:n].mean(), ef[:n] - ef[:n].mean()
+        lags = range(-50, 51); off = lags[int(np.argmax([np.dot(ev[max(0, -L):n - max(0, L)], ef[max(0, L):n - max(0, -L)]) for L in lags]))] / 100
+        print(f"film audio offset vs voice.wav: {off:+.2f}s")
+        real, _ = voice.align_whisper(D / "voice.wav", spoken, cfg.get("lang", "id")); real = [(w, s0 + off, e0 + off) for w, s0, e0 in real]
     words = json.loads((D / "words.json").read_text())["words"]
     toks = [(d, s) for p in cfg["passages"] for d, s in voice.parse(p)]
     rows, k = [], 0
@@ -30,7 +38,7 @@ def main():
     res = {"max_abs_drift": abs(worst["drift"]), "worst": worst, "last_word_present": words[-1]["e"] <= film - 0.1,
            "film_duration": film, "rows": rows}
     res["pass"] = res["max_abs_drift"] <= 0.15 and res["last_word_present"]
-    (D / "sync.json").write_text(json.dumps(res, indent=1)); wav.unlink(missing_ok=True)
+    (D / "sync.json").write_text(json.dumps(res, indent=1, default=lambda o: o.item() if hasattr(o, "item") else bool(o))); wav.unlink(missing_ok=True)
     print(("SYNC OK" if res["pass"] else "SYNC FAIL"), f"max drift {res['max_abs_drift']:.3f}s at '{worst['w']}', last word present: {res['last_word_present']}")
 
 

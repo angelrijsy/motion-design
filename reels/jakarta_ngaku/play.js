@@ -106,9 +106,9 @@ function drawJava(g, t) {
     const ang = Math.atan2(sp[1] - cy, sp[0] - cx) + Math.PI / 2;
     C.scissors(g, sp[0], sp[1], S.ptrDown ? ang : -.5, S.ptrDown ? .2 + .35 * Math.abs(Math.sin(t * 20)) : .5, 1.05);
   }
-  // Jakarta, watching (dramatization tag); pastes his one brand later
+  // Jakarta, watching; pastes his one brand later
   const [jx, jy] = XY.jakarta, shocked = S.done > 0 && S.phase === 'cut';
-  C.puppet(g, CH.jak, { x: jx - 10, y: jy + 26, s: .62, f: 1, expr: S.phase === 'kopi' ? 'happy' : shocked ? 'shock' : 'smug', tag: true, tgtF: shocked ? [150, -560] : [96, -232], tgtB: shocked ? [-150, -560] : [-96, -232] });
+  C.puppet(g, CH.jak, { x: jx - 10, y: jy + 26, s: .62, f: 1, expr: S.phase === 'kopi' ? 'happy' : shocked ? 'shock' : 'smug', tgtF: shocked ? [150, -560] : [96, -232], tgtB: shocked ? [-150, -560] : [-96, -232] });
   if (S.kopiAt > 0) { const s = C.slap(t, S.kopiAt); if (s.on) C.slip(g, jx + 150, jy - 470, 'KOPI KENANGAN', { size: 36, sc: s.sc, h: s.h, rot: -.05, pin: false }); }
   if (S.phase === 'end') { const q = C.slap(t, S.endAt + .9, .24), [bx, by] = XY.bali;
     if (q.on) { g.save(); g.translate(bx - 80, by - 150); g.scale(q.sc, q.sc); g.rotate(-.06); C.patch(g, C.tornPoly(0, 0, 150, 120, 77, 40, .1), PAL.cap, { h: q.h });
@@ -150,6 +150,7 @@ function hint(g, t) {
 // ---- boot ----
 (async () => {
   await C.loadFonts(BASE); C.initPaper();
+  C.setIcons({ 'MIE GACOAN': 'bowl', 'SOSRO': 'bottle', 'AEROSTREET': 'shoe', 'EIGER': 'pack', 'KAPAL API': 'cup', 'KOPI KENANGAN': 'iced', 'GARUDA': 'peanut', 'DUA KELINCI': 'peanut' });
   const D = await (await fetch(BASE + 'data/java.json')).json();
   MAP1 = C.makeMap(D.rings, M1); MAP3 = C.makeMap(D.detail, M3); JAVA = C.makeMap(D.java, M1).land;
   for (const k in CITY) XY[k] = MAP1.proj(...CITY[k]);

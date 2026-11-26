@@ -123,8 +123,25 @@ def align_whisper(wav, text, lang):
     m = WhisperModel("small", device="cpu", compute_type="int8")
     pcm = np.frombuffer(subprocess.run(["ffmpeg", "-v", "quiet", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
                                        capture_output=True, check=True).stdout, np.float32).copy()  # decode with ffmpeg: avoids PyAV version clashes
-    segs, _ = m.transcribe(pcm, language=lang, word_timestamps=True, beam_size=5)
-    heard = _expand_heard([(w.word.strip(), w.start, w.end) for s in segs for w in s.words if norm(w.word)])
+    # transcribe pause-separated chunks (>=0.3 s under -40 dB): Whisper's word times drift on long files, short chunks stay tight
+    hop = 160; e = np.sqrt(np.convolve(pcm ** 2, np.ones(hop) / hop, "same")[::hop] + 1e-12); quiet = 20 * np.log10(e / (e.max() + 1e-9)) < -40
+    cuts, run0 = [0], None
+    for i, q in enumerate(np.append(quiet, False)):
+        if q and run0 is None: run0 = i
+        if not q and run0 is not None:
+            if i - run0 >= 30 and run0 > 0 and i < len(quiet): cuts.append((run0 + i) // 2 * hop)
+            run0 = None
+    cuts.append(len(pcm)); words = []
+    for c0, c1 in zip(cuts, cuts[1:]):
+        if c1 - c0 < 1600: continue
+        segs, _ = m.transcribe(pcm[c0:c1], language=lang, word_timestamps=True, beam_size=5)
+        words += [(w.word.strip(), w.start + c0 / 16000, w.end + c0 / 16000) for s in segs for w in s.words if norm(w.word)]
+    def onset(t0, t1):  # a word that "starts" in silence starts at the first loud 10 ms frame instead
+        i = int(t0 * 16000) // hop
+        while i < len(quiet) and quiet[i] and (i + 1) * hop / 16000 < t1 - .04: i += 1
+        return max(t0, i * hop / 16000)
+    words = [(w, onset(a0, a1), a1) for w, a0, a1 in words]
+    heard = _expand_heard(words)
     target = [w for w in text.split() if norm(w)]
     sm = difflib.SequenceMatcher(None, [norm(w) for w in target], [norm(h[0]) for h in heard], autojunk=False)
     tmap = {b.a + j: b.b + j for b in sm.get_matching_blocks() for j in range(b.size)}
@@ -136,6 +153,9 @@ def align_whisper(wav, text, lang):
         k = i
         while k < len(target) and not out[k]: k += 1
         ha = tmap[i - 1] + 1 if i > 0 else 0; hb = tmap[k] if k < len(target) else len(heard)
+        if hb - ha == k - i:  # same number of words both sides (misheard, not merged): pair them one to one
+            for m in range(i, k): h = heard[ha + m - i]; out[m] = (target[m], h[1], h[2])
+            i = k; continue
         if hb > ha: t0, t1 = heard[ha][1], heard[hb - 1][2]
         else: t0 = out[i - 1][2] if i > 0 else 0.0; t1 = out[k][1] if k < len(target) else t0 + .3 * (k - i)
         lens = [max(1, len(norm(w))) for w in target[i:k]]; tot = sum(lens); acc = 0

@@ -21,9 +21,12 @@ ev = []
 BOOST = {"stamp": 1.6, "whoosh": 1.5, "zip": 3.4, "type": 3.2, "pop": 3.4, "ding": 4.2, "boing": 3.2}  # measured: soft hits peak ~10-16 dB under the voice
 add = lambda t, ty, g, **k: ev.append(dict(t=round(max(0, t), 3), type=ty, gain=round(g * BOOST[ty], 3), **k))
 
+# hook pile: every brand slip pins onto Jakarta, a stamp on the "?", seven fly off
+for i in range(8): add(.05 + i * .07, "pop", .22)
+add(T("jakarta") - .05, "stamp", .5)
+for i in range(7): add(T("cuma") + .15 + i * .05, "whoosh", .12, len=.3)
 # hook: Jakarta's patch slams onto Java (shadow lands first), whip to Malang
-add(0.10, "stamp", .55)
-add(T("yang") - .4, "whoosh", .38, len=.5)
+add(T("malang") + .02, "whoosh", .38, len=.5)
 # each region: tear (zip) + the flap flung away (short whoosh) + brand slip slapped down (soft thump)
 regions = [("rame", "itu", None), ("sosro", None, "1940"), ("aerostreet", None, None), ("eiger", None, None), ("kapal", "api", None)]
 tears = {"rame": T("rame"), "sosro": T("sosro"), "aerostreet": T("aerostreet") - .05, "eiger": T("eiger") - .05, "kapal": T("kapal") - .05}
@@ -31,7 +34,7 @@ slips = {"rame": T("itu") + .05, "sosro": E("sosro") + .06, "aerostreet": T("aer
 for k in tears:
     add(tears[k], "zip", .42); add(tears[k] + .12, "whoosh", .22, len=.35); add(slips[k], "stamp", .32)
 # camera whips between cities
-for w in ["slawi", "klaten", "bandung", "surabaya", "jakarta"]: add(T(w) - .3 + .2, "whoosh", .3, len=.45)
+for w, n in [("slawi", 1), ("klaten", 1), ("bandung", 1), ("surabaya", 1), ("jakarta", 2)]: add(T(w, n) - .3 + .2, "whoosh", .3, len=.45)
 # Slawi: scissors snip along the dotted line, year tag pops on
 add(T("ngasih", 2), "type", .32, len=max(.3, T("sosro") - .12 - T("ngasih", 2)))
 add(T("1940"), "pop", .38)
