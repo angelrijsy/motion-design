@@ -91,7 +91,10 @@ function camera(t) {
     { t: k.surabaya.cam + .42, ...onCity('surabaya', 1.5, 120), e: ease.inOutExpo },
     { t: k.jak.cam, ...onCity('surabaya', 1.5, 110), e: ease.inOut },
     { t: k.jak.cam + .5, ...onCity('jakarta', 1.38, 60), e: ease.inOutExpo },
-    { t: k.jak.puff + .5, ...onCity('jakarta', 1.46, 60), e: ease.out },
+    { t: k.jak.slip - .25, ...onCity('jakarta', 1.4, 60), e: ease.out },
+    { t: k.jak.slip + .08, ...view(J[0] + 150, J[1] - 220, 1.45), e: ease.outExpo },
+    { t: k.jak.puff + .45, ...view(J[0] + 150, J[1] - 215, 1.48), e: ease.out },
+    { t: k.jak.puff + .9, ...onCity('jakarta', 1.46, 60), e: ease.inOut },
     { t: k.drop.t0, ...onCity('jakarta', 1.48, 60), e: ease.out },
     { t: k.drop.t1, ...view(1000, 2380, 1.12), e: ease.inOutExpo },
     { t: k.nut.cloud0 - .1, ...view(1000, 2370, 1.14), e: ease.out },
@@ -121,7 +124,7 @@ function camera(t) {
   ];
   // whip lean: a small counter-move before each expo whip is inherent in inOutExpo; add roll during whips
   const c = track(keys, t);
-  const hits = [[k.slap, 26], [k.slawi.slip, 8], [k.malang.slip, 8], [k.klaten.slip, 7], [k.bandung.slip, 7], [k.surabaya.slip, 7], [k.jak.slip, 9],
+  const hits = [[k.slap, 26], [k.slawi.slip, 8], [k.malang.slip, 8], [k.klaten.slip, 7], [k.bandung.slip, 7], [k.surabaya.slip, 7], [k.jak.slip + .12, 14],
     [k.nut.pin, 6], [k.end.bawah, 9], [k.nut.stampHit, 30], [k.nut.win, 10], [k.nut.year, 6], [k.etal.shop, 10], [k.end.q, 9], [K.slawi.year, 5]];
   const sh = C.shake(t, hits);
   const v = safeFrame(clampToPage(c), t);
@@ -140,7 +143,7 @@ function spokenSlips(t) {
   const out = [], add = (t0, t1, x, y, text, size) => { const w = Math.min(1, prog(t, t0 - .35, t0, ease.inOut), 1 - prog(t, t1, t1 + .35, ease.inOut)); if (w > 0) out.push({ x, y, hw: C.slip(MC, 0, 0, text, { size, dry: true }).w / 2, hh: (C.logoFor(text) ? 1.15 : .95) * size, w }); };
   const nextCam = [K.slawi.cam, K.klaten.cam, K.bandung.cam, K.surabaya.cam, K.jak.cam, K.drop.t0];
   ['malang', 'slawi', 'klaten', 'bandung', 'surabaya'].forEach((k, i) => { const L = LAYOUT[k], [x, y] = XY[k]; add(K[k].slip, nextCam[i], x + L[0], y + L[1], L[2], L[4]); });
-  const [jx, jy] = XY.jakarta; add(K.jak.cam + .4, K.drop.t0, jx + 150, jy - 470, 'KOPI KENANGAN', 36);
+  const [jx, jy] = XY.jakarta; add(K.jak.cam + .4, K.drop.t0, jx + 150, jy - 470, 'KOPI KENANGAN', 46);
   const [bx, by] = XY.bali; add(K.end.komen + .5, 99, bx - 330, by + 300, 'KOTA LO: ____', 64);
   const [px, py] = MAP3.proj(...CITY.pati); add(K.nut.win, K.nut.year, px, py - 72, 'SAH: DUA KELINCI', 44); add(K.nut.slip, K.nut.win, px, py - 300, 'KATOM', 72);
   return out;
@@ -294,7 +297,7 @@ function drawJakarta(g, t) {
   if (a >= K.hook.cuma + .1 && a <= K.malang.cam + .5) { st.expr = 'shock'; st.tgtF = [150, -560]; st.tgtB = [-150, -560]; }
   if (a > K.malang.cam + .5 && a < K.jak.cam + .3) { st.expr = 'shock'; st.tgtF = [150, -560]; st.tgtB = [-150, -560]; }
   if (a >= K.jak.cam + .3) { st.expr = 'smug'; const pf = a >= K.jak.puff ? spring(a, K.jak.puff, 1.6, 6) : 0;
-    st.s = .62 * (1 + .08 * pf); st.lean = -.1 * pf; st.tgtF = a < K.jak.slip ? [200, -150] : [190, -680]; st.tgtB = [-110, -300]; st.armB = undefined;
+    st.s = .62 * (1 + .08 * pf); st.lean = -.1 * pf; st.tgtF = a < K.jak.cam + .45 ? [200, -150] : [300, -700]; st.tgtB = a < K.jak.cam + .45 ? [-110, -300] : [40, -700]; st.armB = undefined;
     if (a >= K.jak.slip && a < K.jak.puff) { st.expr = 'happy'; } }
   if (a >= K.etal.cam + .2) { st.expr = 'smug'; st.s = .62; st.lean = 0; st.tgtF = [96, -232]; st.tgtB = [-96, -232]; }
   const pop = a >= K.punya && a < K.punya + .08 ? 1.08 : 1; st.pop = pop;
@@ -307,9 +310,13 @@ function drawJakarta(g, t) {
   if (a >= K.jak.cam + .2) { const s = C.slap(a, K.jak.cam + .45, .2), up = a >= K.etal.cam + .2 ? 0 : 1;   // face-down card from the hook, flipped on 'Kopi'; pinned on his shop window later
     const f = clamp((a - K.jak.slip + .06) / .22), sx = Math.max(.04, Math.abs(Math.cos(f * Math.PI))), px = x + 150 - 140 * (1 - up), py = y - 470 + 80 * (1 - up);
     g.save(); g.translate(px, py); g.scale(sx, 1);
-    if (f < .5) C.slip(g, 0, 0, 'KOPI KENANGAN', { size: 36, logoOnly: true, back: true, fill: '#E6D6B2', sc: s.sc || 1, h: Math.max(s.h || 0, .4 * Math.sin(f * Math.PI)), rot: -.05 });
-    else C.slip(g, 0, 0, 'KOPI KENANGAN', { size: 36, sc: (s.sc || 1) * (1 + .1 * (1 - C.eOut5(clamp((a - K.jak.slip - .1) / .25)))), h: .4 * Math.sin(f * Math.PI), rot: -.05, pin: !up });
-    g.restore(); }
+    const big = up ? 1 : .9;
+    if (f < .5) C.slip(g, 0, 0, 'KOPI KENANGAN', { size: 40 * big, logoOnly: true, back: true, fill: '#E6D6B2', sc: s.sc || 1, h: Math.max(s.h || 0, .4 * Math.sin(f * Math.PI)), rot: -.05 });
+    else C.slip(g, 0, 0, 'KOPI KENANGAN', { size: 40 * big, sc: (s.sc || 1) * (1 + .22 * (1 - C.eOut5(clamp((a - K.jak.slip - .1) / .3)))), h: .4 * Math.sin(f * Math.PI), rot: -.05, pin: !up });
+    g.restore();
+    // the red ring from the hook comes back round the answer
+    if (up && a >= K.jak.slip + .14 && a < K.drop.t0) { const u = C.eOut5(clamp((a - K.jak.slip - .14) / .35)); g.save(); g.translate(px, py); g.rotate(-.08); g.strokeStyle = PAL.red; g.lineWidth = 10; g.lineCap = 'round';
+      g.beginPath(); g.ellipse(0, 0, 330, 95, 0, Math.PI, Math.PI + u * Math.PI * 2.1); g.stroke(); g.restore(); } }
   // shop window ("etalase") slapped around him
   const sw = C.slap(a, K.etal.shop, .2);
   if (sw.on) { g.save(); g.translate(x + 10, y - 230); g.scale(sw.sc, sw.sc);
@@ -340,7 +347,7 @@ const PILE = ['MIE GACOAN', 'SOSRO', 'AEROSTREET', 'EIGER', 'KAPAL API', 'KOPI K
 function hookPile(g, t) {
   const H = K.hook; if (t > K.malang.cam + .6) return; const [jx, jy] = XY.jakarta;
   const cx = jx + 235, cy = jy + 300, size = 48;
-  const back = i => H.flip0 + i * .1, conv = C.eOut5(clamp((t - H.cuma) / .3));
+  const back = i => H.flip0 + i * .07, conv = C.eOut5(clamp((t - H.cuma) / .3));
   const card = (x, y, txt, f, o) => { const sx = Math.max(.04, Math.abs(Math.cos(f * Math.PI))); g.save(); g.translate(x, y); g.scale(sx, 1);
     if (f < .5) C.slip(g, 0, 0, txt, { size, logoOnly: !!C.logoFor(txt), ...o }); else C.slip(g, 0, 0, txt, { size, logoOnly: !!C.logoFor(txt), back: true, fill: '#E6D6B2', ...o }); g.restore(); };
   const order = [3, 6, 0, 5, 1, 7, 4, 2];   // stacking after the shuffle: card 5 (any face-down card) ends on top

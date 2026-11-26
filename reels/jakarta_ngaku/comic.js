@@ -526,7 +526,7 @@ export function chunkWords(words, maxChars = 20) {
   const out = []; let cur = [], len = 0;
   for (const w of words) {
     const L = w.w.length + (cur.length ? 1 : 0);
-    if (cur.length && (len + L > maxChars || cur[0].p !== w.p)) { out.push(cur); cur = []; len = 0; }
+    if (cur.length && ((len + L > maxChars && !(/[.?!]$/.test(w.w) && len + L <= maxChars + 6)) || cur[0].p !== w.p)) { out.push(cur); cur = []; len = 0; }
     cur.push(w); len += w.w.length + (cur.length > 1 ? 1 : 0);
     if (/[.?!]$/.test(w.w) && len > 8) { out.push(cur); cur = []; len = 0; }
   }
