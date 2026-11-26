@@ -21,10 +21,14 @@ ev = []
 BOOST = {"stamp": 1.6, "whoosh": 1.5, "zip": 3.4, "type": 3.2, "pop": 3.4, "ding": 4.2, "boing": 3.2}  # measured: soft hits peak ~10-16 dB under the voice
 add = lambda t, ty, g, **k: ev.append(dict(t=round(max(0, t), 3), type=ty, gain=round(g * BOOST[ty], 3), **k))
 
-# hook pile: every brand slip pins onto Jakarta, a stamp on the "?", seven fly off
-for i in range(8): add(.05 + i * .07, "pop", .22)
+# hook: logo cards land (a soft patter, not a burst), "JAKARTA?" stamp, cards flick face-down in the pause,
+# shuffle on "Cuma", seven leave on "satu", a pen ring on "bener"
+for i in range(0, 8, 2): add(.02 + i * .035, "pop", .16)
 add(T("jakarta") - .05, "stamp", .5)
-for i in range(7): add(T("cuma") + .15 + i * .05, "whoosh", .12, len=.3)
+for i in range(8): add(E("jakarta") + .12 + i * .1 + .1, "pop", .1)
+add(T("cuma") - .05, "whoosh", .22, len=.35)
+add(T("satu"), "whoosh", .3, len=.45)
+add(T("bener"), "type", .2, len=.35)
 # hook: Jakarta's patch slams onto Java (shadow lands first), whip to Malang
 add(T("malang") + .02, "whoosh", .38, len=.5)
 # each region: tear (zip) + the flap flung away (short whoosh) + brand slip slapped down (soft thump)
@@ -32,14 +36,14 @@ regions = [("rame", "itu", None), ("sosro", None, "1940"), ("aerostreet", None, 
 tears = {"rame": T("rame"), "sosro": T("sosro"), "aerostreet": T("aerostreet") - .05, "eiger": T("eiger") - .05, "kapal": T("kapal") - .05}
 slips = {"rame": T("itu") + .05, "sosro": E("sosro") + .06, "aerostreet": T("aerostreet") + .2, "eiger": T("eiger") + .16, "kapal": T("api")}
 for k in tears:
-    add(tears[k], "zip", .42); add(tears[k] + .12, "whoosh", .22, len=.35); add(slips[k], "stamp", .32)
+    add(tears[k], "zip", .32); add(tears[k] + .12, "whoosh", .22, len=.35); add(slips[k], "stamp", .32)
 # camera whips between cities
 for w, n in [("slawi", 1), ("klaten", 1), ("bandung", 1), ("surabaya", 1), ("jakarta", 2)]: add(T(w, n) - .3 + .2, "whoosh", .3, len=.45)
 # Slawi: scissors snip along the dotted line, year tag pops on
 add(T("ngasih", 2), "type", .32, len=max(.3, T("sosro") - .12 - T("ngasih", 2)))
 add(T("1940"), "pop", .38)
 # Jakarta's one brand: slip thump + a small ding on SATU!
-add(T("kopi"), "stamp", .4); add(T("kenangan"), "ding", .26)
+add(T("kopi") - .08, "whoosh", .2, len=.3); add(T("kopi") + .14, "stamp", .4); add(T("kenangan"), "ding", .26)
 # drop to Pati, the peanuts pop up, both point at the Pati dot, a short fight cloud, the court inset, Katom slip, verdict stamp, peace
 add(E("kenangan") + .15, "whoosh", .42, len=.7)
 add(T("garuda"), "boing", .3); add(T("kelinci"), "boing", .26)

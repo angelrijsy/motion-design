@@ -344,7 +344,21 @@ export function landPatch(g, shape, holes, fill, o = {}) {
 }
 
 // ---------- product props (generic: bowl, bottle, sneaker, backpack, cup, iced cup, peanut). No logos, no trade dress. ----------
-let ICONS = {};
+let ICONS = {}, LOGOS = {};
+// real brand logos as die-cut paper stickers (white border + soft shadow), built once from transparent PNGs
+export async function loadLogos(base, map) {
+  for (const [text, file] of Object.entries(map)) {
+    const img = new Image(); img.src = file.startsWith('data:') ? file : base + 'logos/' + file; await img.decode();
+    const H = 240, k = H / img.height, w = Math.round(img.width * k), b = 12, cv = mk(w + 2 * b, H + 2 * b), x = cv.getContext('2d');
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; x.drawImage(img, b + Math.cos(a) * b, b + Math.sin(a) * b, w, H); }
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = '#FBF6EA'; x.fillRect(0, 0, cv.width, cv.height);
+    x.globalCompositeOperation = 'source-over'; x.drawImage(img, b, b, w, H);
+    LOGOS[text] = { cv, asp: cv.width / cv.height };
+  }
+}
+export const logoFor = text => LOGOS[text];
+// sticker box for a slip of this size: tall marks get 2.2x the text size, wide wordmarks are capped in width
+export const logoBox = (text, size) => { const L = LOGOS[text]; if (!L) return null; let h = size * 2.2, w = h * L.asp; if (w > size * 4.4) { w = size * 4.4; h = w / L.asp; } return { w, h }; };
 export const setIcons = m => { ICONS = m; };
 export const iconFor = text => ICONS[text];
 export function brandIcon(g, kind, x, y, s) {
@@ -403,17 +417,27 @@ export function brandIcon(g, kind, x, y, s) {
 export function slip(g, x, y, text, o = {}) {
   const size = o.size || 46;
   g.save(); g.font = `700 ${size}px ${F.print}`; g.letterSpacing = (o.ls ?? 3) + 'px'; const tw = g.measureText(text).width; g.restore();
-  const icon = o.icon === false ? null : (o.icon || ICONS[text]), iw = icon ? size * 1.55 : 0;
-  const w = tw + size * 1.2 + iw, hgt = size * (icon ? 1.9 : 1.7);
+  let lb = o.logo === false ? null : logoBox(text, size);
+  if (o.logoOnly) { const L = LOGOS[text]; let lh = size * 2.2, lw = lh * L.asp; if (lw > size * 4.2) { lw = size * 4.2; lh = lw / L.asp; } lb = { w: lw, h: lh }; }
+  const icon = lb || o.icon === false ? null : (o.icon || ICONS[text]), iw = lb ? lb.w + size * .35 : icon ? size * 1.55 : 0;
+  let w = Math.max(o.minW || 0, tw + size * 1.2 + iw), hgt = size * (icon || lb ? 1.9 : 1.7);
+  if (o.logoOnly) { w = Math.max(o.minW || 0, lb.w + size * .9, size * 3.2); hgt = Math.max(lb.h + size * .7, size * 2.4); }
+  if (o.dry) return { w, h: hgt };
   g.save(); g.translate(x, y); g.rotate(o.rot || 0); const sc = o.sc || 1; g.scale(sc, sc);
   const h = o.h || 0;
   const p = rrP(-w / 2, -hgt / 2, w, hgt, 4);
   if (h > .01) { g.save(); g.translate(24 + 18 * h, 30 + 18 * h); g.fillStyle = `rgba(30,18,8,${.14 + .1 * h})`; g.fill(p); g.restore(); }
   sheet(g, p, o.fill || PAL.cap, { sh: h > .01 ? 0 : 3, edge: 6, rim: 8, rimCol: 'rgba(255,255,255,.3)' });
   g.save(); g.setLineDash([9, 7]); g.lineWidth = 2; g.strokeStyle = 'rgba(42,33,26,.45)'; g.strokeRect(-w / 2 + 9, -hgt / 2 + 9, w - 18, hgt - 18); g.restore();
+  if (o.back) { g.font = `${size * 1.7}px ${F.shout}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = PAL.red; g.fillText('?', 0, size * .1);
+    if (o.pin !== false && h < .01) pin(g, 0, -hgt / 2 + 2, 8); g.restore(); return { w: w * (o.sc || 1), h: hgt * (o.sc || 1) }; }
+  if (o.logoOnly) { const L = LOGOS[text]; g.drawImage(L.cv, -lb.w / 2, -lb.h / 2, lb.w, lb.h); if (o.pin !== false && h < .01) pin(g, 0, -hgt / 2 + 2, 8); g.restore(); return { w: w * (o.sc || 1), h: hgt * (o.sc || 1) }; }
   if (icon) brandIcon(g, icon, -w / 2 + size * .5 + iw / 2 - size * .2, 0, size * 1.2);
+  const rs = o.logoRight ? -1 : 1;
+  if (lb) { const L = LOGOS[text], lx = o.logoRight ? w / 2 - size * .35 - lb.w : -w / 2 + size * .35, ly = -lb.h / 2; g.save(); g.translate(lx + lb.w / 2, 0); g.rotate(-.035);
+    g.shadowColor = 'rgba(40,25,10,.28)'; g.shadowBlur = size * .25; g.shadowOffsetY = size * .08; g.drawImage(L.cv, -lb.w / 2, ly, lb.w, lb.h); g.restore(); }
   g.font = `700 ${size}px ${F.print}`; g.letterSpacing = (o.ls ?? 3) + 'px'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = o.col || PAL.ink;
-  g.fillText(text, iw / 2, size * .06);
+  g.fillText(o.label ?? text, rs * iw / 2, size * .06);
   if (o.under) { g.fillRect(-tw / 2, size * .55, tw, 3); }
   if (o.pin !== false && h < .01) pin(g, 0, -hgt / 2 + 2, 8);
   g.restore();

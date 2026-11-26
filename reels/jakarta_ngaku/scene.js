@@ -37,7 +37,7 @@ function timing() {
   K = {
     // hook: Jakarta's patch is already slammed down at frame 0 and he shouts PUNYA GUE!, while the voice says Malang gave us Mie Gacoan
     slap: -1, punya: -1, pull: -1,
-    hook: { pile: .05, q: t('jakarta', 1) - .05, cuma: t('cuma', 1), }, 
+    hook: { pile: .02, q: t('jakarta', 1) - .05, flip0: e('jakarta', 1) + .12, cuma: t('cuma', 1) - .05, satu: t('satu', 1), bener: t('bener') }, 
     malang: { cam: t('malang') - .4, pop: t('malang') - .1, tear: t('ngasih', 1) + .05, slip: t('mie') },
     slawi: { cam: t('slawi') - .3, dash: t('slawi') + .1, cut0: t('ngasih', 2), cut1: t('sosro') - .12, pop: t('kita', 2), tear: t('sosro'), slip: e('sosro') + .06, year: t('1940') },
     klaten: { cam: t('klaten') - .3, pop: t('klaten') + .1, tear: t('aerostreet') - .05, slip: t('aerostreet') + .2 },
@@ -137,10 +137,10 @@ function clampToPage(c) {
 // every slip that is being talked about (with a soft ramp in/out) must sit >= 60 px inside the frame and above the caption band
 const SAFE = { l: 60, r: W - 60, t: 70, b: 1560 };
 function spokenSlips(t) {
-  const out = [], add = (t0, t1, x, y, text, size) => { const w = Math.min(1, prog(t, t0 - .35, t0, ease.inOut), 1 - prog(t, t1, t1 + .35, ease.inOut)); if (w > 0) out.push({ x, y, hw: (text.length * .62 * size + 1.2 * size + (C.iconFor(text) ? 1.35 * size : 0)) / 2, hh: (C.iconFor(text) ? .95 : .9) * size, w }); };
+  const out = [], add = (t0, t1, x, y, text, size) => { const w = Math.min(1, prog(t, t0 - .35, t0, ease.inOut), 1 - prog(t, t1, t1 + .35, ease.inOut)); if (w > 0) out.push({ x, y, hw: C.slip(MC, 0, 0, text, { size, dry: true }).w / 2, hh: (C.logoFor(text) ? 1.15 : .95) * size, w }); };
   const nextCam = [K.slawi.cam, K.klaten.cam, K.bandung.cam, K.surabaya.cam, K.jak.cam, K.drop.t0];
   ['malang', 'slawi', 'klaten', 'bandung', 'surabaya'].forEach((k, i) => { const L = LAYOUT[k], [x, y] = XY[k]; add(K[k].slip, nextCam[i], x + L[0], y + L[1], L[2], L[4]); });
-  const [jx, jy] = XY.jakarta; add(K.jak.slip, K.drop.t0, jx + 150, jy - 470, 'KOPI KENANGAN', 36);
+  const [jx, jy] = XY.jakarta; add(K.jak.cam + .4, K.drop.t0, jx + 150, jy - 470, 'KOPI KENANGAN', 36);
   const [bx, by] = XY.bali; add(K.end.komen + .5, 99, bx - 330, by + 300, 'KOTA LO: ____', 64);
   const [px, py] = MAP3.proj(...CITY.pati); add(K.nut.win, K.nut.year, px, py - 72, 'SAH: DUA KELINCI', 44); add(K.nut.slip, K.nut.win, px, py - 300, 'KATOM', 72);
   return out;
@@ -304,8 +304,12 @@ function drawJakarta(g, t) {
     C.patch(g, C.tornPoly(0, 0, 46, 34, 60 + i, 22, .2), PAL.jak, { dash: false }); g.restore(); }
   // the patch held overhead before the slap (in the air: oversize + big shadow is drawn by the big patch itself)
   C.puppet(g, CH.jak, st);
-  if (a >= K.jak.slip - .2) { const s = C.slap(a, K.jak.slip, .2), up = a >= K.etal.cam + .2 ? 0 : 1;   // held up in his hand, pinned on his shop window later
-    C.slip(g, x + 150 - 140 * (1 - up), y - 470 + 80 * (1 - up), 'KOPI KENANGAN', { size: 36, sc: s.sc || 1, h: s.h || 0, rot: -.05, pin: !up }); }
+  if (a >= K.jak.cam + .2) { const s = C.slap(a, K.jak.cam + .45, .2), up = a >= K.etal.cam + .2 ? 0 : 1;   // face-down card from the hook, flipped on 'Kopi'; pinned on his shop window later
+    const f = clamp((a - K.jak.slip + .06) / .22), sx = Math.max(.04, Math.abs(Math.cos(f * Math.PI))), px = x + 150 - 140 * (1 - up), py = y - 470 + 80 * (1 - up);
+    g.save(); g.translate(px, py); g.scale(sx, 1);
+    if (f < .5) C.slip(g, 0, 0, 'KOPI KENANGAN', { size: 36, logoOnly: true, back: true, fill: '#E6D6B2', sc: s.sc || 1, h: Math.max(s.h || 0, .4 * Math.sin(f * Math.PI)), rot: -.05 });
+    else C.slip(g, 0, 0, 'KOPI KENANGAN', { size: 36, sc: (s.sc || 1) * (1 + .1 * (1 - C.eOut5(clamp((a - K.jak.slip - .1) / .25)))), h: .4 * Math.sin(f * Math.PI), rot: -.05, pin: !up });
+    g.restore(); }
   // shop window ("etalase") slapped around him
   const sw = C.slap(a, K.etal.shop, .2);
   if (sw.on) { g.save(); g.translate(x + 10, y - 230); g.scale(sw.sc, sw.sc);
@@ -330,18 +334,31 @@ function windowDisplay(g, t) {
 }
 
 // ---------------- the hook: 'Lo kira brand-brand ini lahir di Jakarta? Cuma satu yang bener.' ----------------
+const LOGO_FILES = { 'MIE GACOAN': 'mie_gacoan.png', 'SOSRO': 'sosro.png', 'AEROSTREET': 'aerostreet.png', 'EIGER': 'eiger.png', 'KAPAL API': 'kapal_api.png', 'KOPI KENANGAN': 'kopi_kenangan.png', 'GARUDA': 'garuda.png', 'DUA KELINCI': 'dua_kelinci.png' };
+let MC = null;
 const PILE = ['MIE GACOAN', 'SOSRO', 'AEROSTREET', 'EIGER', 'KAPAL API', 'KOPI KENANGAN', 'GARUDA', 'DUA KELINCI'];
 function hookPile(g, t) {
   const H = K.hook; if (t > K.malang.cam + .6) return; const [jx, jy] = XY.jakarta;
-  [...PILE.keys()].sort((p, q) => (PILE[p] === 'KOPI KENANGAN') - (PILE[q] === 'KOPI KENANGAN')).forEach(i => { const txt = PILE[i];
-    const col = i % 2, row = i >> 1, x0 = jx + (col ? 440 : 40), y0 = jy + 110 + row * 115;
-    const hang = t > H.q && t < H.cuma + .2 ? .05 * Math.sin((t - H.q) * 9 + i * 1.7) * Math.min(1, (t - H.q) * 3) : 0;
-    const s = C.slap(t, H.pile + i * .07, .18); if (!s.on) return;
-    const keep = txt === 'KOPI KENANGAN', tf = H.cuma + .15 + i * .05, f = keep ? 0 : clamp((t - tf) / .7), f2 = f * f;
-    if (f >= 1) return;
-    const mv = keep ? C.eOut5(clamp((t - H.cuma - .3) / .5)) : 0;
-    C.slip(g, x0 - 180 * mv + 1300 * f2, y0 - 70 * mv - 420 * f + 160 * f2, txt, { size: 36, sc: s.sc * (keep && t > H.cuma ? 1 + .12 * C.eOut5(clamp((t - H.cuma) / .3)) : 1), h: Math.max(s.h, .5 * Math.sin(f * Math.PI)), rot: (i % 3 - 1) * .04 + hang + 1.2 * f2 });
+  const cx = jx + 235, cy = jy + 300, size = 48;
+  const back = i => H.flip0 + i * .1, conv = C.eOut5(clamp((t - H.cuma) / .3));
+  const card = (x, y, txt, f, o) => { const sx = Math.max(.04, Math.abs(Math.cos(f * Math.PI))); g.save(); g.translate(x, y); g.scale(sx, 1);
+    if (f < .5) C.slip(g, 0, 0, txt, { size, logoOnly: !!C.logoFor(txt), ...o }); else C.slip(g, 0, 0, txt, { size, logoOnly: !!C.logoFor(txt), back: true, fill: '#E6D6B2', ...o }); g.restore(); };
+  const order = [3, 6, 0, 5, 1, 7, 4, 2];   // stacking after the shuffle: card 5 (any face-down card) ends on top
+  PILE.forEach((txt, i) => {
+    const col = i % 3, row = Math.floor(i / 3), x0 = jx - 10 + col * 245 + (row === 2 ? 122 : 0), y0 = jy + 118 + row * 142;
+    const s = C.slap(t, H.pile + i * .035, .16); if (!s.on) return;
+    const f = clamp((t - back(i)) / .2);                                // 0 face up -> 1 face down
+    const hang = t > H.q && t < H.cuma ? .04 * Math.sin((t - H.q) * 9 + i * 1.7) * Math.min(1, (t - H.q) * 3) : 0;
+    const k = order.indexOf(i), keep = k === 7, sat = clamp((t - H.satu - k * .03) / .5), sat2 = sat * sat;
+    if (!keep && sat >= 1) return;
+    const sx0 = lerp(x0, cx + (k - 3.5) * 4, conv), sy0 = lerp(y0, cy - k * 5, conv);
+    const grow = keep ? 1 + .35 * C.eOut5(clamp((t - H.satu) / .3)) : 1;
+    card(sx0 + (keep ? 0 : (k % 2 ? 1 : -1) * 900 * sat2), sy0 - (keep ? 0 : 500 * sat - 150 * sat2), txt, f,
+      { sc: s.sc * grow, h: Math.max(s.h, keep ? 0 : .5 * Math.sin(sat * Math.PI), .4 * Math.sin(f * Math.PI)), rot: lerp((i % 3 - 1) * .04 + hang, (k - 3.5) * .05, conv) * (keep ? 1 - C.eOut5(clamp((t - H.satu) / .3)) : 1) + (keep ? 0 : 1.4 * sat2 * (k % 2 ? 1 : -1)) });
   });
+  // 'bener': a red ring drawn round the one card left, answer still hidden
+  if (t >= H.bener) { const u = C.eOut5(clamp((t - H.bener) / .35)); g.save(); g.translate(cx, cy - 30); g.rotate(-.2); g.strokeStyle = PAL.red; g.lineWidth = 9; g.lineCap = 'round';
+    g.beginPath(); g.ellipse(0, 0, 175, 130, 0, 0, u * Math.PI * 2.1); g.stroke(); g.restore(); }
   const q = C.slap(t, H.q, .16); if (q.on && t < H.cuma + .4) { const fa = 1 - clamp((t - H.cuma - .2) / .2), sc = 1 + .5 * (1 - C.eOut5(clamp((t - H.q) / .16))); g.save(); g.translate(jx + 330, jy - 430); g.scale(sc, sc);
     g.globalAlpha = .92 * fa; g.fillStyle = PAL.cap; g.fillRect(-235, -60, 470, 120); g.globalAlpha = 1; C.stampMark(g, 0, 0, 'JAKARTA?', fa, -.06, 62); g.restore(); }
 }
@@ -352,7 +369,7 @@ function drawP3(g, t) {
   C.drawMap(g, MAP3, P3, { gap: 16, rim: 60 });
   g.save(); C.clipRect(g, P3);
   const [px, py] = MAP3.proj(...CITY.pati);
-  C.place(g, MAP3, 111.04, -6.75, 'pati', { dot: 10, dy: 40, dx: 0, align: 'center', size: 44, ls: 8 });
+  C.place(g, MAP3, 111.04, -6.75, 'pati', { dot: 10, dy: -46, dx: 0, align: 'center', size: 44, ls: 8 });
   C.scaleBar(g, 1560, 2830, 0.9 * 1150 / 10 * 1);
   // pin PATI drops
   const pn = C.slap(a, N.pin, .2); if (pn.on && a < N.court) { C.slip(g, px, py - 95, 'PATI', { size: 64, sc: pn.sc, h: pn.h, rot: .02 }); }
@@ -376,7 +393,7 @@ function drawP3(g, t) {
   }
   C.inkBurst(g, sx, sy + 225, a, N.stampHit, 170, 16, 5);
   C.scraps(g, sx - 150, sy, a, N.tearK, 8, [PAL.cap, PAL.capD, PAL.edge], 9);
-  for (const [nm, t0, dx] of [['GARUDA', N.garuda, -265], ['DUA KELINCI', N.kelinci, 250]]) { const s = C.slap(a, t0 + .28, .18); if (s.on && !(a >= N.cloud0 && a < N.cloud1 + .06) && !(a >= N.court + .1 && a < N.slip + .05)) C.slip(g, px + dx, py + 48, nm, { size: 36, sc: s.sc, h: s.h, rot: dx < 0 ? -.03 : .03 }); }
+  for (const [nm, t0, dx] of [['GARUDA', N.garuda, -245], ['DUA KELINCI', N.kelinci, 240]]) { const s = C.slap(a, t0 + .28, .18); if (s.on && !(a >= N.cloud0 && a < N.cloud1 + .06) && !(a >= N.court + .1 && a < N.slip + .05)) C.slip(g, px + dx, py + 48, nm, { size: 32, sc: s.sc, h: s.h, rot: dx < 0 ? -.03 : .03, logoRight: dx > 0 }); }
   // 'ricuh': a fight cloud over Pati that clears to reveal the two peanuts
   C.fightCloud(g, px, py - 280, a, N.cloud0, N.cloud1, 1.6);
   const inCloud = a >= N.cloud0 + .08 && a < N.cloud1 + .06;
@@ -451,7 +468,9 @@ startToon({
     MAP1 = C.makeMap(D.rings, M1); MAP3 = C.makeMap(D.detail, M3); JAVA = C.makeMap(D.java, M1).land;
     for (const k in CITY) XY[k] = MAP1.proj(...CITY[k]);
     timing(); buildPatch();
-    C.setIcons({ 'MIE GACOAN': 'bowl', 'SOSRO': 'tea', 'AEROSTREET': 'shoe', 'EIGER': 'pack', 'KAPAL API': 'cup', 'KOPI KENANGAN': 'iced', 'GARUDA': 'peanut', 'DUA KELINCI': 'peanut' });
+    await C.loadLogos(BASE, LOGO_FILES);
+    C.setIcons({ 'SOSRO': 'tea' });   // fallback prop only while a logo file is missing
+    MC = document.createElement('canvas').getContext('2d');
     CHUNKS = C.chunkWords(window.WORDS_DATA.words, 22);
   },
   draw, overlay,

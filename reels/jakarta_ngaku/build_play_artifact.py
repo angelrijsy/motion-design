@@ -19,6 +19,8 @@ play = (H / "play.js").read_text()
 play = re.sub(r"^import .*?;\n", "", play, flags=re.M)
 play = play.replace("const BASE = new URL('./', import.meta.url).href;", "const BASE = '';")
 play = play.replace("const D = await (await fetch(BASE + 'data/java.json')).json();", "const D = JAVA_DATA;")
+for m in re.finditer(r"'([a-z_]+\.png)'", play.split("const LOGO_FILES = ")[1].split("\n")[0]):
+    play = play.replace("'" + m.group(1) + "'", "'data:image/png;base64," + base64.b64encode((H / "logos" / m.group(1)).read_bytes()).decode() + "'", 1)
 data = json.loads((H / "data/java.json").read_text())
 js = ("const FONTS = " + json.dumps(fonts) + ";\nconst JAVA_DATA = " + json.dumps(data, separators=(",", ":")) + ";\n"
       + "\n".join(helpers) + "\nconst C = (() => {\n" + comic + "\nreturn { " + ", ".join(names) + " };\n})();\n" + play)

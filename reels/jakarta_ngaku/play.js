@@ -4,6 +4,7 @@ import { clamp, lerp, ease, prog } from '../../vendor/toon.js';
 import * as C from './comic.js';
 const { PAL } = C;
 const BASE = new URL('./', import.meta.url).href;
+const LOGO_FILES = { 'MIE GACOAN': 'mie_gacoan.png', 'SOSRO': 'sosro.png', 'AEROSTREET': 'aerostreet.png', 'EIGER': 'eiger.png', 'KAPAL API': 'kapal_api.png', 'KOPI KENANGAN': 'kopi_kenangan.png', 'GARUDA': 'garuda.png', 'DUA KELINCI': 'dua_kelinci.png' };
 const W = 1080, H = 1920;
 
 // ---- same world as the reel ----
@@ -150,7 +151,7 @@ function hint(g, t) {
 // ---- boot ----
 (async () => {
   await C.loadFonts(BASE); C.initPaper();
-  C.setIcons({ 'MIE GACOAN': 'bowl', 'SOSRO': 'tea', 'AEROSTREET': 'shoe', 'EIGER': 'pack', 'KAPAL API': 'cup', 'KOPI KENANGAN': 'iced', 'GARUDA': 'peanut', 'DUA KELINCI': 'peanut' });
+  await C.loadLogos(BASE, LOGO_FILES); C.setIcons({ 'SOSRO': 'tea' });
   const D = await (await fetch(BASE + 'data/java.json')).json();
   MAP1 = C.makeMap(D.rings, M1); MAP3 = C.makeMap(D.detail, M3); JAVA = C.makeMap(D.java, M1).land;
   for (const k in CITY) XY[k] = MAP1.proj(...CITY[k]);
