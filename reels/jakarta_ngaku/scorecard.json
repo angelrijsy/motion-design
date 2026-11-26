@@ -1,5 +1,5 @@
 {
- "rounds": 13,
+ "rounds": 15,
  "scores": {
   "hook_2s": 7,
   "story_twist": 6,
@@ -7,10 +7,10 @@
   "motion_craft": 7,
   "camera_one_take": 7,
   "every_2s_new": 8,
-  "readability": 7,
+  "readability": 6,
   "style_consistency": 8,
   "audio_mix": 7,
-  "ending": 7
+  "ending": 6
  },
  "round_scores": {
   "r1": {
@@ -168,13 +168,38 @@
    "style_consistency": 8,
    "audio_mix": 7,
    "ending": 7
+  },
+  "r14": {
+   "hook_2s": 8,
+   "story_twist": 7,
+   "truth_labels": 8,
+   "motion_craft": 8,
+   "camera_one_take": 7,
+   "every_2s_new": 8,
+   "readability": 7,
+   "style_consistency": 8,
+   "audio_mix": 7,
+   "ending": 7
+  },
+  "r15": {
+   "hook_2s": 7,
+   "story_twist": 6,
+   "truth_labels": 8,
+   "motion_craft": 7,
+   "camera_one_take": 7,
+   "every_2s_new": 8,
+   "readability": 6,
+   "style_consistency": 8,
+   "audio_mix": 7,
+   "ending": 6
   }
  },
  "evidence": [
+  "judge/t000.00.png",
   "judge/t002.00.png",
   "judge/t004.00.png",
   "judge/t006.00.png",
-  "judge/t022.00.png",
+  "judge/t018.00.png",
   "judge/t030.00.png",
   "judge/t034.00.png",
   "judge/t040.00.png"
@@ -192,7 +217,9 @@
   "v8 ('Egêr' by user's ear, line 7 per user, 35.9 s). r10: avg 7.6 -> verdict stamped on clear sand below KATOM, court card raised clear of the faces, ending re-staged wide over central+east Java with KOTA LO in clear sea and the caption kept in its bottom slot.",
   "r11: avg 7.7 (5/10 criteria >= 8). Plateau r7-r11 (7.5-7.8). Most repeated remaining note: the blue patch has no on-screen meaning ('JAKARTA?' label) - the user removed the Jakarta-claim visuals earlier, so this is the user's call. Stopped and delivered.",
   "r12 (v9, new strict judge): avg 6.8. Fixed: '?' stamp landed in empty sea -> 'JAKARTA?' stamp beside the puppet; 1.3-2.9 s static -> slips sway, Jakarta points; SOSRO bottle hinted Teh Botol (Jakarta 1969) -> teapot; cup handle touched K; SAH stamp over coastline -> paper backing; tail 0.84 -> 0.4 s; scissors moved; Pati name slips hidden under the caption.",
-  "r13 (v9.1): avg 7.2 (truth 8, every_2s 8, style 8). Plateau r7-r13 within 6.8-7.8. Remaining notes are structural: the two-panel page seam (Java panel + Pati panel), five similar 'point + tear' beats, Pati detour vs thesis, a few edge-cropped slips on pans. Stopped and reported options per the plateau rule."
+  "r13 (v9.1): avg 7.2 (truth 8, every_2s 8, style 8). Plateau r7-r13 within 6.8-7.8. Remaining notes are structural: the two-panel page seam (Java panel + Pati panel), five similar 'point + tear' beats, Pati detour vs thesis, a few edge-cropped slips on pans. Stopped and reported options per the plateau rule.",
+  "r14 (v10: real logos, hidden-answer hook): avg 7.5, hook 8, motion 8, every_2s 8. Top note: the Kopi Kenangan reveal lands too quietly.",
+  "r15 (v10.1: reveal with push-in, ring echo, hit; all cards face-down before 'Cuma'; caption re-chunk): avg 7.0 from a stricter fresh judge. Plateau r12-r15 within 6.8-7.5 (judge variance). Stopped per the plateau rule and reported options."
  ],
- "gaps": "Plateau 6.8-7.8 over r7-r13 (gate needs avg 8). Structural gaps left: page seam between the Java and Pati panels, repeated tear beats, Pati feud only loosely tied to the 'etalase' thesis, some slips cropped at frame edges mid-pan. Audio judged from files only (sync max drift 0.13 s). Product props instead of logos by design (brief forbids logos)."
+ "gaps": "Plateau 6.8-7.5 over r12-r15. Left: slip collisions in the shop-window beat (34 s) and a few edge-cropped slips on pans; caption box over the PATI label at 24 s; panel gutter read as a stray bar by some judges; Pati feud only loosely tied to the thesis (script-level); last frame has no visible hit on 'bawah'; 19 whooshes may be a lot. Audio judged from files only."
 }
