@@ -7,7 +7,7 @@
   "drift": 0.11
  },
  "last_word_present": true,
- "film_duration": 46.633333,
+ "film_duration": 46.0,
  "rows": [
   {
    "w": "Orang",
@@ -641,21 +641,21 @@
   },
   {
    "w": "Komen",
-   "caption": 45.41,
-   "audio": 45.41,
+   "caption": 44.78,
+   "audio": 44.78,
    "drift": 0.0
   },
   {
    "w": "di",
-   "caption": 45.6,
-   "audio": 45.6,
+   "caption": 44.97,
+   "audio": 44.97,
    "drift": 0.0
   },
   {
    "w": "bawah.",
-   "caption": 45.82,
-   "audio": 45.82,
-   "drift": 0.0
+   "caption": 45.19,
+   "audio": 45.17,
+   "drift": -0.02
   }
  ],
  "pass": true

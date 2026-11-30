@@ -28,7 +28,7 @@ export function initPaper() {
   x.putImageData(g2, 0, 0);
   const vg = x.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .75); vg.addColorStop(0, 'rgba(255,255,255,0)'); vg.addColorStop(1, 'rgba(150,120,80,.28)');
   x.fillStyle = vg; x.fillRect(0, 0, W, H);
-  x.fillStyle = 'rgba(120,100,70,.10)'; x.fillRect(0, H * .5 - 1, W, 2); x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(0, H * .5 + 1, W, 2);   // centre fold
+  
   PAPER = c;
 }
 export function paperOver(g, t) {
@@ -153,7 +153,7 @@ export function can(g, x, y, s, o = {}) {
     g.fillStyle = ink; g.beginPath(); g.arc(0, 30, 62, 0, 7); g.fill();
     g.fillStyle = PAL.white; for (const [ex, ey, er] of [[-30, -2, 15], [30, -2, 15], [0, 34, 38]]) { g.beginPath(); g.arc(ex, ey + 4, er, 0, 7); g.fill(); }
     g.fillStyle = ink; g.beginPath(); g.arc(-12, 30, 4.5, 0, 7); g.arc(12, 30, 4.5, 0, 7); g.fill(); g.beginPath(); g.ellipse(0, 44, 8, 6, 0, 0, 7); g.fill();
-  } else { g.fillStyle = o.band || PAL.blue; g.globalAlpha = .9; g.beginPath(); g.arc(0, 30, 50, 0, 7); g.fill(); g.globalAlpha = 1; text(g, 'SUSU', 0, 42, 34, F.black, PAL.white, { align: 'center' }); }
+  } else { g.fillStyle = o.band || PAL.blue; g.globalAlpha = .9; g.beginPath(); g.arc(0, 30, 50, 0, 7); g.fill(); g.globalAlpha = 1; text(g, 'SUSU', 0, 42, 28, F.black, PAL.white, { align: 'center' }); }
   g.globalCompositeOperation = 'multiply'; halftone(g, -w / 2, -h / 2, w, h, (px, py) => clamp((px - x - w * s * .05) / (w * s * .55)) * .55, PAL.blue, 15, .26);
   if (old) { g.globalAlpha = .35 * old; g.fillStyle = '#C9A15A'; g.fillRect(-w / 2, -h / 2, w, h); g.globalAlpha = 1; }
   g.restore(); g.restore();
@@ -220,15 +220,15 @@ export function phone(g, x, y, w, h, body) {
 }
 // caption pill: dark ink, overprint shadow, paper text, current word in the highlight ink
 export function captionPill(g, t, chunk, y = 1690) {
-  if (!chunk) return; const size = 46; g.save(); g.font = `${size}px ${F.black}`; g.letterSpacing = '1px';
+  if (!chunk) return; const size = 56; g.save(); g.font = `${size}px ${F.black}`; g.letterSpacing = '1px';
   const parts = chunk.map(w => w.w), sp = g.measureText(' ').width, ws = parts.map(s => g.measureText(s).width), tw = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1);
-  const pw = Math.min(W - 60, tw + 76), ph = 98, x = W / 2 - pw / 2;
+  const pw = Math.min(W - 60, tw + 80), ph = 112, x = W / 2 - pw / 2;
   const a = clamp((t - chunk[0].s + .12) / .12), sy = 1 + .12 * (1 - ease.outBack(a));
   g.translate(W / 2, y); g.scale(sy, sy); g.translate(-W / 2, -y);
   g.fillStyle = PAL.red; g.beginPath(); g.roundRect(x + 9, y - ph / 2 + 9, pw, ph, 30); g.fill();
   g.fillStyle = PAL.ink; g.beginPath(); g.roundRect(x, y - ph / 2, pw, ph, 30); g.fill();
   let cx = W / 2 - tw / 2; g.textBaseline = 'middle';
-  chunk.forEach((w, i) => { const cur = t >= w.s - .05 && (t < w.e + .08 || i === chunk.length - 1 && t < w.e + .3); g.fillStyle = cur ? PAL.yel : t > w.e ? PAL.white : 'rgba(251,247,238,.62)'; g.fillText(parts[i], cx, y + 3); cx += ws[i] + sp; });
+  chunk.forEach((w, i) => { const cur = t >= w.s - .05 && (t < w.e + .08 || i === chunk.length - 1 && t < w.e + .3); g.fillStyle = cur ? PAL.yel : t > w.e ? PAL.white : 'rgba(251,247,238,.78)'; g.fillText(parts[i], cx, y + 3); cx += ws[i] + sp; });
   g.restore();
 }
 export function chunkWords(words, maxChars = 24) {

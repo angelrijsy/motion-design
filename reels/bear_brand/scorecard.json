@@ -1,5 +1,5 @@
 {
- "rounds": 1,
+ "rounds": 2,
  "round_scores": {
   "r1": {
    "hook_2s": 6,
@@ -12,20 +12,41 @@
    "style_consistency": 8,
    "audio_mix": 7,
    "ending": 7
+  },
+  "r2": {
+   "hook_2s": 7,
+   "story_twist": 7,
+   "truth_labels": 8,
+   "motion_craft": 7,
+   "camera_one_take": 6,
+   "every_2s_new": 6,
+   "readability": 7,
+   "style_consistency": 8,
+   "audio_mix": 7,
+   "ending": 7
   }
  },
  "round_log": [
-  "r1: avg 7.1. Fixes: claim on frame 1 + KATANYA after the claim, no empty pages (headline + hero object enter during the slide), cropped numeral blobs removed, 75 px headline margin, HUD on a header band, ILUSTRASI on drawn mocks, timer 01:00 + JADI stamp, 4-ink recolour, can back on the verdict page, 'kebal' onset fixed."
+  "r1: avg 7.1. Fixes: claim on frame 1 + KATANYA after the claim, no empty pages (headline + hero object enter during the slide), cropped numeral blobs removed, 75 px headline margin, HUD on a header band, ILUSTRASI on drawn mocks, timer 01:00 + JADI stamp, 4-ink recolour, can back on the verdict page, 'kebal' onset fixed.",
+  "r2: avg 7.0 (stricter judge). Fixes: headlines + hero objects built before each page lands, can + claim on frame 1 with a soft drop, KATANYA on 'kebal', lighter flashes, camera push into can-vs-virus and onto the verdict, stamp swings between the two checkboxes, captions 56 px with lighter upcoming words, sub-labels >= 30 px, line-up pulled in, paper seam removed, date chip per exhibit, stamps/dings ~5 dB quieter, fewer pop runs, 0.63 s silence cut before 'Komen'."
  ],
- "evidence": [],
+ "evidence": [
+  "judge/t000.00.png",
+  "judge/t006.00.png",
+  "judge/t010.00.png",
+  "judge/t022.00.png",
+  "judge/t028.00.png",
+  "judge/t032.00.png",
+  "judge/t044.00.png"
+ ],
  "gaps": "",
  "scores": {
-  "hook_2s": 6,
+  "hook_2s": 7,
   "story_twist": 7,
   "truth_labels": 8,
   "motion_craft": 7,
-  "camera_one_take": 7,
-  "every_2s_new": 7,
+  "camera_one_take": 6,
+  "every_2s_new": 6,
   "readability": 7,
   "style_consistency": 8,
   "audio_mix": 7,

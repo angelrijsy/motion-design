@@ -22,6 +22,10 @@ function camera(tt) {
     keys.push({ t: ts + .45, x: 540, y: Y(i) + 960, z: 1.0, e: ease.inOutExpo });         // whip down the file
   }
   // push-ins on reveals
+  keys.push({ t: t('susu', 2) - .1, x: 540, y: Y(3) + 960, z: 1.0, e: ease.out }, { t: t('matiin') + .1, x: 540, y: Y(3) + 1060, z: 1.24, e: ease.inOutExpo },
+    { t: t('ahli') - .15, x: 540, y: Y(3) + 1065, z: 1.26, e: ease.out }, { t: t('ahli') + .3, x: 540, y: Y(3) + 1020, z: 1.0, e: ease.inOutExpo },
+    { t: t('salah', 1) - .2, x: 540, y: Y(8) + 960, z: 1.0, e: ease.out }, { t: t('komen') - .1, x: 540, y: Y(8) + 990, z: 1.05, e: ease.inOut });
+  keys.sort((a, b) => a.t - b.t);
   const c = track(keys, tt);
   const hits = [[t('kebal'), 14], [t('ppkm'), 8], [t('rp17ribu'), 12], [t('obat'), 16], [t('vaksin'), 16], [t('bear', 2), 6], [t('zaman'), 12], [t('kepercayaan'), 10], [t('hoaks'), 16], [t('komen') + .02, 18]];
   const sh = D.shake(tt, hits);
@@ -59,23 +63,24 @@ function s0(g, tt) {
   g.save(); for (let k = 0; k <= 10; k++) { const yy = y + 760 + k * 70; g.fillStyle = PAL.ink; g.fillRect(140, yy, k % 2 ? 60 : 800, k % 2 ? 4 : 6);
     if (k % 2 === 0) D.text(g, String(200 - k * 10), 150, yy - 10, 28, F.mono, PAL.ink, { weight: 800 }); } g.restore();
   D.halftone(g, 120, y + 640, 840, 900, D.radial(540, y + 1150, 80, 470, .9), PAL.yel, 24, .26);
-  const sc = popS(tt, -.3, .5); D.can(g, 540, y + 1150, 1.55 * sc, { rot: -.03 + .02 * Math.sin(tt * 2.2) });
+  const sc = { s: tt < .12 ? 1 + .22 * (1 - tt / .12) : 1 + .05 * Math.exp(-9 * (tt - .12)) * Math.cos((tt - .12) * 30) }; D.can(g, 540, y + 1150, 1.55 * sc.s, { rot: -.03 + .02 * Math.sin(tt * 2.2) });
   // name plate
   g.save(); g.translate(540, y + 1495); g.fillStyle = PAL.ink; g.beginPath(); g.roundRect(-300, -46, 600, 92, 10); g.fill();
   D.text(g, 'TERSANGKA: SUSU BERUANG', 0, 12, 34, F.mono, PAL.white, { align: 'center', weight: 800 }); g.restore();
   D.headline(g, tt, -1.2, 'MINUM SUSU,', 70, y + 400, 120);
   D.headline(g, tt, -.9, [['KEBAL ', PAL.red], ['COVID?', PAL.red]], 70, y + 590, 170);
   if (tt > t('kebal') - .05) { const u = D.eOut((tt - t('kebal') + .05) / .25); g.save(); g.strokeStyle = PAL.red; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.ellipse(540, y + 540, 500, 100, -.03, Math.PI * .9, Math.PI * .9 + u * 6.5); g.stroke(); g.restore(); }
-  D.stamp(g, tt, t('covid') + .25, 'KATANYA', 790, y + 1340, 64, .16);
+  D.stamp(g, tt, t('kebal'), 'KATANYA', 790, y + 1340, 64, .16);
+  if (tt > .7) { const s = popS(tt, .7); g.save(); g.translate(70, y + 690); g.scale(s, s); label(g, 'PPKM DARURAT · JULI 2021', 18, 20, 36, PAL.ink, PAL.yel); g.restore(); }
 }
 // ---------- S1 exhibit 01: viral ----------
 function s1(g, tt) {
   const y = Y(1); // typed date
-  const date = '03.07.2021', n = Math.floor(clamp((tt - t('juli')) / .55) * date.length);
+  const date = '03.07.2021', n = Math.floor(clamp((tt - K.s1 - .12) / .5) * date.length);
   D.text(g, date.slice(0, n), 70, y + 400, 116, F.mono, PAL.ink, { weight: 800 });
   if (tt > t('ppkm') - .1) { const s = popS(tt, t('ppkm') - .1); g.save(); g.translate(70, y + 500); g.scale(s, s); label(g, 'PPKM DARURAT · HARI 1', 18, 20, 40, PAL.red, PAL.white); g.restore(); }
   // the phone: a shelf being emptied
-  const t0 = K.s1 + .55; if (tt > t0) {
+  const t0 = K.s1 + .25; if (tt > t0) {
     const s = popS(tt, t0, .45); g.save(); g.translate(540, y + 1000); g.scale(s, s);
     D.phone(g, 0, 0, 540, 700, (g2, x, yy, w, h) => {
       g2.fillStyle = '#D9CBA8'; g2.fillRect(x, yy, w, h);
@@ -106,9 +111,9 @@ function priceTag(g, x, y, s, rot, fill, txt, sub, dots) {
   D.text(g, txt, -290, 62, 104, F.fat, PAL.ink); D.text(g, sub, -290, -72, 28, F.mono, PAL.ink, { weight: 800 }); g.restore();
 }
 function s2(g, tt) {
-  const y = Y(2); D.headline(g, tt, K.s2 + .15, 'HAMPIR', 70, y + 400, 130);
+  const y = Y(2); D.headline(g, tt, K.s2 - .3, 'HAMPIR', 70, y + 400, 130);
   D.headline(g, tt, t('rp17ribu') - .05, '2X LIPAT', 70, y + 560, 150, { col: PAL.red });
-  const a = popS(tt, K.s2 + .35); if (a > 0) {
+  const a = popS(tt, K.s2 + .05); if (a > 0) {
     priceTag(g, 500, y + 830, a, -.06, PAL.white, 'Rp9.000', 'HARGA NORMAL', PAL.blue);
     if (tt > t('dijual')) { const k = clamp((tt - t('dijual')) / .3); g.save(); g.strokeStyle = PAL.red; g.lineWidth = 18; g.lineCap = 'round'; g.beginPath(); g.moveTo(190, y + 850); g.lineTo(lerp(190, 760, k), y + 850 - 40 * k); g.stroke(); g.restore(); }
   }
@@ -118,15 +123,15 @@ function s2(g, tt) {
 }
 // ---------- S3 exhibit 03: what the experts said ----------
 function s3(g, tt) {
-  const y = Y(3); D.headline(g, tt, K.s3 + .15, [['KATA ', PAL.ink], ['DOKTER', PAL.blue]], 70, y + 390, 140);
+  const y = Y(3); D.headline(g, tt, K.s3 - .3, [['KATA ', PAL.ink], ['DOKTER', PAL.blue]], 70, y + 390, 140);
   // the can lunges at the virus; the virus doesn't care
-  const vt = K.s3 + .55, sv = popS(tt, vt);
+  const vt = K.s3 + .1, sv = popS(tt, vt);
   if (sv > 0) { const lunge = tt > t('matiin') - .15 ? Math.sin(clamp((tt - t('matiin') + .15) / .5) * Math.PI) : 0;
     D.virus(g, tt, 760, y + 900, .95 * sv, { expr: 'smug', spin: tt * .3, rot: .05 * Math.sin(tt * 3) });
     D.can(g, 320 + 200 * lunge, y + 900, 1.25 * sv, { rot: .25 * lunge - .05 });
     if (lunge > .8) D.star(g, 600, y + 880, 30, 60, 9, 0, PAL.yel, { seed: 9 });
     if (tt > t('virusnya') - .1) { const s = popS(tt, t('virusnya') - .1); g.save(); g.translate(540, y + 1210); g.scale(s, s);
-      card(g, 0, 0, 840, 150, -.02, (g2) => { D.text(g2, 'IDI: susu tak bisa membunuh', 0, -12, 40, F.black, PAL.ink, { align: 'center' }); D.text(g2, 'virus Covid-19 (parafrase, Juli 2021)', 0, 38, 28, F.mono, PAL.ink, { align: 'center', weight: 400 }); }); g.restore(); }
+      card(g, 0, 0, 840, 150, -.02, (g2) => { D.text(g2, 'IDI: susu tak bisa membunuh', 0, -12, 40, F.black, PAL.ink, { align: 'center' }); D.text(g2, 'virus Covid-19 (parafrase, Juli 2021)', 0, 40, 30, F.mono, PAL.ink, { align: 'center', weight: 400 }); }); g.restore(); }
   }
   // IPB: two stamps
   if (tt > t('ahli') - .1) { const s = popS(tt, t('ahli') - .1); g.save(); g.translate(540, y + 1385); g.scale(s, s); label(g, 'PAKAR SUSU IPB · 5 JULI 2021', 0, 0, 32, PAL.ink, PAL.yel, { align: 'center' }); g.restore(); }
@@ -140,10 +145,10 @@ function s4(g, tt) {
   const hl = clamp((tt - t('bear', 2) + .1) / .3);
   if (hl > 0) D.halftone(g, 300, y + 600, 480, 1000, D.radial(540, y + 1060, 60, 380, hl), PAL.yel, 24, .26);
   const bands = [PAL.blue, PAL.red, null, PAL.yel, PAL.ink];
-  for (let k = 0; k < 5; k++) { const x = 130 + k * 205, s = popS(tt, K.s4 + .3 + k * .07), big = k === 2 ? 1 + .12 * hl : 1;
-    if (s <= 0) continue; D.can(g, x, y + 1060, .74 * s * big, k === 2 ? {} : { plain: true, band: bands[k] });
+  for (let k = 0; k < 5; k++) { const x = 160 + k * 190, s = popS(tt, K.s4 + .05 + k * .07), big = k === 2 ? 1 + .12 * hl : 1;
+    if (s <= 0) continue; D.can(g, x, y + 1060, .68 * s * big, k === 2 ? {} : { plain: true, band: bands[k] });
     g.save(); g.translate(x, y + 1250); g.fillStyle = PAL.ink; g.fillRect(-40, -34, 80, 60); D.text(g, String(k + 1), 0, 12, 40, F.mono, PAL.white, { align: 'center', weight: 800 }); g.restore(); }
-  D.headline(g, tt, K.s4 + .15, [['KENAPA ', PAL.ink], ['DIA?', PAL.red]], 70, y + 400, 150);
+  D.headline(g, tt, K.s4 - .3, [['KENAPA ', PAL.ink], ['DIA?', PAL.red]], 70, y + 400, 150);
   if (hl > 0) { g.save(); g.strokeStyle = PAL.red; g.lineWidth = 9; g.lineCap = 'round'; const u = ease.out(hl); g.beginPath(); g.ellipse(540, y + 1060, 150, 210, -.1, 0, u * 6.4); g.stroke(); g.restore(); }
 }
 // ---------- S5 exhibit 05: panic ----------
@@ -160,14 +165,14 @@ function s5(g, tt) {
   // the FAKTA card is offered and ignored (it flies off)
   const ft = t('fakta') - .25; if (tt > ft) { const k = clamp((tt - t('fakta') - .25) / .6), fx = lerp(860, 1300, ease.in(k)), fy = y + 840 - 260 * k;
     card(g, fx, fy, 260, 170, .12 + 1.2 * k, (g2) => { D.text(g2, 'FAKTA', 0, 18, 58, F.black, PAL.blue, { align: 'center' }); D.text(g2, '(dilewatin)', 0, 60, 24, F.mono, PAL.ink, { align: 'center', weight: 800 }); }); }
-  D.headline(g, tt, K.s5 + .15, [['PANIK ', PAL.red], ['≠ FAKTA', PAL.ink]], 70, y + 400, 150);
+  D.headline(g, tt, K.s5 - .3, [['PANIK ', PAL.red], ['≠ FAKTA', PAL.ink]], 70, y + 400, 150);
   if (tt > fam - .15) { const s = popS(tt, fam - .15); g.save(); g.translate(540, y + 1490); g.scale(s, s); g.fillStyle = PAL.yel; g.beginPath(); g.roundRect(-250, -70, 500, 120, 14); g.fill(); g.lineWidth = 7; g.strokeStyle = PAL.ink; g.stroke();
     D.text(g, 'FAMILIAR', 0, 22, 84, F.slab, PAL.ink, { align: 'center' }); g.restore(); }
 }
 // ---------- S6 archive: grandparents ----------
 function s6(g, tt) {
   const y = Y(6), s = popS(tt, K.s6 + .3, .5);
-  D.headline(g, tt, K.s6 + .15, 'SEJAK ZAMAN', 70, y + 380, 120);
+  D.headline(g, tt, K.s6 - .3, 'SEJAK ZAMAN', 70, y + 380, 120);
   D.headline(g, tt, t('zaman') - .05, 'KAKEK-NENEK', 70, y + 540, 120, { col: PAL.red });
   if (s > 0) { g.save(); g.translate(540, y + 920); g.rotate(-.05); g.scale(s * .72, s * .72);
     g.fillStyle = PAL.white; g.fillRect(-400, -340, 800, 760); g.lineWidth = 7; g.strokeStyle = PAL.ink; g.strokeRect(-400, -340, 800, 760);
@@ -178,19 +183,19 @@ function s6(g, tt) {
     D.can(g, 10, 120, .52, { old: 1 });
     g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(214,170,90,.45)'; g.fillRect(-360, -300, 720, 600); D.halftone(g, -360, -300, 720, 600, D.radial(0, 0, 200, 520, .55), '#8A5A2B', 18, .7);
     g.restore(); g.lineWidth = 5; g.strokeRect(-360, -300, 720, 600);
-    D.text(g, 'arsip keluarga (ilustrasi)', 0, 380, 28, F.mono, PAL.ink, { align: 'center', weight: 800 }); g.restore(); }
+    D.text(g, 'arsip keluarga (ilustrasi)', 0, 380, 34, F.mono, PAL.ink, { align: 'center', weight: 800 }); g.restore(); }
   const ad1 = popS(tt, t('zaman') - .2, .4), ad2 = popS(tt, t('zaman') + .05, .4);
   if (ad1 > 0) { g.save(); g.translate(300, y + 1365); g.scale(ad1, ad1); D.print(g, D.art('ad_1906'), 0, 0, 250, 238, { rot: -.07, cap: 'IKLAN 1906' }); g.restore(); }
-  if (ad2 > 0) { g.save(); g.translate(780, y + 1345); g.scale(ad2, ad2); D.print(g, D.art('ad_1953'), 0, 0, 138, 272, { rot: .06, cap: 'IKLAN 1953' }); g.restore(); }
+  if (ad2 > 0) { g.save(); g.translate(800, y + 1385); g.scale(ad2, ad2); D.print(g, D.art('ad_1953'), 0, 0, 138, 272, { rot: .06, cap: 'IKLAN 1953' }); g.restore(); }
   D.stamp(g, tt, t('kakeknenek'), 'ZAMAN DULU', 760, y + 690, 58, .14, PAL.red);
 }
 // ---------- S7 time: AI minute vs decades ----------
 function s7(g, tt) {
   const y = Y(7);
-  D.headline(g, tt, K.s7 + .15, '1 MENIT', 70, y + 390, 140, { col: PAL.blue });
+  D.headline(g, tt, K.s7 - .3, '1 MENIT', 70, y + 390, 140, { col: PAL.blue });
   D.headline(g, tt, t('kepercayaan') - .1, [['vs ', PAL.ink], ['PULUHAN TAHUN', PAL.red]], 70, y + 540, 110);
   // left: AI ad card, glitching, with a fast timer
-  const a = popS(tt, K.s7 + .35); if (a > 0) { g.save(); g.translate(290, y + 1020); g.scale(a, a);
+  const a = popS(tt, K.s7 + .05); if (a > 0) { g.save(); g.translate(290, y + 1020); g.scale(a, a);
     g.fillStyle = PAL.ink; g.beginPath(); g.roundRect(-210, -270, 420, 540, 20); g.fill();
     g.save(); g.beginPath(); g.rect(-190, -200, 380, 380); g.clip(); g.fillStyle = PAL.paper2; g.fillRect(-190, -200, 380, 380);
     for (let k = 0; k < 6; k++) { const off = (hash(Math.floor(tt * 12) + k) - .5) * 60; g.save(); g.beginPath(); g.rect(-190, -200 + k * 64, 380, 64); g.clip(); D.can(g, off, -10, .9, {}); g.restore(); }
@@ -209,22 +214,22 @@ function s7(g, tt) {
 function box(g, tt, t0, x, y, s1, s2) {
   const s = popS(tt, t0); if (s <= 0) return; g.save(); g.translate(x, y); g.scale(s, s);
   g.lineWidth = 9; g.strokeStyle = PAL.ink; g.fillStyle = PAL.white; g.fillRect(-60, -60, 120, 120); g.strokeRect(-60, -60, 120, 120);
-  D.text(g, s1, 100, -6, 56, F.black, PAL.ink); D.text(g, s2, 100, 44, 28, F.mono, PAL.ink, { weight: 800 }); g.restore();
+  D.text(g, s1, 100, -6, 56, F.black, PAL.ink); D.text(g, s2, 100, 48, 34, F.mono, PAL.ink, { weight: 800 }); g.restore();
 }
 function s8(g, tt) {
   const y = Y(8);
-  D.headline(g, tt, K.s8 + .15, 'LAKU KERAS', 70, y + 380, 130);
+  D.headline(g, tt, K.s8 - .3, 'LAKU KERAS', 70, y + 380, 130);
   D.headline(g, tt, t('garagara') - .05, 'GARA-GARA', 70, y + 530, 100);
   D.stamp(g, tt, t('hoaks'), 'HOAKS', 560, y + 690, 84, -.1);
   box(g, tt, t('salah', 1) - .1, 180, y + 920, 'SALAH BRAND?', 'yang jualan');
   box(g, tt, t('salah', 2) - .1, 180, y + 1150, 'SALAH KITA?', 'yang gampang percaya');
   const cs = popS(tt, K.s8 + .4); if (cs > 0) D.can(g, 880, y + 1030, .82 * cs, { rot: .04 * Math.sin(tt * 2) });
   // the stamp hovers over the suspect, undecided, and lands on the comment line
-  const h0 = t('percaya') - .1, land = t('komen');
-  if (tt > h0 && tt < land - .09) { const u = (tt - h0) * 3.2, yy = y + 720 + 30 * Math.sin(u * 1.3), s = 1.5 + .1 * Math.sin(u * 2);
-    g.save(); g.translate(860 + 60 * Math.sin(u), yy); g.rotate(-.1); g.fillStyle = PAL.ink; g.globalAlpha = .22; g.beginPath(); g.ellipse(-10, 140, 120, 26, 0, 0, 7); g.fill(); g.globalAlpha = 1;
+  const h0 = t('salah', 1) + .25, land = t('komen');
+  if (tt > h0 && tt < land - .09) { const u = (tt - t('salah', 1)) * 2.6, yy = y + 1035 + 125 * Math.sin(u), s = 1.5 + .1 * Math.sin(u * 2);
+    g.save(); g.translate(180, yy - 130); g.rotate(-.1); g.fillStyle = PAL.ink; g.globalAlpha = .22; g.beginPath(); g.ellipse(-10, 140, 120, 26, 0, 0, 7); g.fill(); g.globalAlpha = 1;
     g.fillStyle = '#8B5A3C'; g.beginPath(); g.roundRect(-34, -150, 68, 120, 20); g.fill(); g.lineWidth = 6; g.strokeStyle = PAL.ink; g.stroke(); g.fillStyle = PAL.red; g.fillRect(-90, -40, 180, 60); g.strokeRect(-90, -40, 180, 60); g.restore(); }
-  D.stamp(g, tt, land, 'KOMEN DI BAWAH', 540, y + 1400, 72, -.06, PAL.red);
+  D.stamp(g, tt, land, 'KOMEN DI BAWAH', 540, y + 1430, 76, -.06, PAL.red);
   if (tt > land + .1) D.text(g, 'putusan ada di kolom komentar', 540, y + 1545, 30, F.mono, PAL.ink, { align: 'center', weight: 800 });
 }
 const SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8];
@@ -240,9 +245,10 @@ function draw(g, tt) {
 }
 function overlay(g, tt) {
   D.paperOver(g, tt);
-  const i = secAt(tt); D.hud(g, tt, CHIPS[i][0], CHIPS[i][1], i === 0 ? '2021' : '03.07.2021');
+  const i = secAt(tt); D.hud(g, tt, CHIPS[i][0], CHIPS[i][1], ['JULI 2021', '03.07.2021', 'JULI 2021', 'JULI 2021', 'JULI 2021', 'JULI 2021', '1906–2021', 'SEKARANG', 'PUTUSAN'][i]);
   const ch = CH.find(c => tt >= c[0].s - .15 && tt < c[c.length - 1].e + .25) || null; D.captionPill(g, tt, ch);
-  const fk = tt - t('kebal'); if (fk > 0 && fk < .3) { g.fillStyle = `rgba(255,255,255,${.5 * (1 - fk / .3)})`; g.fillRect(0, 0, W, H); }
+  const f0 = tt - .07; if (f0 > 0 && f0 < .25) { g.fillStyle = `rgba(255,255,255,${.3 * (1 - f0 / .25)})`; g.fillRect(0, 0, W, H); }
+  const fk = tt - t('kebal'); if (fk > 0 && fk < .3) { g.fillStyle = `rgba(255,255,255,${.28 * (1 - fk / .3)})`; g.fillRect(0, 0, W, H); }
 }
 startToon({
   blurSamples: 1, shutter: .5,
