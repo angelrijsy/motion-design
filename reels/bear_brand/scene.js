@@ -63,7 +63,7 @@ function s0(g, tt) {
   g.save(); for (let k = 0; k <= 10; k++) { const yy = y + 800 + k * 70; g.fillStyle = PAL.ink; g.fillRect(140, yy, k % 2 ? 60 : 800, k % 2 ? 4 : 6);
     if (k % 2 === 0) D.text(g, String(200 - k * 10), 150, yy - 10, 28, F.mono, PAL.ink, { weight: 800 }); } g.restore();
   D.halftone(g, 120, y + 680, 840, 900, D.radial(540, y + 1190, 80, 470, .9), PAL.yel, 24, .26);
-  const sc = { s: tt < .12 ? 1 + .22 * (1 - tt / .12) : 1 + .05 * Math.exp(-9 * (tt - .12)) * Math.cos((tt - .12) * 30) }; D.can(g, 540, y + 1190, 1.32 * sc.s, { rot: -.03 + .02 * Math.sin(tt * 2.2) });
+  const sc = { s: tt < .12 ? 1 + .22 * (1 - tt / .12) : 1 + .05 * Math.exp(-9 * (tt - .12)) * Math.cos((tt - .12) * 30) }; D.can(g, 540, y + 1180, 1.5 * sc.s, { rot: -.03 + .02 * Math.sin(tt * 2.2) });
   // name plate
   g.save(); g.translate(540, y + 1525); g.fillStyle = PAL.ink; g.beginPath(); g.roundRect(-300, -46, 600, 92, 10); g.fill();
   D.text(g, 'TERSANGKA: SUSU BERUANG', 0, 12, 34, F.mono, PAL.white, { align: 'center', weight: 800 }); g.restore();
@@ -235,7 +235,6 @@ function s8(g, tt) {
     g.fillStyle = '#8B5A3C'; g.beginPath(); g.roundRect(-34, -150, 68, 120, 20); g.fill(); g.lineWidth = 6; g.strokeStyle = PAL.ink; g.stroke(); g.fillStyle = PAL.red; g.fillRect(-90, -40, 180, 60); g.strokeRect(-90, -40, 180, 60); g.restore(); }
   D.stamp(g, tt, t('percaya'), '?', 235, y + 1035, 130, -.08, PAL.red);
   D.stamp(g, tt, land, 'KOMEN DI BAWAH', 540, y + 1430, 76, -.06, PAL.red);
-  if (tt > land + .1) D.text(g, 'putusan ada di kolom komentar', 540, y + 1550, 34, F.mono, PAL.ink, { align: 'center', weight: 800 });
 }
 const SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8];
 const CHIPS = [['SAMPUL', 'TERSANGKA'], ['BUKTI 01', 'VIRAL'], ['BUKTI 02', 'HARGA'], ['BUKTI 03', 'KATA AHLI'], ['BUKTI 04', 'LINE-UP'], ['BUKTI 05', 'PANIK'], ['BUKTI 06', 'ARSIP'], ['BUKTI 07', 'WAKTU'], ['PUTUSAN', '?']];

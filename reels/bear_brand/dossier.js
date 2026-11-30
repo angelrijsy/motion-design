@@ -231,13 +231,14 @@ export function captionPill(g, t, chunk, y = 1690) {
   chunk.forEach((w, i) => { const cur = t >= w.s - .05 && (t < w.e + .08 || i === chunk.length - 1 && t < w.e + .3); g.fillStyle = cur ? PAL.yel : t > w.e ? PAL.white : 'rgba(251,247,238,.78)'; g.fillText(parts[i], cx, y + 3); cx += ws[i] + sp; });
   g.restore();
 }
-export function chunkWords(words, maxChars = 24) {
-  const out = []; let cur = [], len = 0;
+export function chunkWords(words, maxChars = 24, maxWords = 3) {
+  // a new caption at every punctuation mark and at most 3 words per caption; 'Bear Brand' never splits
+  const out = []; let cur = [];
   for (const w of words) {
-    const L = w.w.length + (cur.length ? 1 : 0), end = /[.?!]$/.test(w.w);
     const glue = cur.length && /^bear$/i.test(cur[cur.length - 1].w);
-    if (cur.length && !glue && ((len + L > maxChars && !(end && len + L <= maxChars + 5)) || cur[0].p !== w.p)) { out.push(cur); cur = []; len = 0; }
-    cur.push(w); len += w.w.length + (cur.length > 1 ? 1 : 0); if (end && len > 9) { out.push(cur); cur = []; len = 0; }
+    if (cur.length && !glue && (cur.length >= maxWords || cur[0].p !== w.p)) { out.push(cur); cur = []; }
+    cur.push(w);
+    if (/[.,?!…:;]$/.test(w.w)) { out.push(cur); cur = []; }
   }
   if (cur.length) out.push(cur); return out;
 }
