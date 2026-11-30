@@ -70,5 +70,7 @@ for p in [6]:
         print('re-timed passage', p, [(w['w'], w['s']) for w in pw])
     else: print('passage', p, 'heard', len(hw), 'words vs', len(pw), ': left as is')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', 'voice.wav'], input=pcm.astype(np.float32).tobytes(), check=True)
+# mix.wav is what tools/sfx.py layers SFX onto: it must carry the same edited voice
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', 'mix.wav'], input=pcm.astype(np.float32).tobytes(), check=True)
 W['duration'] = round(len(pcm) / SR, 3); json.dump(W, open('words.json', 'w'), ensure_ascii=False, indent=1); json.dump(env, open('env.json', 'w'))
 print('duration', W['duration'])
