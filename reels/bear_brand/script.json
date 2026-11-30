@@ -3,15 +3,15 @@
  "lang": "id",
  "style": "lemo-opuscar halftone-dossier",
  "passages": [
-  "Orang Indonesia pernah yakin, minum susu beruang bikin kebal Covid.",
-  "Juli {2021,|dua ribu dua satu,} hari pertama {PPKM|pe pe ka em} Darurat, video orang ngeborong Bear Brand ditonton hampir {800 ribu|delapan ratus ribu} kali.",
-  "Harganya yang cuma {9 ribuan,|sembilan ribuan,} dijual sampai {17 ribu|tujuh belas ribu} online.",
-  "Padahal dokter bilang, susu ini gak bisa matiin virusnya. Ahli {IPB|i pe be} juga bilang, ini bukan obat ataupun vaksin.",
-  "Terus kenapa yang diborong Bear Brand, bukan susu lain?",
-  "Orang panik gak nyari fakta. Orang panik nyari yang familiar.",
-  "Bear Brand udah ada sejak zaman kakek-nenek kita.",
-  "Iklan bisa di-generate {AI|e ai} dalam semenit. Kepercayaan kayak gini butuh puluhan tahun.",
-  "Bear Brand laku keras gara-gara hoaks, itu salah brand-nya, atau salah kita yang gampang percaya? Komen di bawah."
+  "Orang Indonesia pernah yakin, minum susu beruang bikin kebal {Covid.|Kovit.}",
+  "Juli {2021,|dua ribu dua satu,} hari pertama {PPKM|pe pe ka em} Darurat, video orang ngeborong {Bear|Bèhr} Brand ditonton hampir {800 ribu|delapan ratus ribu} kali.",
+  "Harganya yang cuma {9 ribuan,|sembilan ribuan,} dijual sampai {17 ribuan|tujuh belas ribuan} online.",
+  "Padahal dokter bilang, susu ini gak bisa matiin virusnya. Ahli {IPB|ipébé} juga bilang, ini bukan obat ataupun vaksin.",
+  "Terus kenapa yang diborong {Bear|Bèhr} Brand, bukan susu lain?",
+  "Orang {panik|panik,} gak nyari {fakta.|fakta...} Orang {panik|panik...} nyari yang familiar.",
+  "{Bear|Bèhr} Brand udah ada sejak zaman kakek-nenek kita.",
+  "Iklan bisa {di-generate|di jènerèit} {AI|e ai} dalam semenit. Kepercayaan kayak gini butuh puluhan tahun.",
+  "{Bear|Bèhr} Brand laku keras gara-gara hoaks, itu salah brand-nya, atau salah kita yang gampang percaya? Komen di bawah."
  ],
  "sources": [
   "https://www.kompas.com/tren/read/2021/07/04/182500465/rebutan-susu-beruang-panic-buying-corona-dan-kepanikan-warga (Kompas: video by @ezash on Sat 3 July 2021, first day of PPKM Darurat, ~793,000 views)",
@@ -34,7 +34,7 @@
   "https://economy.okezone.com/read/2021/07/05/320/2435753/ (Okezone: 300 cans sold out in 1 hour, 'laku keras')",
   "http://cekfakta.tempo.co/fakta/1437/keliru-susu-beruang-bear-brand-dapat-menyembuhkan-covid-19 (Tempo Cek Fakta: rated 'Keliru'; page behind a bot check, verdict seen via the CIMPLE claim index)"
  ],
- "notes": "STATUS: script approved by user (v2 lines chosen from options). Fact check so far is from search extracts of the articles (full-text fetch blocked by the network allowlist); before the voice step I will open each article in full. Deliberately NOT claimed: that Nestle 'denied' or 'never advertised' a Covid benefit (no source either way), the 'penetral racun' folk belief (only weak sources), an exact year Bear Brand reached Indonesia (sources conflict 1911 vs 1930s, so 'sejak zaman kakek-nenek'), and the Rp50,000 reseller price (only Coconuts + a regional outlet). 'cuma bilang dua hal' = the two points in Nestle's 2021 statements to Kompas/Kontan/Katadata (price not raised, supply/production running). Line 1 'kayak rebutan vaksin' is a simile, not a claim. v2: 'kebal Covid' = what Coconuts/Malay Mail report people believed (protects against Covid-19); 'hoaks' = Tempo fact check rated the cure claim false; 'laku keras' = the panic buying itself (sold out / marked up, Kompas, Detik). Nestle statement line removed by user. Full-text read 30 Nov 2026: Kompas (793,2 ribu views, Sabtu 3/7/2021), Kompas Money + Kontan + Katadata (prices, Nestle statement), Republika + IDX Channel (Epi Taufik IPB), Coconuts + Malay Mail (IDI Zubairi; antibody/protect belief). Line 3 changed from 'Rp18 ribu' (Bisnis only) to 'sampai Rp17 ribu' (Kompas, Kontan, Katadata).",
+ "notes": "STATUS: script approved by user (v2 lines chosen from options). Fact check so far is from search extracts of the articles (full-text fetch blocked by the network allowlist); before the voice step I will open each article in full. Deliberately NOT claimed: that Nestle 'denied' or 'never advertised' a Covid benefit (no source either way), the 'penetral racun' folk belief (only weak sources), an exact year Bear Brand reached Indonesia (sources conflict 1911 vs 1930s, so 'sejak zaman kakek-nenek'), and the Rp50,000 reseller price (only Coconuts + a regional outlet). 'cuma bilang dua hal' = the two points in Nestle's 2021 statements to Kompas/Kontan/Katadata (price not raised, supply/production running). Line 1 'kayak rebutan vaksin' is a simile, not a claim. v2: 'kebal Covid' = what Coconuts/Malay Mail report people believed (protects against Covid-19); 'hoaks' = Tempo fact check rated the cure claim false; 'laku keras' = the panic buying itself (sold out / marked up, Kompas, Detik). Nestle statement line removed by user. Full-text read 30 Nov 2026: Kompas (793,2 ribu views, Sabtu 3/7/2021), Kompas Money + Kontan + Katadata (prices, Nestle statement), Republika + IDX Channel (Epi Taufik IPB), Coconuts + Malay Mail (IDI Zubairi; antibody/protect belief). Line 3 changed from 'Rp18 ribu' (Bisnis only) to 'sampai Rp17 ribu' (Kompas, Kontan, Katadata). v3 (user picks): 'Kovit', 'Bèhr' (measured: same vowel as 'Brand'; Whisper hears 'Bear Brand'), 'ipébé', 'di jènerèit', pauses in the panik line, comma after 'hoaks', '17 ribuan' (verified range Rp15-17 ribu).",
  "voice": {
   "engine": "edge",
   "edge_voice": "id-ID-ArdiNeural"

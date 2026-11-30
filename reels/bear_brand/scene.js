@@ -27,7 +27,7 @@ function camera(tt) {
     { t: t('salah', 1) - .2, x: 540, y: Y(8) + 960, z: 1.0, e: ease.out }, { t: t('komen') - .1, x: 540, y: Y(8) + 990, z: 1.05, e: ease.inOut });
   keys.sort((a, b) => a.t - b.t);
   const c = track(keys, tt);
-  const hits = [[t('kebal'), 14], [t('ppkm'), 8], [t('rp17ribu'), 12], [t('obat'), 16], [t('vaksin'), 16], [t('bear', 2), 6], [t('zaman'), 12], [t('kepercayaan'), 10], [t('hoaks'), 16], [t('komen') + .02, 18]];
+  const hits = [[t('kebal'), 14], [t('ppkm'), 8], [t('17ribuan'), 12], [t('obat'), 16], [t('vaksin'), 16], [t('bear', 2), 6], [t('zaman'), 12], [t('kepercayaan'), 10], [t('hoaks'), 16], [t('komen') + .02, 18]];
   const sh = D.shake(tt, hits);
   return { x: c.x + sh.x, y: c.y + sh.y, z: c.z };
 }
@@ -117,7 +117,7 @@ function s2(g, tt) {
     priceTag(g, 500, y + 830, a, -.06, PAL.white, 'Rp9.000', 'HARGA NORMAL', PAL.blue);
     if (tt > t('dijual')) { const k = clamp((tt - t('dijual')) / .3); g.save(); g.strokeStyle = PAL.red; g.lineWidth = 18; g.lineCap = 'round'; g.beginPath(); g.moveTo(190, y + 850); g.lineTo(lerp(190, 760, k), y + 850 - 40 * k); g.stroke(); g.restore(); }
   }
-  const b = popS(tt, t('rp17ribu') - .1, .42); if (b > 0) { priceTag(g, 520, y + 1240, b * 1.05, .05, PAL.red, 'Rp17.000', 'DI ONLINE · JULI 2021', PAL.ink);
+  const b = popS(tt, t('17ribuan') - .1, .42); if (b > 0) { priceTag(g, 520, y + 1240, b * 1.05, .05, PAL.red, 'Rp17.000', 'DI ONLINE · JULI 2021', PAL.ink);
     D.star(g, 900, y + 1030, 70, 112, 12, tt * .4, PAL.yel, { seed: 3 }); D.text(g, '≈2x', 900, y + 1050, 54, F.fat, PAL.ink, { align: 'center' }); }
   if (tt > t('online') - .1) D.text(g, 'Sumber: Kompas, Kontan, Katadata (Juli 2021)', 540, y + 1500, 26, F.mono, PAL.ink, { align: 'center', weight: 400 });
 }

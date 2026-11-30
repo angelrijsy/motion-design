@@ -30,7 +30,7 @@ add(0.1, "stamp", .4); add(T("yakin") - .05, "stamp", .4); add(T("kebal") - .02,
 # 01 viral: typed date, PPKM label, phone, counter ticking
 add(T("juli"), "type", .3, len=.55); add(T("ppkm") - .1, "pop", .3); add(T("video") - .25, "pop", .28); add(T("ditonton"), "type", .14, len=.5)
 # 02 price: tag, strike, the new price slams
-add(T("cuma") - .2, "pop", .3); add(T("dijual"), "zip", .22); add(T("rp17ribu") - .02, "stamp", .55)
+add(T("cuma") - .2, "pop", .3); add(T("dijual"), "zip", .22); add(T("17ribuan") - .02, "stamp", .55)
 # 03 experts: the can bounces off the virus, the IDI card, two stamps
 add(T("matiin"), "boing", .3); add(T("virusnya"), "pop", .25); add(T("obat"), "stamp", .6); add(T("vaksin"), "stamp", .6)
 # 04 line-up: cans step in, spotlight ding
