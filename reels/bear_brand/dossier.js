@@ -219,7 +219,7 @@ export function phone(g, x, y, w, h, body) {
   g.lineWidth = 7; g.strokeStyle = PAL.ink; g.stroke(p); g.restore();
 }
 // caption pill: dark ink, overprint shadow, paper text, current word in the highlight ink
-export function captionPill(g, t, chunk, y = 1690) {
+export function captionPill(g, t, chunk, y = 1440) {
   if (!chunk) return; const size = 56; g.save(); g.font = `${size}px ${F.black}`; g.letterSpacing = '1px';
   const parts = chunk.map(w => w.w), sp = g.measureText(' ').width, ws = parts.map(s => g.measureText(s).width), tw = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1);
   const pw = Math.min(W - 60, tw + 80), ph = 112, x = W / 2 - pw / 2;

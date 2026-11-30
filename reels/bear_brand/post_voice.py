@@ -40,6 +40,12 @@ if b - a - keep > .1: cut(a + keep / 2, b - a - keep); print('fakta pause', roun
 # 3. ~0.32 s before 'Komen'
 ko = word('komen')['s']; a, b = quiet(ko - 1.4, ko + .02)
 if b - a - .32 > .12: cut(a + .16, b - a - .32); print('pre-Komen pause', round(b - a, 2), '-> 0.32')
+# 3b. inside each line: any quiet run over 0.55 s shrinks to 0.4 s (the panik line keeps its own read; 'semenit. Kepercayaan' to 0.25 s)
+for w in list(ws):
+    nxt = ws[ws.index(w) + 1] if ws.index(w) + 1 < len(ws) else None
+    if not nxt or nxt['p'] != w['p'] or w['p'] == 5 or not w['w'].endswith((',', '.', '?')): continue
+    a, b = quiet(w['e'] - .1, nxt['s'] + .02); keep = .25 if nxt['w'].lower().startswith('kepercayaan') else .4
+    if b - a > keep + .12: cut(a + keep / 2, b - a - keep); print('trim', w['w'], '->', nxt['w'], round(b - a, 2), '->', keep)
 # 4. re-time passages whose words the full-file aligner squeezed, from a Whisper pass on that stretch only
 from faster_whisper import WhisperModel
 M = WhisperModel('small', device='cpu', compute_type='int8')
