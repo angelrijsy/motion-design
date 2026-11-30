@@ -63,7 +63,7 @@ function s0(g, tt) {
   g.save(); for (let k = 0; k <= 10; k++) { const yy = y + 800 + k * 70; g.fillStyle = PAL.ink; g.fillRect(140, yy, k % 2 ? 60 : 800, k % 2 ? 4 : 6);
     if (k % 2 === 0) D.text(g, String(200 - k * 10), 150, yy - 10, 34, F.mono, PAL.ink, { weight: 800 }); } g.restore();
   D.halftone(g, 120, y + 680, 840, 900, D.radial(540, y + 1190, 80, 470, .9), PAL.yel, 24, .26);
-  const dk = clamp(tt / .18), drop = (1 - ease.in(dk)) * -140, sq = tt < .18 ? 1 : 1 + .07 * Math.exp(-10 * (tt - .18)) * Math.cos((tt - .18) * 32);
+  const dk = clamp(tt / .18), drop = (1 - ease.in(dk)) * -230, sq = tt < .18 ? 1 : 1 + .07 * Math.exp(-10 * (tt - .18)) * Math.cos((tt - .18) * 32);
   const sc = { s: (tt < .18 ? 1.06 : 1) }; g.save(); g.translate(540, y + 1180 + drop); g.scale(1 / sq, sq); g.translate(-540, -(y + 1180));
   if (tt >= .18 && tt < .45) D.star(g, 540, y + 1330, 40, 90, 12, 0, PAL.yel, { seed: 2, lw: 5 });
   D.can(g, 540, y + 1180, 1.5 * sc.s, { rot: -.03 + .02 * Math.sin(tt * 2.2) }); g.restore();
@@ -83,7 +83,7 @@ function s1(g, tt) {
   D.text(g, date.slice(0, n), 70, y + 400, 116, F.mono, PAL.ink, { weight: 800 });
   if (tt > t('ppkm') - .1) { const s = popS(tt, t('ppkm') - .1); g.save(); g.translate(70, y + 500); g.scale(s, s); label(g, 'PPKM DARURAT · HARI 1', 18, 20, 40, PAL.red, PAL.white); g.restore(); }
   // the phone: a shelf being emptied
-  const t0 = K.s1 + .25; if (tt > t0) {
+  const t0 = K.s1 - .1; if (tt > t0) {
     const s = popS(tt, t0, .45); g.save(); g.translate(540, y + 1000); g.scale(s, s);
     D.phone(g, 0, 0, 540, 700, (g2, x, yy, w, h) => {
       g2.fillStyle = '#D9CBA8'; g2.fillRect(x, yy, w, h);
@@ -132,16 +132,16 @@ function s3(g, tt) {
   const vt = K.s3 + .1, sv = popS(tt, vt);
   if (sv > 0) { const lunge = tt > t('matiin') - .15 ? Math.sin(clamp((tt - t('matiin') + .15) / .5) * Math.PI) : 0;
     D.virus(g, tt, 760, y + 900, .95 * sv, { expr: 'smug', spin: tt * .3, rot: .05 * Math.sin(tt * 3) });
-    D.can(g, 320 + 200 * lunge, y + 900, 1.25 * sv, { rot: .25 * lunge - .05 });
+    D.can(g, 320 + 200 * lunge, y + 880, 1.05 * sv, { rot: .25 * lunge - .05 });
     if (lunge > .8) D.star(g, 600, y + 880, 30, 60, 9, 0, PAL.yel, { seed: 9 });
-    if (tt > t('virusnya') - .1) { const s = popS(tt, t('virusnya') - .1); g.save(); g.translate(540, y + 1210); g.scale(s, s);
+    if (tt > t('virusnya') - .1) { const s = popS(tt, t('virusnya') - .1); g.save(); g.translate(540, y + 1150); g.scale(s, s);
       card(g, 0, 0, 840, 150, -.02, (g2) => { D.text(g2, 'IDI: susu tak bisa membunuh', 0, -12, 40, F.black, PAL.ink, { align: 'center' }); D.text(g2, 'virus Covid-19 (parafrase, Juli 2021)', 0, 44, 36, F.mono, PAL.ink, { align: 'center', weight: 400 }); }); g.restore(); }
   }
   // IPB: two stamps
-  if (tt > t('ahli') - .1) { const s = popS(tt, t('ahli') - .1); g.save(); g.translate(540, y + 1420); g.scale(s, s);
+  if (tt > t('ahli') - .1) { const s = popS(tt, t('ahli') - .1); g.save(); g.translate(540, y + 1320); g.scale(s, s);
     card(g, 0, 0, 840, 150, .02, (g2) => { D.text(g2, 'Pakar susu IPB: bukan obat', 0, -12, 40, F.black, PAL.ink, { align: 'center' }); D.text(g2, 'maupun vaksin (parafrase, 5 Juli 2021)', 0, 44, 36, F.mono, PAL.ink, { align: 'center', weight: 400 }); }); g.restore(); }
   D.stamp(g, tt, t('obat'), 'BUKAN OBAT', 410, y + 640, 70, -.12);
-  D.stamp(g, tt, t('vaksin'), 'BUKAN VAKSIN', 650, y + 1075, 66, .08);
+  D.stamp(g, tt, t('vaksin'), 'BUKAN VAKSIN', 560, y + 1490, 60, .05);
 }
 // ---------- S4 exhibit 04: line-up ----------
 function s4(g, tt) {
@@ -193,7 +193,7 @@ function s6(g, tt) {
     D.text(g, 'arsip keluarga (ilustrasi)', 0, 384, 42, F.mono, PAL.ink, { align: 'center', weight: 800 }); g.restore(); }
   const ad1 = popS(tt, t('zaman') - .2, .4), ad2 = popS(tt, t('zaman') + .05, .4);
   if (ad1 > 0) { g.save(); g.translate(300, y + 1365); g.scale(ad1, ad1); D.print(g, D.art('ad_1906'), 0, 0, 250, 238, { rot: -.07, cap: 'IKLAN 1906' }); g.restore(); }
-  if (ad2 > 0) { g.save(); g.translate(800, y + 1330); g.scale(ad2, ad2); D.print(g, D.art('ad_1953'), 0, 0, 128, 252, { rot: .06, cap: 'IKLAN 1953' }); g.restore(); }
+  if (ad2 > 0) { g.save(); g.translate(800, y + 1400); g.scale(ad2, ad2); D.print(g, D.art('ad_1953'), 0, 0, 128, 252, { rot: .06, cap: 'IKLAN 1953' }); g.restore(); }
   D.stamp(g, tt, t('kakeknenek'), 'ZAMAN DULU', 760, y + 690, 58, .14, PAL.red);
 }
 // ---------- S7 time: AI minute vs decades ----------
@@ -236,7 +236,7 @@ function s8(g, tt) {
   if (tt > h0 && tt < t('percaya') - .09) { const u = (tt - t('salah', 1)) * 2.6, yy = y + 1035 + 125 * Math.sin(u), s = 1.5 + .1 * Math.sin(u * 2);
     g.save(); g.translate(180, yy - 130); g.rotate(-.1); g.fillStyle = PAL.ink; g.globalAlpha = .22; g.beginPath(); g.ellipse(-10, 140, 120, 26, 0, 0, 7); g.fill(); g.globalAlpha = 1;
     g.fillStyle = '#8B5A3C'; g.beginPath(); g.roundRect(-34, -150, 68, 120, 20); g.fill(); g.lineWidth = 6; g.strokeStyle = PAL.ink; g.stroke(); g.fillStyle = PAL.red; g.fillRect(-90, -40, 180, 60); g.strokeRect(-90, -40, 180, 60); g.restore(); }
-  D.stamp(g, tt, t('percaya'), '?', 235, y + 1035, 130, -.08, PAL.red);
+  D.stamp(g, tt, t('percaya'), '?', 180, y + 920, 64, -.08, PAL.red); D.stamp(g, tt, t('percaya') + .12, '?', 180, y + 1150, 64, .06, PAL.red);
   // the ending is a comment box, not a stamp: it slides up, types an answer, the send button pulses, an arrow points to the real comments
   const cb = clamp((tt - land + .25) / .35);
   if (cb > 0) { const e2 = ease.outBack(cb), by = y + 1450 + 260 * (1 - e2); g.save(); g.translate(540, by);
@@ -251,7 +251,6 @@ function s8(g, tt) {
     g.save(); g.translate(360, 0); g.scale(pulse, pulse); g.fillStyle = PAL.red; g.beginPath(); g.arc(0, 0, 50, 0, 7); g.fill(); g.lineWidth = 6; g.stroke();
     g.fillStyle = PAL.white; g.beginPath(); g.moveTo(-18, -22); g.lineTo(24, 0); g.lineTo(-18, 22); g.lineTo(-10, 0); g.closePath(); g.fill(); g.restore();
     g.restore(); }
-  D.headline(g, tt, land - .15, [['KOMEN ', PAL.red], ['DI BAWAH', PAL.ink]], 540, y + 1330, 80, { align: 'center', maxW: 900 });
   if (tt > land + .2) { const bob = 14 * Math.sin((tt - land) * 6); g.save(); g.translate(540, y + 1585 + bob * .6); g.scale(.75, .75); g.fillStyle = PAL.red; g.beginPath(); g.moveTo(-26, -40); g.lineTo(26, -40); g.lineTo(26, 0); g.lineTo(46, 0); g.lineTo(0, 46); g.lineTo(-46, 0); g.lineTo(-26, 0); g.closePath(); g.fill(); g.lineWidth = 6; g.strokeStyle = PAL.ink; g.stroke(); g.restore(); }
 }
 const SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8];

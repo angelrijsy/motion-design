@@ -236,7 +236,10 @@ export function chunkWords(words, maxChars = 24, maxWords = 3) {
   const out = []; let cur = [];
   for (const w of words) {
     const glue = cur.length && /^bear$/i.test(cur[cur.length - 1].w);
-    if (cur.length && !glue && (cur.length >= maxWords || cur[0].p !== w.p)) { out.push(cur); cur = []; }
+    if (cur.length && !glue && (cur.length >= maxWords || cur[0].p !== w.p)) {
+      const neg = cur.length > 1 && cur[0].p === w.p && /^(gak|nggak|tidak|bukan|tak|ga|ppkm|laku)$/i.test(cur[cur.length - 1].w) ? cur.pop() : null;
+      out.push(cur); cur = neg ? [neg] : [];
+    }
     cur.push(w);
     if (/[.,?!…:;]$/.test(w.w)) { out.push(cur); cur = []; }
   }
