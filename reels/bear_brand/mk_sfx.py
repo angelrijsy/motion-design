@@ -28,7 +28,7 @@ for w, n in [("juli", 1), ("harganya", 1), ("padahal", 1), ("terus", 1), ("orang
 # cover: headline pops, a camera flash on "kebal", the KATANYA stamp
 add(0.1, "stamp", .4); add(T("yakin") - .05, "stamp", .4); add(T("kebal") - .02, "stamp", .55)
 # 01 viral: typed date, PPKM label, phone, counter ticking
-add(T("juli"), "type", .3, len=.55); add(T("ppkm") - .1, "pop", .3); add(T("video") - .25, "pop", .28); add(T("ditonton"), "type", .18, len=max(.4, T("kali") - T("ditonton")))
+add(T("juli"), "type", .3, len=.55); add(T("ppkm") - .1, "pop", .3); add(T("video") - .25, "pop", .28); add(T("ditonton"), "type", .14, len=.5)
 # 02 price: tag, strike, the new price slams
 add(T("cuma") - .2, "pop", .3); add(T("dijual"), "zip", .22); add(T("rp17ribu") - .02, "stamp", .55)
 # 03 experts: the can bounces off the virus, the IDI card, two stamps
@@ -41,11 +41,11 @@ add(T("fakta") + .25, "whoosh", .25, len=.5); add(T("familiar"), "ding", .26)
 # 06 archive: photo, ads pinned, date stamp
 add(T("bear", 3) + .1, "pop", .25); add(T("zaman") - .2, "pop", .2); add(T("zaman") + .05, "pop", .2); add(T("kakeknenek"), "stamp", .5)
 # 07 time: the AI timer, calendar pages stacking, the stamp
-add(T("iklan"), "type", .22, len=max(.5, T("semenit") - T("iklan")))
+add(T("iklan"), "type", .16, len=.5)
 for i in (0, 8, 16): add(T("kepercayaan") + i * .08, "pop", .12)
 add(T("puluhan") + .05, "stamp", .5)
 # verdict: headline, HOAKS, two boxes, the stamp that can't decide, then lands on the comment line
 add(T("laku") - .1, "pop", .25); add(T("hoaks"), "stamp", .7); add(T("salah", 1) - .1, "pop", .25); add(T("salah", 2) - .1, "pop", .25)
-add(T("percaya") - .1, "whoosh", .18, len=.6); add(T("komen"), "stamp", .9)
+add(T("percaya") - .1, "whoosh", .18, len=.6); add(T("komen") - .02, "stamp", .4)
 json.dump(sorted(ev, key=lambda e: e["t"]), open("sfx.json", "w"), indent=0)
 print(len(ev), "events")

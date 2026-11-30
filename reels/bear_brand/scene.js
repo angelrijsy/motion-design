@@ -60,18 +60,18 @@ const popS = (tt, t0, d = .38) => D.back(tt, t0, d);
 function s0(g, tt) {
   const y = Y(0);
   // height chart
-  g.save(); for (let k = 0; k <= 10; k++) { const yy = y + 760 + k * 70; g.fillStyle = PAL.ink; g.fillRect(140, yy, k % 2 ? 60 : 800, k % 2 ? 4 : 6);
+  g.save(); for (let k = 0; k <= 10; k++) { const yy = y + 800 + k * 70; g.fillStyle = PAL.ink; g.fillRect(140, yy, k % 2 ? 60 : 800, k % 2 ? 4 : 6);
     if (k % 2 === 0) D.text(g, String(200 - k * 10), 150, yy - 10, 28, F.mono, PAL.ink, { weight: 800 }); } g.restore();
-  D.halftone(g, 120, y + 640, 840, 900, D.radial(540, y + 1150, 80, 470, .9), PAL.yel, 24, .26);
-  const sc = { s: tt < .12 ? 1 + .22 * (1 - tt / .12) : 1 + .05 * Math.exp(-9 * (tt - .12)) * Math.cos((tt - .12) * 30) }; D.can(g, 540, y + 1150, 1.55 * sc.s, { rot: -.03 + .02 * Math.sin(tt * 2.2) });
+  D.halftone(g, 120, y + 680, 840, 900, D.radial(540, y + 1190, 80, 470, .9), PAL.yel, 24, .26);
+  const sc = { s: tt < .12 ? 1 + .22 * (1 - tt / .12) : 1 + .05 * Math.exp(-9 * (tt - .12)) * Math.cos((tt - .12) * 30) }; D.can(g, 540, y + 1190, 1.32 * sc.s, { rot: -.03 + .02 * Math.sin(tt * 2.2) });
   // name plate
-  g.save(); g.translate(540, y + 1495); g.fillStyle = PAL.ink; g.beginPath(); g.roundRect(-300, -46, 600, 92, 10); g.fill();
+  g.save(); g.translate(540, y + 1525); g.fillStyle = PAL.ink; g.beginPath(); g.roundRect(-300, -46, 600, 92, 10); g.fill();
   D.text(g, 'TERSANGKA: SUSU BERUANG', 0, 12, 34, F.mono, PAL.white, { align: 'center', weight: 800 }); g.restore();
   D.headline(g, tt, -1.2, 'MINUM SUSU,', 70, y + 400, 120);
   D.headline(g, tt, -.9, [['KEBAL ', PAL.red], ['COVID?', PAL.red]], 70, y + 590, 170);
   if (tt > t('kebal') - .05) { const u = D.eOut((tt - t('kebal') + .05) / .25); g.save(); g.strokeStyle = PAL.red; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.ellipse(540, y + 540, 500, 100, -.03, Math.PI * .9, Math.PI * .9 + u * 6.5); g.stroke(); g.restore(); }
-  D.stamp(g, tt, t('kebal'), 'KATANYA', 790, y + 1340, 64, .16);
-  if (tt > .7) { const s = popS(tt, .7); g.save(); g.translate(70, y + 690); g.scale(s, s); label(g, 'PPKM DARURAT · JULI 2021', 18, 20, 36, PAL.ink, PAL.yel); g.restore(); }
+  D.stamp(g, tt, t('kebal'), 'KATANYA', 790, y + 1370, 64, .16);
+  if (tt > .7) { const s = popS(tt, .7); g.save(); g.translate(70, y + 700); g.scale(s, s); label(g, 'PPKM DARURAT · JULI 2021', 18, 20, 34, PAL.ink, PAL.yel); g.restore(); }
 }
 // ---------- S1 exhibit 01: viral ----------
 function s1(g, tt) {
@@ -93,7 +93,7 @@ function s1(g, tt) {
           g2.fillStyle = '#E9B98B'; g2.beginPath(); g2.ellipse(hx, hy - 10, 36, 40, 0, 0, 7); g2.fill(); g2.lineWidth = 6; g2.strokeStyle = PAL.ink; g2.stroke();
           for (let f = -1; f <= 1; f++) { g2.beginPath(); g2.ellipse(hx + f * 20, hy - 46, 10, 16, 0, 0, 7); g2.fillStyle = '#E9B98B'; g2.fill(); g2.stroke(); } } }
       g2.fillStyle = 'rgba(28,36,64,.78)'; g2.beginPath(); g2.arc(x + w / 2, yy + 56, 0, 0, 7); g2.fill();
-      label(g2, '● VIRAL', x + 40, yy + 60, 30, PAL.red, PAL.white); label(g2, '● ILUSTRASI', x + w - 230, yy + 60, 24, PAL.ink, PAL.white);
+      label(g2, '● VIRAL', x + 40, yy + 60, 30, PAL.red, PAL.white); label(g2, '● ILUSTRASI', x + w - 250, yy + 60, 28, PAL.ink, PAL.white);
     }); g.restore();
   }
   // view counter
@@ -123,7 +123,8 @@ function s2(g, tt) {
 }
 // ---------- S3 exhibit 03: what the experts said ----------
 function s3(g, tt) {
-  const y = Y(3); D.headline(g, tt, K.s3 - .3, [['KATA ', PAL.ink], ['DOKTER', PAL.blue]], 70, y + 390, 140);
+  const y = Y(3); if (tt < t('ahli') - .1) D.headline(g, tt, K.s3 - .3, [['KATA ', PAL.ink], ['DOKTER', PAL.blue]], 70, y + 390, 140);
+  else D.headline(g, tt, t('ahli') - .1, [['KATA ', PAL.ink], ['AHLI', PAL.blue]], 70, y + 390, 140);
   // the can lunges at the virus; the virus doesn't care
   const vt = K.s3 + .1, sv = popS(tt, vt);
   if (sv > 0) { const lunge = tt > t('matiin') - .15 ? Math.sin(clamp((tt - t('matiin') + .15) / .5) * Math.PI) : 0;
@@ -131,7 +132,7 @@ function s3(g, tt) {
     D.can(g, 320 + 200 * lunge, y + 900, 1.25 * sv, { rot: .25 * lunge - .05 });
     if (lunge > .8) D.star(g, 600, y + 880, 30, 60, 9, 0, PAL.yel, { seed: 9 });
     if (tt > t('virusnya') - .1) { const s = popS(tt, t('virusnya') - .1); g.save(); g.translate(540, y + 1210); g.scale(s, s);
-      card(g, 0, 0, 840, 150, -.02, (g2) => { D.text(g2, 'IDI: susu tak bisa membunuh', 0, -12, 40, F.black, PAL.ink, { align: 'center' }); D.text(g2, 'virus Covid-19 (parafrase, Juli 2021)', 0, 40, 30, F.mono, PAL.ink, { align: 'center', weight: 400 }); }); g.restore(); }
+      card(g, 0, 0, 840, 150, -.02, (g2) => { D.text(g2, 'IDI: susu tak bisa membunuh', 0, -12, 40, F.black, PAL.ink, { align: 'center' }); D.text(g2, 'virus Covid-19 (parafrase, Juli 2021)', 0, 42, 32, F.mono, PAL.ink, { align: 'center', weight: 400 }); }); g.restore(); }
   }
   // IPB: two stamps
   if (tt > t('ahli') - .1) { const s = popS(tt, t('ahli') - .1); g.save(); g.translate(540, y + 1385); g.scale(s, s); label(g, 'PAKAR SUSU IPB · 5 JULI 2021', 0, 0, 32, PAL.ink, PAL.yel, { align: 'center' }); g.restore(); }
@@ -142,7 +143,9 @@ function s3(g, tt) {
 function s4(g, tt) {
   const y = Y(4);
   for (let k = 0; k <= 8; k++) { const yy = y + 700 + k * 80; g.fillStyle = PAL.ink; g.fillRect(40, yy, W - 80, k % 2 ? 3 : 5); }
-  const hl = clamp((tt - t('bear', 2) + .1) / .3);
+  const hl = clamp((tt - t('bear', 2) + .1) / .3), sw0 = K.s4 + .5, sw1 = t('bear', 2) - .1, sw = clamp((tt - sw0) / Math.max(.3, sw1 - sw0));
+  const spotX = tt < sw1 ? 160 + 760 * Math.sin(sw * Math.PI * .5) * (sw < 1 ? 1 : 0) + (sw >= 1 ? 380 : 0) : 540;
+  if (tt > sw0 && tt < sw1) D.halftone(g, spotX - 220, y + 760, 440, 640, D.radial(spotX, y + 1060, 40, 220, .8), PAL.yel, 24, .26);
   if (hl > 0) D.halftone(g, 300, y + 600, 480, 1000, D.radial(540, y + 1060, 60, 380, hl), PAL.yel, 24, .26);
   const bands = [PAL.blue, PAL.red, null, PAL.yel, PAL.ink];
   for (let k = 0; k < 5; k++) { const x = 160 + k * 190, s = popS(tt, K.s4 + .05 + k * .07), big = k === 2 ? 1 + .12 * hl : 1;
@@ -164,7 +167,7 @@ function s5(g, tt) {
     if (hug) D.can(g, 540, y + 1120, .75 * popS(tt, fam - .1)); }
   // the FAKTA card is offered and ignored (it flies off)
   const ft = t('fakta') - .25; if (tt > ft) { const k = clamp((tt - t('fakta') - .25) / .6), fx = lerp(860, 1300, ease.in(k)), fy = y + 840 - 260 * k;
-    card(g, fx, fy, 260, 170, .12 + 1.2 * k, (g2) => { D.text(g2, 'FAKTA', 0, 18, 58, F.black, PAL.blue, { align: 'center' }); D.text(g2, '(dilewatin)', 0, 60, 24, F.mono, PAL.ink, { align: 'center', weight: 800 }); }); }
+    card(g, fx, fy, 260, 170, .12 + 1.2 * k, (g2) => { D.text(g2, 'FAKTA', 0, 18, 58, F.black, PAL.blue, { align: 'center' }); D.text(g2, '(dilewatin)', 0, 62, 30, F.mono, PAL.ink, { align: 'center', weight: 800 }); }); }
   D.headline(g, tt, K.s5 - .3, [['PANIK ', PAL.red], ['≠ FAKTA', PAL.ink]], 70, y + 400, 150);
   if (tt > fam - .15) { const s = popS(tt, fam - .15); g.save(); g.translate(540, y + 1490); g.scale(s, s); g.fillStyle = PAL.yel; g.beginPath(); g.roundRect(-250, -70, 500, 120, 14); g.fill(); g.lineWidth = 7; g.strokeStyle = PAL.ink; g.stroke();
     D.text(g, 'FAMILIAR', 0, 22, 84, F.slab, PAL.ink, { align: 'center' }); g.restore(); }
@@ -172,8 +175,8 @@ function s5(g, tt) {
 // ---------- S6 archive: grandparents ----------
 function s6(g, tt) {
   const y = Y(6), s = popS(tt, K.s6 + .3, .5);
-  D.headline(g, tt, K.s6 - .3, 'SEJAK ZAMAN', 70, y + 380, 120);
-  D.headline(g, tt, t('zaman') - .05, 'KAKEK-NENEK', 70, y + 540, 120, { col: PAL.red });
+  D.headline(g, tt, K.s6 - .3, 'SEJAK ZAMAN', 70, y + 420, 116);
+  D.headline(g, tt, t('zaman') - .05, 'KAKEK-NENEK', 70, y + 570, 116, { col: PAL.red });
   if (s > 0) { g.save(); g.translate(540, y + 920); g.rotate(-.05); g.scale(s * .72, s * .72);
     g.fillStyle = PAL.white; g.fillRect(-400, -340, 800, 760); g.lineWidth = 7; g.strokeStyle = PAL.ink; g.strokeRect(-400, -340, 800, 760);
     g.save(); g.beginPath(); g.rect(-360, -300, 720, 600); g.clip(); g.fillStyle = '#E7CF9C'; g.fillRect(-360, -300, 720, 600);
@@ -201,10 +204,10 @@ function s7(g, tt) {
     for (let k = 0; k < 6; k++) { const off = (hash(Math.floor(tt * 12) + k) - .5) * 60; g.save(); g.beginPath(); g.rect(-190, -200 + k * 64, 380, 64); g.clip(); D.can(g, off, -10, .9, {}); g.restore(); }
     g.restore(); const sec = Math.min(60, Math.floor(clamp((tt - t('iklan')) / Math.max(.5, t('semenit') - t('iklan'))) * 60));
     D.text(g, sec >= 60 ? '01:00' : `00:${String(sec).padStart(2, '0')}`, 0, 240, 56, F.mono, PAL.yel, { align: 'center', weight: 800 });
-    D.text(g, 'IKLAN AI', 0, -220, 34, F.mono, PAL.white, { align: 'center', weight: 800 }); D.text(g, '● ILUSTRASI', 0, 320, 24, F.mono, PAL.ink, { align: 'center', weight: 800 }); g.restore(); }
-  D.stamp(g, tt, t('semenit') + .05, 'JADI!', 290, y + 1000, 60, -.2, PAL.blue);
+    D.text(g, 'IKLAN AI', 0, -220, 34, F.mono, PAL.white, { align: 'center', weight: 800 }); D.text(g, '● ILUSTRASI', 0, 320, 30, F.mono, PAL.ink, { align: 'center', weight: 800 }); g.restore(); }
+  if (tt > t('semenit')) { const s = popS(tt, t('semenit')); g.save(); g.translate(290, y + 1400); g.scale(s, s); label(g, 'IKLAN JADI ✓', 0, 0, 40, PAL.blue, PAL.white, { align: 'center' }); g.restore(); }
   // right: calendar pages stack up, year after year
-  const b = t('kepercayaan') - .1; if (tt > b) { const n = Math.floor(clamp((tt - b) / Math.max(.6, t('tahun') - b)) * 18);
+  const b = t('semenit') + .25; if (tt > b) { const n = Math.floor(clamp((tt - b) / Math.max(.6, t('tahun') - b)) * 18);
     for (let k = 0; k < n; k++) { const s = popS(tt, b + k * .08, .25); g.save(); g.translate(790 + (hash(k) - .5) * 20, y + 1260 - k * 26); g.rotate((hash(k + 9) - .5) * .12); g.scale(s, s);
       g.fillStyle = PAL.white; g.fillRect(-150, -70, 300, 140); g.lineWidth = 5; g.strokeStyle = PAL.ink; g.strokeRect(-150, -70, 300, 140); g.fillStyle = PAL.red; g.fillRect(-150, -70, 300, 32); g.strokeRect(-150, -70, 300, 32);
       D.text(g, 'TAHUN', 0, 40, 40, F.black, PAL.ink, { align: 'center' }); g.restore(); } }
@@ -221,16 +224,16 @@ function s8(g, tt) {
   D.headline(g, tt, K.s8 - .3, 'LAKU KERAS', 70, y + 380, 130);
   D.headline(g, tt, t('garagara') - .05, 'GARA-GARA', 70, y + 530, 100);
   D.stamp(g, tt, t('hoaks'), 'HOAKS', 560, y + 690, 84, -.1);
-  box(g, tt, t('salah', 1) - .1, 180, y + 920, 'SALAH BRAND?', 'yang jualan');
-  box(g, tt, t('salah', 2) - .1, 180, y + 1150, 'SALAH KITA?', 'yang gampang percaya');
-  const cs = popS(tt, K.s8 + .4); if (cs > 0) D.can(g, 880, y + 1030, .82 * cs, { rot: .04 * Math.sin(tt * 2) });
+  box(g, tt, K.s8 + .45, 180, y + 920, 'SALAH BRAND?', 'yang jualan');
+  box(g, tt, K.s8 + .6, 180, y + 1150, 'SALAH KITA?', 'yang gampang percaya');
+  const cs = popS(tt, K.s8 + .4); if (cs > 0) D.can(g, 880, y + 1040, 1.0 * cs, { rot: .04 * Math.sin(tt * 2) });
   // the stamp hovers over the suspect, undecided, and lands on the comment line
   const h0 = t('salah', 1) + .25, land = t('komen');
   if (tt > h0 && tt < land - .09) { const u = (tt - t('salah', 1)) * 2.6, yy = y + 1035 + 125 * Math.sin(u), s = 1.5 + .1 * Math.sin(u * 2);
     g.save(); g.translate(180, yy - 130); g.rotate(-.1); g.fillStyle = PAL.ink; g.globalAlpha = .22; g.beginPath(); g.ellipse(-10, 140, 120, 26, 0, 0, 7); g.fill(); g.globalAlpha = 1;
     g.fillStyle = '#8B5A3C'; g.beginPath(); g.roundRect(-34, -150, 68, 120, 20); g.fill(); g.lineWidth = 6; g.strokeStyle = PAL.ink; g.stroke(); g.fillStyle = PAL.red; g.fillRect(-90, -40, 180, 60); g.strokeRect(-90, -40, 180, 60); g.restore(); }
   D.stamp(g, tt, land, 'KOMEN DI BAWAH', 540, y + 1430, 76, -.06, PAL.red);
-  if (tt > land + .1) D.text(g, 'putusan ada di kolom komentar', 540, y + 1545, 30, F.mono, PAL.ink, { align: 'center', weight: 800 });
+  if (tt > land + .1) D.text(g, 'putusan ada di kolom komentar', 540, y + 1550, 34, F.mono, PAL.ink, { align: 'center', weight: 800 });
 }
 const SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8];
 const CHIPS = [['SAMPUL', 'TERSANGKA'], ['BUKTI 01', 'VIRAL'], ['BUKTI 02', 'HARGA'], ['BUKTI 03', 'KATA AHLI'], ['BUKTI 04', 'LINE-UP'], ['BUKTI 05', 'PANIK'], ['BUKTI 06', 'ARSIP'], ['BUKTI 07', 'WAKTU'], ['PUTUSAN', '?']];
