@@ -75,7 +75,7 @@ export function headline(g, t, t0, s, x, y, size, o = {}) {
   const parts = typeof s === 'string' ? [[s, o.col || PAL.ink]] : s;           // [[text, colour], ...] on one line
   g.save(); g.letterSpacing = ls + 'px'; g.font = `${size}px ${font}`;
   const full = parts.map(p => p[0]).join(''); let total = g.measureText(full).width;
-  const maxW = o.maxW || (W - x - 85); if (total > maxW) { size *= maxW / total; g.font = `${size}px ${font}`; total = g.measureText(full).width; }
+  const maxW = o.maxW || (W - x - 130); if (total > maxW) { size *= maxW / total; g.font = `${size}px ${font}`; total = g.measureText(full).width; }
   let cx = o.align === 'center' ? x - total / 2 : o.align === 'right' ? x - total : x, i = 0;
   for (const [str, col] of parts) for (const ch of str) {
     const cw = g.measureText(ch).width + ls, k = clamp((t - t0 - i * st) / .32); i++;
@@ -235,7 +235,8 @@ export function chunkWords(words, maxChars = 24) {
   const out = []; let cur = [], len = 0;
   for (const w of words) {
     const L = w.w.length + (cur.length ? 1 : 0), end = /[.?!]$/.test(w.w);
-    if (cur.length && ((len + L > maxChars && !(end && len + L <= maxChars + 5)) || cur[0].p !== w.p)) { out.push(cur); cur = []; len = 0; }
+    const glue = cur.length && /^bear$/i.test(cur[cur.length - 1].w);
+    if (cur.length && !glue && ((len + L > maxChars && !(end && len + L <= maxChars + 5)) || cur[0].p !== w.p)) { out.push(cur); cur = []; len = 0; }
     cur.push(w); len += w.w.length + (cur.length > 1 ? 1 : 0); if (end && len > 9) { out.push(cur); cur = []; len = 0; }
   }
   if (cur.length) out.push(cur); return out;

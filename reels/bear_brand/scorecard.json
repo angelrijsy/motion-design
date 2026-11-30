@@ -1,5 +1,5 @@
 {
- "rounds": 3,
+ "rounds": 4,
  "round_scores": {
   "r1": {
    "hook_2s": 6,
@@ -36,33 +36,46 @@
    "style_consistency": 8,
    "audio_mix": 7,
    "ending": 8
+  },
+  "r4": {
+   "hook_2s": 7,
+   "story_twist": 7,
+   "truth_labels": 8,
+   "motion_craft": 7,
+   "camera_one_take": 7,
+   "every_2s_new": 7,
+   "readability": 6,
+   "style_consistency": 8,
+   "audio_mix": 8,
+   "ending": 7
   }
  },
  "round_log": [
   "r1: avg 7.1. Fixes: claim on frame 1 + KATANYA after the claim, no empty pages (headline + hero object enter during the slide), cropped numeral blobs removed, 75 px headline margin, HUD on a header band, ILUSTRASI on drawn mocks, timer 01:00 + JADI stamp, 4-ink recolour, can back on the verdict page, 'kebal' onset fixed.",
   "r2: avg 7.0 (stricter judge). Fixes: headlines + hero objects built before each page lands, can + claim on frame 1 with a soft drop, KATANYA on 'kebal', lighter flashes, camera push into can-vs-virus and onto the verdict, stamp swings between the two checkboxes, captions 56 px with lighter upcoming words, sub-labels >= 30 px, line-up pulled in, paper seam removed, date chip per exhibit, stamps/dings ~5 dB quieter, fewer pop runs, 0.63 s silence cut before 'Komen'.",
-  "r3: avg 7.5 (hook 8, motion 8, ending 8). Fixes: spotlight sweep in the line-up, calendar stack starts after 'semenit', verdict boxes + bigger can before 'hoaks', PPKM tag clear of the chart, header air for SEJAK ZAMAN, readable 'IKLAN JADI' tag, KATA AHLI when IPB speaks, KOMEN stamp ~6 dB quieter, short typing beds, secondary text >= 30 px, smaller hero can (soft photo)."
+  "r3: avg 7.5 (hook 8, motion 8, ending 8). Fixes: spotlight sweep in the line-up, calendar stack starts after 'semenit', verdict boxes + bigger can before 'hoaks', PPKM tag clear of the chart, header air for SEJAK ZAMAN, readable 'IKLAN JADI' tag, KATA AHLI when IPB speaks, KOMEN stamp ~6 dB quieter, short typing beds, secondary text >= 30 px, smaller hero can (soft photo).",
+  "r4: avg 7.2 (stricter fresh judge). Plateau r1-r4 within 7.0-7.5: stopped per the plateau rule. Bug fixes applied after r4 without re-judging: drift no longer clips text (smaller push, 130 px headline margin), stamps/cards lifted above the caption band, IPB gets its own paraphrase card, captions never split 'Bear Brand', '2X LIPAT' arrives with 'HAMPIR', a red '?' stamps across both checkboxes on 'percaya?', overlapping stamps re-placed."
  ],
  "evidence": [
   "judge/t000.00.png",
-  "judge/t006.00.png",
   "judge/t010.00.png",
+  "judge/t014.00.png",
   "judge/t022.00.png",
   "judge/t028.00.png",
   "judge/t032.00.png",
   "judge/t044.00.png"
  ],
- "gaps": "",
+ "gaps": "Plateau 7.0-7.5 across 4 fresh judges (gate needs 8). Left: soft can photo at hero size (retail web image), every-2s holds on the 1 MENIT and verdict pages, readability of small secondary labels on a phone, TTS voice instead of ElevenLabs. Audio judged from files only.",
  "scores": {
-  "hook_2s": 8,
+  "hook_2s": 7,
   "story_twist": 7,
   "truth_labels": 8,
-  "motion_craft": 8,
+  "motion_craft": 7,
   "camera_one_take": 7,
   "every_2s_new": 7,
-  "readability": 7,
+  "readability": 6,
   "style_consistency": 8,
-  "audio_mix": 7,
-  "ending": 8
+  "audio_mix": 8,
+  "ending": 7
  }
 }

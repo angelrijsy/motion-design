@@ -18,7 +18,7 @@ function camera(tt) {
   const keys = [{ t: 0, x: 540, y: 960, z: 1.0 }];
   for (const [i, ts] of SECT().slice(1)) {
     const prev = keys[keys.length - 1];
-    keys.push({ t: ts - .02, x: 540 + (i % 2 ? 22 : -22), y: prev.y - 25, z: prev.z + .07, e: ease.inOut });   // slow push + drift while reading
+    keys.push({ t: ts - .02, x: 540 + (i % 2 ? 10 : -10), y: prev.y - 25, z: prev.z + .04, e: ease.inOut });   // slow push + drift while reading
     keys.push({ t: ts + .45, x: 540, y: Y(i) + 960, z: 1.0, e: ease.inOutExpo });         // whip down the file
   }
   // push-ins on reveals
@@ -112,7 +112,7 @@ function priceTag(g, x, y, s, rot, fill, txt, sub, dots) {
 }
 function s2(g, tt) {
   const y = Y(2); D.headline(g, tt, K.s2 - .3, 'HAMPIR', 70, y + 400, 130);
-  D.headline(g, tt, t('rp17ribu') - .05, '2X LIPAT', 70, y + 560, 150, { col: PAL.red });
+  D.headline(g, tt, K.s2 - .05, '2X LIPAT', 70, y + 560, 150, { col: PAL.red });
   const a = popS(tt, K.s2 + .05); if (a > 0) {
     priceTag(g, 500, y + 830, a, -.06, PAL.white, 'Rp9.000', 'HARGA NORMAL', PAL.blue);
     if (tt > t('dijual')) { const k = clamp((tt - t('dijual')) / .3); g.save(); g.strokeStyle = PAL.red; g.lineWidth = 18; g.lineCap = 'round'; g.beginPath(); g.moveTo(190, y + 850); g.lineTo(lerp(190, 760, k), y + 850 - 40 * k); g.stroke(); g.restore(); }
@@ -135,9 +135,10 @@ function s3(g, tt) {
       card(g, 0, 0, 840, 150, -.02, (g2) => { D.text(g2, 'IDI: susu tak bisa membunuh', 0, -12, 40, F.black, PAL.ink, { align: 'center' }); D.text(g2, 'virus Covid-19 (parafrase, Juli 2021)', 0, 42, 32, F.mono, PAL.ink, { align: 'center', weight: 400 }); }); g.restore(); }
   }
   // IPB: two stamps
-  if (tt > t('ahli') - .1) { const s = popS(tt, t('ahli') - .1); g.save(); g.translate(540, y + 1385); g.scale(s, s); label(g, 'PAKAR SUSU IPB · 5 JULI 2021', 0, 0, 32, PAL.ink, PAL.yel, { align: 'center' }); g.restore(); }
+  if (tt > t('ahli') - .1) { const s = popS(tt, t('ahli') - .1); g.save(); g.translate(540, y + 1420); g.scale(s, s);
+    card(g, 0, 0, 840, 150, .02, (g2) => { D.text(g2, 'Pakar susu IPB: bukan obat', 0, -12, 40, F.black, PAL.ink, { align: 'center' }); D.text(g2, 'maupun vaksin (parafrase, 5 Juli 2021)', 0, 42, 32, F.mono, PAL.ink, { align: 'center', weight: 400 }); }); g.restore(); }
   D.stamp(g, tt, t('obat'), 'BUKAN OBAT', 410, y + 640, 70, -.12);
-  D.stamp(g, tt, t('vaksin'), 'BUKAN VAKSIN', 600, y + 1500, 70, .08);
+  D.stamp(g, tt, t('vaksin'), 'BUKAN VAKSIN', 650, y + 1075, 66, .08);
 }
 // ---------- S4 exhibit 04: line-up ----------
 function s4(g, tt) {
@@ -189,7 +190,7 @@ function s6(g, tt) {
     D.text(g, 'arsip keluarga (ilustrasi)', 0, 380, 34, F.mono, PAL.ink, { align: 'center', weight: 800 }); g.restore(); }
   const ad1 = popS(tt, t('zaman') - .2, .4), ad2 = popS(tt, t('zaman') + .05, .4);
   if (ad1 > 0) { g.save(); g.translate(300, y + 1365); g.scale(ad1, ad1); D.print(g, D.art('ad_1906'), 0, 0, 250, 238, { rot: -.07, cap: 'IKLAN 1906' }); g.restore(); }
-  if (ad2 > 0) { g.save(); g.translate(800, y + 1385); g.scale(ad2, ad2); D.print(g, D.art('ad_1953'), 0, 0, 138, 272, { rot: .06, cap: 'IKLAN 1953' }); g.restore(); }
+  if (ad2 > 0) { g.save(); g.translate(800, y + 1330); g.scale(ad2, ad2); D.print(g, D.art('ad_1953'), 0, 0, 128, 252, { rot: .06, cap: 'IKLAN 1953' }); g.restore(); }
   D.stamp(g, tt, t('kakeknenek'), 'ZAMAN DULU', 760, y + 690, 58, .14, PAL.red);
 }
 // ---------- S7 time: AI minute vs decades ----------
@@ -211,7 +212,7 @@ function s7(g, tt) {
     for (let k = 0; k < n; k++) { const s = popS(tt, b + k * .08, .25); g.save(); g.translate(790 + (hash(k) - .5) * 20, y + 1260 - k * 26); g.rotate((hash(k + 9) - .5) * .12); g.scale(s, s);
       g.fillStyle = PAL.white; g.fillRect(-150, -70, 300, 140); g.lineWidth = 5; g.strokeStyle = PAL.ink; g.strokeRect(-150, -70, 300, 140); g.fillStyle = PAL.red; g.fillRect(-150, -70, 300, 32); g.strokeRect(-150, -70, 300, 32);
       D.text(g, 'TAHUN', 0, 40, 40, F.black, PAL.ink, { align: 'center' }); g.restore(); } }
-  D.stamp(g, tt, t('puluhan') + .05, 'KEPERCAYAAN', 560, y + 1530, 60, -.08, PAL.red);
+  D.stamp(g, tt, t('puluhan') + .05, 'KEPERCAYAAN', 690, y + 1505, 58, -.06, PAL.red);
 }
 // ---------- S8 verdict ----------
 function box(g, tt, t0, x, y, s1, s2) {
@@ -229,9 +230,10 @@ function s8(g, tt) {
   const cs = popS(tt, K.s8 + .4); if (cs > 0) D.can(g, 880, y + 1040, 1.0 * cs, { rot: .04 * Math.sin(tt * 2) });
   // the stamp hovers over the suspect, undecided, and lands on the comment line
   const h0 = t('salah', 1) + .25, land = t('komen');
-  if (tt > h0 && tt < land - .09) { const u = (tt - t('salah', 1)) * 2.6, yy = y + 1035 + 125 * Math.sin(u), s = 1.5 + .1 * Math.sin(u * 2);
+  if (tt > h0 && tt < t('percaya') - .09) { const u = (tt - t('salah', 1)) * 2.6, yy = y + 1035 + 125 * Math.sin(u), s = 1.5 + .1 * Math.sin(u * 2);
     g.save(); g.translate(180, yy - 130); g.rotate(-.1); g.fillStyle = PAL.ink; g.globalAlpha = .22; g.beginPath(); g.ellipse(-10, 140, 120, 26, 0, 0, 7); g.fill(); g.globalAlpha = 1;
     g.fillStyle = '#8B5A3C'; g.beginPath(); g.roundRect(-34, -150, 68, 120, 20); g.fill(); g.lineWidth = 6; g.strokeStyle = PAL.ink; g.stroke(); g.fillStyle = PAL.red; g.fillRect(-90, -40, 180, 60); g.strokeRect(-90, -40, 180, 60); g.restore(); }
+  D.stamp(g, tt, t('percaya'), '?', 235, y + 1035, 130, -.08, PAL.red);
   D.stamp(g, tt, land, 'KOMEN DI BAWAH', 540, y + 1430, 76, -.06, PAL.red);
   if (tt > land + .1) D.text(g, 'putusan ada di kolom komentar', 540, y + 1550, 34, F.mono, PAL.ink, { align: 'center', weight: 800 });
 }
