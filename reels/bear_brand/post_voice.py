@@ -32,21 +32,22 @@ def word(text, n=1):
         if w['w'].lower().strip('.,?!') == text:
             k += 1
             if k == n: return w
-# 1. answer beat before passage 5
-p5 = [w for w in ws if w['p'] == 5][0]['s']; a, b = quiet(p5 - .9, p5 + .02); insert((a + b) / 2, .55); print('answer beat +0.55 s')
-# 2. pause after 'fakta' to ~2/3 (the "two dots" read)
-o4 = word('orang', 4)['s']; a, b = quiet(o4 - 1.4, o4 + .02); keep = (b - a) * .62
+# 1. every pause between words 10% shorter (user: tighten evenly, keep v4's feel)
+n_cut = 0
+for k in range(len(ws) - 1):
+    w, nx = ws[k], ws[k + 1]
+    a, b = quiet(w['e'] - .08, nx['s'] + .02)
+    if b - a > .25: cut(a + (b - a) * .45, (b - a) * .10); n_cut += 1
+print('pauses shortened 10%:', n_cut)
+# 2. a beat before the answer line (passage 5)
+p5 = [w for w in ws if w['p'] == 5][0]['s']; a, b = quiet(p5 - .9, p5 + .02); insert((a + b) / 2, .4); print('answer beat +0.4 s')
+# 3. pause after 'fakta' shorter ("two dots")
+o4 = word('orang', 4)['s']; a, b = quiet(o4 - 1.4, o4 + .02); keep = (b - a) * .65
 if b - a - keep > .1: cut(a + keep / 2, b - a - keep); print('fakta pause', round(b - a, 2), '->', round(keep, 2))
-# 3. ~0.32 s before 'Komen'
-ko = word('komen')['s']; a, b = quiet(ko - 1.4, ko + .02)
-if b - a - .32 > .12: cut(a + .16, b - a - .32); print('pre-Komen pause', round(b - a, 2), '-> 0.32')
-# 3b. inside each line: any quiet run over 0.55 s shrinks to 0.4 s (the panik line keeps its own read; 'semenit. Kepercayaan' to 0.25 s)
-for w in list(ws):
-    nxt = ws[ws.index(w) + 1] if ws.index(w) + 1 < len(ws) else None
-    if not nxt or nxt['p'] != w['p'] or w['p'] == 5 or not w['w'].endswith((',', '.', '?')): continue
-    a, b = quiet(w['e'] - .1, nxt['s'] + .02); keep = .25 if nxt['w'].lower().startswith('kepercayaan') else .4
-    if b - a > keep + .12: cut(a + keep / 2, b - a - keep); print('trim', w['w'], '->', nxt['w'], round(b - a, 2), '->', keep)
-# 4. re-time passages whose words the full-file aligner squeezed, from a Whisper pass on that stretch only
+# 4. 'semenit. Kepercayaan' flows on
+kp = word('kepercayaan')['s']; a, b = quiet(kp - 1.4, kp + .02)
+if b - a > .42: cut(a + .15, b - a - .3); print('semenit->Kepercayaan', round(b - a, 2), '-> 0.3')
+# 5. re-time passages whose words the full-file aligner squeezed, from a Whisper pass on that stretch only
 from faster_whisper import WhisperModel
 M = WhisperModel('small', device='cpu', compute_type='int8')
 hop = 160; x16 = np.interp(np.arange(0, len(pcm), SR / 16000), np.arange(len(pcm)), pcm).astype(np.float32)
