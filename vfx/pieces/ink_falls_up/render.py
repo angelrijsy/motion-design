@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 
 def open_page(p, scene, mbk):
-    b = p.chromium.launch(args=["--disable-web-security", "--allow-file-access-from-files", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+    b = p.chromium.launch(executable_path=__import__('os').environ.get('CHROME_PATH') or None, args=["--disable-web-security", "--allow-file-access-from-files", "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
     pg = b.new_page(viewport={"width": 1920, "height": 1080})
     pg.on("console", lambda m: print("JS:", m.text))
     pg.on("pageerror", lambda e: print("PAGEERR:", e))

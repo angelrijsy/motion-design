@@ -7,7 +7,7 @@ HERE = pathlib.Path(__file__).parent
 def main():
     mode = sys.argv[1]
     with sync_playwright() as p:
-        b = p.chromium.launch(args=["--disable-web-security", "--allow-file-access-from-files"])
+        b = p.chromium.launch(executable_path=__import__('os').environ.get('CHROME_PATH') or None, args=["--disable-web-security", "--allow-file-access-from-files"])
         pg = b.new_page(viewport={"width": 1920, "height": 1080})
         pg.on("console", lambda m: print("JS:", m.text))
         pg.on("pageerror", lambda e: print("PAGEERR:", e))
