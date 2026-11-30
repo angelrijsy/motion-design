@@ -75,7 +75,7 @@ export function headline(g, t, t0, s, x, y, size, o = {}) {
   const parts = typeof s === 'string' ? [[s, o.col || PAL.ink]] : s;           // [[text, colour], ...] on one line
   g.save(); g.letterSpacing = ls + 'px'; g.font = `${size}px ${font}`;
   const full = parts.map(p => p[0]).join(''); let total = g.measureText(full).width;
-  const maxW = o.maxW || (W - 2 * x); if (total > maxW) { size *= maxW / total; g.font = `${size}px ${font}`; total = g.measureText(full).width; }
+  const maxW = o.maxW || (W - x - 85); if (total > maxW) { size *= maxW / total; g.font = `${size}px ${font}`; total = g.measureText(full).width; }
   let cx = o.align === 'center' ? x - total / 2 : o.align === 'right' ? x - total : x, i = 0;
   for (const [str, col] of parts) for (const ch of str) {
     const cw = g.measureText(ch).width + ls, k = clamp((t - t0 - i * st) / .32); i++;
@@ -205,7 +205,7 @@ export function virus(g, t, x, y, s, o = {}) {
   for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + (o.spin || 0); g.save(); g.rotate(a);
     g.lineWidth = 12; g.strokeStyle = PAL.ink; g.lineCap = 'round'; g.beginPath(); g.moveTo(80, 0); g.lineTo(122 + j(), 0); g.stroke();
     g.fillStyle = PAL.red; g.beginPath(); g.arc(128, 0, 17, 0, 7); g.fill(); g.lineWidth = 6; g.stroke(); g.restore(); }
-  g.fillStyle = '#7FB069'; g.beginPath(); g.arc(j(), j(), 92, 0, 7); g.fill(); g.lineWidth = 7; g.strokeStyle = PAL.ink; g.stroke();
+  g.fillStyle = PAL.yel; g.beginPath(); g.arc(j(), j(), 92, 0, 7); g.fill(); g.lineWidth = 7; g.strokeStyle = PAL.ink; g.stroke();
   g.save(); g.clip(); g.globalCompositeOperation = 'multiply'; halftone(g, -100, -100, 200, 200, (px, py) => .15 + .5 * clamp((px - x + 40 * s) / (160 * s)), PAL.blue, 16 * s, .26); g.restore();
   const ex = o.expr || 'smug';
   for (const sx of [-30, 30]) { g.fillStyle = PAL.ink; if (ex === 'smug') { g.lineWidth = 7; g.beginPath(); g.moveTo(sx - 14, -10); g.lineTo(sx + 14, -14); g.stroke(); g.beginPath(); g.ellipse(sx, 4, 8, 10, 0, 0, 7); g.fill(); }
@@ -242,7 +242,7 @@ export function chunkWords(words, maxChars = 24) {
 }
 // HUD: case number + chapter chip top-left, REC/date box top-right
 export function hud(g, t, chip, title, date) {
-  g.save(); text(g, 'BERKAS No. 2021/07-SUSU', 60, 92, 30, F.mono, PAL.ink, { weight: 800 });
+  g.save(); g.fillStyle = PAL.paper; g.fillRect(0, 0, W, 184); g.setLineDash([10, 10]); g.lineWidth = 3; g.strokeStyle = PAL.ink; g.beginPath(); g.moveTo(40, 184); g.lineTo(W - 40, 184); g.stroke(); g.setLineDash([]); text(g, 'BERKAS No. 2021/07-SUSU', 60, 92, 30, F.mono, PAL.ink, { weight: 800 });
   g.font = `800 30px ${F.mono}`; const cw = g.measureText(chip).width, tw2 = g.measureText(title).width; g.fillStyle = PAL.ink; g.beginPath(); g.roundRect(56, 112, cw + tw2 + 56, 52, 8); g.fill();
   text(g, chip, 74, 148, 30, F.mono, PAL.yel, { weight: 800 }); text(g, title, 74 + cw + 18, 148, 30, F.mono, PAL.white, { weight: 800 });
   g.font = `800 32px ${F.mono}`; const dw = g.measureText(date).width + 70; g.lineWidth = 5; g.strokeStyle = PAL.ink; g.beginPath(); g.roundRect(W - 60 - dw, 58, dw, 64, 10); g.stroke();

@@ -1,10 +1,10 @@
 {
- "max_abs_drift": 0.02,
+ "max_abs_drift": 0.11,
  "worst": {
-  "w": "Covid.",
-  "caption": 2.93,
-  "audio": 2.95,
-  "drift": 0.02
+  "w": "kebal",
+  "caption": 2.76,
+  "audio": 2.87,
+  "drift": 0.11
  },
  "last_word_present": true,
  "film_duration": 46.633333,
@@ -59,9 +59,9 @@
   },
   {
    "w": "kebal",
-   "caption": 2.87,
+   "caption": 2.76,
    "audio": 2.87,
-   "drift": 0.0
+   "drift": 0.11
   },
   {
    "w": "Covid.",
