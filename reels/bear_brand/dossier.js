@@ -120,8 +120,29 @@ export function star(g, x, y, r0, r1, n, rot, fill, o = {}) { // starburst
   for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * Math.PI * 2, r = i % 2 ? r0 : r1 * (1 + (hash(i * 7 + (o.seed || 0)) - .5) * .18); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
   g.closePath(); g.fillStyle = fill; g.fill(); inkStroke(g, o.lw || 7); g.restore();
 }
+// the real can (photo cut-out) as a die-cut print: ink edge + paper margin, built once
+let CAN = null; const IMGS = {};
+async function loadImg(src) { const i = new Image(); i.src = src; await i.decode(); return i; }
+export async function loadArt(base) {
+  const img = await loadImg(base + 'can.png'), b = 9, c = mk(img.width + 4 * b, img.height + 4 * b), x = c.getContext('2d');
+  const ring = (r, col) => { const t = mk(c.width, c.height), tx = t.getContext('2d'); for (let i = 0; i < 28; i++) { const a = i / 28 * 6.2832; tx.drawImage(img, 2 * b + Math.cos(a) * r, 2 * b + Math.sin(a) * r); }
+    tx.globalCompositeOperation = 'source-in'; tx.fillStyle = col; tx.fillRect(0, 0, t.width, t.height); x.drawImage(t, 0, 0); };
+  ring(b * 1.7, PAL.ink); ring(b * .8, PAL.white); x.drawImage(img, 2 * b, 2 * b); CAN = c;
+  for (const k of ['ad_1906', 'ad_1953']) IMGS[k] = await loadImg(base + 'archive/' + k + '.jpg');
+}
+export const art = k => IMGS[k];
+// a printed photo: image + light halftone overprint so it belongs to the page
+export function print(g, img, x, y, w, h, o = {}) {
+  g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.fillStyle = PAL.white; g.fillRect(-w / 2 - 18, -h / 2 - 18, w + 36, h + 36 + (o.cap ? 44 : 0)); g.lineWidth = 6; g.strokeStyle = PAL.ink; g.strokeRect(-w / 2 - 18, -h / 2 - 18, w + 36, h + 36 + (o.cap ? 44 : 0));
+  g.drawImage(img, -w / 2, -h / 2, w, h); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(226,196,140,.55)'; g.fillRect(-w / 2, -h / 2, w, h);
+  g.globalCompositeOperation = 'source-over'; if (o.cap) text(g, o.cap, 0, h / 2 + 44, 26, F.mono, PAL.ink, { align: 'center', weight: 800 }); g.restore();
+}
 // the can: white body, red band, a round emblem of our own (no brand artwork), brand named in type, halftone shading
 export function can(g, x, y, s, o = {}) {
+  if (CAN && !o.plain) { const h = 330 * s * (o.sy || 1), w = h * CAN.width / CAN.height * (o.sx || 1) / (o.sy || 1);
+    g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.drawImage(CAN, -w / 2, -h / 2, w, h);
+    if (o.old) { g.globalCompositeOperation = 'multiply'; g.globalAlpha = .55; g.fillStyle = '#D9B26A'; g.fillRect(-w / 2, -h / 2, w, h); }
+    g.restore(); return; }
   const w = 230, h = 300; g.save(); g.translate(x, y); g.rotate(o.rot || 0); g.scale(s * (o.sx || 1), s * (o.sy || 1));
   const old = o.old || 0, ink = PAL.ink, misx = 6 * old, misy = 4 * old;
   const body = new Path2D(); body.moveTo(-w / 2, -h / 2 + 18); body.lineTo(-w / 2, h / 2 - 18); body.ellipse(0, h / 2 - 18, w / 2, 22, 0, Math.PI, 0, true); body.lineTo(w / 2, -h / 2 + 18); body.ellipse(0, -h / 2 + 18, w / 2, 22, 0, 0, Math.PI, true); body.closePath();

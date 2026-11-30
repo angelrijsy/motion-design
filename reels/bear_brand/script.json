@@ -38,5 +38,10 @@
  "voice": {
   "engine": "edge",
   "edge_voice": "id-ID-ArdiNeural"
+ },
+ "image_sources": {
+  "can.png": "https://medicastore.com/images/produk/Bear-Brand-189-mLdepan-medicastore.webp (retail product photo, background removed; user approved using the real can)",
+  "archive/ad_1906.jpg": "https://commons.wikimedia.org/wiki/File:Bear_brand_ad_1906.jpg (public domain, 1906)",
+  "archive/ad_1953.jpg": "https://commons.wikimedia.org/wiki/File:Bear_brand_ad_1953.jpg (public domain, 1953)"
  }
 }

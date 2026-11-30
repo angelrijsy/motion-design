@@ -125,13 +125,13 @@ function s3(g, tt) {
   const vt = t('susu', 2) - .2, sv = popS(tt, vt);
   if (sv > 0) { const lunge = tt > t('matiin') - .15 ? Math.sin(clamp((tt - t('matiin') + .15) / .5) * Math.PI) : 0;
     D.virus(g, tt, 760, y + 900, .95 * sv, { expr: 'smug', spin: tt * .3, rot: .05 * Math.sin(tt * 3) });
-    D.can(g, 330 + 200 * lunge, y + 930, .95 * sv, { rot: .25 * lunge - .05 });
+    D.can(g, 320 + 200 * lunge, y + 900, 1.25 * sv, { rot: .25 * lunge - .05 });
     if (lunge > .8) D.star(g, 600, y + 880, 30, 60, 9, 0, PAL.yel, { seed: 9 });
-    if (tt > t('virusnya') - .1) { const s = popS(tt, t('virusnya') - .1); g.save(); g.translate(540, y + 1150); g.scale(s, s);
+    if (tt > t('virusnya') - .1) { const s = popS(tt, t('virusnya') - .1); g.save(); g.translate(540, y + 1210); g.scale(s, s);
       card(g, 0, 0, 840, 150, -.02, (g2) => { D.text(g2, 'IDI: susu tak bisa membunuh', 0, -12, 40, F.black, PAL.ink, { align: 'center' }); D.text(g2, 'virus Covid-19 (parafrase, Juli 2021)', 0, 38, 28, F.mono, PAL.ink, { align: 'center', weight: 400 }); }); g.restore(); }
   }
   // IPB: two stamps
-  if (tt > t('ahli') - .1) { const s = popS(tt, t('ahli') - .1); g.save(); g.translate(540, y + 1350); g.scale(s, s); label(g, 'PAKAR SUSU IPB · 5 JULI 2021', 0, 0, 32, PAL.ink, PAL.yel, { align: 'center' }); g.restore(); }
+  if (tt > t('ahli') - .1) { const s = popS(tt, t('ahli') - .1); g.save(); g.translate(540, y + 1385); g.scale(s, s); label(g, 'PAKAR SUSU IPB · 5 JULI 2021', 0, 0, 32, PAL.ink, PAL.yel, { align: 'center' }); g.restore(); }
   D.stamp(g, tt, t('obat'), 'BUKAN OBAT', 330, y + 640, 70, -.14);
   D.stamp(g, tt, t('vaksin'), 'BUKAN VAKSIN', 600, y + 1500, 70, .08);
 }
@@ -171,7 +171,7 @@ function s6(g, tt) {
   const y = Y(6), s = popS(tt, K.s6 + .3, .5);
   D.headline(g, tt, t('bear', 3) - .1, 'SEJAK ZAMAN', 70, y + 380, 120);
   D.headline(g, tt, t('zaman') - .05, 'KAKEK-NENEK', 70, y + 540, 120, { col: PAL.red });
-  if (s > 0) { g.save(); g.translate(540, y + 1080); g.rotate(-.05); g.scale(s, s);
+  if (s > 0) { g.save(); g.translate(540, y + 920); g.rotate(-.05); g.scale(s * .72, s * .72);
     g.fillStyle = PAL.white; g.fillRect(-400, -340, 800, 760); g.lineWidth = 7; g.strokeStyle = PAL.ink; g.strokeRect(-400, -340, 800, 760);
     g.save(); g.beginPath(); g.rect(-360, -300, 720, 600); g.clip(); g.fillStyle = '#E7CF9C'; g.fillRect(-360, -300, 720, 600);
     g.fillStyle = '#B98A4E'; g.fillRect(-360, 140, 720, 160);                                                // table
@@ -181,7 +181,10 @@ function s6(g, tt) {
     g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgba(214,170,90,.45)'; g.fillRect(-360, -300, 720, 600); D.halftone(g, -360, -300, 720, 600, D.radial(0, 0, 200, 520, .55), '#8A5A2B', 18, .7);
     g.restore(); g.lineWidth = 5; g.strokeRect(-360, -300, 720, 600);
     D.text(g, 'arsip keluarga (ilustrasi)', 0, 380, 28, F.mono, PAL.ink, { align: 'center', weight: 800 }); g.restore(); }
-  D.stamp(g, tt, t('kakeknenek'), 'ZAMAN DULU', 780, y + 780, 62, .14, PAL.red);
+  const ad1 = popS(tt, t('zaman') - .2, .4), ad2 = popS(tt, t('zaman') + .05, .4);
+  if (ad1 > 0) { g.save(); g.translate(300, y + 1430); g.scale(ad1, ad1); D.print(g, D.art('ad_1906'), 0, 0, 270, 257, { rot: -.07, cap: 'IKLAN 1906' }); g.restore(); }
+  if (ad2 > 0) { g.save(); g.translate(780, y + 1400); g.scale(ad2, ad2); D.print(g, D.art('ad_1953'), 0, 0, 150, 296, { rot: .06, cap: 'IKLAN 1953' }); g.restore(); }
+  D.stamp(g, tt, t('kakeknenek'), 'ZAMAN DULU', 760, y + 690, 58, .14, PAL.red);
 }
 // ---------- S7 time: AI minute vs decades ----------
 function s7(g, tt) {
@@ -243,6 +246,6 @@ function overlay(g, tt) {
 }
 startToon({
   blurSamples: 1, shutter: .5,
-  build: async () => { await D.loadFonts(BASE); D.initPaper(); timing(); CH = D.chunkWords(window.WORDS_DATA.words, 24); },
+  build: async () => { await D.loadFonts(BASE); await D.loadArt(BASE); D.initPaper(); timing(); CH = D.chunkWords(window.WORDS_DATA.words, 24); },
   draw, overlay,
 });
