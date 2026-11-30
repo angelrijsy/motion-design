@@ -1,0 +1,32 @@
+{
+ "slug": "tolak_angin",
+ "title": "Dokter bilang penyakit ini nggak ada. Tapi kita tetep beli obatnya.",
+ "lang": "id",
+ "style": "lemo midcentury-toon (ported), 1080x1920, 30 fps",
+ "passages": [
+  "Dokter bilang penyakit ini nggak ada... tapi kita tetep beli obatnya.",
+  "Namanya masuk angin. Di buku kedokteran, nggak bakal ketemu.",
+  "Tapi ada satu brand yang puluhan tahun jualin obatnya. Tolak Angin.",
+  "Dulu, jamu itu dianggap minuman orang tua... minuman kampung.",
+  "Terus tahun {1998,|sembilan belas sembilan puluh delapan,} mereka keluarin satu tagline: Orang Pintar, Minum Tolak Angin.",
+  "Tiba-tiba minum jamu bukan soal kuno lagi... tapi soal lo pinter atau nggak.",
+  "Dan perhatiin deh, mereka nggak pernah ngoreksi lo.",
+  "Lo bilang masuk angin, mereka ikut bilang masuk angin.",
+  "{AI|ei ai} nggak bakal gitu. {AI|ei ai} dilatih buat bener, jadi dia bakal ngoreksi lo.",
+  "Cuma sesama manusia yang mau ngikutin bahasa lo.",
+  "Jadi, lo tim orang pintar... atau tim kerokan?"
+ ],
+ "voice": {"engine": "edge-tts", "voice": "id-ID-ArdiNeural", "rate": "+10%", "fallback_voice": "id-ID-GadisNeural",
+           "note": "free TTS per user; speech.platform.bing.com + huggingface.co (whisper alignment) are blocked in the current environment"},
+ "sources": [
+  "https://www.alodokter.com/masuk-angin-dalam-sudut-pandang-medis (masuk angin bukan istilah medis dan bukan penyakit) [P1, P2]",
+  "https://www.klikdokter.com/info-sehat/pencernaan/istilah-masuk-angin-dalam-sudut-pandang-medis (tidak ada penjelasan medis; dokter tidak mendiagnosis masuk angin) [P1, P2]",
+  "https://www.cnnindonesia.com/gaya-hidup/20260301214703-525-1333153/menjamu-raga-ala-orang-pintar (resep Tolak Angin ditelusuri ke 1935; pabrik Sido Muncul pertama 1951) [P3 'puluhan tahun']",
+  "https://www.klikdokter.com/obat/obat-herbal/tolak-angin (Tolak Angin = obat herbal untuk masuk angin) [P3]",
+  "https://eprints.ums.ac.id/16140/ (skripsi: strategi kreatif membentuk citra Tolak Angin 'dari jamu yang dianggap kuno menjadi obat herbal yang modern'; tagline lama 'Tolak Angin memang untuk masuk angin' diganti 'orang pintar minum Tolak Angin') [P4, P5, P8]",
+  "https://journal.asdkvi.or.id/index.php/Misterius/article/download/632/871/3544 (jargon 'orang pintar' untuk mengubah image jamu yang dekat dengan arti kuno, kampungan dan tua) [P4, P6]",
+  "https://finance.detik.com/wawancara-khusus/d-3932112/dia-selamatkan-sido-muncul-dari-kebangkrutan (Irwan Hidayat: mulai iklan dengan tagline Orang Pintar Minum Tolak Angin tahun 1998; Merdeka quotes 1999, kept 1998 = his own interview) [P5]",
+  "https://www.merdeka.com/khas/orang-pintar-wong-bejo-lalu-orang-kreatif.html (tagline history; rival Antangin/Bintang Toedjoe context) [P5]",
+  "P9-P10 are opinion (AI is trained toward correct answers; a marketer follows customer language), framed as the narrator's view, no number"
+ ]
+}
