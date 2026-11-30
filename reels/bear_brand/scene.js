@@ -18,7 +18,7 @@ function camera(tt) {
   const keys = [{ t: 0, x: 540, y: 960, z: 1.0 }];
   for (const [i, ts] of SECT().slice(1)) {
     const prev = keys[keys.length - 1];
-    keys.push({ t: ts - .02, x: 540, y: prev.y, z: prev.z + .03, e: ease.out });          // slow push while reading
+    keys.push({ t: ts - .02, x: 540 + (i % 2 ? 22 : -22), y: prev.y - 25, z: prev.z + .07, e: ease.inOut });   // slow push + drift while reading
     keys.push({ t: ts + .45, x: 540, y: Y(i) + 960, z: 1.0, e: ease.inOutExpo });         // whip down the file
   }
   // push-ins on reveals
