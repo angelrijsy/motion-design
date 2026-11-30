@@ -234,7 +234,22 @@ function s8(g, tt) {
     g.save(); g.translate(180, yy - 130); g.rotate(-.1); g.fillStyle = PAL.ink; g.globalAlpha = .22; g.beginPath(); g.ellipse(-10, 140, 120, 26, 0, 0, 7); g.fill(); g.globalAlpha = 1;
     g.fillStyle = '#8B5A3C'; g.beginPath(); g.roundRect(-34, -150, 68, 120, 20); g.fill(); g.lineWidth = 6; g.strokeStyle = PAL.ink; g.stroke(); g.fillStyle = PAL.red; g.fillRect(-90, -40, 180, 60); g.strokeRect(-90, -40, 180, 60); g.restore(); }
   D.stamp(g, tt, t('percaya'), '?', 235, y + 1035, 130, -.08, PAL.red);
-  D.stamp(g, tt, land, 'KOMEN DI BAWAH', 540, y + 1430, 76, -.06, PAL.red);
+  // the ending is a comment box, not a stamp: it slides up, types an answer, the send button pulses, an arrow points to the real comments
+  const cb = clamp((tt - land + .25) / .35);
+  if (cb > 0) { const e2 = ease.outBack(cb), by = y + 1450 + 260 * (1 - e2); g.save(); g.translate(540, by);
+    g.fillStyle = PAL.yel; g.globalCompositeOperation = 'multiply'; g.beginPath(); g.roundRect(-440 + 12, -78 + 12, 880, 156, 40); g.fill(); g.globalCompositeOperation = 'source-over';
+    g.fillStyle = PAL.white; g.beginPath(); g.roundRect(-440, -78, 880, 156, 40); g.fill(); g.lineWidth = 7; g.strokeStyle = PAL.ink; g.stroke();
+    g.fillStyle = PAL.yel; g.beginPath(); g.arc(-360, 0, 46, 0, 7); g.fill(); g.lineWidth = 6; g.stroke();                       // avatar
+    g.fillStyle = PAL.ink; g.beginPath(); g.arc(-375, -8, 6, 0, 7); g.arc(-345, -8, 6, 0, 7); g.fill(); g.lineWidth = 5; g.beginPath(); g.arc(-360, 8, 16, .15 * Math.PI, .85 * Math.PI); g.stroke();
+    const msg = 'Menurut gue, salah...', n = Math.floor(clamp((tt - land - .1) / .9) * msg.length), shown = msg.slice(0, n);
+    D.text(g, n ? shown : 'Tulis komentar...', -290, 16, 46, F.black, n ? PAL.ink : 'rgba(28,36,64,.45)');
+    if (Math.floor(tt * 3) % 2 === 0) { g.save(); g.font = `46px ${F.black}`; const cw = n ? g.measureText(shown).width : 0; g.fillStyle = PAL.ink; g.fillRect(-290 + cw + 6, -24, 5, 52); g.restore(); }
+    const pulse = 1 + .12 * Math.max(0, Math.sin((tt - land) * 7)) * (tt > land + 1 ? 1 : 0);
+    g.save(); g.translate(360, 0); g.scale(pulse, pulse); g.fillStyle = PAL.red; g.beginPath(); g.arc(0, 0, 50, 0, 7); g.fill(); g.lineWidth = 6; g.stroke();
+    g.fillStyle = PAL.white; g.beginPath(); g.moveTo(-18, -22); g.lineTo(24, 0); g.lineTo(-18, 22); g.lineTo(-10, 0); g.closePath(); g.fill(); g.restore();
+    g.restore(); }
+  D.headline(g, tt, land - .15, [['KOMEN ', PAL.red], ['DI BAWAH', PAL.ink]], 540, y + 1330, 80, { align: 'center', maxW: 900 });
+  if (tt > land + .2) { const bob = 14 * Math.sin((tt - land) * 6); g.save(); g.translate(540, y + 1585 + bob * .6); g.scale(.75, .75); g.fillStyle = PAL.red; g.beginPath(); g.moveTo(-26, -40); g.lineTo(26, -40); g.lineTo(26, 0); g.lineTo(46, 0); g.lineTo(0, 46); g.lineTo(-46, 0); g.lineTo(-26, 0); g.closePath(); g.fill(); g.lineWidth = 6; g.strokeStyle = PAL.ink; g.stroke(); g.restore(); }
 }
 const SCENES = [s0, s1, s2, s3, s4, s5, s6, s7, s8];
 const CHIPS = [['SAMPUL', 'TERSANGKA'], ['BUKTI 01', 'VIRAL'], ['BUKTI 02', 'HARGA'], ['BUKTI 03', 'KATA AHLI'], ['BUKTI 04', 'LINE-UP'], ['BUKTI 05', 'PANIK'], ['BUKTI 06', 'ARSIP'], ['BUKTI 07', 'WAKTU'], ['PUTUSAN', '?']];

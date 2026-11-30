@@ -46,6 +46,6 @@ for i in (0, 8, 16): add(T("kepercayaan") + i * .08, "pop", .12)
 add(T("puluhan") + .05, "stamp", .5)
 # verdict: headline, HOAKS, two boxes, the stamp that can't decide, then lands on the comment line
 add(T("laku") - .1, "pop", .25); add(T("hoaks"), "stamp", .7); add(T("salah", 1) - .1, "pop", .25); add(T("salah", 2) - .1, "pop", .25)
-add(T("percaya") - .1, "whoosh", .18, len=.6); add(T("komen") - .02, "stamp", .4)
+add(T("percaya") - .1, "whoosh", .18, len=.6); add(T("komen") - .25, "whoosh", .2, len=.4); add(T("komen") + .1, "type", .18, len=.9); add(T("komen") + 1.05, "pop", .25)
 json.dump(sorted(ev, key=lambda e: e["t"]), open("sfx.json", "w"), indent=0)
 print(len(ev), "events")
