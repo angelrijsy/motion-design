@@ -1,0 +1,28 @@
+{
+ "slug": "pocari_sweat",
+ "title": "Minuman wajib pas DBD ini, lahir dari dokter yang minum infus.",
+ "lang": "id",
+ "style": "lemo midcentury-toon (ported, same series look as tolak_angin), 1080x1920, 30 fps",
+ "passages": [
+  "Minuman wajib pas {DBD|de be de} ini, lahir dari dokter yang minum infus.",
+  "Ceritanya, peneliti Otsuka kena diare pas lagi di Meksiko.",
+  "Terus dia liat dokter bedah, abis operasi, minum langsung dari kantong infus.",
+  "Kebetulan, Otsuka itu pabrik infus. Jadi dia mikir, gimana kalau infusnya dibikin enak diminum?",
+  "Tahun {1980,|sembilan belas delapan puluh,} lahirlah Pocari Sweat.",
+  "Namanya aneh, rasanya biasa aja. Tapi kok bisa jadi minuman wajib orang sakit?",
+  "Tahun {2010,|dua ribu sepuluh,} kasus {DBD|de be de} di Indonesia lagi naik. Dan Pocari dateng bawa satu pesan: jangan sampe dehidrasi.",
+  "Dia dateng pas keluarga lo lagi takut... dan yang nemenin lo pas takut, bakal susah lo lupain.",
+  "Jujur... pas {DBD,|de be de,} keluarga lo ngasih lo minum apa?"
+ ],
+ "voice": {"engine": "edge-tts", "voice": "id-ID-ArdiNeural", "rate": "+10%", "note": "blocked in current environment, same as tolak_angin"},
+ "sources": [
+  "https://www.scmp.com/lifestyle/food-drink/article/3039792/pocari-sweat-how-iconic-sports-drink-huge-asia-became-one (Rokuro Harima, Otsuka; diarrhea on a Mexico trip; later saw a doctor drink a pouch of IV solution after surgery -> idea of a drinkable IV solution; launched 1980) [P1-P5]",
+  "https://en.wikipedia.org/wiki/Pocari_Sweat (1980 launch; Harima; 2010 Indonesia dengue-outbreak campaign promoting the drink to prevent dehydration) [P2, P5, P7]",
+  "https://www.otsuka.com/en/csr/society/health/pocari40th.html (Otsuka entered IV solution manufacturing in 1946) [P4]",
+  "https://mothership.sg/2021/07/pocari-sweat-sponsored (Otsuka a leading IV solutions company; sponsored piece, used only for that fact) [P4]",
+  "https://amp.cnn.com/cnn/2020/08/01/business/japan-pocari-sweat-branding-hnk-intl-dst (Indonesia 2010: dengue incidence over 80 per 100,000 vs 60 the year before; drink used as hydration aid against dengue) [P1, P6, P7]",
+  "https://cdn.warc.com/content/article/mma-smarties/pocari-sweat-get-well-soon/142240 (Amerta Indah Otsuka dengue awareness; company states the drink cannot cure dengue) [on-screen label BUKAN OBAT DBD]",
+  "https://www.klikdokter.com/info-sehat/demam-berdarah/waspada-dehidrasi-berapa-kebutuhan-cairan-pasien-dbd (isotonic/electrolyte drinks to prevent dehydration in DBD; advertorial, label only) [P7]",
+  "P6 'namanya aneh, rasanya biasa aja' and P8 are the narrator's opinion"
+ ]
+}
