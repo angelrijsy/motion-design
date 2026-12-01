@@ -8,3 +8,4 @@ reels/.gate_blocks
 **/takes/
 __pycache__/
 reels/*/stills/t*.png
+reels/*/mix_sfx.wav
