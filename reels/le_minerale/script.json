@@ -1,0 +1,28 @@
+{
+ "slug": "le_minerale",
+ "lang": "id",
+ "style": "TBD (proposed: lemo-opuscar pop-art)",
+ "passages": [
+  "Jualan air putih, tapi yang dijual malah rasa.",
+  "Le Minerale baru masuk pasar tahun {2015.|dua ribu lima belas.}",
+  "Sembilan tahun kemudian, hampir sepertiga rumah tangga di Indonesia beli Le Minerale.",
+  "Kantar nyebut mereka Rising Star {2024,|dua ribu dua puluh empat,} pendatang baru yang paling tinggi masuk {100|seratus} brand paling dipilih.",
+  "Padahal air putih itu harusnya gak ada rasanya. Tapi di situlah pinternya.",
+  "Iklannya cuma bilang satu hal: ada manis-manisnya.",
+  "Klaim sekecil itu bikin orang penasaran, terus nyobain sendiri buat ngebuktiin.",
+  "Yang percaya, beli. Yang gak percaya, juga beli, buat ngebantah.",
+  "{AI|e ai} bisa bikin seribu tagline dalam semenit. Tapi nemu satu kalimat yang bikin orang pengen nyicip, itu butuh insting manusia.",
+  "Jujur deh, lo beneran ngerasain manisnya, atau cuma kesugesti iklan? Komen di bawah."
+ ],
+ "sources": [
+  "https://swa.co.id/read/182919/le-minerale-menjadi-official-mineral-water-ibl (SWA, full text read: 'Sejak diluncurkan pada 2015' / 'Produk ini mulai masuk di pasar pada 2015'; Mayora quote 'ada rasa manis-manisnya')",
+  "https://en.wikipedia.org/wiki/Le_Minerale (introduced 2015, PT Tirta Fresindo Jaya, Mayora Group)",
+  "https://kantar.turtl.co/story/brand-footprint-2024-indonesia/page/4 (Kantar Brand Footprint Indonesia 2024, full text read: tagline 'Ada Manis-manisnya'; 'bought by almost a third of Indonesian households'; 'this year's Brand Footprint Rising Star, arriving into the Top 100 ranking in the no.89 position, higher than any other new entrant'; 'twelfth most chosen beverages brand')",
+  "https://worldpanelbynumerator.com/insights/indonesia-brand-footprint-2024-decoding-brand-choices (Kantar Worldpanel, full text read: 'Rising 26 positions from last year, Le Minerale successfully entered the top 100')"
+ ],
+ "notes": "STATUS: draft for STOP #1. 'Sembilan tahun kemudian' = 2015 launch (SWA, Wikipedia) to the 2024 Brand Footprint (Kantar). 'Yang percaya, beli. Yang gak percaya, juga beli, buat ngebantah.' and 'cuma kesugesti iklan?' are the reel's commentary and a question, not factual claims. Not claimed: any market-share number vs Aqua (no credible public figure), the cause of the sweet taste (only the brand's own claim exists).",
+ "voice": {
+  "engine": "edge",
+  "edge_voice": "id-ID-ArdiNeural"
+ }
+}
