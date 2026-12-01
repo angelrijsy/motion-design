@@ -96,7 +96,22 @@ def align_whisper(wav, text, lang):
         n = next((heard[tmap[k]][1] for k in range(i + 1, len(target)) if k in tmap), p + .3)
         out.append((w, p, max(p + .05, n)))
     print(f"whisper match ratio {sm.ratio():.3f} (below 0.9: fix numbers/brand names, re-run)")
-    return out, None
+    return snap_onsets(x, 16000, out), None
+
+
+def snap_onsets(x, sr, words, hop=.01, look=.35):
+    """Whisper sometimes starts a word at the beginning of the pause before it. If a start falls in silence,
+    move it forward to the next speech onset (within `look` s). Never moves a start that is already on speech."""
+    n = int(hop * sr); rms = np.array([np.sqrt(np.mean(x[i:i + n] ** 2) + 1e-12) for i in range(0, len(x) - n, n)])
+    thr = max(np.percentile(rms, 90) * .06, 1e-4); out = []
+    for w, st, en in words:
+        i = int(st / hop)
+        if 0 <= i < len(rms) and rms[i] < thr:
+            j = i
+            while j < len(rms) and rms[j] < thr and (j - i) * hop < look: j += 1
+            if j < len(rms) and rms[j] >= thr: st = min(j * hop, en - .02)
+        out.append((w, float(st), float(en)))
+    return out
 
 
 def main():

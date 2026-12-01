@@ -19,9 +19,9 @@ function anchors() {
     tahun1: T('Tahun'), y1980: T('1980'), lahirlah: T('lahirlah'), pocari1: T('Pocari'), sweat: T('Sweat'),
     namanya: T('Namanya'), aneh: T('aneh'), rasanya: T('rasanya'), biasa: T('biasa'), tapi: T('tapi'), kok: T('kok'),
     minuman2: T('minuman', 2), sakit: T('sakit'), tahun2: T('Tahun', 2), y2010: T('2010'), kasus: T('kasus'), naik: T('naik'),
-    momen: T('momen'), pocari2: T('Pocari', 2), jangan: T('jangan'), sampe: T('sampe'), dehidrasi: T('dehidrasi'),
+    momen: T('momen'), keluarga1: T('keluarga'), pocari2: T('Pocari', 2), jangan: T('jangan'), sampe: T('sampe'), dehidrasi: T('dehidrasi'),
     dia2: T('Dia', 3), takut1: T('takut'), nemenin: T('nemenin'), takut2: T('takut', 2), lupain: T('lupain'), jujur: T('Jujur'),
-    dbd3: T('DBD', 3), keluarga2: T('keluarga', 2), ngasih: T('ngasih'), minum3: T('minum', 3), apa: T('apa'),
+    dbd3: T('DBD', 3), susah: T('susah'), selesai: T('selesai'), cepet: T('cepet'), sering: T('sering'), keluarga2: T('keluarga', 2), ngasih: T('ngasih'), minum3: T('minum', 3), apa: T('apa'),
   };
   K.end = window.WORDS_DATA.duration;
 }
@@ -34,9 +34,9 @@ const blinkAt = (t, seed) => { const p = (t + seed * 1.37) % 3.3; return p < .1 
 function surgeon(g, t, x, y, s, o = {}) {
   const tc = twos(t), drinking = o.drinking ?? 1;
   const gulp = drinking * Math.max(0, Math.sin(tc * 9)) * .02;
-  const level = clamp(lerp(.82, .38, prog(t, o.d0 ?? 0, o.d1 ?? 4, ease.inOut)), .3, .9);
+  const level = clamp(lerp(.82, .12, prog(t, o.d0 ?? 0, o.d1 ?? 4, ease.inOut)), .08, .9);
   person(g, tc, { x, y, s, dir: 1, seed: 21, garment: M.tealL, cap: M.cream, mask: M.blueL, collar: M.teal2,
-    eyes: o.eyes ?? 'shut', mouth: 'o', brow: o.brow ?? -.3, blink: blinkAt(t, 2), sq: gulp, tilt: -.05 - drinking * .04,
+    eyes: o.eyes ?? 'shut', mouth: o.ahh ? 'smile' : 'o', brow: o.brow ?? -.3, blink: blinkAt(t, 2), sq: gulp, tilt: -.05 - drinking * .04,
     hl: { x: -96, y: -250 }, hr: { x: 175, y: -520 + Math.sin(tc * 4.5) * 6 },
     held: (g2, h) => {
       // tube from the bag's port into the mouth
@@ -58,13 +58,14 @@ function coveredBottle(g, t, x, y, s = 1, o = {}) {
 }
 
 // ---------- S1: hook, operating room ----------
+function S1cam(t) { return { x: 540, y: 1000, z: .93 + prog(t, 0, .5, ease.outExpo) * .07 + prog(t, .5, K.cerita, ease.inOut) * .06, r: 0 }; }
 function S1(g, t) {
-  const c = { x: 540, y: 960, z: lerp(1.32, 1.0, prog(t, 0, .7, ease.outExpo)) + prog(t, K.infus1 - .05, K.cerita, ease.inOut) * .05, r: 0 };
-  const kk = kick(t, [[K.infus1, 16], [K.dbd, 8]]); g.save(); g.translate(kk.x, kk.y); cam(g, c);
+  const c = S1cam(t);
+  const kk = kick(t, [[0, 8], [K.infus1, 16], [K.dbd, 10]]); g.save(); g.translate(kk.x, kk.y); cam(g, c);
   plane(g, M.teal, M.teal2, 1420);
   // OR lamp + soft cone
   g.save(); g.globalAlpha = .13; g.fillStyle = M.cream; g.beginPath(); g.moveTo(80, 660); g.lineTo(220, 660); g.lineTo(760, 1440); g.lineTo(330, 1440); g.closePath(); g.fill(); g.restore();
-  stroke(g, P.open([[150, -200], [150, 560]]), 8, M.ink, t, 5);
+  stroke(g, P.open([[-120, 520], [110, 520], [150, 575]]), 8, M.ink, t, 5);
   cel(g, P.ell(150, 640, 110, 70), M.cream, { t, seed: 6 }); cel(g, P.ell(150, 660, 70, 34), M.mustard, { t, seed: 7, lw: 3.5 });
   // trolley with the covered mystery bottle
   cel(g, P.rr(70, 1340, 250, 26, 8), M.cream, { t, seed: 8, lw: 3.5 });
@@ -78,13 +79,19 @@ function S1(g, t) {
 }
 function S1hud(g, t) {
   const plate = M.ink;
-  slam(g, t, [[['MINUMAN', M.cream, plate, K.minuman], ['WAJIB', M.cream, plate, K.wajib]], [['DBD', M.tomato, plate, K.dbd]]], 300, 128, { t1: K.lahir - .12 });
-  slam(g, t, [[['LAHIR', M.cream, plate, K.lahir], ['DARI', M.cream, plate, K.dari]], [['INFUS?', M.mustard, plate, K.infus1 - .03]]], 300, 128, { t1: K.cerita - .2 });
+  // frame 0 already carries the claim; DBD re-hits on its word
+  const pulse = 1 + .12 * Math.exp(-12 * Math.max(0, t - K.dbd)) * (t >= K.dbd ? 1 : 0);
+  if (t >= K.dbd && t < K.dbd + 2.5 / 30) starburst(g, W / 2, 440, 170, 300, 16, M.cream, .3, .95);
+  if (t < .35) { const k = 1 - t / .35; starburst(g, W / 2, 440, 150 * (.6 + .4 * k), 280 * (.6 + .4 * k), 16, M.mustard, .1 + t * 2, .9); }
+  g.save(); g.translate(W / 2, 420); g.scale(pulse, pulse); g.translate(-W / 2, -420);
+  slam(g, t, [[['MINUMAN', M.cream, plate, -.4], ['WAJIB', M.cream, plate, -.3]], [['DBD', M.tomato, plate, -.2]]], 250, 120, { t1: K.lahir - .12, sizes: [120, 230] });
+  g.restore();
+  slam(g, t, [[['LAHIR', M.cream, plate, K.lahir], ['DARI', M.cream, plate, K.dari]], [['INFUS?', M.mustard, plate, K.infus1 - .03]]], 250, 130, { t1: K.cerita - .2, sizes: [130, 200] });
 }
 
 // ---------- S2: Mexico, the diarrhea ----------
 function S2(g, t) {
-  const tc = twos(t), c = { x: 540, y: 980, z: lerp(1.0, 1.08, prog(t, K.cerita, K.dia1, ease.inOut)) };
+  const tc = twos(t), c = S2cam(t);
   const kk = kick(t, [[K.diare, 10]]); g.save(); g.translate(kk.x, kk.y); cam(g, c);
   plane(g, M.sand, M.mustard, 1400);
   sunAt(g, t);
@@ -94,16 +101,16 @@ function S2(g, t) {
     cel(g, P.rr(70, -320, 50, 170, 25), M.olive, { t: tc, seed: seed + 3 }); cel(g, P.rr(20, -190, 100, 44, 22), M.olive, { t: tc, seed: seed + 4, line: false });
     for (let i = 0; i < 4; i++) stroke(g, P.open([[-14 + i * 9, -350], [-14 + i * 9, -20]]), 2.5, M.olive2, tc, seed + 5 + i);
     g.restore(); };
-  cactus(140, 1410, 1.0, 31); cactus(960, 1420, .8, 41);
+  cactus(150, 1420, .85, 31); cactus(960, 1420, .8, 41);
   const cramp = prog(t, K.diare - .12, K.diare + .1, ease.out), exitK = leave(t, K.dia1 - .55, .4);
   const hand = { x: lerp(70, 40, cramp), y: lerp(-245, -300, cramp) };
   const shake = cramp * Math.sin(tc * 40) * 6;
   person(g, tc, { x: 540 + shake + exitK * 900, y: 1470, s: 1.22, dir: 1, seed: 71, garment: M.olive, collar: M.cream, glasses: true,
     hair: M.ink, hairFront: true, eyes: cramp > .5 ? 'wide' : 'dot', mouth: cramp > .5 ? 'wavy' : 'smile', brow: -cramp * .9,
-    blink: blinkAt(t, 5), tilt: -cramp * .06 + exitK * .2, sq: -cramp * .03,
+    blink: blinkAt(t, 5), tilt: -cramp * .06 + exitK * .2, sq: cramp * .07,
     hl: { x: -95, y: -150 }, hr: hand,
-    held: (g2) => { // suitcase in the back hand (drawn with the front arm pass for simplicity)
-      cel(g2, P.rr(-190, -170, 150, 110, 14), M.tomato, { t: tc, seed: 77 }); stroke(g2, P.rr(-145, -195, 60, 30, 10), 6, M.ink, tc, 78); } });
+    held: (g2) => { const fall = prog(t, K.diare, K.diare + .18, ease.in), dy = fall * 150, rot = fall * .5;
+      g2.save(); g2.translate(-115, -115 + dy); g2.rotate(rot); cel(g2, P.rr(-75, -55, 150, 110, 14), M.tomato, { t: tc, seed: 77 }); stroke(g2, P.rr(-30, -80, 60, 30, 10), 6, M.ink, tc, 78); g2.restore(); } });
   // cramp swirls + sweat
   if (cramp > .05) for (let i = 0; i < 3; i++) {
     const a = tc * 6 + i * 2.1, r = 40 + i * 16; g.save(); g.globalAlpha = cramp; g.strokeStyle = M.ink; g.lineWidth = 4;
@@ -112,18 +119,24 @@ function S2(g, t) {
   }
   g.restore();
 }
+const SUN = { x: 180, y: 600 };
+function S2cam(t) { const p = prog(t, K.diare - .15, K.diare + .35, ease.inOut); return { x: lerp(540, 600, p), y: lerp(980, 1020, p), z: lerp(1.0, 1.4, p) }; }
 function sunAt(g, t) {
-  rays(g, 800, 600, 420, 18, M.cream, t * .15, .3);
-  cel(g, P.ell(800, 600, 130, 130), M.cream, { t: twos(t), seed: 95, lw: 5 });
-  cel(g, P.ell(800, 600, 95, 95), M.mustard, { t: twos(t), seed: 96, line: false });
+  rays(g, SUN.x, SUN.y, 520, 18, M.cream, t * .15, .3);
+  cel(g, P.ell(SUN.x, SUN.y, 130, 130), M.cream, { t: twos(t), seed: 95, lw: 5 });
+  cel(g, P.ell(SUN.x, SUN.y, 95, 95), M.mustard, { t: twos(t), seed: 96, line: false });
 }
-function S2hud(g, t) { chip(g, t, K.meksiko - .05, 'MEKSIKO', 540, 420, { size: 44, t1: K.dia1 - .4 }); }
+function S2hud(g, t) { chip(g, t, K.diare + .35, 'MEKSIKO', 640, 470, { size: 66, t1: K.dia1 - .36 }); }
 
 // ---------- S34: factory wall with the porthole (P3 inside, P4 pull back, P5 drop + 1980) ----------
 function S34cam(t) {
   const back = prog(t, K.kebetulan - .1, K.kebetulan + .85, ease.inOut);
   const tilt = prog(t, K.tahun1 - .2, K.y1980, ease.inOut);
-  return { x: lerp(600, 540, back), y: lerp(lerp(720, 960, back), 1000, tilt), z: lerp(1.95, 1.0, back), r: 0 };
+  const bub = prog(t, K.mikir - .1, K.mikir + .5, ease.inOut) * (1 - prog(t, K.tahun1 - .35, K.tahun1 + .05, ease.inOut));
+  const pin = prog(t, K.dia1, K.bedah + .3, ease.inOut), deep = prog(t, K.selesai - .15, K.selesai + .35, ease.inOut);
+  const truck = prog(t, K.kebetulan + .9, K.mikir, ease.inOut);
+  const base = { x: lerp(lerp(lerp(600, 640, pin), 690, deep), 540, back) + truck * 40, y: lerp(lerp(lerp(720, 700, pin), 640, deep), 960, back) + tilt * 40, z: lerp(lerp(lerp(1.95, 2.3, pin), 3.1, deep), 1.0, back) + truck * .1 };
+  return { x: lerp(base.x, 560, bub), y: lerp(base.y, 860, bub), z: lerp(base.z, 1.8, bub), r: 0 };
 }
 function porthole(g, t, x, y, r) {
   const tc = twos(t);
@@ -133,7 +146,8 @@ function porthole(g, t, x, y, r) {
   // operating table edge + lamp: "after surgery"
   cel(g, P.rr(-40, 1250, 520, 60, 16), M.cream, { t: tc, seed: 101 }); stroke(g, P.open([[80, 1310], [80, 1500]]), 10, M.ink, tc, 102);
   cel(g, P.ell(240, 560, 130, 80), M.cream, { t: tc, seed: 103 }); cel(g, P.ell(240, 584, 84, 40), M.mustard, { t: tc, seed: 104, line: false });
-  surgeon(g, t, 640, 1560, 1.3, { d0: K.minum2 - .2, d1: K.kebetulan + 1, eyes: 'shut' });
+  surgeon(g, t, 640, 1560, 1.3, { d0: K.minum2 - .2, d1: K.operasi, eyes: 'shut', ahh: t > K.operasi });
+  if (t > K.operasi) for (let i = 0; i < 3; i++) { const k = prog(t, K.operasi + i * .08, K.operasi + .3 + i * .08, ease.out); star4(g, 760 + i * 70, 760 - i * 60 - k * 30, 30 * k, t * 3, M.cream); }
   g.restore();
   // brass ring + bolts
   g.save(); g.lineWidth = 46; g.strokeStyle = M.mustard; g.beginPath(); g.arc(x + 4, y + 4, r + 18, 0, Math.PI * 2); g.stroke(); g.restore();
@@ -155,18 +169,20 @@ function S34(g, t) {
     for (let i = 0; i < 6; i++) { const xx = ((i * 260 + (t - K.pabrik) * 160) % 1560) - 180; ivBag(g, tc, xx, 1225, .42, { level: .8, seed: 140 + i }); }
     g.restore();
   }
+  const crates = prog(t, K.pabrik - .1, K.infus3 + .2, ease.out);
+  if (crates > .01) for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) { g.save(); g.translate(760 + i * 120, 1310 - r * 150 + (1 - crates) * 400); cel(g, P.rr(-55, -140, 110, 140, 8), M.sand, { t: tc, seed: 300 + r * 4 + i, lw: 3.5 }); ivBag(g, tc, 0, -78, .32, { level: .8, seed: 310 + r * 4 + i }); g.restore(); }
   // painted wall sign
   const sg = arrive(t, K.pabrik, .22, 1.8), sgOut = prog(t, K.enak - .3, K.enak - .05, ease.in);
   if (sg.on && sgOut < .99) { g.save(); g.translate(600, 380 - sgOut * 300); g.scale(sg.s, sg.s); g.globalAlpha = sg.a;
     cel(g, P.rr(-330, -62, 660, 124, 14), M.cream, { t: tc, seed: 150 }); slabText(g, 'PABRIK INFUS', 0, 4, 76, M.ink, M.mustard); g.restore(); }
   // porthole (shrinks away into the wall once the 1980 beat starts)
-  const pr = 250 * (1 - prog(t, K.tahun1 - .25, K.tahun1 + .2, ease.in));
+  const pr = 250 * (1 - prog(t, K.pabrik - .2, K.pabrik + .35, ease.in));
   if (pr > 4) porthole(g, t, 600, 720, pr);
   // the researcher peeking (P3) then standing beside (P4)
   const peek = prog(t, K.minum2 - .3, K.minum2 + .05, ease.out), take = prog(t, K.kantong - .05, K.kantong + .1, ease.out);
   const stand = prog(t, K.kebetulan + .3, K.kebetulan + .7, ease.out), gone = prog(t, K.tahun1 - .3, K.tahun1, ease.in);
   if (peek > .01 && gone < .99) {
-    const px = lerp(410, 150, stand), py = lerp(1440 + (1 - peek) * 300, 1480, stand) + gone * 900;
+    const px = lerp(480, 150, stand), py = lerp(1300 + (1 - peek) * 300, 1480, stand) + gone * 900;
     person(g, tc, { x: px, y: py, s: lerp(.95, .92, stand), dir: 1, seed: 71, garment: M.olive, collar: M.cream, glasses: true, hair: M.ink, hairFront: true,
       eyes: take > .5 ? 'wide' : 'dot', mouth: take > .5 ? 'o' : 'line', brow: take * .3 - (t > K.mikir ? .4 : 0), blink: blinkAt(t, 5),
       tilt: (t > K.mikir ? -.08 : 0) + Math.sin(tc * 2) * .01, sq: take > 0 && take < 1 ? -.04 : 0,
@@ -175,7 +191,7 @@ function S34(g, t) {
   // thought bubble: an IV bag that becomes a (covered) bottle
   const tb = arrive(t, K.mikir - .05, .25, .3), tbOut = prog(t, K.tahun1 - .3, K.tahun1, ease.in);
   if (tb.on && tbOut < .99) {
-    g.save(); g.translate(730, 1140); g.scale(tb.s * (1 - tbOut), tb.s * (1 - tbOut));
+    g.save(); g.translate(560, 820); g.scale(tb.s * (1 - tbOut), tb.s * (1 - tbOut));
     bubble(g, tc, 0, 0, 430, 330, { thought: true, flip: false, seed: 160 });
     const mk = prog(t, K.enak - .1, K.diminum + .15, ease.inOut);
     if (mk < .99) { g.save(); g.scale(1 - mk, 1 - mk); ivBag(g, tc, 0, 10, .8, { level: .7, seed: 161 }); g.restore(); }
@@ -202,7 +218,8 @@ function S34hud(g, t) {
 function S56cam(t) {
   const push = prog(t, K.namanya - .1, K.namanya + .55, ease.inOut), back = prog(t, K.biasa - .2, K.biasa + .25, ease.inOut);
   const z = lerp(1, lerp(2.25, 1.12, back), push);
-  return { x: 540, y: lerp(1080, lerp(1150, 1080, back), push), z, r: 0 };
+  const drift = prog(t, K.biasa, K.y2010 + .5, ease.inOut);
+  return { x: 540 + drift * 60, y: lerp(1080, lerp(1150, 1080, back), push) - drift * 30, z: z + drift * .08, r: drift * .02 };
 }
 const BOT = { x: 540, y: 1400, s: 1.6 };
 function S56(g, t) {
@@ -213,16 +230,16 @@ function S56(g, t) {
   cel(g, P.ell(540, 1410, 330, 60), M.cream, { t: tc, seed: 180 });
   const revealed = t >= K.pocari1 - .02;
   if (revealed) {
-    starburst(g, BOT.x, 1100, 260, 330, 16, M.mustard, t * .2, prog(t, K.pocari1 - .02, K.pocari1 + .1) * (1 - prog(t, K.namanya, K.namanya + .3)));
+    { const bk = prog(t, K.pocari1 - .02, K.pocari1 + .1) * (1 - prog(t, K.namanya - .1, K.namanya + .2, ease.in)); if (bk > .01) starburst(g, BOT.x, 1100, 260 * bk, 330 * bk, 16, M.mustard, t * .2, 1); }
     bottle(g, tc, BOT.x, BOT.y, BOT.s, { name: ['POCARI', 'SWEAT'], seed: 181 });
-    for (let i = 0; i < 5; i++) { const a = i * 1.3 + 1, k = prog(t, K.pocari1 + i * .05, K.pocari1 + .35 + i * .05, ease.out) * (1 - prog(t, K.namanya - .3, K.namanya));
+    for (let i = 0; i < 5; i++) { const a = i * 1.3 + 1, k = prog(t, K.pocari1 + i * .05, K.pocari1 + .35 + i * .05, ease.out) * (1 - prog(t, K.namanya - .3, K.namanya, ease.in));
       if (k > .01) star4(g, BOT.x + Math.cos(a) * 300 * (.6 + k * .4), 1100 + Math.sin(a) * 340, 34 * k, t * 3, M.cream); }
   }
   // the cloth whips off up-left
   const off = prog(t, K.pocari1 - .06, K.pocari1 + .24, ease.in);
   if (off < .99) { g.save(); g.translate(BOT.x - off * 900, BOT.y - off * 1100); g.rotate(-off * 1.4); g.scale(1.85, 1.85); coveredBottle(g, t, 0, 0, 1, { cloth: M.cream }); g.restore(); }
   // P6: red ink circle around SWEAT on the label, drawn on
-  const circ = prog(t, K.aneh - .06, K.aneh + .3, ease.out), circOut = prog(t, K.biasa - .2, K.biasa, ease.in);
+  const circ = prog(t, K.aneh + .02, K.aneh + .3, ease.out), circOut = prog(t, K.biasa - .2, K.biasa, ease.in);
   if (circ > .01 && circOut < .99) {
     const cx = BOT.x + 40 * BOT.s, cy = BOT.y - 360 * BOT.s * .32;
     g.save(); g.globalAlpha = 1 - circOut; g.lineWidth = 9; g.lineCap = 'round'; g.strokeStyle = M.tomato;
@@ -230,12 +247,16 @@ function S56(g, t) {
   }
   // P6: someone sips, shrugs: "biasa aja"
   const sip = arrive(t, K.biasa - .15, .3, 1.4);
-  if (sip.on && t < K.tahun2 + .3) {
-    const shrug = prog(t, K.biasa + .25, K.biasa + .45, ease.out);
-    person(g, tc, { x: 880, y: 1470, s: .78 * sip.s, dir: -1, seed: 191, garment: M.mustard, collar: M.cream, hair: M.ink, hairFront: true,
-      eyes: shrug > .5 ? 'shut' : 'dot', mouth: shrug > .5 ? 'line' : 'o', brow: 0, blink: blinkAt(t, 9),
-      hl: shrug > .5 ? { x: -150, y: -470 } : { x: -90, y: -240 }, hr: shrug > .5 ? { x: 150, y: -470 } : { x: 40, y: -470 },
-      held: (g2, h) => { if (shrug < .5) bottle(g2, tc, h.x + 10, h.y + 60, .45, { label: false, seed: 192 }); } });
+  if (sip.on && t < K.y2010 + .6) {
+    const shrug = prog(t, K.biasa + .25, K.biasa + .45, ease.out) > .5 && t < K.sakit - .1, sick = t >= K.sakit - .1;
+    const shiver = sick ? Math.sin(t * 55) * 4 : 0;
+    const hop = leave(t, K.y2010 - .05, .25);
+    person(g, tc, { x: 880 + shiver + hop * 500, y: 1470 - Math.sin(hop * Math.PI) * 160, s: .78 * sip.s, dir: -1, seed: 191, garment: M.mustard, collar: M.cream, hair: M.ink, hairFront: true,
+      eyes: sick ? 'shut' : shrug ? 'shut' : 'dot', mouth: sick ? 'wavy' : shrug ? 'line' : 'o', brow: sick ? -.9 : 0, blink: blinkAt(t, 9), cheeks: sick ? M.tomato : null,
+      hl: shrug ? { x: -150, y: -470 } : sick ? { x: -40, y: -330 } : { x: -90, y: -240 }, hr: shrug ? { x: 150, y: -470 } : sick ? { x: 30, y: -330 } : { x: 40, y: -470 },
+      held: (g2, h) => { if (!shrug) bottle(g2, tc, h.x + 10, h.y + 60, .45, { label: false, seed: 192 }); } });
+    if (sick) { stroke(g, P.open([[880 + shiver - 30 * .78, 1470 - 470 * .78], [880 + shiver - 75 * .78, 1470 - 450 * .78]]), 5, M.ink, tc, 193);
+      for (let i = 0; i < 2; i++) drop(g, tc, 820 + i * 90, 1050 - ((tc * 1.6 + i * .5) % 1) * -50, .2, M.blueL, 194 + i); }
   }
   g.restore();
 }
@@ -254,14 +275,16 @@ function S56hud(g, t) {
 function S7(g, t) {
   const tc = twos(t), kk = kick(t, [[K.y2010, 14], [K.jangan, 8]]);
   g.save(); g.translate(kk.x, kk.y);
-  cam(g, { x: 540, y: 960, z: lerp(1.0, 1.04, prog(t, K.tahun2, K.dia2)), r: 0 });
+  const bar = prog(t, K.naik - .2, K.naik + .4, ease.inOut), tdn = prog(t, K.pocari2 - .3, K.jangan, ease.inOut);
+  const crane = prog(t, K.kasus - .4, K.kasus + .5, ease.inOut);
+  cam(g, { x: 540, y: lerp(560, 960, crane), z: lerp(1.2, 1.0, crane), r: 0 });
   plane(g, M.tomato, M.tomato2, 1460);
   // chart card
   const card = arrive(t, K.kasus - .25, .3, 1.3);
   if (card.on) {
     g.save(); g.translate(540, 1010); g.scale(card.s, card.s); g.globalAlpha = card.a;
     cel(g, P.rr(-420, -300, 840, 600, 26), M.cream, { t: tc, seed: 200, lw: 5 });
-    sansText(g, 'kasus DBD per 100.000 penduduk', 0, -248, 40, M.ink, { w: 600 });
+    sansText(g, 'kasus DBD per 100.000 penduduk', 0, -248, 48, M.ink, { w: 600 });
     stroke(g, P.open([[-330, 200], [330, 200]]), 5, M.ink, tc, 201);
     const b1 = prog(t, K.kasus, K.kasus + .5, ease.out), b2 = prog(t, K.kasus + .5, K.naik + .25, ease.out);
     const bar = (x, v, k, col, lab, yr, seed) => { const h = v * 3.5 * k; if (h > 2) cel(g, P.rr(x - 95, 200 - h, 190, h, 10), col, { t: tc, seed, lw: 4 });
@@ -280,27 +303,39 @@ function S7(g, t) {
     for (const k of [-1, 0, 1]) stroke(g, P.open([[k * 10, 8], [k * 14 - 6, 30]]), 2.5, M.ink, tc, 220 + i); g.restore();
   }
   // P7: the blue tide pushes the red back, the bottle rides it
-  const tide = prog(t, K.pocari2 - .15, K.jangan + .1, ease.out);
+  const tide = prog(t, K.momen - .15, K.pocari2 + .3, ease.out);
   if (tide > .001) {
-    const top = lerp(1950, 1240, tide);
+    const fill = prog(t, K.dia2 - .65, K.dia2 - .2, ease.in), top = lerp(lerp(1950, 1000, tide), -300, fill);
     g.save(); g.beginPath(); g.moveTo(-200, 2200); g.lineTo(-200, top);
     for (let x = -200; x <= 1300; x += 40) g.lineTo(x, top + Math.sin(x * .012 + t * 3) * 22 + Math.sin(x * .03 - t * 4) * 8);
     g.lineTo(1300, 2200); g.closePath(); g.fillStyle = M.blue; g.fill(); g.lineWidth = 6; g.strokeStyle = M.ink; g.stroke(); g.restore();
-    g.save(); g.translate(540, top + 40 + Math.sin(t * 3) * 10); g.rotate(Math.sin(t * 2.2) * .06); bottle(g, tc, 0, 0, .75, { name: ['POCARI', 'SWEAT'], seed: 230 }); g.restore();
+    // house treatment: a darker lower band, a dashed highlight under the crest, rising bubbles
+    g.save(); g.fillStyle = M.blue2; g.globalAlpha = .55; g.beginPath(); g.moveTo(-200, 2200);
+    for (let x = -200; x <= 1300; x += 40) g.lineTo(x, top + 260 + Math.sin(x * .01 - t * 2.4) * 26); g.lineTo(1300, 2200); g.closePath(); g.fill(); g.restore();
+    g.save(); g.setLineDash([26, 18]); g.lineWidth = 5; g.strokeStyle = M.blueL; g.beginPath();
+    for (let x = -200; x <= 1300; x += 40) g.lineTo(x, top + 34 + Math.sin(x * .012 + t * 3) * 18); g.stroke(); g.restore();
+    for (let i = 0; i < 10; i++) { const p = (t * .5 + hash(i)) % 1; cel(g, P.ell(80 + hash(i + 3) * 920, lerp(top + 900, top + 60, p), 8 + hash(i) * 10, 8 + hash(i) * 10), M.blueL, { t: tc, seed: 330 + i, lw: 2.5 }); }
+    { g.save(); g.translate(540, Math.max(top + 300, 1300 - fill * 120) + Math.sin(t * 3) * 10); g.rotate(Math.sin(t * 2.2) * .06); g.scale(1 + fill * .5, 1 + fill * .5); bottle(g, tc, 0, 0, .85, { name: ['POCARI', 'SWEAT'], seed: 230 }); g.restore(); }
   }
-  medallion(g, t, K.y2010, 540, 520, 150, '2010', { burst: M.mustard, plate: M.tomato2, t1: K.jangan - .25 });
+  medallion(g, t, K.y2010, 540, 400, 150, '2010', { burst: M.mustard, plate: M.tomato2, t1: K.naik + .3 });
   g.restore();
 }
 function S7hud(g, t) {
-  chip(g, t, K.naik, 'Sumber: CNN (2020)', 800, 1340, { size: 32, t1: K.pocari2 - .2 });
+  if (t >= K.jangan && t < K.jangan + 2.5 / 30) starburst(g, W / 2, 400, 200, 360, 16, M.mustard, .2, .95);
+  chip(g, t, K.kasus, 'Sumber: CNN (2020)', 540, 1450, { size: 40, t1: K.momen + .3 });
   slam(g, t, [[['JANGAN', M.cream, M.ink, K.jangan], ['SAMPE', M.cream, M.ink, K.sampe]], [['DEHIDRASI', M.blueL, M.ink, K.dehidrasi]]], 330, 120, { t1: K.dia2 - .3 });
-  chip(g, t, K.dehidrasi + .2, '● BUKAN OBAT DBD', 540, 1520, { size: 38, bg: M.cream, col: M.tomato2, t1: K.dia2 - .3 });
+  
 }
 
 // ---------- S89: night bedroom, the quiet breath, then the nightstand riot ----------
 function S89cam(t) {
-  const drift = prog(t, K.dia2, K.jujur, ease.inOut), push = prog(t, K.jujur - .15, K.jujur + .6, ease.inOut);
-  return { x: lerp(lerp(540, 520, drift), 175, push), y: lerp(lerp(1000, 1020, drift), 1110, push), z: lerp(lerp(1.0, 1.12, drift), 2.15, push), r: 0 };
+  const a = prog(t, K.cepet - .3, K.cepet + .2, ease.inOut), b = prog(t, K.nemenin - .2, K.nemenin + .3, ease.inOut), c2 = prog(t, K.lupain - .5, K.lupain + .1, ease.inOut);
+  const push = prog(t, K.jujur - .15, K.jujur + .6, ease.inOut);
+  let x = 540, y = 1000, z = 1.0;
+  x = lerp(x, 830, a); y = lerp(y, 1110, a); z = lerp(z, 1.55, a);
+  x = lerp(x, 900, b); y = lerp(y, 1080, b); z = lerp(z, 2.0, b);
+  x = lerp(x, 400, c2); y = lerp(y, 1110, c2); z = lerp(z, 1.3, c2);
+  return { x: lerp(x, 135, push), y: lerp(y, 1110, push), z: lerp(z, 2.15, push), r: 0 };
 }
 function S89(g, t) {
   const tc = twos(t), c = S89cam(t), kk = kick(t, [[K.apa, 10]]);
@@ -308,32 +343,44 @@ function S89(g, t) {
   plane(g, M.night, M.night2, 1460);
   // window with moon
   cel(g, P.ell(560, 560, 170, 170), M.night2, { t: tc, seed: 240, lw: 6 });
-  cel(g, P.ell(610, 520, 70, 70), M.cream, { t: tc, seed: 241, line: false });
+  const mh = prog(t, K.cepet - .1, K.nemenin + .9, ease.inOut);
+  g.save(); g.beginPath(); g.arc(560, 560, 168, 0, Math.PI * 2); g.clip(); cel(g, P.ell(lerp(470, 650, mh), lerp(600, 500, mh), 70, 70), M.cream, { t: tc, seed: 241, line: false }); g.restore();
   stroke(g, P.open([[390, 560], [730, 560]]), 6, M.ink, tc, 242); stroke(g, P.open([[560, 390], [560, 730]]), 6, M.ink, tc, 243);
   const cur = Math.sin(t * 1.3) * 10; cel(g, P.poly([[760, 330], [880 + cur, 330], [850 + cur * 1.4, 860], [770, 860]]), M.plum, { t: tc, seed: 244 });
+  // wall clock: hours pass on "cepet dan sering"
+  const hrs = prog(t, K.cepet - .1, K.nemenin + .9, ease.inOut) * 3;
+  cel(g, P.ell(990, 620, 82, 82), M.cream, { t: tc, seed: 245, lw: 5 });
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; stroke(g, P.open([[990 + Math.cos(a) * 64, 620 + Math.sin(a) * 64], [990 + Math.cos(a) * 72, 620 + Math.sin(a) * 72]]), 3, M.ink, tc, 246); }
+  const ah = -Math.PI / 2 + (2 + hrs) / 12 * Math.PI * 2, am = -Math.PI / 2 + hrs * Math.PI * 2;
+  stroke(g, P.open([[990, 620], [990 + Math.cos(ah) * 38, 620 + Math.sin(ah) * 38]]), 7, M.ink, tc, 247);
+  stroke(g, P.open([[990, 620], [990 + Math.cos(am) * 58, 620 + Math.sin(am) * 58]]), 4, M.tomato, tc, 248);
   // lamp light pool (pulses warm on "lupain")
   const glow = .16 + .14 * prog(t, K.lupain - .2, K.lupain + .3, ease.out) * (1 - prog(t, K.jujur + .2, K.jujur + .8));
-  const rg = g.createRadialGradient(150, 1080, 10, 150, 1080, 520); rg.addColorStop(0, `rgba(240,200,120,${glow * 2.4})`); rg.addColorStop(1, 'rgba(240,200,120,0)');
-  g.fillStyle = rg; g.fillRect(-400, 500, 1200, 1100);
+  const rg = g.createRadialGradient(60, 1080, 10, 60, 1080, 560); rg.addColorStop(0, `rgba(240,200,120,${glow * 2.4})`); rg.addColorStop(1, 'rgba(240,200,120,0)');
+  g.fillStyle = rg; g.fillRect(-800, 200, 1800, 1800);
   // nightstand + lamp + the bottle and a glass
-  cel(g, P.rr(10, 1240, 310, 240, 14), M.sand, { t: tc, seed: 250 }); stroke(g, P.open([[30, 1330], [300, 1330]]), 4, M.ink, tc, 251);
-  stroke(g, P.open([[270, 1240], [270, 1010]]), 6, M.ink, tc, 252);
-  cel(g, P.poly([[200, 1020], [340, 1020], [310, 930], [230, 930]]), M.mustard, { t: tc, seed: 253 });
-  const items = [[K.minum3 - .02, 150, 'bottle'], [K.keluarga2, 50, 'jar'], [T('pas', 5), 245, 'guava'], [K.dbd3, 80, 'coconut'], [K.ngasih, 215, 'water']];
-  // before P9 only the bottle and a glass of water are on the stand
-  if (t < K.jujur + .2) { bottle(g, tc, 165, 1242, .5, { name: ['POCARI', 'SWEAT'], seed: 255 }); glassOf(g, tc, 240, 1242, M.blueL, 256); }
-  else items.forEach(([t0, x, kind], i) => { const A = arrive(t, t0, .22, 2.2); if (!A.on) return; g.save(); g.translate(x, 1242); g.scale(A.s, A.s); g.translate(-x, -1242);
+  cel(g, P.rr(-90, 1240, 420, 240, 14), M.sand, { t: tc, seed: 250 }); stroke(g, P.open([[-70, 1330], [310, 1330]]), 4, M.ink, tc, 251);
+  stroke(g, P.open([[-40, 1240], [-40, 1010]]), 6, M.ink, tc, 252);
+  cel(g, P.poly([[-110, 1020], [30, 1020], [0, 930], [-80, 930]]), M.mustard, { t: tc, seed: 253 });
+  const items = [[-1, 140, 'bottle'], [-1, 295, 'water'], [T('pas', 5), 220, 'guava'], [K.dbd3, 55, 'coconut'], [K.keluarga2, -25, 'jar']];
+  const bump = t >= K.minum3 ? 1 + .1 * Math.exp(-10 * (t - K.minum3)) * Math.cos((t - K.minum3) * 30) : 1;
+  [...items].sort((a, b) => (a[2] === 'bottle') - (b[2] === 'bottle')).forEach(([t0, x, kind]) => { const A = t0 < 0 ? { on: true, s: 1 } : arrive(t, t0, .2, 1.5); if (!A.on) return;
+    const ap = t >= K.apa ? 1 + .08 * Math.exp(-14 * (t - K.apa)) : 1, s2 = A.s * (kind === 'bottle' ? bump : 1) * ap; g.save(); g.translate(x, 1242); g.scale(s2, s2); g.translate(-x, -1242);
     if (kind === 'bottle') bottle(g, tc, x, 1244, .5, { name: ['POCARI', 'SWEAT'], seed: 255 });
     else if (kind === 'guava') glassOf(g, tc, x, 1242, M.pink, 257);
     else if (kind === 'water') glassOf(g, tc, x, 1242, M.blueL, 258);
     else if (kind === 'coconut') { cel(g, P.blob(x, 1196, 58, 50, 3, .05), M.olive2, { t: tc, seed: 259 }); cel(g, P.ell(x + 8, 1160, 22, 10), M.cream, { t: tc, seed: 260 }); stroke(g, P.open([[x + 10, 1160], [x + 30, 1080]]), 5, M.tomato, tc, 261); }
     else { cel(g, P.rr(x - 40, 1132, 80, 110, 12), M.tomato2, { t: tc, seed: 262 }); cel(g, P.rr(x - 44, 1118, 88, 24, 6), M.ink, { t: tc, seed: 263, line: false }); }
     g.restore(); });
+  g.save(); g.translate(70, 0);
   // mother first: she sits on the far side of the bed, the mattress hides her lower body
+  const give = prog(t, K.cepet - .2, K.cepet + .2, ease.inOut) * (1 - prog(t, K.nemenin - .25, K.nemenin, ease.inOut));
   const reach = prog(t, K.nemenin - .2, K.nemenin + .3, ease.inOut);
-  person(g, tc, { x: 610, y: 1440, s: 1.0, dir: 1, seed: 281, garment: M.olive, collar: M.cream, hair: M.plum, bun: true, hairFront: true,
+  const hr = { x: lerp(lerp(110, 205, give), 240, reach), y: lerp(lerp(-240, -300, give), -380, reach) };
+  person(g, tc, { x: 610, y: 1440, s: 1.0, dir: 1, seed: 281, garment: M.tomato2, collar: M.cream, hair: M.plum, bun: true, hairFront: true,
     eyes: 'dot', mouth: t > K.lupain ? 'smile' : 'line', brow: -.8 * (1 - reach * .6), blink: blinkAt(t, 3), lookX: .5, upper: true,
-    tilt: .05 * reach, hl: { x: -60, y: -250 }, hr: { x: lerp(110, 250, reach), y: lerp(-240, -330, reach) } });
+    tilt: .05 * reach, hl: { x: -60, y: -250 }, hr,
+    });
   // bed: headboard right, mattress, pillow
   cel(g, P.rr(980, 900, 80, 560, 20), M.sand, { t: tc, seed: 271 });
   cel(g, P.rr(340, 1200, 720, 250, 24), M.cream, { t: tc, seed: 270 });
@@ -346,15 +393,18 @@ function S89(g, t) {
   cel(g, P.rr(800, 1022, 120, 34, 10), M.cream, { t: tc, seed: 275, lw: 3.5 });
   g.save(); g.strokeStyle = M.ink; g.lineWidth = 4.5; g.lineCap = 'round';
   g.beginPath(); g.moveTo(822, 1086); g.lineTo(842, 1090); g.moveTo(878, 1090); g.lineTo(898, 1086); g.stroke();
+  if (t > K.lupain) { g.beginPath(); g.arc(860, 1120, 16, .3, Math.PI - .3); g.stroke(); }
   g.fillStyle = M.tomato; g.globalAlpha = .5; g.beginPath(); g.ellipse(818, 1112, 16, 11, 0, 0, Math.PI * 2); g.ellipse(902, 1112, 16, 11, 0, 0, Math.PI * 2); g.fill(); g.restore();
-  stroke(g, P.open([[860, 1124], [800, 1150]]), 6, M.ink, tc, 276); cel(g, P.ell(798, 1151, 6, 6), M.tomato, { t: tc, seed: 277, line: false });
+  if (t < K.lupain) { stroke(g, P.open([[860, 1124], [800, 1150]]), 6, M.ink, tc, 276); cel(g, P.ell(798, 1151, 6, 6), M.tomato, { t: tc, seed: 277, line: false }); }
   if (t < K.nemenin) drop(g, tc, 930, 1050 + ((tc * 1.5) % 1) * 30, .22, M.blueL, 278);
   // blanket over the body
   cel(g, g2 => { g2.beginPath(); g2.moveTo(350, 1330); g2.lineTo(350, 1236); g2.quadraticCurveTo(520, 1180, 700, 1196); g2.quadraticCurveTo(800, 1150, 860, 1160); g2.lineTo(900, 1190); g2.lineTo(1000, 1250); g2.lineTo(1000, 1330); g2.closePath(); }, M.mustard, { t: tc, seed: 279 });
   for (let i = 0; i < 4; i++) stroke(g, P.open([[420 + i * 130, 1220], [400 + i * 130, 1320]]), 3, M.olive2, tc, 280 + i);
   g.restore();
   // her hand rests on the compress on "nemenin" (drawn on top of the bed)
-  if (reach > .5) cel(g, P.ell(lerp(610 + 110, 610 + 250, reach) + 0, 1440 - 330 * 1.0 + 0, 22, 20), M.skin, { t: tc, seed: 291, lw: 3.5 });
+  if (give > .3) glassOf(g, tc, 610 + hr.x - 10, 1440 + hr.y + 70, M.blueL, 292);
+  if (reach > .5 || give > .3) cel(g, P.ell(610 + hr.x, 1440 + hr.y, 22, 20), M.skin, { t: tc, seed: 291, lw: 3.5 });
+  g.restore();
   g.restore();
 }
 function glassOf(g, tc, x, y, col, seed) {
@@ -362,37 +412,48 @@ function glassOf(g, tc, x, y, col, seed) {
   cel(g, P.poly([[x - 32, y - 92], [x + 32, y - 92], [x + 27, y - 4], [x - 27, y - 4]]), col, { t: tc, seed: seed + 50, line: false });
 }
 function S89hud(g, t) {
-  slam(g, t, [[['MINUM', M.cream, M.ink, K.minum3], ['APA?', M.mustard, M.ink, K.apa]]], 330, 150, {});
+  // the principle sits on its own paper title card (the window must not cut through it)
+  const cd = arrive(t, K.susah - .04, .18, 1.15), cdOut = leave(t, K.jujur - .12, .22);
+  if (cd.on && cdOut < .999) { g.save(); g.translate(W / 2, 360); g.scale(cd.s * (1 - cdOut), cd.s * (1 - cdOut)); g.rotate(-.02);
+    cel(g, P.rr(-430, -180, 860, 360, 30), M.night2, { t: twos(t), seed: 420, lw: 5, amt: 1.6 }); g.restore(); }
+  slam(g, t, [[['SUSAH', M.cream, M.ink, K.susah]], [['DILUPAIN', M.mustard, M.ink, K.lupain]]], 280, 150, { t1: K.jujur - .12, sizes: [150, 150] });
+  slam(g, t, [[['JUJUR...', M.cream, M.ink, K.jujur]]], 280, 170, { t1: K.minum3 - .12 });
+  slam(g, t, [[['MINUM', M.cream, M.ink, K.minum3]], [['APA?', M.mustard, M.ink, K.apa]]], 240, 190, { sizes: [150, 210] });
 }
 
-// ---------- director ----------
+// ---------- director: every station change goes through a round object ----------
+const scr = (c, wx, wy) => ({ x: W / 2 + (wx - c.x) * c.z, y: H / 2 + (wy - c.y) * c.z });
 function scene(g, t) {
-  const st = [];
-  if (t < K.cerita + .3) st.push('S1');
-  const w12 = prog(t, K.cerita - .22, K.cerita + .25, ease.inOut);
+  const i12 = prog(t, K.cerita - .26, K.cerita + .16, ease.in);
   const i23 = prog(t, K.dia1 - .32, K.dia1 + .14, ease.in);
   const i45 = prog(t, K.lahirlah - .02, K.lahirlah + .4, ease.in);
-  const w67 = prog(t, K.tahun2 - .28, K.tahun2 + .16, ease.inOut);
-  const w78 = prog(t, K.dia2 - .38, K.dia2 + .06, ease.inOut);
-  if (t < K.cerita - .22) S1(g, t);
-  else if (t < K.dia1 - .32) { if (w12 < 1) { S1(g, t); wipe(g, w12, 'right', g2 => S2(g2, t), M.mustard); } else S2(g, t); }
-  else if (t < K.lahirlah - .02) { if (i23 < 1) { S2(g, t); iris(g, i23, 800, 600 + (980 - 960) * 0, g2 => S34(g2, t)); } else S34(g, t); }
-  else if (t < K.tahun2 - .28) { if (i45 < 1) { S34(g, t); iris(g, i45, 540, 1120 - (S34cam(t).y - 960), g2 => S56(g2, t), M.cream); } else S56(g, t); }
-  else if (t < K.dia2 - .38) { if (w67 < 1) { S56(g, t); wipe(g, w67, 'up', g2 => S7(g2, t), M.tomato2); } else S7(g, t); }
-  else { if (w78 < 1) { S7(g, t); wipe(g, w78, 'up', g2 => S89(g2, t), M.blue); } else S89(g, t); }
+  const i67 = prog(t, K.y2010 + .16, K.y2010 + .56, ease.in);
+  const i78 = prog(t, K.dia2 - .22, K.dia2 + .22, ease.in);
+  if (t < K.cerita - .26) S1(g, t);
+  else if (t < K.dia1 - .32) { if (i12 < 1) { S1(g, t); const p = scr(S1cam(t), 150, 640); iris(g, i12, p.x, p.y, g2 => S2(g2, t)); } else S2(g, t); }
+  else if (t < K.lahirlah - .02) { if (i23 < 1) { S2(g, t); const p = scr(S2cam(t), SUN.x, SUN.y); iris(g, i23, p.x, p.y, g2 => S34(g2, t)); } else S34(g, t); }
+  else if (t < K.y2010 + .16) { if (i45 < 1) { S34(g, t); const p = scr(S34cam(t), 540, 1120); iris(g, i45, p.x, p.y, g2 => S56(g2, t), M.cream); } else S56(g, t);
+    medallion(g, t, K.y2010, 540, 400, 150, '2010', { burst: M.mustard, plate: M.tomato2 }); }
+  else if (t < K.dia2 - .22) { if (i67 < 1) { S56(g, t); medallion(g, t, K.y2010, 540, 400, 150, '2010', { burst: M.mustard, plate: M.tomato2 }); iris(g, i67, 540, 400, g2 => S7(g2, t), M.cream); } else S7(g, t); }
+  else { if (i78 < 1) { S7(g, t); const p = scr(S89cam(t), 610, 520); iris(g, i78, p.x, p.y, g2 => S89(g2, t), M.cream); } else S89(g, t); }
 }
 function hud(g, t) {
   if (t < K.cerita) S1hud(g, t);
   else if (t < K.dia1) S2hud(g, t);
   else if (t < K.lahirlah + .2) S34hud(g, t);
-  else if (t < K.tahun2) S56hud(g, t);
+  else if (t < K.y2010 + .3) S56hud(g, t);
   else if (t < K.dia2) S7hud(g, t);
   else S89hud(g, t);
+  // health disclaimer: big, stamped, held through the quiet beat
+  chip(g, t, K.dehidrasi + .15, '● BUKAN OBAT DBD', 540, 1530, { size: 50, bg: M.cream, col: M.tomato2, t1: K.dia2 + .1 });
+  // the bottle is a stand-in, not the real pack
+  const bottleOn = (t >= K.pocari1 - .02 && t < K.y2010 + .4) || t >= K.momen;
+  if (bottleOn) chip(g, t, t < K.y2010 + .4 ? K.pocari1 - .02 : K.momen, '● ILUSTRASI · BUKAN OBAT DBD', 360, 116, { size: 40 });
 }
 
 startMid({
   build: async () => { anchors(); },
   draw: (g, t) => { scene(g, t); },
   overlay: (g, t) => { hud(g, t); captionCard(g, t, { keys: KEYS, y: 1660 }); finish(g, t); },
-  blurSamples: 3,
+  blurSamples: 1,
 });

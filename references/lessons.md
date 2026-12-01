@@ -31,3 +31,9 @@
 ## Paper one-take
 - Keep in-world seals ≤1.6 units wide and let `seal()` auto-size (explicit size overflowed long words).
 - Never put a station behind a backdrop band; far "sky" objects with fog off are visible from everywhere, gate them by time.
+
+## Judge loop (pocari_sweat, Mid-century style port)
+- Fresh blind judges disagree by about ±0.5 per key from one round to the next. Plateau rule: when 3 rounds sit inside that band, stop and report; don't grind.
+- Every layout move needs a check at EVERY camera framing that sees it. Moving a wall clock to clear one headline (36 s) put it behind the closing headline in the final zoom (38-39 s) and cost two points. Render the 2 s judge frames, not just the frame you were fixing.
+- Subframe motion blur on flat cel art reads as "transparent ghost copies". Use blurSamples 1 for flat 2D styles and let pop-ins be opaque (no alpha ramps, no fading exits).
+- Free TTS path that works here: tools/voice_edge.py (edge-tts via $HTTPS_PROXY) then voice.py --own-vo --aligner whisper. Whisper needs: our own audio decode (new PyAV breaks faster-whisper), no script initial_prompt (it skipped the first 10 s), and onset snapping (it starts words at the start of the preceding pause).

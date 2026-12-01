@@ -1,0 +1,53 @@
+{
+ "rounds": 5,
+ "judge": "fresh sub-agent, images + script + checklist + sync.json only (no code)",
+ "scores": {
+  "hook_2s": 8,
+  "story_twist": 7,
+  "truth_labels": 8,
+  "motion_craft": 7,
+  "camera_one_take": 7,
+  "every_2s_new": 7,
+  "readability": 6,
+  "style_consistency": 9,
+  "audio_mix": 7,
+  "ending": 6
+ },
+ "evidence": [
+  "judge/sheet.png",
+  "judge/phone_sheet.png",
+  "judge/t000.00.png",
+  "judge/t010.00.png",
+  "judge/t020.00.png",
+  "judge/t030.00.png",
+  "judge/t036.00.png",
+  "judge/t038.00.png",
+  "judge/strips/06_1980_stamp.png",
+  "judge/strips/08_reveal_cloth.png"
+ ],
+ "round_log": [
+  "r1 (blind judge, avg 6.8): hook_2s 6 (no claim on frame 1, caption pill faded), camera_one_take 6 (3 wipes read as cuts), every_2s_new 6 (bedroom static 32-36, porthole 8-10), readability 6 (slam words overshoot into neighbours, POCARI overflows label, tiny BUKAN OBAT DBD, caption gap at 34 s), motion_craft 7 (transparent blur echoes read as glitch) -> r2 fixes: frame-0 headline, slam from 1.3x, blur off, irises through lamp/2010 medallion/moon, new bedroom beats (pour + clock), label fit, 48px disclaimer held, ILUSTRASI tag, chart tide below labels",
+  "r2 (fresh blind judge, avg 7.1): every_2s_new 6 (porthole 12-16, chart 26-30, bedroom 32-36 held), readability 7 (LAHIRDARI/JANGANSAMPE landing collisions, 28-30 px chips), motion_craft 7 (frame 1 static, guy pops off) -> r3: per-line camera framing (bubble push, bar push+tide tilt, bedroom wide/close/closer/pull), slam from 1.15x inside 90 px margin, chips 36-40 px, frame-0 push + DBD flash, guy hops out, medallion above cap, mother recoloured",
+  "r3 (fresh blind judge, avg 7.9, none <7, style 9): every_2s_new 7 + camera_one_take 7 (desert 4/6 same, porthole 8-14, chart 26/28, bedroom 32/36; half-clipped 2010 medallion + ghosted caption at 30 s; guy cut mid-hop; lamp stem through glasses) -> r4: diare push + suitcase drop, porthole retires on 'pabrik' + crates + truck, crane from medallion to chart, medallion leaves before tide, captions pop opaque, combined ILUSTRASI/BUKAN OBAT DBD tag, JUJUR... slam, nightstand respaced, new 36 s mid-shot",
+  "r4 (fresh blind judge, avg 7.5): camera_one_take 7 (chart framed mid-push, title cropped), every_2s_new 7 (porthole 8/10, chart 26-30), motion_craft 7 (JANGAN slam unsold), story_twist 7 (P8 principle not shown) -> r5: chart locked + tide rises over it with the bottle surfacing, tide given ink/band/bubble treatment, JANGAN burst+kick, SUSAH DILUPAIN slam, deep push into the empty bag at 'selesai', ILUSTRASI from the reveal frame, bed group out of the final push",
+  "r5 (fresh blind judge, avg 7.2): readability 6 + ending 6 caused by MY r5 regression (clock moved behind JUJUR/MINUM APA, SUSAH over the moon window); also headline exits shrink 5-6 frames, desert->porthole->factory geography unclear, 20-24 s bottle stage static -> post-r5 objective fix only (not re-judged): clock to the right wall, SUSAH on a title card, tag 40 px",
+  "PLATEAU: r3 7.9, r4 7.5, r5 7.2 sit within judge noise (different fresh judges trade points between keys); stopped grinding per the plateau rule and reported options to the human"
+ ],
+ "gaps": "Gate not passed: best judged avg 7.9 (r3), latest judged 7.2 (r5, before its two layout regressions were fixed; the fixed cut is not re-judged). Remaining real gaps: stations are joined by irises, not one travelling world; headline exits shrink rather than whip; the desert->porthole->factory geography needs a sign or a truck move; the 20-24 s bottle stage is mostly static; edge-tts voice (unofficial free TTS) and the mix are unheard.",
+ "best_judged_round": {
+  "round": 3,
+  "avg": 7.9,
+  "scores": {
+   "hook_2s": 8,
+   "story_twist": 8,
+   "truth_labels": 8,
+   "motion_craft": 8,
+   "camera_one_take": 7,
+   "every_2s_new": 7,
+   "readability": 8,
+   "style_consistency": 9,
+   "audio_mix": 8,
+   "ending": 8
+  }
+ }
+}

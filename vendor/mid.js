@@ -103,15 +103,17 @@ export function sansText(g, txt, x, y, size, col = M.ink, o = {}) {
 export function slam(g, t, lines, y0, size, o = {}) {
   const out = o.t1 != null ? leave(t, o.t1, .22) : 0; if (out >= .999) return;
   g.save(); g.font = `${size}px ${SLAB}`;
+  let yAcc = y0;
   lines.forEach((ln, li) => {
-    const sp = size * .28, ws = ln.map(w => g.measureText(w[0]).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (ln.length - 1);
-    const fit = Math.min(1, (o.maxW ?? 980) / tot); let x = (o.x ?? W / 2) - tot * fit / 2; const y = y0 + li * size * 1.08;
+    const sz = (o.sizes && o.sizes[li]) || size; g.font = `${sz}px ${SLAB}`;
+    const sp = sz * .34, ws = ln.map(w => g.measureText(w[0]).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (ln.length - 1);
+    const fit = Math.min(1, (o.maxW ?? 900) / tot); let x = (o.x ?? W / 2) - tot * fit / 2; const y = yAcc + (li ? sz * .54 : 0); yAcc = y + sz * .54;
     ln.forEach(([txt, col, plate, ts], i) => {
-      const A = arrive(t, ts, o.dur ?? .26, o.from ?? 2.2), cx = x + ws[i] * fit / 2; x += (ws[i] + sp) * fit;
+      const A = arrive(t, ts, o.dur ?? .18, o.from ?? 1.15), cx = x + ws[i] * fit / 2; x += (ws[i] + sp) * fit;
       if (!A.on) return;
-      g.save(); g.translate(cx, y - out * 160); const s = A.s * fit * (1 - out * .3); g.scale(s, s);
-      g.rotate((1 - A.k) * (i % 2 ? .07 : -.07) + (o.rot ?? -.025)); g.globalAlpha = A.a * (1 - out);
-      slabText(g, txt, 0, 0, size, col ?? M.ink, plate === undefined ? M.mustard : plate, { outline: o.outline, outlineCol: o.outlineCol });
+      g.save(); g.translate(cx, y - out * 60); const s = A.s * fit * (1 - out); g.scale(s, s);
+      g.rotate((1 - A.k) * (i % 2 ? .07 : -.07) + (o.rot ?? -.025)); g.globalAlpha = 1 - out;
+      g.font = `${sz}px ${SLAB}`; slabText(g, txt, 0, 0, sz, col ?? M.ink, plate === undefined ? M.mustard : plate, { outline: o.outline, outlineCol: o.outlineCol });
       g.restore();
     });
   });
@@ -132,14 +134,15 @@ export function captionCard(g, t, o = {}) {
   const y = o.y ?? 1650, size = o.size ?? 64, keys = o.keys ?? new Set(), accent = o.accent ?? M.tomato;
   let c = null, ci = -1;
   for (let i = 0; i < CH.length; i++) {
-    const s = CH[i][0].s - .06, e = CH[i + 1] ? CH[i + 1][0].s - .06 : CH[i].at(-1).e + .5;
-    if (t >= s && t < Math.min(e, CH[i].at(-1).e + .8)) { c = CH[i]; ci = i; break; }
+    const s = CH[i][0].s - .14, nx = CH[i + 1], last = CH[i].at(-1).e;
+    const e = nx ? (nx[0].s - .14 - last < 1.5 ? nx[0].s - .14 : last + .8) : last + .6;
+    if (t >= s && t < e) { c = CH[i]; ci = i; break; }
   }
   if (!c) return;
   g.save(); g.font = `600 ${size}px ${SANS}`; g.textBaseline = 'middle';
   const sp = size * .28, ws = c.map(w => g.measureText(w.w).width), tw = ws.reduce((a, b) => a + b, 0) + sp * (c.length - 1);
-  const k = prog(t, c[0].s - .06, c[0].s + .1, ease.out), pw = tw + 96, ph = size * 1.5;
-  g.translate(W / 2, y + (1 - k) * 18); g.globalAlpha = k;
+  const k = prog(t, c[0].s - .14, c[0].s - .07, ease.out), pw = tw + 96, ph = size * 1.5;
+  g.translate(W / 2, y); g.scale(.9 + .1 * k, .9 + .1 * k);
   const r = reg(t, 77 + ci);
   g.fillStyle = M.mustard; g.beginPath(); g.roundRect(-pw / 2 + r.x, -ph / 2 + r.y, pw, ph, ph / 2); g.fill();
   g.fillStyle = M.cream; g.beginPath(); g.roundRect(-pw / 2, -ph / 2, pw, ph, ph / 2); g.fill();
@@ -159,7 +162,7 @@ export function captionCard(g, t, o = {}) {
 export function chip(g, t, t0, txt, x, y, o = {}) {
   const A = arrive(t, t0, .22, 1.6); if (!A.on) return; const out = o.t1 != null ? leave(t, o.t1, .2) : 0; if (out >= .999) return;
   g.save(); g.font = `600 ${o.size ?? 34}px ${SANS}`; const w = g.measureText(txt).width + 54, h = (o.size ?? 34) * 1.6;
-  g.translate(x, y); g.scale(A.s * (1 - out), A.s * (1 - out)); g.globalAlpha = A.a;
+  g.translate(x, y); g.scale(A.s * (1 - out), A.s * (1 - out));
   g.fillStyle = o.bg ?? M.cream; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, h / 2); g.fill(); g.lineWidth = 3; g.strokeStyle = M.ink; g.stroke();
   g.fillStyle = o.col ?? M.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 0, 2); g.restore();
 }
@@ -204,14 +207,17 @@ export function bottle(g, t, x, y, s = 1, o = {}) {
   if (o.label !== false) {
     drop(g, t, x - bw * .26, y - bh * .4, .42 * s, M.blue2, seed + 3);
     g.save(); g.fillStyle = M.ink; g.font = `${Math.round(30 * s)}px ${SLAB}`; g.textAlign = 'left'; g.textBaseline = 'middle';
-    if (o.name) { g.fillText(o.name[0], x - bw * .08, y - bh * .45); g.font = `700 ${Math.round(26 * s)}px ${SANS}`; g.fillText(o.name[1], x - bw * .08, y - bh * .32); }
+    if (o.name) { const x0 = x - bw * .1, maxW = bw * .54;
+      let f1 = 30 * s; g.font = `${f1}px ${SLAB}`; f1 *= Math.min(1, maxW / g.measureText(o.name[0]).width); g.font = `${f1}px ${SLAB}`; g.fillText(o.name[0], x0, y - bh * .45);
+      let f2 = 26 * s; g.font = `${f2}px ${SLAB}`; f2 *= Math.min(1, maxW / g.measureText(o.name[1]).width); g.font = `${f2}px ${SLAB}`; g.fillText(o.name[1], x0, y - bh * .32); }
     g.restore();
   }
 }
 // medallion: ink disc, paper numeral, stamps from oversize in ~4 frames
 export function medallion(g, t, t0, x, y, r, txt, o = {}) {
   const A = arrive(t, t0, .14, o.from ?? 2.6); if (!A.on) return; const out = o.t1 != null ? leave(t, o.t1, .2) : 0; if (out >= .999) return;
-  g.save(); g.translate(x, y); g.scale(A.s * (1 + out * 2), A.s * (1 + out * 2)); g.rotate(-.06 + (1 - A.k) * .2); g.globalAlpha = A.a * (1 - out);
+  const d = t - t0; if (d >= 0 && d < 2.5 / 30) starburst(g, x, y, r * 1.5, r * 2.3, 14, M.cream, hash(Math.floor(t0 * 30)) * 3, .95);
+  g.save(); g.translate(x, y - out * 900); g.scale(A.s, A.s); g.rotate(-.06 + (1 - A.k) * .2);
   starburst(g, 0, 0, r * 1.08, r * 1.28, 18, o.burst ?? M.mustard, t * .3);
   cel(g, P.ell(0, 0, r, r), o.fill ?? M.ink, { t, seed: 41, lw: 4 });
   g.lineWidth = 3; g.strokeStyle = M.cream; g.setLineDash([6, 10]); g.beginPath(); g.arc(0, 0, r * .84, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);

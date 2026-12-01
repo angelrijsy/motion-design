@@ -1,0 +1,680 @@
+{
+ "max_abs_drift": 0.04,
+ "worst": {
+  "w": "1980,",
+  "caption": 17.04,
+  "audio": 17.0,
+  "drift": -0.04
+ },
+ "last_word_present": true,
+ "film_duration": 39.6,
+ "rows": [
+  {
+   "w": "Minuman",
+   "caption": 0.04,
+   "audio": 0.04,
+   "drift": 0.0
+  },
+  {
+   "w": "wajib",
+   "caption": 0.28,
+   "audio": 0.28,
+   "drift": 0.0
+  },
+  {
+   "w": "pas",
+   "caption": 0.65,
+   "audio": 0.65,
+   "drift": 0.0
+  },
+  {
+   "w": "DBD",
+   "caption": 0.78,
+   "audio": 0.78,
+   "drift": 0.0
+  },
+  {
+   "w": "ini,",
+   "caption": 1.04,
+   "audio": 1.04,
+   "drift": 0.0
+  },
+  {
+   "w": "lahir",
+   "caption": 1.72,
+   "audio": 1.72,
+   "drift": 0.0
+  },
+  {
+   "w": "dari",
+   "caption": 1.98,
+   "audio": 1.98,
+   "drift": 0.0
+  },
+  {
+   "w": "dokter",
+   "caption": 2.12,
+   "audio": 2.12,
+   "drift": 0.0
+  },
+  {
+   "w": "yang",
+   "caption": 2.4,
+   "audio": 2.4,
+   "drift": 0.0
+  },
+  {
+   "w": "minum",
+   "caption": 2.58,
+   "audio": 2.58,
+   "drift": 0.0
+  },
+  {
+   "w": "infus.",
+   "caption": 2.76,
+   "audio": 2.76,
+   "drift": 0.0
+  },
+  {
+   "w": "Ceritanya,",
+   "caption": 3.52,
+   "audio": 3.52,
+   "drift": 0.0
+  },
+  {
+   "w": "peneliti",
+   "caption": 4.46,
+   "audio": 4.46,
+   "drift": 0.0
+  },
+  {
+   "w": "Otsuka",
+   "caption": 4.74,
+   "audio": 4.74,
+   "drift": 0.0
+  },
+  {
+   "w": "kena",
+   "caption": 5.04,
+   "audio": 5.04,
+   "drift": 0.0
+  },
+  {
+   "w": "diare",
+   "caption": 5.26,
+   "audio": 5.26,
+   "drift": 0.0
+  },
+  {
+   "w": "pas",
+   "caption": 5.64,
+   "audio": 5.64,
+   "drift": 0.0
+  },
+  {
+   "w": "lagi",
+   "caption": 5.64,
+   "audio": 5.64,
+   "drift": 0.0
+  },
+  {
+   "w": "di",
+   "caption": 5.96,
+   "audio": 5.96,
+   "drift": 0.0
+  },
+  {
+   "w": "Meksiko.",
+   "caption": 6.08,
+   "audio": 6.08,
+   "drift": 0.0
+  },
+  {
+   "w": "Dia",
+   "caption": 6.86,
+   "audio": 6.86,
+   "drift": 0.0
+  },
+  {
+   "w": "liat",
+   "caption": 7.0,
+   "audio": 7.0,
+   "drift": 0.0
+  },
+  {
+   "w": "dokter",
+   "caption": 7.14,
+   "audio": 7.14,
+   "drift": 0.0
+  },
+  {
+   "w": "bedah,",
+   "caption": 7.42,
+   "audio": 7.4,
+   "drift": -0.02
+  },
+  {
+   "w": "minum",
+   "caption": 8.17,
+   "audio": 8.17,
+   "drift": 0.0
+  },
+  {
+   "w": "langsung",
+   "caption": 8.34,
+   "audio": 8.34,
+   "drift": 0.0
+  },
+  {
+   "w": "dari",
+   "caption": 8.62,
+   "audio": 8.62,
+   "drift": 0.0
+  },
+  {
+   "w": "kantong",
+   "caption": 8.78,
+   "audio": 8.76,
+   "drift": -0.02
+  },
+  {
+   "w": "infus",
+   "caption": 8.98,
+   "audio": 8.98,
+   "drift": 0.0
+  },
+  {
+   "w": "abis",
+   "caption": 9.28,
+   "audio": 9.28,
+   "drift": 0.0
+  },
+  {
+   "w": "selesai",
+   "caption": 9.54,
+   "audio": 9.54,
+   "drift": 0.0
+  },
+  {
+   "w": "operasi.",
+   "caption": 9.86,
+   "audio": 9.84,
+   "drift": -0.02
+  },
+  {
+   "w": "Kebetulan,",
+   "caption": 10.68,
+   "audio": 10.67,
+   "drift": -0.01
+  },
+  {
+   "w": "Otsuka",
+   "caption": 11.54,
+   "audio": 11.54,
+   "drift": 0.0
+  },
+  {
+   "w": "itu",
+   "caption": 11.82,
+   "audio": 11.82,
+   "drift": 0.0
+  },
+  {
+   "w": "pabrik",
+   "caption": 12.0,
+   "audio": 12.0,
+   "drift": 0.0
+  },
+  {
+   "w": "infus.",
+   "caption": 12.26,
+   "audio": 12.26,
+   "drift": 0.0
+  },
+  {
+   "w": "Jadi",
+   "caption": 13.64,
+   "audio": 13.64,
+   "drift": 0.0
+  },
+  {
+   "w": "dia",
+   "caption": 13.86,
+   "audio": 13.88,
+   "drift": 0.02
+  },
+  {
+   "w": "mikir,",
+   "caption": 14.0,
+   "audio": 14.0,
+   "drift": 0.0
+  },
+  {
+   "w": "gimana",
+   "caption": 14.77,
+   "audio": 14.77,
+   "drift": 0.0
+  },
+  {
+   "w": "kalau",
+   "caption": 15.08,
+   "audio": 15.08,
+   "drift": 0.0
+  },
+  {
+   "w": "infusnya",
+   "caption": 15.22,
+   "audio": 15.22,
+   "drift": 0.0
+  },
+  {
+   "w": "dibikin",
+   "caption": 15.64,
+   "audio": 15.64,
+   "drift": 0.0
+  },
+  {
+   "w": "enak",
+   "caption": 15.96,
+   "audio": 15.96,
+   "drift": 0.0
+  },
+  {
+   "w": "diminum?",
+   "caption": 16.1,
+   "audio": 16.08,
+   "drift": -0.02
+  },
+  {
+   "w": "Tahun",
+   "caption": 16.86,
+   "audio": 16.86,
+   "drift": 0.0
+  },
+  {
+   "w": "1980,",
+   "caption": 17.04,
+   "audio": 17.0,
+   "drift": -0.04
+  },
+  {
+   "w": "lahirlah",
+   "caption": 18.49,
+   "audio": 18.49,
+   "drift": 0.0
+  },
+  {
+   "w": "Pocari",
+   "caption": 18.86,
+   "audio": 18.88,
+   "drift": 0.02
+  },
+  {
+   "w": "Sweat.",
+   "caption": 19.16,
+   "audio": 19.16,
+   "drift": 0.0
+  },
+  {
+   "w": "Namanya",
+   "caption": 19.76,
+   "audio": 19.76,
+   "drift": 0.0
+  },
+  {
+   "w": "aneh,",
+   "caption": 20.04,
+   "audio": 20.04,
+   "drift": 0.0
+  },
+  {
+   "w": "rasanya",
+   "caption": 20.72,
+   "audio": 20.72,
+   "drift": 0.0
+  },
+  {
+   "w": "juga",
+   "caption": 20.98,
+   "audio": 21.0,
+   "drift": 0.02
+  },
+  {
+   "w": "biasa",
+   "caption": 21.18,
+   "audio": 21.18,
+   "drift": 0.0
+  },
+  {
+   "w": "aja,",
+   "caption": 21.44,
+   "audio": 21.44,
+   "drift": 0.0
+  },
+  {
+   "w": "tapi",
+   "caption": 22.25,
+   "audio": 22.25,
+   "drift": 0.0
+  },
+  {
+   "w": "kok",
+   "caption": 22.4,
+   "audio": 22.4,
+   "drift": 0.0
+  },
+  {
+   "w": "bisa",
+   "caption": 22.48,
+   "audio": 22.48,
+   "drift": 0.0
+  },
+  {
+   "w": "jadi",
+   "caption": 22.64,
+   "audio": 22.64,
+   "drift": 0.0
+  },
+  {
+   "w": "minuman",
+   "caption": 22.82,
+   "audio": 22.82,
+   "drift": 0.0
+  },
+  {
+   "w": "wajib",
+   "caption": 23.06,
+   "audio": 23.06,
+   "drift": 0.0
+  },
+  {
+   "w": "orang",
+   "caption": 23.36,
+   "audio": 23.36,
+   "drift": 0.0
+  },
+  {
+   "w": "sakit?",
+   "caption": 23.5,
+   "audio": 23.5,
+   "drift": 0.0
+  },
+  {
+   "w": "Tahun",
+   "caption": 24.16,
+   "audio": 24.16,
+   "drift": 0.0
+  },
+  {
+   "w": "2010,",
+   "caption": 24.36,
+   "audio": 24.34,
+   "drift": -0.02
+  },
+  {
+   "w": "kasus",
+   "caption": 25.43,
+   "audio": 25.43,
+   "drift": 0.0
+  },
+  {
+   "w": "DBD",
+   "caption": 25.64,
+   "audio": 25.64,
+   "drift": 0.0
+  },
+  {
+   "w": "di",
+   "caption": 25.94,
+   "audio": 25.94,
+   "drift": 0.0
+  },
+  {
+   "w": "Indonesia",
+   "caption": 26.08,
+   "audio": 26.08,
+   "drift": 0.0
+  },
+  {
+   "w": "tuh",
+   "caption": 26.46,
+   "audio": 26.46,
+   "drift": 0.0
+  },
+  {
+   "w": "lagi",
+   "caption": 26.66,
+   "audio": 26.66,
+   "drift": 0.0
+  },
+  {
+   "w": "naik.",
+   "caption": 26.86,
+   "audio": 26.86,
+   "drift": 0.0
+  },
+  {
+   "w": "Di",
+   "caption": 27.7,
+   "audio": 27.7,
+   "drift": 0.0
+  },
+  {
+   "w": "momen",
+   "caption": 28.18,
+   "audio": 28.18,
+   "drift": 0.0
+  },
+  {
+   "w": "itu,",
+   "caption": 28.4,
+   "audio": 28.4,
+   "drift": 0.0
+  },
+  {
+   "w": "Pocari",
+   "caption": 28.62,
+   "audio": 28.62,
+   "drift": 0.0
+  },
+  {
+   "w": "ngingetin,",
+   "caption": 30.09,
+   "audio": 30.09,
+   "drift": 0.0
+  },
+  {
+   "w": "jangan",
+   "caption": 30.12,
+   "audio": 30.12,
+   "drift": 0.0
+  },
+  {
+   "w": "sampe",
+   "caption": 30.36,
+   "audio": 30.36,
+   "drift": 0.0
+  },
+  {
+   "w": "dehidrasi.",
+   "caption": 30.66,
+   "audio": 30.66,
+   "drift": 0.0
+  },
+  {
+   "w": "Dia",
+   "caption": 31.61,
+   "audio": 31.61,
+   "drift": 0.0
+  },
+  {
+   "w": "dateng",
+   "caption": 31.72,
+   "audio": 31.74,
+   "drift": 0.02
+  },
+  {
+   "w": "pas",
+   "caption": 31.98,
+   "audio": 31.98,
+   "drift": 0.0
+  },
+  {
+   "w": "keluarga",
+   "caption": 32.14,
+   "audio": 32.14,
+   "drift": 0.0
+  },
+  {
+   "w": "lo",
+   "caption": 32.5,
+   "audio": 32.5,
+   "drift": 0.0
+  },
+  {
+   "w": "lagi",
+   "caption": 32.56,
+   "audio": 32.56,
+   "drift": 0.0
+  },
+  {
+   "w": "takut...",
+   "caption": 32.72,
+   "audio": 32.72,
+   "drift": 0.0
+  },
+  {
+   "w": "dan",
+   "caption": 33.18,
+   "audio": 33.18,
+   "drift": 0.0
+  },
+  {
+   "w": "yang",
+   "caption": 33.32,
+   "audio": 33.32,
+   "drift": 0.0
+  },
+  {
+   "w": "cepet",
+   "caption": 33.44,
+   "audio": 33.44,
+   "drift": 0.0
+  },
+  {
+   "w": "dan",
+   "caption": 33.72,
+   "audio": 33.72,
+   "drift": 0.0
+  },
+  {
+   "w": "sering",
+   "caption": 33.82,
+   "audio": 33.82,
+   "drift": 0.0
+  },
+  {
+   "w": "nemenin",
+   "caption": 34.06,
+   "audio": 34.06,
+   "drift": 0.0
+  },
+  {
+   "w": "lo",
+   "caption": 34.28,
+   "audio": 34.24,
+   "drift": -0.04
+  },
+  {
+   "w": "pas",
+   "caption": 34.36,
+   "audio": 34.36,
+   "drift": 0.0
+  },
+  {
+   "w": "takut,",
+   "caption": 34.58,
+   "audio": 34.58,
+   "drift": 0.0
+  },
+  {
+   "w": "bakal",
+   "caption": 35.23,
+   "audio": 35.23,
+   "drift": 0.0
+  },
+  {
+   "w": "susah",
+   "caption": 35.46,
+   "audio": 35.46,
+   "drift": 0.0
+  },
+  {
+   "w": "lo",
+   "caption": 35.7,
+   "audio": 35.7,
+   "drift": 0.0
+  },
+  {
+   "w": "lupain.",
+   "caption": 35.8,
+   "audio": 35.8,
+   "drift": 0.0
+  },
+  {
+   "w": "Jujur...",
+   "caption": 36.53,
+   "audio": 36.53,
+   "drift": 0.0
+  },
+  {
+   "w": "pas",
+   "caption": 36.88,
+   "audio": 36.88,
+   "drift": 0.0
+  },
+  {
+   "w": "DBD,",
+   "caption": 37.06,
+   "audio": 37.06,
+   "drift": 0.0
+  },
+  {
+   "w": "keluarga",
+   "caption": 37.92,
+   "audio": 37.92,
+   "drift": 0.0
+  },
+  {
+   "w": "lo",
+   "caption": 38.24,
+   "audio": 38.24,
+   "drift": 0.0
+  },
+  {
+   "w": "ngasih",
+   "caption": 38.32,
+   "audio": 38.32,
+   "drift": 0.0
+  },
+  {
+   "w": "lo",
+   "caption": 38.54,
+   "audio": 38.54,
+   "drift": 0.0
+  },
+  {
+   "w": "minum",
+   "caption": 38.64,
+   "audio": 38.64,
+   "drift": 0.0
+  },
+  {
+   "w": "apa?",
+   "caption": 38.82,
+   "audio": 38.82,
+   "drift": 0.0
+  }
+ ],
+ "pass": true
+}
