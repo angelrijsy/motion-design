@@ -1,10 +1,10 @@
 {
- "max_abs_drift": 1.01,
+ "max_abs_drift": 0.08,
  "worst": {
-  "w": "ngingetin,",
-  "caption": 29.57,
-  "audio": 28.56,
-  "drift": -1.01
+  "w": "di",
+  "caption": 25.689,
+  "audio": 25.609,
+  "drift": -0.08
  },
  "last_word_present": true,
  "film_duration": 41.233333,
@@ -17,8 +17,8 @@
   },
   {
    "w": "wajib",
-   "caption": 0.26,
-   "audio": 0.26,
+   "caption": 0.28,
+   "audio": 0.28,
    "drift": 0.0
   },
   {
@@ -30,13 +30,13 @@
   {
    "w": "DBD",
    "caption": 0.76,
-   "audio": 0.78,
-   "drift": 0.02
+   "audio": 0.76,
+   "drift": 0.0
   },
   {
    "w": "ini,",
-   "caption": 0.96,
-   "audio": 0.96,
+   "caption": 1.06,
+   "audio": 1.06,
    "drift": 0.0
   },
   {
@@ -59,8 +59,8 @@
   },
   {
    "w": "yang",
-   "caption": 2.44,
-   "audio": 2.44,
+   "caption": 2.46,
+   "audio": 2.46,
    "drift": 0.0
   },
   {
@@ -71,8 +71,8 @@
   },
   {
    "w": "infus.",
-   "caption": 2.8,
-   "audio": 2.8,
+   "caption": 2.82,
+   "audio": 2.82,
    "drift": 0.0
   },
   {
@@ -89,44 +89,44 @@
   },
   {
    "w": "Otsuka",
-   "caption": 4.8,
-   "audio": 4.8,
+   "caption": 4.799,
+   "audio": 4.799,
    "drift": 0.0
   },
   {
    "w": "kena",
-   "caption": 5.1,
-   "audio": 5.12,
-   "drift": 0.02
+   "caption": 5.139,
+   "audio": 5.139,
+   "drift": 0.0
   },
   {
    "w": "diare",
-   "caption": 5.34,
-   "audio": 5.34,
+   "caption": 5.359,
+   "audio": 5.359,
    "drift": 0.0
   },
   {
    "w": "pas",
-   "caption": 5.64,
-   "audio": 5.64,
+   "caption": 5.479,
+   "audio": 5.479,
    "drift": 0.0
   },
   {
    "w": "lagi",
-   "caption": 5.7,
-   "audio": 5.7,
+   "caption": 5.739,
+   "audio": 5.739,
    "drift": 0.0
   },
   {
    "w": "di",
-   "caption": 6.02,
-   "audio": 6.02,
+   "caption": 6.019,
+   "audio": 6.019,
    "drift": 0.0
   },
   {
    "w": "Meksiko.",
-   "caption": 6.14,
-   "audio": 6.14,
+   "caption": 6.119,
+   "audio": 6.119,
    "drift": 0.0
   },
   {
@@ -137,68 +137,68 @@
   },
   {
    "w": "liat",
-   "caption": 7.06,
-   "audio": 7.06,
-   "drift": 0.0
+   "caption": 7.043,
+   "audio": 7.063,
+   "drift": 0.02
   },
   {
    "w": "dokter",
-   "caption": 7.2,
-   "audio": 7.2,
+   "caption": 7.243,
+   "audio": 7.243,
    "drift": 0.0
   },
   {
    "w": "bedah",
-   "caption": 7.45,
-   "audio": 7.45,
-   "drift": -0.0
+   "caption": 7.523,
+   "audio": 7.523,
+   "drift": 0.0
   },
   {
    "w": "minum",
-   "caption": 7.7,
-   "audio": 7.7,
+   "caption": 7.743,
+   "audio": 7.743,
    "drift": 0.0
   },
   {
    "w": "langsung",
-   "caption": 7.98,
-   "audio": 7.98,
+   "caption": 7.983,
+   "audio": 7.983,
    "drift": 0.0
   },
   {
    "w": "dari",
-   "caption": 8.3,
-   "audio": 8.3,
+   "caption": 8.303,
+   "audio": 8.303,
    "drift": 0.0
   },
   {
    "w": "kantong",
-   "caption": 8.46,
-   "audio": 8.46,
+   "caption": 8.443,
+   "audio": 8.443,
    "drift": 0.0
   },
   {
    "w": "infus",
-   "caption": 8.68,
-   "audio": 8.68,
+   "caption": 8.743,
+   "audio": 8.743,
    "drift": 0.0
   },
   {
    "w": "abis",
-   "caption": 9.0,
-   "audio": 9.0,
+   "caption": 9.023,
+   "audio": 9.023,
    "drift": 0.0
   },
   {
    "w": "selesai",
-   "caption": 9.3,
-   "audio": 9.3,
+   "caption": 9.323,
+   "audio": 9.323,
    "drift": 0.0
   },
   {
    "w": "operasi.",
-   "caption": 9.62,
-   "audio": 9.62,
+   "caption": 9.643,
+   "audio": 9.643,
    "drift": 0.0
   },
   {
@@ -215,87 +215,87 @@
   },
   {
    "w": "itu",
-   "caption": 11.58,
-   "audio": 11.58,
+   "caption": 11.561,
+   "audio": 11.561,
    "drift": 0.0
   },
   {
    "w": "pabrik",
-   "caption": 11.74,
-   "audio": 11.74,
+   "caption": 11.741,
+   "audio": 11.741,
    "drift": 0.0
   },
   {
    "w": "infus.",
-   "caption": 12.0,
-   "audio": 12.0,
+   "caption": 12.05,
+   "audio": 12.05,
    "drift": 0.0
   },
   {
    "w": "Jadi",
-   "caption": 12.68,
-   "audio": 12.68,
+   "caption": 12.681,
+   "audio": 12.681,
    "drift": 0.0
   },
   {
    "w": "dia",
-   "caption": 12.88,
-   "audio": 12.88,
-   "drift": 0.0
+   "caption": 12.841,
+   "audio": 12.861,
+   "drift": 0.02
   },
   {
    "w": "mikir,",
-   "caption": 13.04,
-   "audio": 13.04,
+   "caption": 13.041,
+   "audio": 13.041,
    "drift": 0.0
   },
   {
    "w": "gimana",
    "caption": 13.79,
-   "audio": 13.8,
-   "drift": 0.01
+   "audio": 13.79,
+   "drift": 0.0
   },
   {
    "w": "kalau",
-   "caption": 14.1,
-   "audio": 14.1,
+   "caption": 14.121,
+   "audio": 14.121,
    "drift": 0.0
   },
   {
    "w": "infusnya",
-   "caption": 14.26,
-   "audio": 14.26,
+   "caption": 14.261,
+   "audio": 14.261,
    "drift": 0.0
   },
   {
    "w": "dibikin",
-   "caption": 14.66,
-   "audio": 14.66,
+   "caption": 14.661,
+   "audio": 14.661,
    "drift": 0.0
   },
   {
    "w": "enak",
-   "caption": 14.98,
-   "audio": 14.98,
+   "caption": 15.001,
+   "audio": 15.001,
    "drift": 0.0
   },
   {
    "w": "diminum?",
-   "caption": 15.14,
-   "audio": 15.12,
-   "drift": -0.02
+   "caption": 15.181,
+   "audio": 15.181,
+   "drift": 0.0
   },
   {
    "w": "Tahun",
-   "caption": 15.54,
+   "caption": 15.88,
    "audio": 15.88,
-   "drift": 0.34
+   "drift": 0.0
   },
   {
    "w": "1980,",
-   "caption": 16.02,
-   "audio": 16.08,
-   "drift": 0.06
+   "caption": 16.082,
+   "audio": 16.082,
+   "drift": 0.0
   },
   {
    "w": "lahirlah",
@@ -305,14 +305,14 @@
   },
   {
    "w": "Pocari",
-   "caption": 17.9,
-   "audio": 17.9,
+   "caption": 17.882,
+   "audio": 17.882,
    "drift": 0.0
   },
   {
    "w": "Sweat.",
-   "caption": 18.2,
-   "audio": 18.2,
+   "caption": 18.222,
+   "audio": 18.222,
    "drift": 0.0
   },
   {
@@ -323,8 +323,8 @@
   },
   {
    "w": "aneh,",
-   "caption": 19.36,
-   "audio": 19.36,
+   "caption": 19.369,
+   "audio": 19.369,
    "drift": 0.0
   },
   {
@@ -335,20 +335,20 @@
   },
   {
    "w": "juga",
-   "caption": 20.32,
-   "audio": 20.32,
-   "drift": 0.0
+   "caption": 20.349,
+   "audio": 20.329,
+   "drift": -0.02
   },
   {
    "w": "biasa",
-   "caption": 20.52,
-   "audio": 20.52,
+   "caption": 20.509,
+   "audio": 20.509,
    "drift": 0.0
   },
   {
    "w": "aja,",
-   "caption": 20.78,
-   "audio": 20.78,
+   "caption": 20.809,
+   "audio": 20.809,
    "drift": 0.0
   },
   {
@@ -359,44 +359,44 @@
   },
   {
    "w": "kok",
-   "caption": 21.72,
-   "audio": 21.72,
+   "caption": 21.709,
+   "audio": 21.709,
    "drift": 0.0
   },
   {
    "w": "bisa",
-   "caption": 21.82,
-   "audio": 21.82,
-   "drift": 0.0
+   "caption": 21.809,
+   "audio": 21.829,
+   "drift": 0.02
   },
   {
    "w": "jadi",
-   "caption": 21.98,
-   "audio": 21.96,
-   "drift": -0.02
+   "caption": 21.969,
+   "audio": 21.969,
+   "drift": 0.0
   },
   {
    "w": "minuman",
-   "caption": 22.18,
-   "audio": 22.18,
+   "caption": 22.169,
+   "audio": 22.169,
    "drift": 0.0
   },
   {
    "w": "wajib",
-   "caption": 22.38,
-   "audio": 22.38,
+   "caption": 22.429,
+   "audio": 22.429,
    "drift": 0.0
   },
   {
    "w": "orang",
-   "caption": 22.7,
-   "audio": 22.7,
+   "caption": 22.729,
+   "audio": 22.729,
    "drift": 0.0
   },
   {
    "w": "sakit?",
-   "caption": 22.84,
-   "audio": 22.84,
+   "caption": 22.829,
+   "audio": 22.829,
    "drift": 0.0
   },
   {
@@ -407,9 +407,9 @@
   },
   {
    "w": "2010,",
-   "caption": 23.96,
-   "audio": 23.98,
-   "drift": 0.02
+   "caption": 23.989,
+   "audio": 23.989,
+   "drift": 0.0
   },
   {
    "w": "kasus",
@@ -419,86 +419,86 @@
   },
   {
    "w": "DBD",
-   "caption": 25.28,
-   "audio": 25.28,
+   "caption": 25.309,
+   "audio": 25.309,
    "drift": 0.0
   },
   {
    "w": "di",
-   "caption": 25.58,
-   "audio": 25.58,
-   "drift": 0.0
+   "caption": 25.689,
+   "audio": 25.609,
+   "drift": -0.08
   },
   {
    "w": "Indonesia",
-   "caption": 25.82,
-   "audio": 25.82,
+   "caption": 25.809,
+   "audio": 25.809,
    "drift": 0.0
   },
   {
    "w": "tuh",
-   "caption": 26.1,
-   "audio": 26.1,
+   "caption": 26.109,
+   "audio": 26.109,
    "drift": 0.0
   },
   {
    "w": "lagi",
-   "caption": 26.32,
-   "audio": 26.32,
+   "caption": 26.309,
+   "audio": 26.309,
    "drift": 0.0
   },
   {
    "w": "naik.",
-   "caption": 26.5,
-   "audio": 26.5,
+   "caption": 26.489,
+   "audio": 26.489,
    "drift": 0.0
   },
   {
    "w": "Di",
-   "caption": 26.78,
-   "audio": 26.76,
-   "drift": -0.02
+   "caption": 27.53,
+   "audio": 27.53,
+   "drift": 0.0
   },
   {
    "w": "momen",
-   "caption": 27.64,
-   "audio": 27.64,
+   "caption": 27.629,
+   "audio": 27.629,
    "drift": 0.0
   },
   {
    "w": "itu,",
-   "caption": 27.76,
-   "audio": 27.84,
-   "drift": 0.08
+   "caption": 27.849,
+   "audio": 27.769,
+   "drift": -0.08
   },
   {
    "w": "Pocari",
-   "caption": 28.1,
-   "audio": 28.06,
-   "drift": -0.04
+   "caption": 28.56,
+   "audio": 28.56,
+   "drift": 0.0
   },
   {
    "w": "ngingetin,",
-   "caption": 29.57,
-   "audio": 28.56,
-   "drift": -1.01
+   "caption": 28.749,
+   "audio": 28.769,
+   "drift": 0.02
   },
   {
    "w": "jangan",
    "caption": 29.57,
-   "audio": 29.2,
-   "drift": -0.37
+   "audio": 29.57,
+   "drift": 0.0
   },
   {
    "w": "sampe",
-   "caption": 29.8,
-   "audio": 29.8,
+   "caption": 29.789,
+   "audio": 29.789,
    "drift": 0.0
   },
   {
    "w": "dehidrasi.",
-   "caption": 31.05,
-   "audio": 31.05,
+   "caption": 30.109,
+   "audio": 30.109,
    "drift": 0.0
   },
   {
@@ -509,38 +509,38 @@
   },
   {
    "w": "dateng",
-   "caption": 31.18,
-   "audio": 31.18,
+   "caption": 31.172,
+   "audio": 31.172,
    "drift": 0.0
   },
   {
    "w": "pas",
-   "caption": 31.42,
-   "audio": 31.42,
+   "caption": 31.432,
+   "audio": 31.432,
    "drift": 0.0
   },
   {
    "w": "keluarga",
-   "caption": 31.58,
-   "audio": 31.58,
+   "caption": 31.592,
+   "audio": 31.592,
    "drift": 0.0
   },
   {
    "w": "lo",
-   "caption": 31.87,
-   "audio": 31.87,
+   "caption": 31.932,
+   "audio": 31.932,
    "drift": 0.0
   },
   {
    "w": "lagi",
-   "caption": 32.0,
-   "audio": 32.0,
+   "caption": 32.012,
+   "audio": 32.012,
    "drift": 0.0
   },
   {
    "w": "takut...",
-   "caption": 32.18,
-   "audio": 32.18,
+   "caption": 32.172,
+   "audio": 32.172,
    "drift": 0.0
   },
   {
@@ -551,45 +551,45 @@
   },
   {
    "w": "yang",
-   "caption": 32.78,
-   "audio": 32.78,
+   "caption": 32.752,
+   "audio": 32.752,
    "drift": 0.0
   },
   {
    "w": "cepet",
-   "caption": 32.88,
-   "audio": 32.88,
+   "caption": 32.872,
+   "audio": 32.872,
    "drift": 0.0
   },
   {
    "w": "dan",
-   "caption": 33.16,
-   "audio": 33.16,
+   "caption": 33.172,
+   "audio": 33.172,
    "drift": 0.0
   },
   {
    "w": "sering",
-   "caption": 33.28,
-   "audio": 33.28,
+   "caption": 33.272,
+   "audio": 33.272,
    "drift": 0.0
   },
   {
    "w": "nemenin",
-   "caption": 33.5,
-   "audio": 33.5,
+   "caption": 33.512,
+   "audio": 33.512,
    "drift": 0.0
   },
   {
    "w": "lo",
-   "caption": 33.7,
-   "audio": 33.87,
-   "drift": 0.17
+   "caption": 33.712,
+   "audio": 33.712,
+   "drift": 0.0
   },
   {
    "w": "pas",
-   "caption": 33.86,
-   "audio": 34.03,
-   "drift": 0.17
+   "caption": 34.002,
+   "audio": 34.002,
+   "drift": -0.0
   },
   {
    "w": "takut,",
@@ -605,20 +605,20 @@
   },
   {
    "w": "susah",
-   "caption": 34.9,
-   "audio": 34.9,
+   "caption": 34.912,
+   "audio": 34.912,
    "drift": 0.0
   },
   {
    "w": "lo",
-   "caption": 35.16,
-   "audio": 35.16,
+   "caption": 35.152,
+   "audio": 35.152,
    "drift": 0.0
   },
   {
    "w": "lupain.",
-   "caption": 35.24,
-   "audio": 35.24,
+   "caption": 35.252,
+   "audio": 35.252,
    "drift": 0.0
   },
   {
@@ -629,14 +629,14 @@
   },
   {
    "w": "pas",
-   "caption": 36.74,
-   "audio": 36.74,
+   "caption": 36.754,
+   "audio": 36.754,
    "drift": 0.0
   },
   {
    "w": "DBD,",
-   "caption": 36.92,
-   "audio": 36.92,
+   "caption": 36.894,
+   "audio": 36.894,
    "drift": 0.0
   },
   {
@@ -647,32 +647,32 @@
   },
   {
    "w": "lo",
-   "caption": 38.14,
-   "audio": 38.14,
+   "caption": 38.154,
+   "audio": 38.154,
    "drift": 0.0
   },
   {
    "w": "ngasih",
-   "caption": 38.22,
-   "audio": 38.24,
+   "caption": 38.214,
+   "audio": 38.234,
    "drift": 0.02
   },
   {
    "w": "lo",
-   "caption": 38.46,
-   "audio": 38.46,
+   "caption": 38.474,
+   "audio": 38.474,
    "drift": 0.0
   },
   {
    "w": "minum",
-   "caption": 38.56,
-   "audio": 38.56,
+   "caption": 38.554,
+   "audio": 38.554,
    "drift": 0.0
   },
   {
    "w": "apa?",
-   "caption": 38.72,
-   "audio": 38.72,
+   "caption": 38.734,
+   "audio": 38.734,
    "drift": 0.0
   },
   {
@@ -683,16 +683,16 @@
   },
   {
    "w": "di",
-   "caption": 40.22,
-   "audio": 40.24,
-   "drift": 0.02
+   "caption": 40.214,
+   "audio": 40.214,
+   "drift": 0.0
   },
   {
    "w": "bawah.",
-   "caption": 40.38,
-   "audio": 40.38,
+   "caption": 40.374,
+   "audio": 40.374,
    "drift": 0.0
   }
  ],
- "pass": false
+ "pass": true
 }

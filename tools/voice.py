@@ -76,26 +76,53 @@ def align_eleven(wav, text):
     return [(w["text"], w["start"], w["end"]) for w in j["words"] if norm(w["text"])], j.get("loss")
 
 
-def align_whisper(wav, text, lang):
-    from faster_whisper import WhisperModel  # pip install faster-whisper; needs huggingface.co reachable
+_WM = None
+def _whisper():
+    global _WM
+    if _WM is None:
+        from faster_whisper import WhisperModel  # pip install faster-whisper; needs huggingface.co reachable
+        _WM = WhisperModel("small", device="cpu", compute_type="int8")
+    return _WM
+
+
+def _match(target, heard, t0=0.0):
+    """Map target words onto heard words. Exact matches first; unmatched words inside the same gap are paired
+    by position when the counts agree (a misheard 'Pokari' still has the right time); the rest are interpolated."""
     import difflib
-    m = WhisperModel("small", device="cpu", compute_type="int8")
+    sm = difflib.SequenceMatcher(None, [norm(w) for w in target], [norm(h[0]) for h in heard], autojunk=False)
+    tmap = {}
+    for op, a0, a1, b0, b1 in sm.get_opcodes():
+        if op == "equal" or (op == "replace" and a1 - a0 == b1 - b0):
+            for k in range(a1 - a0): tmap[a0 + k] = b0 + k
+    out = []
+    for i, w in enumerate(target):
+        if i in tmap: h = heard[tmap[i]]; out.append((w, h[1] + t0, h[2] + t0)); continue
+        p = out[-1][2] if out else t0
+        n = next((heard[tmap[k]][1] + t0 for k in range(i + 1, len(target)) if k in tmap), p + .3)
+        out.append((w, p, max(p + .05, n)))
+    return out, sm.ratio()
+
+
+def align_whisper(wav, text, lang, segments=None):
+    """Forced alignment with faster-whisper on the FINAL audio. segments = [(start_s, end_s, n_words), ...] (e.g. the
+    passage boundaries voice_edge.py writes): each passage is transcribed on its own short clip, far more robust
+    than one long pass (long passes drift and skip)."""
     from scipy.signal import resample_poly  # decode ourselves: newer PyAV breaks faster-whisper's own decoder
     x, sr = sf.read(str(wav), dtype="float32"); x = x if x.ndim == 1 else x.mean(1)
     x = resample_poly(x, 16000, sr).astype(np.float32) if sr != 16000 else x
-    segs, _ = m.transcribe(x, language=lang, word_timestamps=True, beam_size=5,
-                          vad_filter=True, condition_on_previous_text=False)  # a script prompt made it skip the first window
-    heard = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words if norm(w.word)]
-    target = [w for w in text.split() if norm(w)]
-    sm = difflib.SequenceMatcher(None, [norm(w) for w in target], [norm(h[0]) for h in heard], autojunk=False)
-    tmap = {b.a + j: b.b + j for b in sm.get_matching_blocks() for j in range(b.size)}
-    out = []
-    for i, w in enumerate(target):  # words whisper missed get interpolated between neighbours
-        if i in tmap: out.append((w, heard[tmap[i]][1], heard[tmap[i]][2])); continue
-        p = out[-1][2] if out else 0.0
-        n = next((heard[tmap[k]][1] for k in range(i + 1, len(target)) if k in tmap), p + .3)
-        out.append((w, p, max(p + .05, n)))
-    print(f"whisper match ratio {sm.ratio():.3f} (below 0.9: fix numbers/brand names, re-run)")
+    m = _whisper(); target = [w for w in text.split() if norm(w)]
+    def hear(clip):
+        segs, _ = m.transcribe(clip, language=lang, word_timestamps=True, beam_size=5, vad_filter=False,
+                               condition_on_previous_text=False)  # a script prompt made it skip the first window
+        return [(w.word.strip(), w.start, w.end) for s in segs for w in s.words if norm(w.word)]
+    if segments:
+        out, k, rs = [], 0, []
+        for a, b, n in segments:
+            a0 = max(0, a - .08); clip = x[int(a0 * 16000):int((b + .08) * 16000)]
+            o, r = _match(target[k:k + n], hear(clip), a0); out += o; rs.append(r); k += n
+        print(f"whisper per-passage match ratio {np.mean(rs):.3f} (min {min(rs):.3f})")
+    else:
+        out, r = _match(target, hear(x)); print(f"whisper match ratio {r:.3f} (below 0.9: fix numbers/brand names, re-run)")
     return snap_onsets(x, 16000, out), None
 
 
@@ -104,6 +131,20 @@ def snap_onsets(x, sr, words, hop=.01, look=.35):
     move it forward to the next speech onset (within `look` s). Never moves a start that is already on speech."""
     n = int(hop * sr); rms = np.array([np.sqrt(np.mean(x[i:i + n] ** 2) + 1e-12) for i in range(0, len(x) - n, n)])
     thr = max(np.percentile(rms, 90) * .06, 1e-4); out = []
+    words = list(words)
+    for k, (w, st, en) in enumerate(words):  # Whisper glues a word to the end of the previous one: skip a leading pause
+        i0, i1 = int(st / hop), min(len(rms), int(min(en, st + .7) / hop))
+        j = i0
+        while j < i1:
+            if rms[j] < thr:
+                r = j
+                while r < len(rms) and rms[r] < thr: r += 1
+                if (r - j) * hop >= .12 and (j - i0) * hop <= max(.12, (en - st) * .5) and r * hop < en + .5:
+                    words[k] = (w, r * hop, max(en, r * hop + .08))
+                    if k: pw, ps, pe = words[k - 1]; words[k - 1] = (pw, ps, min(pe, j * hop))
+                    break
+                j = r
+            else: j += 1
     for w, st, en in words:
         i = int(st / hop)
         if 0 <= i < len(rms) and rms[i] < thr:
@@ -121,6 +162,14 @@ def snap_onsets(x, sr, words, hop=.01, look=.35):
                 while int(cut / hop) < len(rms) and rms[int(cut / hop)] < thr: cut += hop  # start on the onset after the dip
                 out[k - 1] = (pw, ps, cut - .01); out[k] = (w, cut, max(en, cut + .1))
     return out
+
+
+def passage_segments(D, cfg, src=None):
+    """Passage boundaries written by voice_edge.py (only valid when the voice is that build, untouched in time)."""
+    f = D / "takes/edge_segments.json"
+    if not f.exists() or (src is not None and Path(src).name != "edge.wav"): return None
+    seg = json.loads(f.read_text())
+    return [(q["start"], q["end"], len([w for _, s in parse(p) for w in s.split() if norm(w)])) for q, p in zip(seg, cfg["passages"])]
 
 
 def main():
@@ -157,7 +206,7 @@ def main():
 
     vo = trim(load(src, tempo))
     sf.write(D / "voice.wav", vo, SR); sf.write(D / "mix.wav", vo, SR)
-    words, loss = align_eleven(D / "voice.wav", spoken) if a.aligner == "eleven" else align_whisper(D / "voice.wav", spoken, cfg.get("lang", "id"))
+    words, loss = align_eleven(D / "voice.wav", spoken) if a.aligner == "eleven" else align_whisper(D / "voice.wav", spoken, cfg.get("lang", "id"), passage_segments(D, cfg, src))
 
     out, k = [], 0  # map aligned spoken words back onto DISPLAY tokens
     for pi, d, s in toks:

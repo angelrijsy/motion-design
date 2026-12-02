@@ -67,6 +67,9 @@ def main():
         parts += [x, np.zeros(int(gap * SR), np.float32)]
         print(f"P{i + 1}: {len(x) / SR:.2f}s  {spoken(p)}")
     out = tk / "edge.wav"; sf.write(out, np.concatenate(parts[:-1]), SR)
+    seg, t = [], 0.0  # passage boundaries in edge.wav time, for per-passage forced alignment
+    for k in range(0, len(parts) - 1, 2): d = len(parts[k]) / SR; seg.append({"p": k // 2, "start": round(t, 3), "end": round(t + d, 3)}); t += d + len(parts[k + 1]) / SR
+    (tk / "edge_segments.json").write_text(json.dumps(seg))
     print(f"-> {out}  ({sum(len(p) for p in parts[:-1]) / SR:.2f}s, voice {voice}, rate {rate})")
 
 
