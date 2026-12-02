@@ -335,6 +335,13 @@ function silhouette(img, col) {
 // draws img bottom-centred at (x, y) with height h
 export function imgCel(g, t, img, x, y, h, o = {}) {
   const w = h * img.naturalWidth / img.naturalHeight, x0 = x - w / 2, y0 = y - h, r = reg(t, o.seed ?? 5, 1.2);
+  if (o.poly) {  // vector outline (fractions of w/h): crisp edge + house ink line at any size
+    const path = (g2, dx = 0, dy = 0) => { g2.beginPath(); o.poly.forEach(([u, v], i) => i ? g2.lineTo(x0 + u * w + dx, y0 + v * h + dy) : g2.moveTo(x0 + u * w + dx, y0 + v * h + dy)); g2.closePath(); };
+    g.save(); path(g, r.x * 1.6, r.y * 1.6); g.fillStyle = o.shadow ?? M.blue2; g.fill(); g.restore();
+    g.save(); path(g); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(img, x0, y0, w, h); g.restore();
+    inkLine(g, g2 => path(g2), { t, seed: o.seed ?? 5, lw: Math.max(3.5, h * .011) });
+    return;
+  }
   g.drawImage(silhouette(img, o.shadow ?? M.blue2), x0 + r.x * 1.6, y0 + r.y * 1.6, w, h);
   const ink = silhouette(img, M.ink), lw = Math.max(2.5, h * .012);
   for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.drawImage(ink, x0 + Math.cos(a) * lw, y0 + Math.sin(a) * lw, w, h); }
