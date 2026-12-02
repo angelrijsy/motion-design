@@ -16,8 +16,15 @@
   "Cuma sesama manusia yang mau ngikutin bahasa lo.",
   "Jadi, lo tim orang pintar... atau tim kerokan?"
  ],
- "voice": {"engine": "edge-tts", "voice": "id-ID-ArdiNeural", "rate": "+10%", "fallback_voice": "id-ID-GadisNeural",
-           "note": "free TTS per user; speech.platform.bing.com + huggingface.co (whisper alignment) are blocked in the current environment"},
+ "voice": {
+  "engine": "edge-tts",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+10%",
+  "gap": 0.22,
+  "gaps_before": {},
+  "pauses": {},
+  "note": "same voice and pause controls as pocari_sweat (tools/voice_edge.py); colloquial schwa words checked by ear"
+ },
  "sources": [
   "https://www.alodokter.com/masuk-angin-dalam-sudut-pandang-medis (masuk angin bukan istilah medis dan bukan penyakit) [P1, P2]",
   "https://www.klikdokter.com/info-sehat/pencernaan/istilah-masuk-angin-dalam-sudut-pandang-medis (tidak ada penjelasan medis; dokter tidak mendiagnosis masuk angin) [P1, P2]",
