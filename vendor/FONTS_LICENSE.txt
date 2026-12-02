@@ -1,1 +1,7 @@
 Fonts: Outfit (Rodrigo Fuenzalida) and Shippori Mincho B1 (FONTDASU) are licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). Three.js: MIT, see THREE_LICENSE.
+
+Alfa Slab One (alfa-slab-one-latin-400-normal.woff2), Jost (jost-latin-500/600/700-normal.woff2): SIL Open Font License 1.1, via @fontsource (npm).
+Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | info@jmsole.cl), with Reserved Font Name "Alfa Slab".
+
+Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost) Jost-Italic[wght].ttf: Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
+

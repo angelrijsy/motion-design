@@ -31,3 +31,13 @@
 ## Paper one-take
 - Keep in-world seals ≤1.6 units wide and let `seal()` auto-size (explicit size overflowed long words).
 - Never put a station behind a backdrop band; far "sky" objects with fog off are visible from everywhere, gate them by time.
+
+## Judge loop (pocari_sweat, Mid-century style port)
+- Fresh blind judges disagree by about ±0.5 per key from one round to the next. Plateau rule: when 3 rounds sit inside that band, stop and report; don't grind.
+- Every layout move needs a check at EVERY camera framing that sees it. Moving a wall clock to clear one headline (36 s) put it behind the closing headline in the final zoom (38-39 s) and cost two points. Render the 2 s judge frames, not just the frame you were fixing.
+- Subframe motion blur on flat cel art reads as "transparent ghost copies". Use blurSamples 1 for flat 2D styles and let pop-ins be opaque (no alpha ramps, no fading exits).
+- Free TTS path that works here: tools/voice_edge.py (edge-tts via $HTTPS_PROXY) then voice.py --own-vo --aligner whisper. Whisper needs: our own audio decode (new PyAV breaks faster-whisper), no script initial_prompt (it skipped the first 10 s), and onset snapping (it starts words at the start of the preceding pause).
+- Whisper word timestamps glue each word to the end of the previous one, so a word after a pause "starts" at the pause's beginning (Pocari 0.45 s early). Align per passage on short clips (voice_edge.py writes takes/edge_segments.json), pair misheard words by position, and move a start past any leading silence >= 0.12 s inside the word's span. Always eyeball one passage's loudness print against words.json.
+- Pauses are a director's tool: control them in voice_edge.py (voice.gaps_before, voice.pauses) instead of rewriting punctuation. "DBD" spelled plainly is read letter by letter by id-ID voices; "de be de" is read as a word ("debi di").
+- A real product photo in a drawn world: cut it out with a border flood-fill + hole fill (clear plastic is as white as the background), TRACE the outline to a vector polygon, clip the photo to it and stroke the house ink line. A blurred alpha edge scaled up reads as a cheap halo. Never show a photo above ~1.5x its source pixels; ask for a bigger pack shot instead.
+- TTS vowel quality you can't hear can still be measured: compare the vowel's F1/F2 (LPC) against a reference word with the target vowel in the same consonant frame ('tengah' for the schwa in 'dateng'). 'datěng' gave the pepet; 'dateng'/'datêng' gave é.
