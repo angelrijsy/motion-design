@@ -166,7 +166,7 @@ function porthole(g, t, x, y, r) {
 function S34(g, t) {
   const tc = twos(t), c = S34cam(t);
   const kk = kick(t, [[K.y1980, 18], [K.lahirlah, 8]]); g.save(); g.translate(kk.x, kk.y); cam(g, c);
-  plane(g, M.olive, M.olive2, 1420);
+  plane(g, M.sand, M.olive2, 1420);
   for (let i = 0; i < 6; i++) stroke(g, P.open([[1000, 300 + i * 220], [3400, 300 + i * 220]]), 3, M.olive2, tc, 120 + i);
   // hospital corridor: tiled wall, the operating-room door with the porthole, a sign
   g.fillStyle = M.tealL; g.fillRect(-2000, -2000, 3040, 3420); g.fillStyle = M.teal2; g.fillRect(-2000, 1420, 3040, 1000);
@@ -283,7 +283,7 @@ function S56(g, t) {
       hl: shrug ? { x: -150, y: -470 } : sick ? { x: -40, y: -330 } : { x: -90, y: -240 }, hr: shrug ? { x: 150, y: -470 } : sick ? { x: 30, y: -330 } : { x: 40, y: -470 },
       held: (g2, h) => { if (!shrug) { g2.save(); g2.translate(h.x + 10, 0); g2.scale(-1, 1); prodBottle(g2, tc, 0, h.y + 60, .45, 192); g2.restore(); } } });  // the figure is mirrored (dir -1): un-mirror the real label
     if (sick) { stroke(g, P.open([[880 + shiver - 30 * .78, 1470 - 470 * .78], [880 + shiver - 75 * .78, 1470 - 450 * .78]]), 5, M.ink, tc, 193);
-      for (let i = 0; i < 2; i++) drop(g, tc, 820 + i * 90, 1050 - ((tc * 1.6 + i * .5) % 1) * -50, .2, M.blueL, 194 + i); }
+      if (hop < .05) for (let i = 0; i < 2; i++) drop(g, tc, 820 + i * 90, 1050 - ((tc * 1.6 + i * .5) % 1) * -50, .2, M.blueL, 194 + i); }
   }
   g.restore();
 }
@@ -349,7 +349,7 @@ function S7(g, t) {
 }
 function S7hud(g, t) {
   if (t >= K.jangan && t < K.jangan + 2.5 / 30) starburst(g, W / 2, 400, 200, 360, 16, M.mustard, .2, .95);
-  chip(g, t, K.kasus, 'Sumber: CNN (2020)', 540, 1450, { size: 40, t1: K.momen + .1 });
+  chip(g, t, K.kasus, 'Sumber: CNN (2020)', 800, 1372, { size: 40, t1: K.pocari2 });
   slam(g, t, [[['JANGAN', M.cream, M.ink, K.jangan], ['SAMPE', M.cream, M.ink, K.sampe]], [['DEHIDRASI', M.blueL, M.ink, K.dehidrasi]]], 330, 120, { t1: K.dia2 - .3, from: 1.0 });
   
 }
@@ -386,9 +386,9 @@ function S89(g, t) {
   const rg = g.createRadialGradient(60, 1080, 10, 60, 1080, 560); rg.addColorStop(0, `rgba(240,200,120,${glow * 2.4})`); rg.addColorStop(1, 'rgba(240,200,120,0)');
   g.fillStyle = rg; g.fillRect(-800, 200, 1800, 1800);
   // nightstand + lamp + the bottle and a glass
-  cel(g, P.rr(-90, 1240, 420, 240, 14), M.sand, { t: tc, seed: 250 }); stroke(g, P.open([[-70, 1330], [310, 1330]]), 4, M.ink, tc, 251);
-  stroke(g, P.open([[-40, 1240], [-40, 1010]]), 6, M.ink, tc, 252);
-  cel(g, P.poly([[-110, 1020], [30, 1020], [0, 930], [-80, 930]]), M.mustard, { t: tc, seed: 253 });
+  cel(g, P.rr(-90, 1240, 420, 240, 14), M.sand, { t: tc, seed: 250 }); stroke(g, P.open([[-60, 1330], [300, 1330]]), 4, M.ink, tc, 251);
+  stroke(g, P.open([[-70, 1222], [-70, 1010]]), 6, M.ink, tc, 252); cel(g, P.rr(-110, 1218, 80, 22, 8), M.ink, { t: tc, seed: 254, line: false });
+  cel(g, P.poly([[-140, 1020], [0, 1020], [-30, 930], [-110, 930]]), M.mustard, { t: tc, seed: 253 });
   const items = [[-1, 140, 'bottle'], [-1, 295, 'water'], [T('pas', 5), 220, 'guava'], [K.dbd3, 55, 'coconut'], [K.keluarga2, -25, 'jar']];
   const bump = t >= K.minum3 ? 1 + .1 * Math.exp(-10 * (t - K.minum3)) * Math.cos((t - K.minum3) * 30) : 1;
   [...items].sort((a, b) => (a[2] === 'bottle') - (b[2] === 'bottle')).forEach(([t0, x, kind]) => { const A = t0 < 0 ? { on: true, s: 1 } : arrive(t, t0, .2, 1.5); if (!A.on) return;

@@ -1,5 +1,5 @@
 {
- "rounds": 5,
+ "rounds": 7,
  "judge": "fresh sub-agent, images + script + checklist + sync.json only (no code)",
  "scores": {
   "hook_2s": 8,
@@ -8,10 +8,10 @@
   "motion_craft": 7,
   "camera_one_take": 7,
   "every_2s_new": 7,
-  "readability": 6,
-  "style_consistency": 9,
-  "audio_mix": 7,
-  "ending": 6
+  "readability": 8,
+  "style_consistency": 7,
+  "audio_mix": 8,
+  "ending": 7
  },
  "evidence": [
   "judge/sheet.png",
@@ -31,9 +31,13 @@
   "r3 (fresh blind judge, avg 7.9, none <7, style 9): every_2s_new 7 + camera_one_take 7 (desert 4/6 same, porthole 8-14, chart 26/28, bedroom 32/36; half-clipped 2010 medallion + ghosted caption at 30 s; guy cut mid-hop; lamp stem through glasses) -> r4: diare push + suitcase drop, porthole retires on 'pabrik' + crates + truck, crane from medallion to chart, medallion leaves before tide, captions pop opaque, combined ILUSTRASI/BUKAN OBAT DBD tag, JUJUR... slam, nightstand respaced, new 36 s mid-shot",
   "r4 (fresh blind judge, avg 7.5): camera_one_take 7 (chart framed mid-push, title cropped), every_2s_new 7 (porthole 8/10, chart 26-30), motion_craft 7 (JANGAN slam unsold), story_twist 7 (P8 principle not shown) -> r5: chart locked + tide rises over it with the bottle surfacing, tide given ink/band/bubble treatment, JANGAN burst+kick, SUSAH DILUPAIN slam, deep push into the empty bag at 'selesai', ILUSTRASI from the reveal frame, bed group out of the final push",
   "r5 (fresh blind judge, avg 7.2): readability 6 + ending 6 caused by MY r5 regression (clock moved behind JUJUR/MINUM APA, SUSAH over the moon window); also headline exits shrink 5-6 frames, desert->porthole->factory geography unclear, 20-24 s bottle stage static -> post-r5 objective fix only (not re-judged): clock to the right wall, SUSAH on a title card, tag 40 px",
-  "PLATEAU: r3 7.9, r4 7.5, r5 7.2 sit within judge noise (different fresh judges trade points between keys); stopped grinding per the plateau rule and reported options to the human"
+  "PLATEAU: r3 7.9, r4 7.5, r5 7.2 sit within judge noise (different fresh judges trade points between keys); stopped grinding per the plateau rule and reported options to the human",
+  "client notes v2 (DBD spelled letter by letter, pauses re-timed, 'Komen di bawah' spoken + on screen, top tag removed, real bottle) + targeted fixes (OR door -> factory truck, whip-off headlines, three framings on the bottle stage, tube flow from frame 0); aligner rebuilt per passage (sync 0.08 s)",
+  "r6 (fresh blind judge, avg 7.1): style_consistency 6 (client photo ~480 px blown up 3x: soft, blurred halo edge; sunburst podium read as a template) -> r7: photo clipped to a traced vector outline with the house ink line, zoom capped ~1.5x, drawn factory lab bench, 52 px BUKAN OBAT DBD from 'jangan', bag->bottle morph in the bubble, mother worry->relief, no duplicate CTA caption",
+  "r7 (fresh blind judge, avg 7.4, nothing <7) -> post-r7 objective fixes only (not re-judged): factory wall to sand (olive researcher was olive-on-olive), drops leave with their owner, source pill kept with the chart and docked clear of the bottle, nightstand drawer line + lamp base",
+  "PLATEAU again (r5 7.2, r6 7.1, r7 7.4): the two client-agreed judge rounds are done; reported to the client with options"
  ],
- "gaps": "Gate not passed: best judged avg 7.9 (r3), latest judged 7.2 (r5, before its two layout regressions were fixed; the fixed cut is not re-judged). Remaining real gaps: stations are joined by irises, not one travelling world; headline exits shrink rather than whip; the desert->porthole->factory geography needs a sign or a truck move; the 20-24 s bottle stage is mostly static; edge-tts voice (unofficial free TTS) and the mix are unheard.",
+ "gaps": "Gate not passed (latest judged 7.4, best 7.9 in r3). Still not a 10: characters are rigid cut-outs (slide, no walk cycles); the 2010 chart is a flat red graphic, not a place; the yellow drinker at 20-24 s is an unintroduced character; the 'susah dilupain' reframe is said more than pictured; the client photo is low-res (~480 px) so it can't be shown large; voice is unofficial free TTS ('dat\u011bng' schwa chosen by formant measurement, not by ear); the mix is unheard.",
  "best_judged_round": {
   "round": 3,
   "avg": 7.9,
