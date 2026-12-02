@@ -111,6 +111,15 @@ def snap_onsets(x, sr, words, hop=.01, look=.35):
             while j < len(rms) and rms[j] < thr and (j - i) * hop < look: j += 1
             if j < len(rms) and rms[j] >= thr: st = min(j * hop, en - .02)
         out.append((w, float(st), float(en)))
+    # a word squashed to ~0 s right after a long word: Whisper merged them. Split at the deepest dip inside the long one.
+    for k in range(1, len(out)):
+        (pw, ps, pe), (w, st, en) = out[k - 1], out[k]
+        if en - st < .07 and pe - ps > .35:
+            a0, a1 = int((ps + (pe - ps) * .3) / hop), int((ps + (pe - ps) * .85) / hop)
+            if a1 > a0 + 1 and a1 < len(rms):
+                cut = (a0 + int(np.argmin(rms[a0:a1]))) * hop
+                while int(cut / hop) < len(rms) and rms[int(cut / hop)] < thr: cut += hop  # start on the onset after the dip
+                out[k - 1] = (pw, ps, cut - .01); out[k] = (w, cut, max(en, cut + .1))
     return out
 
 

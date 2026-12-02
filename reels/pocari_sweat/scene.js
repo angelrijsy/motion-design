@@ -4,9 +4,13 @@
 // Mystery rule: the product is a covered silhouette until "Pocari" (P5). Stand-in bottle, no real logo/trade dress.
 import { W, H, clamp, lerp, ease, prog, hash, T, E, twos, arrive, leave, kick, M, P, SLAB, SANS, reg, cel, inkLine, stroke,
   plane, star4, starburst, rays, slabText, sansText, slam, captionCard, chip, drop, ivBag, bottle, medallion, bubble, person,
-  iris, wipe, startMid, finish } from '../../vendor/mid.js';
+  iris, wipe, startMid, finish, loadImg, imgCel } from '../../vendor/mid.js';
 
 let K = {};
+const FX = 1300;  // the factory sits FX px right of the hospital door: the camera trucks across
+let PIMG = null;  // the real product image (footage/pocari.png) if present
+// where the word SWEAT sits on the product image (fractions of width/height), for the red circle
+const SWEAT_ON_IMG = { fx: .5, fy: .5, rx: .3, ry: .06 };
 const KEYS = new Set(['dbd', 'infus', 'diare', 'meksiko', 'kantong', 'pabrik', 'diminum', '1980', 'pocari', 'sweat', 'aneh',
   'sakit', '2010', 'naik', 'dehidrasi', 'takut', 'lupain', 'minum', 'apa']);
 
@@ -21,7 +25,7 @@ function anchors() {
     minuman2: T('minuman', 2), sakit: T('sakit'), tahun2: T('Tahun', 2), y2010: T('2010'), kasus: T('kasus'), naik: T('naik'),
     momen: T('momen'), keluarga1: T('keluarga'), pocari2: T('Pocari', 2), jangan: T('jangan'), sampe: T('sampe'), dehidrasi: T('dehidrasi'),
     dia2: T('Dia', 3), takut1: T('takut'), nemenin: T('nemenin'), takut2: T('takut', 2), lupain: T('lupain'), jujur: T('Jujur'),
-    dbd3: T('DBD', 3), susah: T('susah'), selesai: T('selesai'), cepet: T('cepet'), sering: T('sering'), keluarga2: T('keluarga', 2), ngasih: T('ngasih'), minum3: T('minum', 3), apa: T('apa'),
+    dbd3: T('DBD', 3), komen: T('Komen'), susah: T('susah'), selesai: T('selesai'), cepet: T('cepet'), sering: T('sering'), keluarga2: T('keluarga', 2), ngasih: T('ngasih'), minum3: T('minum', 3), apa: T('apa'),
   };
   K.end = window.WORDS_DATA.duration;
 }
@@ -31,6 +35,10 @@ function cam(g, c) { g.translate(W / 2, H / 2); g.rotate(c.r || 0); g.scale(c.z,
 const blinkAt = (t, seed) => { const p = (t + seed * 1.37) % 3.3; return p < .1 ? Math.abs(p - .05) / .05 : 1; };
 
 // ---------- shared drawings ----------
+function prodBottle(g, tc, x, y, s, seed) {
+  if (PIMG) imgCel(g, tc, PIMG, x, y, 406 * s, { seed });
+  else bottle(g, tc, x, y, s, { name: ['POCARI', 'SWEAT'], seed });
+}
 function surgeon(g, t, x, y, s, o = {}) {
   const tc = twos(t), drinking = o.drinking ?? 1;
   const gulp = drinking * Math.max(0, Math.sin(tc * 9)) * .02;
@@ -42,6 +50,7 @@ function surgeon(g, t, x, y, s, o = {}) {
       // tube from the bag's port into the mouth
       const tube = P.quad([h.x, h.y + 20], [h.x + 10, h.y + 210], [46, -470]);
       stroke(g2, tube, 16, M.ink, tc, 3); stroke(g2, tube, 9, M.blueL, tc, 4);
+      g2.save(); g2.setLineDash([16, 20]); g2.lineDashOffset = -t * 260; g2.lineCap = 'round'; tube(g2); g2.lineWidth = 7; g2.strokeStyle = M.blue2; g2.stroke(); g2.restore();
       ivBag(g2, tc, h.x, h.y - 170, .82, { level, seed: 7 });
     } });
 }
@@ -130,13 +139,13 @@ function S2hud(g, t) { chip(g, t, K.diare + .35, 'MEKSIKO', 640, 470, { size: 66
 
 // ---------- S34: factory wall with the porthole (P3 inside, P4 pull back, P5 drop + 1980) ----------
 function S34cam(t) {
-  const back = prog(t, K.kebetulan - .1, K.kebetulan + .85, ease.inOut);
+  const back = prog(t, K.kebetulan - .1, K.kebetulan + .55, ease.inOut), walk = prog(t, K.kebetulan + .4, K.pabrik + .05, ease.inOut);
   const tilt = prog(t, K.tahun1 - .2, K.y1980, ease.inOut);
   const bub = prog(t, K.mikir - .1, K.mikir + .5, ease.inOut) * (1 - prog(t, K.tahun1 - .35, K.tahun1 + .05, ease.inOut));
   const pin = prog(t, K.dia1, K.bedah + .3, ease.inOut), deep = prog(t, K.selesai - .15, K.selesai + .35, ease.inOut);
-  const truck = prog(t, K.kebetulan + .9, K.mikir, ease.inOut);
-  const base = { x: lerp(lerp(lerp(600, 640, pin), 690, deep), 540, back) + truck * 40, y: lerp(lerp(lerp(720, 700, pin), 640, deep), 960, back) + tilt * 40, z: lerp(lerp(lerp(1.95, 2.3, pin), 3.1, deep), 1.0, back) + truck * .1 };
-  return { x: lerp(base.x, 560, bub), y: lerp(base.y, 860, bub), z: lerp(base.z, 1.8, bub), r: 0 };
+  const truck = prog(t, K.pabrik + .1, K.mikir, ease.inOut);
+  const base = { x: lerp(lerp(lerp(600, 640, pin), 690, deep), 540, back) + walk * FX + truck * 40, y: lerp(lerp(lerp(720, 700, pin), 640, deep), 960, back) + tilt * 40, z: lerp(lerp(lerp(1.95, 2.3, pin), 3.1, deep), 1.0, back) + truck * .1 };
+  return { x: lerp(base.x, 560 + FX, bub), y: lerp(base.y, 860, bub), z: lerp(base.z, 1.8, bub), r: 0 };
 }
 function porthole(g, t, x, y, r) {
   const tc = twos(t);
@@ -158,8 +167,15 @@ function S34(g, t) {
   const tc = twos(t), c = S34cam(t);
   const kk = kick(t, [[K.y1980, 18], [K.lahirlah, 8]]); g.save(); g.translate(kk.x, kk.y); cam(g, c);
   plane(g, M.olive, M.olive2, 1420);
-  // wall rivet lines
-  for (let i = 0; i < 6; i++) stroke(g, P.open([[-300, 300 + i * 220], [1400, 300 + i * 220]]), 3, M.olive2, tc, 120 + i);
+  for (let i = 0; i < 6; i++) stroke(g, P.open([[1000, 300 + i * 220], [3400, 300 + i * 220]]), 3, M.olive2, tc, 120 + i);
+  // hospital corridor: tiled wall, the operating-room door with the porthole, a sign
+  g.fillStyle = M.tealL; g.fillRect(-2000, -2000, 3040, 3420); g.fillStyle = M.teal2; g.fillRect(-2000, 1420, 3040, 1000);
+  for (let i = 0; i < 26; i++) stroke(g, P.open([[-1600 + i * 100, -400], [-1600 + i * 100, 1420]]), 2, M.teal, tc, 400 + i);
+  for (let i = 0; i < 18; i++) stroke(g, P.open([[-2000, -400 + i * 100], [1040, -400 + i * 100]]), 2, M.teal, tc, 430 + i);
+  cel(g, P.rr(1040, -400, 70, 1900, 0), M.olive2, { t: tc, seed: 450, lw: 5 });
+  cel(g, P.rr(290, 380, 620, 1060, 16), M.sand, { t: tc, seed: 451, lw: 5 });
+  g.save(); g.translate(600, 190); cel(g, P.rr(-300, -54, 600, 108, 14), M.cream, { t: tc, seed: 452 }); slabText(g, 'RUANG OPERASI', 0, 4, 62, M.ink, M.tomato); g.restore();
+  g.save(); g.translate(FX, 0);
   // conveyor of IV bags (P4)
   const conv = prog(t, K.pabrik - .35, K.pabrik + .1, ease.out);
   if (conv > .01) {
@@ -172,22 +188,22 @@ function S34(g, t) {
   const crates = prog(t, K.pabrik - .1, K.infus3 + .2, ease.out);
   if (crates > .01) for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) { g.save(); g.translate(760 + i * 120, 1310 - r * 150 + (1 - crates) * 400); cel(g, P.rr(-55, -140, 110, 140, 8), M.sand, { t: tc, seed: 300 + r * 4 + i, lw: 3.5 }); ivBag(g, tc, 0, -78, .32, { level: .8, seed: 310 + r * 4 + i }); g.restore(); }
   // painted wall sign
-  const sg = arrive(t, K.pabrik, .22, 1.8), sgOut = prog(t, K.enak - .3, K.enak - .05, ease.in);
+  const sg = arrive(t, K.pabrik, .22, 1.8), sgOut = prog(t, K.mikir - .2, K.mikir + .05, ease.in);
   if (sg.on && sgOut < .99) { g.save(); g.translate(600, 380 - sgOut * 300); g.scale(sg.s, sg.s); g.globalAlpha = sg.a;
     cel(g, P.rr(-330, -62, 660, 124, 14), M.cream, { t: tc, seed: 150 }); slabText(g, 'PABRIK INFUS', 0, 4, 76, M.ink, M.mustard); g.restore(); }
-  // porthole (shrinks away into the wall once the 1980 beat starts)
-  const pr = 250 * (1 - prog(t, K.pabrik - .2, K.pabrik + .35, ease.in));
-  if (pr > 4) porthole(g, t, 600, 720, pr);
+  g.restore();
+  porthole(g, t, 600, 720, 250);
   // the researcher peeking (P3) then standing beside (P4)
   const peek = prog(t, K.minum2 - .3, K.minum2 + .05, ease.out), take = prog(t, K.kantong - .05, K.kantong + .1, ease.out);
   const stand = prog(t, K.kebetulan + .3, K.kebetulan + .7, ease.out), gone = prog(t, K.tahun1 - .3, K.tahun1, ease.in);
   if (peek > .01 && gone < .99) {
-    const px = lerp(480, 150, stand), py = lerp(1300 + (1 - peek) * 300, 1480, stand) + gone * 900;
+    const wk = prog(t, K.kebetulan + .4, K.pabrik + .05, ease.inOut), px = lerp(480, 200, stand) + wk * (FX - 50), py = lerp(1300 + (1 - peek) * 300, 1480, stand) + gone * 900 - Math.abs(Math.sin(t * 16)) * 18 * (wk > .02 && wk < .98 ? 1 : 0);
     person(g, tc, { x: px, y: py, s: lerp(.95, .92, stand), dir: 1, seed: 71, garment: M.olive, collar: M.cream, glasses: true, hair: M.ink, hairFront: true,
       eyes: take > .5 ? 'wide' : 'dot', mouth: take > .5 ? 'o' : 'line', brow: take * .3 - (t > K.mikir ? .4 : 0), blink: blinkAt(t, 5),
       tilt: (t > K.mikir ? -.08 : 0) + Math.sin(tc * 2) * .01, sq: take > 0 && take < 1 ? -.04 : 0,
       hl: { x: -80, y: -200 }, hr: t > K.mikir ? { x: 60, y: -470 } : { x: 90, y: -230 } });
   }
+  g.save(); g.translate(FX, 0);
   // thought bubble: an IV bag that becomes a (covered) bottle
   const tb = arrive(t, K.mikir - .05, .25, .3), tbOut = prog(t, K.tahun1 - .3, K.tahun1, ease.in);
   if (tb.on && tbOut < .99) {
@@ -209,6 +225,7 @@ function S34(g, t) {
   }
   medallion(g, t, K.y1980, 540, 1120, 180, '1980', { burst: M.mustard, plate: M.tomato });
   g.restore();
+  g.restore();
 }
 function S34hud(g, t) {
   slam(g, t, [[['INFUS', M.cream, M.ink, K.enak - .05]], [['DIMINUM?', M.mustard, M.ink, K.diminum]]], 290, 124, { t1: K.tahun1 - .15 });
@@ -218,8 +235,10 @@ function S34hud(g, t) {
 function S56cam(t) {
   const push = prog(t, K.namanya - .1, K.namanya + .55, ease.inOut), back = prog(t, K.biasa - .2, K.biasa + .25, ease.inOut);
   const z = lerp(1, lerp(2.25, 1.12, back), push);
-  const drift = prog(t, K.biasa, K.y2010 + .5, ease.inOut);
-  return { x: 540 + drift * 60, y: lerp(1080, lerp(1150, 1080, back), push) - drift * 30, z: z + drift * .08, r: drift * .02 };
+  const sip = prog(t, K.biasa - .25, K.biasa + .2, ease.inOut), wide = prog(t, K.kok - .25, K.kok + .15, ease.inOut);
+  const c = { x: 540, y: lerp(1080, lerp(1150, 1080, back), push), z };
+  c.x = lerp(lerp(c.x, 800, sip), 540, wide); c.y = lerp(lerp(c.y, 1180, sip), 1060, wide); c.z = lerp(lerp(c.z, 1.7, sip), 1.0, wide);
+  return { ...c, r: 0 };
 }
 const BOT = { x: 540, y: 1400, s: 1.6 };
 function S56(g, t) {
@@ -231,7 +250,7 @@ function S56(g, t) {
   const revealed = t >= K.pocari1 - .02;
   if (revealed) {
     { const bk = prog(t, K.pocari1 - .02, K.pocari1 + .1) * (1 - prog(t, K.namanya - .1, K.namanya + .2, ease.in)); if (bk > .01) starburst(g, BOT.x, 1100, 260 * bk, 330 * bk, 16, M.mustard, t * .2, 1); }
-    bottle(g, tc, BOT.x, BOT.y, BOT.s, { name: ['POCARI', 'SWEAT'], seed: 181 });
+    prodBottle(g, tc, BOT.x, BOT.y, BOT.s, 181);
     for (let i = 0; i < 5; i++) { const a = i * 1.3 + 1, k = prog(t, K.pocari1 + i * .05, K.pocari1 + .35 + i * .05, ease.out) * (1 - prog(t, K.namanya - .3, K.namanya, ease.in));
       if (k > .01) star4(g, BOT.x + Math.cos(a) * 300 * (.6 + k * .4), 1100 + Math.sin(a) * 340, 34 * k, t * 3, M.cream); }
   }
@@ -241,9 +260,10 @@ function S56(g, t) {
   // P6: red ink circle around SWEAT on the label, drawn on
   const circ = prog(t, K.aneh + .02, K.aneh + .3, ease.out), circOut = prog(t, K.biasa - .2, K.biasa, ease.in);
   if (circ > .01 && circOut < .99) {
-    const cx = BOT.x + 40 * BOT.s, cy = BOT.y - 360 * BOT.s * .32;
+    let cx = BOT.x + 40 * BOT.s, cy = BOT.y - 360 * BOT.s * .32, crx = 95, cry = 34;
+    if (PIMG) { const h = 406 * BOT.s, w = h * PIMG.naturalWidth / PIMG.naturalHeight; cx = BOT.x - w / 2 + w * SWEAT_ON_IMG.fx; cy = BOT.y - h + h * SWEAT_ON_IMG.fy; crx = w * SWEAT_ON_IMG.rx; cry = h * SWEAT_ON_IMG.ry; }
     g.save(); g.globalAlpha = 1 - circOut; g.lineWidth = 9; g.lineCap = 'round'; g.strokeStyle = M.tomato;
-    g.beginPath(); g.ellipse(cx, cy, 95, 34, -.06, -1.2, -1.2 + circ * Math.PI * 2.15); g.stroke(); g.restore();
+    g.beginPath(); g.ellipse(cx, cy, crx, cry, -.06, -1.2, -1.2 + circ * Math.PI * 2.15); g.stroke(); g.restore();
   }
   // P6: someone sips, shrugs: "biasa aja"
   const sip = arrive(t, K.biasa - .15, .3, 1.4);
@@ -254,7 +274,7 @@ function S56(g, t) {
     person(g, tc, { x: 880 + shiver + hop * 500, y: 1470 - Math.sin(hop * Math.PI) * 160, s: .78 * sip.s, dir: -1, seed: 191, garment: M.mustard, collar: M.cream, hair: M.ink, hairFront: true,
       eyes: sick ? 'shut' : shrug ? 'shut' : 'dot', mouth: sick ? 'wavy' : shrug ? 'line' : 'o', brow: sick ? -.9 : 0, blink: blinkAt(t, 9), cheeks: sick ? M.tomato : null,
       hl: shrug ? { x: -150, y: -470 } : sick ? { x: -40, y: -330 } : { x: -90, y: -240 }, hr: shrug ? { x: 150, y: -470 } : sick ? { x: 30, y: -330 } : { x: 40, y: -470 },
-      held: (g2, h) => { if (!shrug) bottle(g2, tc, h.x + 10, h.y + 60, .45, { label: false, seed: 192 }); } });
+      held: (g2, h) => { if (!shrug) prodBottle(g2, tc, h.x + 10, h.y + 60, .45, 192); } });
     if (sick) { stroke(g, P.open([[880 + shiver - 30 * .78, 1470 - 470 * .78], [880 + shiver - 75 * .78, 1470 - 450 * .78]]), 5, M.ink, tc, 193);
       for (let i = 0; i < 2; i++) drop(g, tc, 820 + i * 90, 1050 - ((tc * 1.6 + i * .5) % 1) * -50, .2, M.blueL, 194 + i); }
   }
@@ -315,7 +335,7 @@ function S7(g, t) {
     g.save(); g.setLineDash([26, 18]); g.lineWidth = 5; g.strokeStyle = M.blueL; g.beginPath();
     for (let x = -200; x <= 1300; x += 40) g.lineTo(x, top + 34 + Math.sin(x * .012 + t * 3) * 18); g.stroke(); g.restore();
     for (let i = 0; i < 10; i++) { const p = (t * .5 + hash(i)) % 1; cel(g, P.ell(80 + hash(i + 3) * 920, lerp(top + 900, top + 60, p), 8 + hash(i) * 10, 8 + hash(i) * 10), M.blueL, { t: tc, seed: 330 + i, lw: 2.5 }); }
-    { g.save(); g.translate(540, Math.max(top + 300, 1300 - fill * 120) + Math.sin(t * 3) * 10); g.rotate(Math.sin(t * 2.2) * .06); g.scale(1 + fill * .5, 1 + fill * .5); bottle(g, tc, 0, 0, .85, { name: ['POCARI', 'SWEAT'], seed: 230 }); g.restore(); }
+    { g.save(); g.translate(540, Math.max(top + 300, 1300 - fill * 120) + Math.sin(t * 3) * 10); g.rotate(Math.sin(t * 2.2) * .06); g.scale(1 + fill * .5, 1 + fill * .5); prodBottle(g, tc, 0, 0, .85, 230); g.restore(); }
   }
   medallion(g, t, K.y2010, 540, 400, 150, '2010', { burst: M.mustard, plate: M.tomato2, t1: K.naik + .3 });
   g.restore();
@@ -366,7 +386,7 @@ function S89(g, t) {
   const bump = t >= K.minum3 ? 1 + .1 * Math.exp(-10 * (t - K.minum3)) * Math.cos((t - K.minum3) * 30) : 1;
   [...items].sort((a, b) => (a[2] === 'bottle') - (b[2] === 'bottle')).forEach(([t0, x, kind]) => { const A = t0 < 0 ? { on: true, s: 1 } : arrive(t, t0, .2, 1.5); if (!A.on) return;
     const ap = t >= K.apa ? 1 + .08 * Math.exp(-14 * (t - K.apa)) : 1, s2 = A.s * (kind === 'bottle' ? bump : 1) * ap; g.save(); g.translate(x, 1242); g.scale(s2, s2); g.translate(-x, -1242);
-    if (kind === 'bottle') bottle(g, tc, x, 1244, .5, { name: ['POCARI', 'SWEAT'], seed: 255 });
+    if (kind === 'bottle') prodBottle(g, tc, x, 1244, .5, 255);
     else if (kind === 'guava') glassOf(g, tc, x, 1242, M.pink, 257);
     else if (kind === 'water') glassOf(g, tc, x, 1242, M.blueL, 258);
     else if (kind === 'coconut') { cel(g, P.blob(x, 1196, 58, 50, 3, .05), M.olive2, { t: tc, seed: 259 }); cel(g, P.ell(x + 8, 1160, 22, 10), M.cream, { t: tc, seed: 260 }); stroke(g, P.open([[x + 10, 1160], [x + 30, 1080]]), 5, M.tomato, tc, 261); }
@@ -412,6 +432,12 @@ function glassOf(g, tc, x, y, col, seed) {
   cel(g, P.poly([[x - 32, y - 92], [x + 32, y - 92], [x + 27, y - 4], [x - 27, y - 4]]), col, { t: tc, seed: seed + 50, line: false });
 }
 function S89hud(g, t) {
+  const km = arrive(t, K.komen - .04, .18, 1.2);
+  if (km.on) { g.save(); g.translate(W / 2, 1470); g.scale(km.s, km.s); g.rotate(-.02);
+    cel(g, P.rr(-400, -70, 800, 140, 26), M.tomato, { t: twos(t), seed: 460, lw: 5 });
+    slabText(g, 'KOMEN DI BAWAH', -45, 4, 56, M.cream, M.ink);
+    const by = 8 + Math.sin(t * 9) * 8; cel(g, P.poly([[322, -24 + by], [356, -24 + by], [356, 6 + by], [376, 6 + by], [339, 44 + by], [302, 6 + by], [322, 6 + by]]), M.cream, { t: twos(t), seed: 461, lw: 4 });
+    g.restore(); }
   // the principle sits on its own paper title card (the window must not cut through it)
   const cd = arrive(t, K.susah - .04, .18, 1.15), cdOut = leave(t, K.jujur - .12, .22);
   if (cd.on && cdOut < .999) { g.save(); g.translate(W / 2, 360); g.scale(cd.s * (1 - cdOut), cd.s * (1 - cdOut)); g.rotate(-.02);
@@ -432,7 +458,7 @@ function scene(g, t) {
   if (t < K.cerita - .26) S1(g, t);
   else if (t < K.dia1 - .32) { if (i12 < 1) { S1(g, t); const p = scr(S1cam(t), 150, 640); iris(g, i12, p.x, p.y, g2 => S2(g2, t)); } else S2(g, t); }
   else if (t < K.lahirlah - .02) { if (i23 < 1) { S2(g, t); const p = scr(S2cam(t), SUN.x, SUN.y); iris(g, i23, p.x, p.y, g2 => S34(g2, t)); } else S34(g, t); }
-  else if (t < K.y2010 + .16) { if (i45 < 1) { S34(g, t); const p = scr(S34cam(t), 540, 1120); iris(g, i45, p.x, p.y, g2 => S56(g2, t), M.cream); } else S56(g, t);
+  else if (t < K.y2010 + .16) { if (i45 < 1) { S34(g, t); const p = scr(S34cam(t), 540 + FX, 1120); iris(g, i45, p.x, p.y, g2 => S56(g2, t), M.cream); } else S56(g, t);
     medallion(g, t, K.y2010, 540, 400, 150, '2010', { burst: M.mustard, plate: M.tomato2 }); }
   else if (t < K.dia2 - .22) { if (i67 < 1) { S56(g, t); medallion(g, t, K.y2010, 540, 400, 150, '2010', { burst: M.mustard, plate: M.tomato2 }); iris(g, i67, 540, 400, g2 => S7(g2, t), M.cream); } else S7(g, t); }
   else { if (i78 < 1) { S7(g, t); const p = scr(S89cam(t), 610, 520); iris(g, i78, p.x, p.y, g2 => S89(g2, t), M.cream); } else S89(g, t); }
@@ -447,12 +473,10 @@ function hud(g, t) {
   // health disclaimer: big, stamped, held through the quiet beat
   chip(g, t, K.dehidrasi + .15, '● BUKAN OBAT DBD', 540, 1530, { size: 50, bg: M.cream, col: M.tomato2, t1: K.dia2 + .1 });
   // the bottle is a stand-in, not the real pack
-  const bottleOn = (t >= K.pocari1 - .02 && t < K.y2010 + .4) || t >= K.momen;
-  if (bottleOn) chip(g, t, t < K.y2010 + .4 ? K.pocari1 - .02 : K.momen, '● ILUSTRASI · BUKAN OBAT DBD', 360, 116, { size: 40 });
 }
 
 startMid({
-  build: async () => { anchors(); },
+  build: async () => { anchors(); try { PIMG = await loadImg('./footage/pocari.png'); } catch (e) { PIMG = null; } },
   draw: (g, t) => { scene(g, t); },
   overlay: (g, t) => { hud(g, t); captionCard(g, t, { keys: KEYS, y: 1660 }); finish(g, t); },
   blurSamples: 1,

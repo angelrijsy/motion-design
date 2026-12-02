@@ -6,6 +6,7 @@
 import { W, H, clamp, lerp, ease, prog, hash, T, E, startToon } from './toon.js';
 import { twos, arrive, leave, kick, paperFinish } from './toon2.js';
 export { W, H, clamp, lerp, ease, prog, hash, T, E, twos, arrive, leave, kick };
+export { loadImg } from './toon.js';
 
 export const M = {
   paper: '#F1E6CF', paper2: '#E4D3B0', cream: '#FBF4E4', ink: '#2A211C', inkSoft: 'rgba(42,33,28,.18)',
@@ -101,7 +102,7 @@ export function sansText(g, txt, x, y, size, col = M.ink, o = {}) {
 // headline: lines of words, each word slams in from oversize at its own time; exits accelerating up at o.t1
 // lines: [[[text, col, plate, t0], ...], ...]
 export function slam(g, t, lines, y0, size, o = {}) {
-  const out = o.t1 != null ? leave(t, o.t1, .22) : 0; if (out >= .999) return;
+  const out = o.t1 != null ? leave(t, o.t1, .13) : 0; if (out >= .999) return;
   g.save(); g.font = `${size}px ${SLAB}`;
   let yAcc = y0;
   lines.forEach((ln, li) => {
@@ -111,7 +112,7 @@ export function slam(g, t, lines, y0, size, o = {}) {
     ln.forEach(([txt, col, plate, ts], i) => {
       const A = arrive(t, ts, o.dur ?? .18, o.from ?? 1.15), cx = x + ws[i] * fit / 2; x += (ws[i] + sp) * fit;
       if (!A.on) return;
-      g.save(); g.translate(cx, y - out * 60); const s = A.s * fit * (1 - out); g.scale(s, s);
+      g.save(); g.translate(cx - out * 1500 * (1 + li * .15), y); const s = A.s * fit; g.scale(s * (1 + out * .25), s * (1 - out * .2));
       g.rotate((1 - A.k) * (i % 2 ? .07 : -.07) + (o.rot ?? -.025)); g.globalAlpha = 1 - out;
       g.font = `${sz}px ${SLAB}`; slabText(g, txt, 0, 0, sz, col ?? M.ink, plate === undefined ? M.mustard : plate, { outline: o.outline, outlineCol: o.outlineCol });
       g.restore();
@@ -323,3 +324,19 @@ export async function startMid({ build, draw, overlay, blurSamples = 3, shutter 
   return startToon({ build, draw, overlay: (g, t, ctx) => { overlay(g, t, ctx); }, blurSamples, shutter });
 }
 export function finish(g, t) { paperFinish(g, t, .06); }
+
+// ---------- a real image given the cel treatment (ink outline + off-register colour shadow) ----------
+const SIL = new Map();
+function silhouette(img, col) {
+  const key = img.src + col; if (SIL.has(key)) return SIL.get(key);
+  const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext('2d');
+  x.drawImage(img, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); SIL.set(key, c); return c;
+}
+// draws img bottom-centred at (x, y) with height h
+export function imgCel(g, t, img, x, y, h, o = {}) {
+  const w = h * img.naturalWidth / img.naturalHeight, x0 = x - w / 2, y0 = y - h, r = reg(t, o.seed ?? 5, 1.2);
+  g.drawImage(silhouette(img, o.shadow ?? M.blue2), x0 + r.x * 1.6, y0 + r.y * 1.6, w, h);
+  const ink = silhouette(img, M.ink), lw = Math.max(2.5, h * .012);
+  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.drawImage(ink, x0 + Math.cos(a) * lw, y0 + Math.sin(a) * lw, w, h); }
+  g.drawImage(img, x0, y0, w, h);
+}

@@ -4,21 +4,35 @@
  "lang": "id",
  "style": "lemo midcentury-toon (ported, same series look as tolak_angin), 1080x1920, 30 fps",
  "passages": [
-  "Minuman wajib pas {DBD|de be de} ini, lahir dari dokter yang minum infus.",
+  "Minuman wajib pas DBD ini, lahir dari dokter yang minum infus.",
   "Ceritanya, peneliti Otsuka kena diare pas lagi di Meksiko.",
-  "Dia liat dokter bedah, minum langsung dari kantong infus abis selesai operasi.",
+  "Dia liat dokter bedah minum langsung dari kantong infus abis selesai operasi.",
   "Kebetulan, Otsuka itu pabrik infus. Jadi dia mikir, gimana kalau infusnya dibikin enak diminum?",
   "Tahun {1980,|sembilan belas delapan puluh,} lahirlah {Pocari|Pokari} {Sweat.|Swet.}",
   "Namanya aneh, rasanya juga biasa aja, tapi kok bisa jadi minuman wajib orang sakit?",
-  "Tahun {2010,|dua ribu sepuluh,} kasus {DBD|de be de} di Indonesia tuh lagi naik. Di momen itu, {Pocari|Pokari} ngingetin, jangan sampe dehidrasi.",
+  "Tahun {2010,|dua ribu sepuluh,} kasus DBD di Indonesia tuh lagi naik. Di momen itu, {Pocari|Pokari} ngingetin, jangan sampe dehidrasi.",
   "Dia dateng pas keluarga lo lagi takut... dan yang cepet dan sering nemenin lo pas takut, bakal susah lo lupain.",
-  "Jujur... pas {DBD,|de be de,} keluarga lo ngasih lo minum apa?"
+  "Jujur... pas DBD, keluarga lo ngasih lo minum apa? Komen di bawah."
  ],
  "voice": {
   "engine": "edge-tts",
   "voice": "id-ID-ArdiNeural",
   "rate": "+10%",
-  "fallback_voice": "id-ID-GadisNeural"
+  "gap": 0.22,
+  "gaps_before": {
+   "5": 0.52,
+   "6": 0.52,
+   "8": 0.62
+  },
+  "pauses": {
+   "3": {
+    "set": 0.16
+   },
+   "6": {
+    "delta": -0.2
+   }
+  },
+  "note": "gaps_before: silence before passage i (0-based). pauses: edit the longest internal silence of passage i (set to N s, or add delta)."
  },
  "sources": [
   "https://www.scmp.com/lifestyle/food-drink/article/3039792/pocari-sweat-how-iconic-sports-drink-huge-asia-became-one (Rokuro Harima, Otsuka; diarrhea on a Mexico trip; later saw a doctor drink a pouch of IV solution after surgery -> idea of a drinkable IV solution; launched 1980) [P1-P5]",
