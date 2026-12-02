@@ -1,0 +1,728 @@
+{
+ "max_abs_drift": 0.02,
+ "worst": {
+  "w": "Padahal",
+  "caption": 3.15,
+  "audio": 3.13,
+  "drift": -0.02
+ },
+ "last_word_present": true,
+ "film_duration": 50.167,
+ "rows": [
+  {
+   "w": "Kenapa",
+   "caption": 0.01,
+   "audio": 0.01,
+   "drift": 0.0
+  },
+  {
+   "w": "Indomaret",
+   "caption": 0.28,
+   "audio": 0.28,
+   "drift": 0.0
+  },
+  {
+   "w": "sama",
+   "caption": 0.66,
+   "audio": 0.66,
+   "drift": 0.0
+  },
+  {
+   "w": "Alfamart",
+   "caption": 0.88,
+   "audio": 0.88,
+   "drift": 0.0
+  },
+  {
+   "w": "hampir",
+   "caption": 1.44,
+   "audio": 1.44,
+   "drift": 0.0
+  },
+  {
+   "w": "selalu",
+   "caption": 1.8,
+   "audio": 1.8,
+   "drift": 0.0
+  },
+  {
+   "w": "tetanggaan?",
+   "caption": 2.08,
+   "audio": 2.08,
+   "drift": 0.0
+  },
+  {
+   "w": "Padahal",
+   "caption": 3.15,
+   "audio": 3.13,
+   "drift": -0.02
+  },
+  {
+   "w": "saingan",
+   "caption": 3.55,
+   "audio": 3.56,
+   "drift": 0.01
+  },
+  {
+   "w": "berat.",
+   "caption": 3.91,
+   "audio": 3.9,
+   "drift": -0.01
+  },
+  {
+   "w": "Per",
+   "caption": 4.59,
+   "audio": 4.59,
+   "drift": 0.0
+  },
+  {
+   "w": "September",
+   "caption": 4.65,
+   "audio": 4.65,
+   "drift": -0.0
+  },
+  {
+   "w": "2025,",
+   "caption": 5.03,
+   "audio": 5.03,
+   "drift": -0.0
+  },
+  {
+   "w": "Indomaret",
+   "caption": 6.8,
+   "audio": 6.8,
+   "drift": 0.0
+  },
+  {
+   "w": "punya",
+   "caption": 7.15,
+   "audio": 7.15,
+   "drift": -0.0
+  },
+  {
+   "w": "lebih",
+   "caption": 7.41,
+   "audio": 7.41,
+   "drift": 0.0
+  },
+  {
+   "w": "dari",
+   "caption": 7.69,
+   "audio": 7.69,
+   "drift": -0.0
+  },
+  {
+   "w": "23 ribu",
+   "caption": 7.93,
+   "audio": 7.93,
+   "drift": 0.0
+  },
+  {
+   "w": "toko.",
+   "caption": 8.79,
+   "audio": 8.79,
+   "drift": 0.0
+  },
+  {
+   "w": "Alfamart?",
+   "caption": 9.77,
+   "audio": 9.77,
+   "drift": 0.0
+  },
+  {
+   "w": "Sekitar",
+   "caption": 11.0,
+   "audio": 11.0,
+   "drift": 0.0
+  },
+  {
+   "w": "21 ribu.",
+   "caption": 11.43,
+   "audio": 11.43,
+   "drift": 0.0
+  },
+  {
+   "w": "Logikanya,",
+   "caption": 12.97,
+   "audio": 12.97,
+   "drift": 0.0
+  },
+  {
+   "w": "saingan",
+   "caption": 13.98,
+   "audio": 13.98,
+   "drift": 0.0
+  },
+  {
+   "w": "itu",
+   "caption": 14.29,
+   "audio": 14.29,
+   "drift": 0.0
+  },
+  {
+   "w": "saling",
+   "caption": 14.43,
+   "audio": 14.43,
+   "drift": 0.0
+  },
+  {
+   "w": "menjauh.",
+   "caption": 14.71,
+   "audio": 14.71,
+   "drift": -0.0
+  },
+  {
+   "w": "Mereka",
+   "caption": 15.59,
+   "audio": 15.59,
+   "drift": 0.0
+  },
+  {
+   "w": "malah",
+   "caption": 15.87,
+   "audio": 15.87,
+   "drift": 0.0
+  },
+  {
+   "w": "saling",
+   "caption": 16.13,
+   "audio": 16.11,
+   "drift": -0.02
+  },
+  {
+   "w": "nempel.",
+   "caption": 16.29,
+   "audio": 16.29,
+   "drift": 0.0
+  },
+  {
+   "w": "Kata",
+   "caption": 17.13,
+   "audio": 17.13,
+   "drift": 0.0
+  },
+  {
+   "w": "pakar",
+   "caption": 17.31,
+   "audio": 17.31,
+   "drift": 0.0
+  },
+  {
+   "w": "marketing",
+   "caption": 17.47,
+   "audio": 17.47,
+   "drift": 0.0
+  },
+  {
+   "w": "Yuswohady,",
+   "caption": 17.93,
+   "audio": 17.93,
+   "drift": 0.0
+  },
+  {
+   "w": "yang",
+   "caption": 19.09,
+   "audio": 19.09,
+   "drift": 0.0
+  },
+  {
+   "w": "buka",
+   "caption": 19.22,
+   "audio": 19.2,
+   "drift": -0.02
+  },
+  {
+   "w": "duluan",
+   "caption": 19.42,
+   "audio": 19.42,
+   "drift": -0.0
+  },
+  {
+   "w": "itu",
+   "caption": 19.7,
+   "audio": 19.7,
+   "drift": 0.0
+  },
+  {
+   "w": "sebenernya",
+   "caption": 19.9,
+   "audio": 19.9,
+   "drift": 0.0
+  },
+  {
+   "w": "lagi",
+   "caption": 20.42,
+   "audio": 20.42,
+   "drift": -0.0
+  },
+  {
+   "w": "ngebangun",
+   "caption": 20.62,
+   "audio": 20.62,
+   "drift": -0.0
+  },
+  {
+   "w": "pasar.",
+   "caption": 21.0,
+   "audio": 21.0,
+   "drift": 0.0
+  },
+  {
+   "w": "Yang",
+   "caption": 21.97,
+   "audio": 21.97,
+   "drift": 0.0
+  },
+  {
+   "w": "dateng",
+   "caption": 22.1,
+   "audio": 22.11,
+   "drift": 0.01
+  },
+  {
+   "w": "belakangan",
+   "caption": 22.38,
+   "audio": 22.37,
+   "drift": -0.01
+  },
+  {
+   "w": "gak",
+   "caption": 22.8,
+   "audio": 22.81,
+   "drift": 0.01
+  },
+  {
+   "w": "perlu",
+   "caption": 22.96,
+   "audio": 22.95,
+   "drift": -0.01
+  },
+  {
+   "w": "survei",
+   "caption": 23.2,
+   "audio": 23.19,
+   "drift": -0.01
+  },
+  {
+   "w": "lagi.",
+   "caption": 23.58,
+   "audio": 23.59,
+   "drift": 0.01
+  },
+  {
+   "w": "Ekonom",
+   "caption": 24.34,
+   "audio": 24.34,
+   "drift": 0.0
+  },
+  {
+   "w": "Harold",
+   "caption": 24.7,
+   "audio": 24.7,
+   "drift": 0.0
+  },
+  {
+   "w": "Hotelling",
+   "caption": 24.86,
+   "audio": 24.86,
+   "drift": 0.0
+  },
+  {
+   "w": "juga",
+   "caption": 25.44,
+   "audio": 25.44,
+   "drift": 0.0
+  },
+  {
+   "w": "udah",
+   "caption": 25.76,
+   "audio": 25.76,
+   "drift": 0.0
+  },
+  {
+   "w": "nulis",
+   "caption": 25.94,
+   "audio": 25.94,
+   "drift": 0.0
+  },
+  {
+   "w": "pola",
+   "caption": 26.24,
+   "audio": 26.24,
+   "drift": 0.0
+  },
+  {
+   "w": "ini",
+   "caption": 26.52,
+   "audio": 26.52,
+   "drift": 0.0
+  },
+  {
+   "w": "dari",
+   "caption": 26.7,
+   "audio": 26.7,
+   "drift": 0.0
+  },
+  {
+   "w": "tahun",
+   "caption": 26.92,
+   "audio": 26.92,
+   "drift": 0.0
+  },
+  {
+   "w": "1929.",
+   "caption": 27.14,
+   "audio": 27.16,
+   "drift": 0.02
+  },
+  {
+   "w": "Dua",
+   "caption": 29.25,
+   "audio": 29.25,
+   "drift": 0.0
+  },
+  {
+   "w": "penjual",
+   "caption": 29.4,
+   "audio": 29.4,
+   "drift": 0.0
+  },
+  {
+   "w": "yang",
+   "caption": 29.78,
+   "audio": 29.78,
+   "drift": 0.0
+  },
+  {
+   "w": "mirip",
+   "caption": 29.92,
+   "audio": 29.92,
+   "drift": -0.0
+  },
+  {
+   "w": "bakal",
+   "caption": 30.2,
+   "audio": 30.2,
+   "drift": 0.0
+  },
+  {
+   "w": "makin",
+   "caption": 30.48,
+   "audio": 30.48,
+   "drift": 0.0
+  },
+  {
+   "w": "mendekat,",
+   "caption": 30.74,
+   "audio": 30.74,
+   "drift": 0.0
+  },
+  {
+   "w": "biar",
+   "caption": 31.62,
+   "audio": 31.62,
+   "drift": 0.0
+  },
+  {
+   "w": "gak",
+   "caption": 31.89,
+   "audio": 31.89,
+   "drift": 0.0
+  },
+  {
+   "w": "ada",
+   "caption": 31.99,
+   "audio": 31.99,
+   "drift": 0.0
+  },
+  {
+   "w": "pembeli",
+   "caption": 32.19,
+   "audio": 32.19,
+   "drift": 0.0
+  },
+  {
+   "w": "yang",
+   "caption": 32.55,
+   "audio": 32.55,
+   "drift": 0.0
+  },
+  {
+   "w": "lepas.",
+   "caption": 32.61,
+   "audio": 32.61,
+   "drift": 0.0
+  },
+  {
+   "w": "Jadi",
+   "caption": 33.53,
+   "audio": 33.53,
+   "drift": 0.0
+  },
+  {
+   "w": "coba",
+   "caption": 33.77,
+   "audio": 33.77,
+   "drift": -0.0
+  },
+  {
+   "w": "cek",
+   "caption": 34.11,
+   "audio": 34.11,
+   "drift": 0.0
+  },
+  {
+   "w": "deh.",
+   "caption": 34.33,
+   "audio": 34.31,
+   "drift": -0.02
+  },
+  {
+   "w": "Di",
+   "caption": 35.08,
+   "audio": 35.08,
+   "drift": 0.0
+  },
+  {
+   "w": "mana",
+   "caption": 35.187,
+   "audio": 35.19,
+   "drift": 0.003
+  },
+  {
+   "w": "ada",
+   "caption": 35.4,
+   "audio": 35.41,
+   "drift": 0.01
+  },
+  {
+   "w": "Indomaret",
+   "caption": 35.58,
+   "audio": 35.59,
+   "drift": 0.01
+  },
+  {
+   "w": "yang",
+   "caption": 35.94,
+   "audio": 35.95,
+   "drift": 0.01
+  },
+  {
+   "w": "rame,",
+   "caption": 36.12,
+   "audio": 36.11,
+   "drift": -0.01
+  },
+  {
+   "w": "kemungkinan",
+   "caption": 36.97,
+   "audio": 36.97,
+   "drift": 0.0
+  },
+  {
+   "w": "besar",
+   "caption": 37.39,
+   "audio": 37.39,
+   "drift": 0.0
+  },
+  {
+   "w": "Alfamart",
+   "caption": 37.57,
+   "audio": 37.57,
+   "drift": 0.0
+  },
+  {
+   "w": "nongol",
+   "caption": 38.09,
+   "audio": 38.09,
+   "drift": 0.0
+  },
+  {
+   "w": "di",
+   "caption": 38.41,
+   "audio": 38.41,
+   "drift": 0.0
+  },
+  {
+   "w": "sebelahnya.",
+   "caption": 38.53,
+   "audio": 38.53,
+   "drift": 0.0
+  },
+  {
+   "w": "Begitu",
+   "caption": 39.58,
+   "audio": 39.58,
+   "drift": 0.0
+  },
+  {
+   "w": "juga",
+   "caption": 39.94,
+   "audio": 39.95,
+   "drift": 0.01
+  },
+  {
+   "w": "sebaliknya.",
+   "caption": 40.22,
+   "audio": 40.23,
+   "drift": 0.01
+  },
+  {
+   "w": "Saingan",
+   "caption": 41.32,
+   "audio": 41.32,
+   "drift": 0.0
+  },
+  {
+   "w": "itu",
+   "caption": 41.62,
+   "audio": 41.62,
+   "drift": 0.0
+  },
+  {
+   "w": "bukan",
+   "caption": 41.74,
+   "audio": 41.74,
+   "drift": -0.0
+  },
+  {
+   "w": "cuma",
+   "caption": 41.94,
+   "audio": 41.94,
+   "drift": 0.0
+  },
+  {
+   "w": "lawan.",
+   "caption": 42.14,
+   "audio": 42.14,
+   "drift": 0.0
+  },
+  {
+   "w": "Kadang",
+   "caption": 43.06,
+   "audio": 43.06,
+   "drift": 0.0
+  },
+  {
+   "w": "dia",
+   "caption": 43.29,
+   "audio": 43.28,
+   "drift": -0.01
+  },
+  {
+   "w": "yang",
+   "caption": 43.41,
+   "audio": 43.42,
+   "drift": 0.01
+  },
+  {
+   "w": "ngerjain",
+   "caption": 43.57,
+   "audio": 43.58,
+   "drift": 0.01
+  },
+  {
+   "w": "PR",
+   "caption": 43.91,
+   "audio": 43.9,
+   "drift": -0.01
+  },
+  {
+   "w": "riset",
+   "caption": 44.05,
+   "audio": 44.06,
+   "drift": 0.01
+  },
+  {
+   "w": "lo.",
+   "caption": 44.37,
+   "audio": 44.39,
+   "drift": 0.02
+  },
+  {
+   "w": "Kalau",
+   "caption": 45.03,
+   "audio": 45.03,
+   "drift": 0.0
+  },
+  {
+   "w": "lo",
+   "caption": 45.17,
+   "audio": 45.17,
+   "drift": 0.0
+  },
+  {
+   "w": "buka",
+   "caption": 45.29,
+   "audio": 45.29,
+   "drift": 0.0
+  },
+  {
+   "w": "usaha,",
+   "caption": 45.47,
+   "audio": 45.47,
+   "drift": 0.0
+  },
+  {
+   "w": "mending",
+   "caption": 46.25,
+   "audio": 46.25,
+   "drift": 0.0
+  },
+  {
+   "w": "deketin",
+   "caption": 46.47,
+   "audio": 46.47,
+   "drift": 0.0
+  },
+  {
+   "w": "saingan,",
+   "caption": 46.79,
+   "audio": 46.79,
+   "drift": 0.0
+  },
+  {
+   "w": "atau",
+   "caption": 47.19,
+   "audio": 47.19,
+   "drift": 0.0
+  },
+  {
+   "w": "jauh-jauh",
+   "caption": 47.63,
+   "audio": 47.63,
+   "drift": 0.0
+  },
+  {
+   "w": "dari",
+   "caption": 48.15,
+   "audio": 48.15,
+   "drift": 0.0
+  },
+  {
+   "w": "dia?",
+   "caption": 48.25,
+   "audio": 48.23,
+   "drift": -0.02
+  },
+  {
+   "w": "Komen",
+   "caption": 49.02,
+   "audio": 49.02,
+   "drift": 0.0
+  },
+  {
+   "w": "di",
+   "caption": 49.2,
+   "audio": 49.19,
+   "drift": -0.01
+  },
+  {
+   "w": "bawah.",
+   "caption": 49.4,
+   "audio": 49.39,
+   "drift": -0.01
+  }
+ ],
+ "pass": true
+}

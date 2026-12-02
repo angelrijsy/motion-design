@@ -1,17 +1,15 @@
 {
  "slug": "indomaret_alfamart",
  "lang": "id",
- "style": "TBD (proposed: lemo-opuscar isometric-picture-book)",
+ "style": "lemo-opuscar isometric-picture-book",
  "passages": [
-  "Indomaret sama Alfamart itu saingan berat. Tapi kenapa tokonya hampir selalu tetanggaan?",
-  "Logikanya, saingan itu saling ngejauh. Mereka malah saling nempel.",
-  "Jawabannya: biar gak usah survei lokasi.",
-  "Kalau di satu titik udah ada Indomaret, berarti tempat itu udah terbukti rame. Alfamart tinggal buka di sebelahnya. Begitu juga sebaliknya.",
-  "Riset mahal punya saingan, dipake gratis.",
-  "Kata pakar marketing Yuswohady, persaingan kayak gini justru bikin pasarnya makin gede. Kalau main sendiri, pasarnya gak gede-gede.",
-  "Ekonom Harold Hotelling udah nulis pola ini dari tahun {1929:|sembilan belas dua puluh sembilan:} dua penjual yang mirip bakal makin mendekat, biar gak ada pembeli yang lepas.",
-  "Jadi saingan itu bukan cuma lawan. Kadang dia yang ngerjain PR riset lo.",
-  "Data bisa nunjukin di mana pasarnya. Tapi berani buka toko pas di sebelah musuh, itu nyali manusia, bukan {AI.|e ai.}",
+  "Kenapa Indomaret sama Alfamart hampir selalu tetanggaan? Padahal saingan berat.",
+  "Per September {2025,|dua ribu dua puluh lima,} Indomaret punya lebih dari {23 ribu|dua puluh tiga ribu} toko. Alfamart? Sekitar {21 ribu.|dua puluh satu ribu.}",
+  "Logikanya, saingan itu saling menjauh. Mereka malah saling nempel.",
+  "Kata pakar marketing Yuswohady, yang buka duluan itu sebenernya lagi ngebangun pasar. Yang dateng belakangan gak perlu survei lagi.",
+  "Ekonom Harold Hotelling juga udah nulis pola ini dari tahun {1929.|sembilan belas dua puluh sembilan.} Dua penjual yang mirip bakal makin mendekat, biar gak ada pembeli yang lepas.",
+  "Jadi coba cek deh. Di mana ada Indomaret yang rame, kemungkinan besar Alfamart nongol di sebelahnya. Begitu juga sebaliknya.",
+  "Saingan itu bukan cuma lawan. Kadang dia yang ngerjain PR riset lo.",
   "Kalau lo buka usaha, mending deketin saingan, atau jauh-jauh dari dia? Komen di bawah."
  ],
  "sources": [
@@ -23,9 +21,13 @@
   "https://finance.detik.com/berita-ekonomi-bisnis/d-7528805/ini-alasan-indomaret-dan-alfamart-selalu-berdekatan (Detik, full text read: Hotelling Theory, location choice)",
   "https://gwern.net/doc/economics/1929-hotelling.pdf (Hotelling, 'Stability in Competition', The Economic Journal, 1929)"
  ],
- "notes": "STATUS: draft v2 for STOP #1 (user: answer the 'why' directly; store-count line cut). Lines 3-5: CNBC Indonesia ('menghemat budget riset... jika salah satu gerai dibangun di lokasi tertentu, maka bisa dipastikan potensi pasarnya sudah bagus') + IDX Channel/Yuswohady (works both ways: whoever comes second needn't do a demand survey). Line 5 'dipake gratis' = the saved research budget, framed as commentary. Line 6: Yuswohady (IDX Channel, 18/10/2021). Line 7: Hotelling 1929 'Stability in Competition' (two sellers of a similar product drift toward each other to win the larger share), cited by Detik + CNBC. Lines 8-9: commentary.",
+ "notes": "STATUS: script approved (user's v3 + retention tweaks: question first, 'coba cek deh', no double 'Jadi', 'Komen di bawah'). Line 2: Katadata Databoks Sep 2025 (Indomaret 23,441; Alfamart 20,925 -> 'sekitar 21 ribu'). Line 4: Yuswohady, IDX Channel 18/10/2021. Line 5: Hotelling 1929 'Stability in Competition', cited by Detik + CNBC. Line 6: inference from CNBC ('jika salah satu gerai dibangun di lokasi tertentu, maka bisa dipastikan potensi pasarnya sudah bagus') + IDX Channel (works both ways); 'kemungkinan besar' keeps it a likelihood, not a rule. Line 7: commentary. Engine: kit.js + engine.js copied from lemo-opuscar isometric-picture-book demo (MIT), canvas changed to 1080x1920.",
  "voice": {
   "engine": "edge",
   "edge_voice": "id-ID-ArdiNeural"
+ },
+ "image_sources": {
+  "logos/indomaret.png": "https://commons.wikimedia.org/wiki/File:Indomaret.svg (public domain on Commons; trademark of PT Indomarco Prismatama)",
+  "logos/alfamart.png": "https://commons.wikimedia.org/wiki/File:Alfamart_logo.svg (public domain on Commons; trademark of PT Sumber Alfaria Trijaya)"
  }
 }

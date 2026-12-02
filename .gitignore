@@ -1,6 +1,7 @@
 **/*.log
 **/_page.html
 **/_review/
+**/_review_*
 **/clip.mp4
 **/stills/t*.png
 **/takes/
@@ -10,4 +11,3 @@ reels/.active
 reels/.gate_blocks
 reels/.waiting
 refs/
-**/_review_*
