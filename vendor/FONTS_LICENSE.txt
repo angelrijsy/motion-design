@@ -5,3 +5,5 @@ Copyright 2016 The Alfa Slab One Project Authors (http://www.jmsole.cl | info@jm
 
 Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost) Jost-Italic[wght].ttf: Copyright 2020 The Jost Project Authors (https://github.com/indestructible-type/Jost)
 
+
+Caveat (caveat-latin-500/700-normal.woff2), Courier Prime (courier-prime-latin-400/700-normal.woff2): SIL Open Font License 1.1, via @fontsource (npm).

@@ -7,8 +7,8 @@
   "Dokter bilang penyakit ini nggak ada... tapi kita tetep beli obatnya.",
   "Namanya masuk angin. Di buku kedokteran, nggak bakal ketemu.",
   "Tapi ada satu brand yang puluhan tahun jualin obatnya. Tolak Angin.",
-  "Dulu, jamu itu dianggap minuman orang tua... minuman kampung.",
-  "Terus tahun {1998,|sembilan belas sembilan puluh delapan,} mereka keluarin satu tagline: Orang Pintar, Minum Tolak Angin.",
+  "Dulu, jamu itu dianggap minuman kuno... minuman kampung.",
+  "Terus mereka keluarin satu tagline: Orang Pintar, Minum Tolak Angin.",
   "Tiba-tiba minum jamu bukan soal kuno lagi... tapi soal lo pinter atau nggak.",
   "Dan perhatiin deh, mereka nggak pernah ngoreksi lo.",
   "Lo bilang masuk angin, mereka ikut bilang masuk angin.",
@@ -26,14 +26,13 @@
   "note": "same voice and pause controls as pocari_sweat (tools/voice_edge.py); colloquial schwa words checked by ear"
  },
  "sources": [
-  "https://www.alodokter.com/masuk-angin-dalam-sudut-pandang-medis (masuk angin bukan istilah medis dan bukan penyakit) [P1, P2]",
-  "https://www.klikdokter.com/info-sehat/pencernaan/istilah-masuk-angin-dalam-sudut-pandang-medis (tidak ada penjelasan medis; dokter tidak mendiagnosis masuk angin) [P1, P2]",
-  "https://www.cnnindonesia.com/gaya-hidup/20260301214703-525-1333153/menjamu-raga-ala-orang-pintar (resep Tolak Angin ditelusuri ke 1935; pabrik Sido Muncul pertama 1951) [P3 'puluhan tahun']",
-  "https://www.klikdokter.com/obat/obat-herbal/tolak-angin (Tolak Angin = obat herbal untuk masuk angin) [P3]",
-  "https://eprints.ums.ac.id/16140/ (skripsi: strategi kreatif membentuk citra Tolak Angin 'dari jamu yang dianggap kuno menjadi obat herbal yang modern'; tagline lama 'Tolak Angin memang untuk masuk angin' diganti 'orang pintar minum Tolak Angin') [P4, P5, P8]",
-  "https://journal.asdkvi.or.id/index.php/Misterius/article/download/632/871/3544 (jargon 'orang pintar' untuk mengubah image jamu yang dekat dengan arti kuno, kampungan dan tua) [P4, P6]",
-  "https://finance.detik.com/wawancara-khusus/d-3932112/dia-selamatkan-sido-muncul-dari-kebangkrutan (Irwan Hidayat: mulai iklan dengan tagline Orang Pintar Minum Tolak Angin tahun 1998; Merdeka quotes 1999, kept 1998 = his own interview) [P5]",
-  "https://www.merdeka.com/khas/orang-pintar-wong-bejo-lalu-orang-kreatif.html (tagline history; rival Antangin/Bintang Toedjoe context) [P5]",
-  "P9-P10 are opinion (AI is trained toward correct answers; a marketer follows customer language), framed as the narrator's view, no number"
+  "https://www.alodokter.com/masuk-angin-dalam-sudut-pandang-medis (read 2026-12-02; ditulis dr. Asri Meiy Andini, ditinjau dr. Kevin Adrian): 'Masuk angin bukan merupakan istilah medis dan bukan pula suatu penyakit.' [P1 hook, P2, on-screen 'BUKAN PENYAKIT']",
+  "https://www.sidomuncul.co.id/en/history.html (official, read 2026-12-02): '1940 Tolak Angin was introduced as a hot herbal drink'; 1951 Sido Muncul business in Semarang [P3 'puluhan tahun', calendar 1940]",
+  "https://www.cnbcindonesia.com/lifestyle/20200115191521-33-130317/tolak-angin-dari-jamu-godog-hingga-jamu-cair-modern (read 2026-12-02): 1951 mass production as powder; 1992 liquid form [sachet visuals]",
+  "https://journal.asdkvi.or.id/index.php/Misterius/article/download/632/871/3544 (Misterius vol 2 no 2, Jun 2025, read 2026-12-02): tagline initiated by Irwan Hidayat so jamu is 'tidak lagi dianggap sebagai minuman kuno dan kampungan'; 'citra jamu yang kuno yang hanya diminum oleh orang desa' [P4, P5, P6]",
+  "https://eprints.ums.ac.id/16140/ (UMS thesis, read 2026-12-02): image 'dari jamu yang dianggap kuno menjadi obat herbal modern'; old tagline 'Tolak Angin memang untuk masuk angin' replaced by 'orang pintar minum Tolak Angin' [P5, P8 'mereka ikut bilang masuk angin']",
+  "Tagline year deliberately NOT stated: sources conflict (detik 1998, Merdeka 1999, academic papers ~2000, Rhenald Kasali's first ad ~2001)",
+  "Dispepsia NOT used: no confirmed statement from a medical professional could be read (KlikDokter refuses automated access); robot writes 'BUKAN PENYAKIT' (Alodokter)",
+  "P9-P10 are the narrator's opinion (AI is trained toward correct answers; humans follow your language)"
  ]
 }
