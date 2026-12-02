@@ -11,7 +11,7 @@
   "Tahun {1980,|sembilan belas delapan puluh,} lahirlah {Pocari|Pokari} {Sweat.|Swet.}",
   "Namanya aneh, rasanya juga biasa aja, tapi kok bisa jadi minuman wajib orang sakit?",
   "Tahun {2010,|dua ribu sepuluh,} kasus DBD di Indonesia tuh lagi naik. Di momen itu, {Pocari|Pokari} ngingetin, jangan sampe dehidrasi.",
-  "Dia {dateng|datěng} pas keluarga lo lagi takut... dan yang cepet dan sering nemenin lo pas takut, bakal susah lo lupain.",
+  "Dia {dateng|datëng} pas keluarga lo lagi takut... dan yang cepet dan sering nemenin lo pas takut, bakal susah lo lupain.",
   "Jujur... pas DBD, keluarga lo ngasih lo minum apa? Komen di bawah."
  ],
  "voice": {
@@ -32,7 +32,7 @@
     "delta": -0.2
    }
   },
-  "note": "gaps_before: silence before passage i (0-based). pauses: edit the longest internal silence of passage i (set to N s, or add delta). 'dateng' is voiced as 'datěng' so the e is a schwa (pepet, as in 'kena'); plain 'dateng' was read with é."
+  "note": "gaps_before: silence before passage i (0-based). pauses: edit the longest internal silence of passage i (set to N s, or add delta). 'dateng' is voiced as 'datëng': clear (Whisper hears 'dateng', p 0.80) with the vowel nearest the schwa; 'datěng' dropped the syllable ('dapas'), plain 'dateng' was read with é. Verify by ear."
  },
  "sources": [
   "https://www.scmp.com/lifestyle/food-drink/article/3039792/pocari-sweat-how-iconic-sports-drink-huge-asia-became-one (Rokuro Harima, Otsuka; diarrhea on a Mexico trip; later saw a doctor drink a pouch of IV solution after surgery -> idea of a drinkable IV solution; launched 1980) [P1-P5]",

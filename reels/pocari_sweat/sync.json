@@ -7,7 +7,7 @@
   "drift": -0.08
  },
  "last_word_present": true,
- "film_duration": 41.133333,
+ "film_duration": 41.233333,
  "rows": [
   {
    "w": "Minuman",
@@ -509,189 +509,189 @@
   },
   {
    "w": "dateng",
-   "caption": 31.192,
-   "audio": 31.192,
+   "caption": 31.172,
+   "audio": 31.172,
    "drift": 0.0
   },
   {
    "w": "pas",
-   "caption": 31.392,
-   "audio": 31.392,
+   "caption": 31.452,
+   "audio": 31.452,
    "drift": 0.0
   },
   {
    "w": "keluarga",
-   "caption": 31.392,
-   "audio": 31.392,
+   "caption": 31.592,
+   "audio": 31.592,
    "drift": 0.0
   },
   {
    "w": "lo",
-   "caption": 31.832,
-   "audio": 31.832,
+   "caption": 31.932,
+   "audio": 31.932,
    "drift": 0.0
   },
   {
    "w": "lagi",
-   "caption": 31.912,
-   "audio": 31.912,
+   "caption": 32.012,
+   "audio": 32.012,
    "drift": 0.0
   },
   {
    "w": "takut...",
-   "caption": 32.072,
-   "audio": 32.072,
+   "caption": 32.172,
+   "audio": 32.172,
    "drift": 0.0
   },
   {
    "w": "dan",
-   "caption": 32.52,
-   "audio": 32.52,
+   "caption": 32.63,
+   "audio": 32.63,
    "drift": 0.0
   },
   {
    "w": "yang",
-   "caption": 32.652,
-   "audio": 32.652,
-   "drift": 0.0
-  },
-  {
-   "w": "cepet",
    "caption": 32.772,
    "audio": 32.772,
    "drift": 0.0
   },
   {
+   "w": "cepet",
+   "caption": 32.892,
+   "audio": 32.892,
+   "drift": 0.0
+  },
+  {
    "w": "dan",
-   "caption": 33.072,
-   "audio": 33.072,
+   "caption": 33.192,
+   "audio": 33.192,
    "drift": 0.0
   },
   {
    "w": "sering",
-   "caption": 33.172,
-   "audio": 33.172,
+   "caption": 33.292,
+   "audio": 33.292,
    "drift": 0.0
   },
   {
    "w": "nemenin",
-   "caption": 33.392,
-   "audio": 33.392,
+   "caption": 33.512,
+   "audio": 33.512,
    "drift": 0.0
   },
   {
    "w": "lo",
-   "caption": 33.77,
-   "audio": 33.77,
-   "drift": -0.0
+   "caption": 33.712,
+   "audio": 33.712,
+   "drift": 0.0
   },
   {
    "w": "pas",
-   "caption": 33.93,
-   "audio": 33.93,
+   "caption": 34.022,
+   "audio": 34.022,
    "drift": 0.0
   },
   {
    "w": "takut,",
-   "caption": 33.93,
-   "audio": 33.93,
+   "caption": 34.04,
+   "audio": 34.04,
    "drift": 0.0
   },
   {
    "w": "bakal",
-   "caption": 34.58,
-   "audio": 34.58,
+   "caption": 34.7,
+   "audio": 34.7,
    "drift": 0.0
   },
   {
    "w": "susah",
-   "caption": 34.832,
-   "audio": 34.832,
+   "caption": 34.932,
+   "audio": 34.932,
    "drift": 0.0
   },
   {
    "w": "lo",
-   "caption": 35.092,
-   "audio": 35.092,
+   "caption": 35.172,
+   "audio": 35.172,
    "drift": 0.0
   },
   {
    "w": "lupain.",
-   "caption": 35.152,
-   "audio": 35.152,
+   "caption": 35.232,
+   "audio": 35.232,
    "drift": 0.0
   },
   {
    "w": "Jujur...",
-   "caption": 36.28,
-   "audio": 36.28,
+   "caption": 36.38,
+   "audio": 36.38,
    "drift": 0.0
   },
   {
    "w": "pas",
-   "caption": 36.661,
-   "audio": 36.661,
+   "caption": 36.763,
+   "audio": 36.763,
    "drift": 0.0
   },
   {
    "w": "DBD,",
-   "caption": 36.801,
-   "audio": 36.801,
+   "caption": 36.903,
+   "audio": 36.903,
    "drift": 0.0
   },
   {
    "w": "keluarga",
-   "caption": 37.73,
-   "audio": 37.73,
+   "caption": 37.83,
+   "audio": 37.83,
    "drift": 0.0
   },
   {
    "w": "lo",
-   "caption": 38.041,
-   "audio": 38.041,
-   "drift": 0.0
+   "caption": 38.143,
+   "audio": 38.163,
+   "drift": 0.02
   },
   {
    "w": "ngasih",
-   "caption": 38.121,
-   "audio": 38.121,
-   "drift": 0.0
+   "caption": 38.223,
+   "audio": 38.243,
+   "drift": 0.02
   },
   {
    "w": "lo",
-   "caption": 38.381,
-   "audio": 38.381,
+   "caption": 38.483,
+   "audio": 38.483,
    "drift": 0.0
   },
   {
    "w": "minum",
-   "caption": 38.461,
-   "audio": 38.461,
+   "caption": 38.563,
+   "audio": 38.563,
    "drift": 0.0
   },
   {
    "w": "apa?",
-   "caption": 38.641,
-   "audio": 38.641,
+   "caption": 38.743,
+   "audio": 38.743,
    "drift": 0.0
   },
   {
    "w": "Komen",
-   "caption": 39.9,
-   "audio": 39.9,
+   "caption": 40.02,
+   "audio": 40.02,
    "drift": 0.0
   },
   {
    "w": "di",
-   "caption": 40.121,
-   "audio": 40.121,
+   "caption": 40.223,
+   "audio": 40.223,
    "drift": 0.0
   },
   {
    "w": "bawah.",
-   "caption": 40.261,
-   "audio": 40.281,
-   "drift": 0.02
+   "caption": 40.383,
+   "audio": 40.383,
+   "drift": 0.0
   }
  ],
  "pass": true
