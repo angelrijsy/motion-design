@@ -48,3 +48,6 @@
 - Shots inside a panel are anchored with T(word, n): count n across the WHOLE script (the 2nd "mereka" was in a different passage and fired the zoom 3 s early). Check every judge timestamp after adding a push; pushes above ~1.15x crop headlines and drop legs under the caption.
 - Handwriting fonts overhang their measured width (Caveat "!" lost its right half): the write-on clip rect needs ~0.45 em of slack.
 - Real product photos in past-era scenes need a date label ("● KEMASAN 2026"); the judge flags a modern pack on a 1940 shelf as a truth issue.
+- Ghost-then-ink captions on a cream wash read as "faint" on a phone (readability 6). Fix: put the line on an opaque paper strip (#FFFCF3 + soft shadow), ghost the whole phrase at alpha .5, then ink each word on its time. Judges moved readability 6 -> 7 with no other change.
+- `node --check` does not catch every scene.js syntax slip (a stray `}; };` passed it). Load the page in Playwright and listen to `pageerror` to get the real line; render.py only shows a blank frame.
+- Curiosity hook with a real product photo: draw the photo but cover it with a paper patch + pen "?" until the brand word is spoken. The reveal lands on the voice, not on frame 0.
