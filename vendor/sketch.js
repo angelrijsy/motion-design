@@ -187,8 +187,9 @@ export function captionHand(g, t, o = {}) {
   // pale wash band behind (a strip of paper, not a box)
   wash(g, { poly: [[W / 2 - tw / 2 - 46, y - size * .55], [W / 2 + tw / 2 + 46, y - size * .6], [W / 2 + tw / 2 + 52, y + size * .55], [W / 2 - tw / 2 - 40, y + size * .62]] }, S.cream, { a: .92, seed: Math.round(c[0].s * 10), off: 0, rim: .1 });
   let x = W / 2 - tw / 2;
-  c.forEach((w, i) => { const k = prog(t, w.s - .1, w.s + Math.min(.22, w.e - w.s), ease.lin), key = keys.has(w.w.toLowerCase().replace(/[^\w]/g, ''));
-    hand(g, w.w, x, y, size, { k, col: key ? S.red : S.ink, rot: 0 }); x += ws[i] + sp; });  // each word writes on as it is spoken
+  c.forEach((w, i) => { const k = prog(t, w.s - .1, w.s + Math.min(.18, w.e - w.s), ease.lin), key = keys.has(w.w.toLowerCase().replace(/[^\w]/g, ''));
+    g.save(); g.globalAlpha = .22; hand(g, w.w, x, y, size, { k: 1, col: S.ink, rot: 0 }); g.restore();      // the whole phrase is pencilled in faintly,
+    hand(g, w.w, x, y, size, { k, col: key ? S.red : S.ink, rot: 0 }); x += ws[i] + sp; });                // then inked word by word as it is spoken
 }
 
 // ---------- runtime ----------
