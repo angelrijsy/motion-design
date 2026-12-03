@@ -1,0 +1,71 @@
+{
+  "rounds": 3,
+  "scores": {
+    "hook_2s": 8,
+    "story_twist": 8,
+    "truth_labels": 9,
+    "motion_craft": 7,
+    "camera_one_take": 8,
+    "every_2s_new": 7,
+    "readability": 8,
+    "style_consistency": 8,
+    "audio_mix": 8,
+    "ending": 9
+  },
+  "round_scores": {
+    "r1": {
+      "hook_2s": 8,
+      "story_twist": 7,
+      "truth_labels": 8,
+      "motion_craft": 7,
+      "camera_one_take": 7,
+      "every_2s_new": 7,
+      "readability": 7,
+      "style_consistency": 8,
+      "audio_mix": 7,
+      "ending": 7
+    },
+    "r2": {
+      "hook_2s": 8,
+      "story_twist": 7,
+      "truth_labels": 9,
+      "motion_craft": 7,
+      "camera_one_take": 8,
+      "every_2s_new": 7,
+      "readability": 7,
+      "style_consistency": 8,
+      "audio_mix": 8,
+      "ending": 8
+    },
+    "r3": {
+      "hook_2s": 8,
+      "story_twist": 8,
+      "truth_labels": 9,
+      "motion_craft": 7,
+      "camera_one_take": 8,
+      "every_2s_new": 7,
+      "readability": 8,
+      "style_consistency": 8,
+      "audio_mix": 8,
+      "ending": 9
+    }
+  },
+  "round_log": [
+    "r1 (fresh judge, v3): avg 7.3. Fixed: Hotelling demo rebuilt (buyers on sidewalk, carts converge, card docks), motorbikes redrawn, survey board clear of caption, smaller scale swings, map source legible.",
+    "r2 (fresh judge): avg 7.7. Fixed: paper tags under road words, Hotelling framed lower, map pushes into Java on 'Alfamart?', headline pops, nudge on 'nempel'.",
+    "r3 (fresh judge): avg 8.0, lowest motion_craft 7 / every_2s_new 7. Applied after scoring: Yuswohady card docks on 'yang' so the store build shows, Hotelling docks on 'pola', MENJAUH clears before the snap."
+  ],
+  "evidence": [
+    "judge/t000.00.png",
+    "judge/t002.00.png",
+    "judge/t010.00.png",
+    "judge/t016.00.png",
+    "judge/t020.00.png",
+    "judge/t030.00.png",
+    "judge/t038.00.png",
+    "judge/t044.00.png",
+    "judge/t050.00.png",
+    "judge/sheet.png"
+  ],
+  "gaps": "Ground labels fade in rather than slam; the reframe line (41-44 s) has no concrete action; lower third is grass in some street shots; voice is edge TTS (not ElevenLabs Will); real logos and two credited portraits are owner-approved exceptions to the brief."
+}

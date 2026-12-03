@@ -119,7 +119,7 @@ function phrases() {
   PH = [];
   ph('q', 540, 1300, K.q + .3, K.pad - .15, [[['TETANGGAAN', 'n'], ['?', 'na']]], 1.05);
   if (false) BAR.forEach(b => { const P = { id: b.id, x: b.x, y: b.y0, z: .01, t0: b.t0, t1: K.lo - .4, scale: 3.4, step: .1, lines: [[[b.num, 'n'], [' ' + b.name, 'ns']]] }; const L = phraseLayout(P); b.len = Math.max(...L.map(c => c.u + c.cw)); PH.push([P, L, true]); });
-  ph('jauh', 540, 1120, K.jauh - .1, K.nempel - .1, [[['MENJAUH', 'n']]], .8);
+  ph('jauh', 540, 1120, K.jauh - .1, K.nempel - .45, [[['MENJAUH', 'n']]], .8);
   ph('nempel', 540, 1330, K.nempel + .15, K.yus - .5, [[['NEMPEL', 'na']]], 1.35);
     ph('pasar', 540, 1430, K.pasar - .1, K.dateng - .6, [[['BANGUN PASAR', 'n']]], .6);
   ph('survei', 600, 1300, K.survei - .15, K.hot - .5, [[['TANPA SURVEI', 'n']]], .58);
@@ -354,8 +354,8 @@ function hookTitle(g, tt) {   // 0-2 s: the question, big, for people watching o
 }
 function overlay(g, tt) {
   if (tt < .02) { thumb(g); return; }
-  photoCard(g, tt, PHOTO.yuswohady, K.yus - .05, K.pasar + .45, 'Yuswohady', 'Pakar marketing', 'Foto: yuswohady.com');
-  photoCard(g, tt, PHOTO.hotelling, K.hot - .05, K.dekat - .1, 'Harold Hotelling', 'Ekonom · paper 1929', 'Foto: MacTutor, Univ. of St Andrews', K.dua - .5);
+  photoCard(g, tt, PHOTO.yuswohady, K.yus - .05, K.pasar + .45, 'Yuswohady', 'Pakar marketing', 'Foto: yuswohady.com', t('yang') - .1);
+  photoCard(g, tt, PHOTO.hotelling, K.hot - .05, K.dekat - .1, 'Harold Hotelling', 'Ekonom · paper 1929', 'Foto: MacTutor, Univ. of St Andrews', t('pola') - .1);
   hookTitle(g, tt); mapPanel(g, tt);
   commentBox(g, tt); caption(g, tt);
 }
