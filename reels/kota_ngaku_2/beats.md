@@ -6,16 +6,16 @@ Java (bottom, Jakarta's blue patch) and north Sumatra (top, Medan). The camera t
 | t (s) | line | on screen | SFX |
 |---|---|---|---|
 | 0.0-1.9 | Lo kira brand-brand ini lahir di Jakarta? | Jakarta puppet beside 6 brand cards in the sea; "PART 2" stamped on the page gutter; JAKARTA? stamp on "Jakarta" | card slaps, stamp |
-| 1.9-4.9 | Ada satu yang namanya aja udah ngecoh. | cards flip face-down and stack on "Ada"; five fly off on "satu"; one "?" card stays, red ring on "ngecoh" | flips, whoosh, marker |
+| 1.9-5.2 | Ada satu yang namanya aja udah ngecoh lo. | cards flip face-down and stack on "Ada"; five fly off on "satu"; one "?" card stays, red ring on "ngecoh" | flips, whoosh, marker |
 | 5.0-8.0 | Surabaya ngasih Kapal Api dari tahun 1927. | whip to SURABAYA; puppet tears a hole in Jakarta's patch; KAPAL API slip; 1927 tag | tear, slap, tag |
 | 8.9-10.6 | Solo ngasih kita Paramex. | SOLO; tear; PARAMEX slip | tear, slap |
 | 10.7-12.6 | Semarang ngasih kita Sido Muncul. | SEMARANG; tear; SIDO MUNCUL slip | tear, slap |
 | 12.7-14.6 | Tangerang ngasih kita Kecap Bango. | TANGERANG, right behind Jakarta (he spins round); tear; BANGO slip | tear, slap |
-| 14.6-16.6 | Jakarta ngasih kita La Fonte. | Jakarta, smug, holds LA FONTE overhead; "BUKAN ITALIA" stamp | slap, stamp |
+| 15.0-18.1 | Kalau La Fonte? Betul dari Jakarta. | Jakarta, smug, LA FONTE logo card overhead on "La"; chest puff on "Betul"; "ASLI JAKARTA" stamp on "Jakarta" | slap, stamp |
 | 16.6-19.9 | Terus yang ngecoh brand apa? Ayam Bakar Wong Solo. | back to the "?" card; it wobbles on "ngecoh", flips on "Wong": WONG SOLO, red ring | wobble, flip hit |
 | 20.4-21.6 | Pendirinya emang orang Solo, | the card flies to SOLO and pins beside it | whoosh, pin |
 | 22.4-24.9 | tapi warung pertamanya buka di Medan tahun 1991. | a red thread from the top panel goes taut on "warung", yanks the card up into the Sumatra panel; a warung stall slaps down at MEDAN; 1991 tag | thread twang, whoosh, slap |
 | 25.3-26.6 | (pause) | pull back: the whole page, every torn hole and slip | soft whoosh |
 | 26.5-29.7 | Kota lo nyumbang brand apa? Komen di bawah. | push into a "?" patch where the mystery card waited; scissors cut it out, it flips to KOTA LO: ____; hit on "bawah" | snip, flip, pop |
 
-Words: 69 spoken · voice 29.3 s · reel ≈ 29.7 s.
+Words: 71 spoken · voice 31.1 s · reel ≈ 31.5 s. Times after row 2 shift ~+0.3 to +1.8 s vs the table (see words.json).

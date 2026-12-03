@@ -27,7 +27,7 @@ const CH = {
 // where each region's puppet stands (dx from its city) and which way it faces (-1 = looks west)
 const STAND = { surabaya: [160, -1], solo: [200, -1], semarang: [-270, 1], tangerang: [-190, 1] };
 // slip layout: [dx, dy, text, rot, size]; dy > 0 hangs below the dot, dy < 0 floats above it
-const LAYOUT = { surabaya: [-40, -150, 'KAPAL API', -.03, 40], solo: [0, 150, 'PARAMEX', .03, 40], semarang: [70, -150, 'SIDO MUNCUL', -.03, 40], tangerang: [-40, 150, 'BANGO', .03, 40] };
+const LAYOUT = { surabaya: [-40, -150, 'KAPAL API', -.03, 46], solo: [0, 150, 'PARAMEX', .03, 46], semarang: [70, -150, 'SIDO MUNCUL', -.03, 46], tangerang: [-40, 150, 'BANGO', .03, 46] };
 const LABEL = { surabaya: { dy: 38 }, semarang: { dy: 38 }, solo: { dy: -38 }, tangerang: { dy: 42, dx: -14, align: 'right' } };
 
 // ---------------- timing ----------------
@@ -42,7 +42,7 @@ function timing() {
     solo: { cam: t('solo', 1) - .35, pop: t('solo', 1) + .05, tear: t('paramex') - .08, slip: t('paramex') + .15 },
     semarang: { cam: t('semarang') - .35, pop: t('semarang') + .1, tear: t('sido') - .05, slip: t('muncul') },
     tangerang: { cam: t('tangerang') - .35, pop: t('tangerang') + .1, tear: t('kecap') - .05, slip: t('bango') },
-    jak: { cam: t('jakarta', 2) - .35, slip: t('la') - .02, puff: t('fonte'), tag: t('fonte') + .3 },
+    jak: { cam: t('kalau') - .35, slip: t('la') - .02, puff: t('betul'), tag: t('jakarta', 2) - .05 },
     q: { cam: t('terus') - .35, wob: t('ngecoh', 2), flip: t('wong') - .06, ring: t('wong') + .2 },
     fly: { t0: t('pendirinya') + .05, t1: t('solo', 3) - .02 },
     yank: { thread: t('tapi') - .05, taut: t('warung'), t0: t('pertamanya') - .12, t1: t('buka') + .08, stall: t('medan') - .02, year: t('1991') },
@@ -106,7 +106,7 @@ function clampToPage(c) {
 const SAFE = { l: 60, r: W - 60, t: 200, b: 1560 };
 let MC = null;
 function spokenSlips(t) {
-  const out = [], add = (t0, t1, x, y, text, size) => { const w = Math.min(1, prog(t, t0 - .35, t0, ease.inOut), 1 - prog(t, t1, t1 + .35, ease.inOut)); if (w > 0) out.push({ x, y, hw: C.slip(MC, 0, 0, text, { size, dry: true }).w / 2, hh: (C.logoFor(text) ? 1.15 : .95) * size, w }); };
+  const out = [], add = (t0, t1, x, y, text, size) => { const w = Math.min(1, prog(t, t0 - .35, t0, ease.inOut), 1 - prog(t, t1, t1 + .35, ease.inOut)); if (w > 0) out.push({ x, y, hw: C.slip(MC, 0, 0, text, { size, dry: true, logoOnly: !!C.logoFor(text) }).w / 2, hh: (C.logoFor(text) ? 1.15 : .95) * size, w }); };
   const next = { surabaya: K.solo.cam, solo: K.semarang.cam, semarang: K.tangerang.cam, tangerang: K.jak.cam };
   for (const k in next) { const L = LAYOUT[k], [x, y] = XY[k]; add(K[k].slip, next[k], x + L[0], y + L[1], L[2], L[4]); }
   return out;
@@ -152,7 +152,7 @@ function flap(g, t, key) {
 function hung(g, t, t0, key) {
   const s = C.slap(t, t0); if (!s.on) return; const L = LAYOUT[key], [x, y] = XY[key], sx = x + L[0], sy = y + L[1];
   if (s.land) { g.save(); g.strokeStyle = PAL.ink; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x, y + (L[1] > 0 && LABEL[key].dy > 0 ? 58 : 0)); g.lineTo(sx, sy - Math.sign(L[1]) * L[4] * 1.05); g.stroke(); g.restore(); }
-  C.slip(g, sx, sy, L[2], { size: L[4], sc: s.sc, h: s.h, rot: L[3] });
+  C.slip(g, sx, sy, L[2], { size: L[4], sc: s.sc, h: s.h, rot: L[3], logoOnly: !!C.logoFor(L[2]) });
 }
 function ring(g, x, y, rx, ry, t0, t, rot = -.08) {
   if (t < t0) return; const u = C.eOut5(clamp((t - t0) / .35));
@@ -236,9 +236,9 @@ function drawJakarta(g, t) {
   // LA FONTE held overhead: his own brand
   if (a >= J.cam + .2 && a < K.q.cam + .3) {
     const s = C.slap(a, J.slip, .2), pf = a >= J.puff ? spring(a, J.puff, 1.6, 6) : 0, out = prog(a, K.q.cam, K.q.cam + .3, ease.in);
-    if (s.on) C.slip(g, x, y - 455 - 30 * pf - 600 * out, 'LA FONTE', { size: 44, sc: s.sc * (1 + .06 * pf), h: Math.max(s.h, out), rot: -.04 });
+    if (s.on) C.slip(g, x, y - 455 - 30 * pf - 600 * out, 'LA FONTE', { size: 44, logoOnly: !!C.logoFor('LA FONTE'), sc: s.sc * (1 + .06 * pf), h: Math.max(s.h, out), rot: -.04 });
     const tg = C.slap(a, J.tag, .16);
-    if (tg.on && out < 1) { g.save(); g.globalAlpha = 1 - out; C.stampMark(g, x + 70, y - 400 - 30 * pf - 600 * out, 'BUKAN ITALIA', 1, -.09, 28); g.restore(); }
+    if (tg.on && out < 1) { g.save(); g.globalAlpha = 1 - out; C.stampMark(g, x + 250, y - 440 - 600 * out, 'ASLI JAKARTA', 1, -.08, 28); g.restore(); }
   }
 }
 

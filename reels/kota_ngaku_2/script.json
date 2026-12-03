@@ -4,13 +4,13 @@
  "lang": "id",
  "style": "PROPOSED: same comic-history page as jakarta_ngaku (series look); decide at STOP #1",
  "passages": [
-  "Lo kira brand-brand ini lahir di Jakarta? Ada satu yang namanya aja udah ngecoh.",
+  "Lo kira brand-brand ini lahir di Jakarta? Ada satu yang namanya aja udah {ngecoh|nge-coh} lo.",
   "Surabaya ngasih Kapal Api dari tahun {1927.|sembilan belas dua puluh tujuh.}",
-  "Solo ngasih kita Paramex.",
+  "Solo ngasih kita {Paramex.|Paramèks.}",
   "Semarang ngasih kita Sido Muncul.",
   "Tangerang ngasih kita Kecap Bango.",
-  "Jakarta ngasih kita La Fonte.",
-  "Terus yang ngecoh brand apa? Ayam Bakar Wong Solo.",
+  "Kalau La Fonte? Betul dari Jakarta.",
+  "Terus yang {ngecoh|nge-coh} brand apa? Ayam Bakar Wong Solo.",
   "Pendirinya emang orang Solo, tapi warung pertamanya buka di Medan tahun {1991.|sembilan belas sembilan puluh satu.}",
   "Kota lo nyumbang brand apa? Komen di bawah."
  ],
@@ -96,7 +96,7 @@
    "proves": "(supporting) 1991 pasta plant built inside Bogasari's Jakarta plant complex"
   }
  ],
- "notes": "Part 2 of the jakarta_ngaku pillar, new content. v2 = the user's 8-line script; 'Part 2' is an on-screen stamp only. Replacements: Alfamart (used in another pillar) -> Kecap Bango, Tangerang (home business in Benteng, 1928; Unilever since 2001). Marimas -> Sido Muncul, Semarang: the brand Sido Muncul was founded in Semarang (official site; CNBC: 1951, Jl. Mlaten Trenggulun). Nuance: the founding family's jamu work (Tolak Angin) began in Yogyakarta in 1940, so the line names the brand Sido Muncul, not Tolak Angin, and gives no year. Paramex: made by Konimex, founded in Solo 1967 (now based in Sukoharjo, Solo Raya). Searched for a bigger brand with the Wong Solo pattern (named after a city, born in another): none found that fits better (closest hits were foreign-sounding names like Holland Bakery/HokBen, which were born in Jakarta and break the pillar). Wong Solo kept. Checked and dropped earlier: Mayora (founded in Jakarta), Batik Keris (dates disagree). v3: La Fonte added as 'Jakarta ngasih kita La Fonte.' La Fonte is Indonesian (Bogasari, a Jakarta company at Tanjung Priok); Detik and IDX Channel both say it is often mistaken for Italian. The pasta plant's exact site is stated only by Wikipedia (inside Bogasari's Jakarta complex), so the line credits Jakarta via the company and makes no claim about the plant address. On screen: a small 'BUKAN ITALIA' tag (Detik/IDX).",
+ "notes": "Part 2 of the jakarta_ngaku pillar, new content. v2 = the user's 8-line script; 'Part 2' is an on-screen stamp only. Replacements: Alfamart (used in another pillar) -> Kecap Bango, Tangerang (home business in Benteng, 1928; Unilever since 2001). Marimas -> Sido Muncul, Semarang: the brand Sido Muncul was founded in Semarang (official site; CNBC: 1951, Jl. Mlaten Trenggulun). Nuance: the founding family's jamu work (Tolak Angin) began in Yogyakarta in 1940, so the line names the brand Sido Muncul, not Tolak Angin, and gives no year. Paramex: made by Konimex, founded in Solo 1967 (now based in Sukoharjo, Solo Raya). Searched for a bigger brand with the Wong Solo pattern (named after a city, born in another): none found that fits better (closest hits were foreign-sounding names like Holland Bakery/HokBen, which were born in Jakarta and break the pillar). Wong Solo kept. Checked and dropped earlier: Mayora (founded in Jakarta), Batik Keris (dates disagree). v3: La Fonte added as 'Jakarta ngasih kita La Fonte.' La Fonte is Indonesian (Bogasari, a Jakarta company at Tanjung Priok); Detik and IDX Channel both say it is often mistaken for Italian. The pasta plant's exact site is stated only by Wikipedia (inside Bogasari's Jakarta complex), so the line credits Jakarta via the company and makes no claim about the plant address. On screen: a small 'BUKAN ITALIA' tag (Detik/IDX). Pronunciation (Edge TTS, measured with Praat F2 + whisper): 'nge-coh' gives the front e of Edge's 'emang'/'enak' (~2200 Hz) instead of the central e (~1900 Hz); 'Paramèks' gives the -ks ending ('Paramex' was heard as 'parames').",
  "voice": {
   "engine": "edge",
   "note": "same voice setup as the previous reels unless the user chooses otherwise"
