@@ -18,7 +18,7 @@ def a(t, typ, gain=None, L=None):
     if gain is not None: e["gain"] = gain
     if L is not None: e["len"] = L
     E.append(e)
-for w, n in [('Namanya', 1), ('Tapi', 2), ('Dulu', 1), ('Terus', 1), ('Tiba-tiba', 1), ('Dan', 1), ('Cuma', 1), ('Jadi', 2)]:
+for w, n in [('Namanya', 1), ('Tapi', 2), ('Dulu', 1), ('Terus', 1), ('Tiba-tiba', 1), ('Dan', 1), ('Mereka', 4)]:
     a(T(w, n) - .42, 'swish', .22, .5)                       # camera glides to the next sketchbook panel
 a(T('nggak') - .04, 'pen', .45, .4); a(T('beli'), 'kaching', .3)
 a(T('masuk') - .05, 'pen', .35, .45); a(T('kedokteran') - .05, 'pen', .3, .45); a(T('nggak', 2) - .05, 'pen', .3, .3); a(T('ketemu') + .2, 'pop', .3)
@@ -27,11 +27,11 @@ a(T('minuman') - .05, 'pen', .3, .5); a(T('kampung') - .05, 'pen', .3, .4); a(T(
 a(T('keluarin') - .1, 'swish', .25, 1.2)
 for w, n in [('Orang', 2), ('Pintar', 1), ('Minum', 1), ('Tolak', 2)]: a(T(w, n) - .05, 'pen', .3, .3)
 a(T('Tolak', 2) + .05, 'pop', .35)
+a(T('Jadi') + .35 - .42, 'swish', .22, .5)
 a(T('lagi'), 'pen', .35, .2); a(T('pinter') - .05, 'pen', .35, .3); a(T('pinter') + .2, 'pop', .3)
 a(T('nggak', 4) - .05, 'pen', .3, .35); a(T('ngoreksi') - .05, 'pen', .3, .35)
 a(T('masuk', 2) - .05, 'pop', .3); a(T('masuk', 3) - .05, 'pop', .3)
-a(T('AI') - .3, 'whoosh', .3, .5); a(T('bener') - .05, 'pop', .3)
-a(T('ngoreksi', 2), 'stamp', .55); a(T('ngoreksi', 2) + .15, 'type', .3, .4)
-a(T('sesama') - .05, 'pen', .3, .5); a(T('ngikutin') - .05, 'pop', .3); a(T('bahasa') - .05, 'pop', .3)
+a(T('angin', 5) + .05, 'pen', .35, .22)
+a(T('jualan') - .25, 'pen', .3, .45); a(T('obat') + .15, 'pen', .4, .2); a(T('jualan', 2) - .05, 'pen', .3, .3); a(T('bahasa') - .05, 'pen', .35, .4); a(T('bahasa') + .1, 'pop', .3)
 a(T('tim') - .05, 'pen', .3, .4); a(T('tim', 2) - .05, 'pen', .3, .4); a(T('kerokan') + .1, 'ding', .3)
 E.sort(key=lambda e: e['t']); json.dump(E, open(D / 'sfx.json', 'w'), indent=0); print(len(E), 'events')

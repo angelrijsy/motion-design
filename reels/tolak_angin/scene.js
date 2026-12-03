@@ -10,7 +10,7 @@ import { track, loadImg } from '../../vendor/toon.js';
 let K = {}, PIMG = null;
 const PH = 1750, PX = i => (i % 2 ? 40 : -40), PY = i => i * PH;   // panel i occupies local (0..1080, 0..1750) at (PX, PY)
 const KEYS = new Set(['nggak', 'ada', 'tetep', 'angin', 'kedokteran', 'ketemu', 'tolak', 'pintar', 'pinter', 'kuno', 'kampung',
-  'ngoreksi', 'ai', 'bener', 'manusia', 'kerokan']);
+  'ngoreksi', 'jualan', 'bahasa', 'kerokan']);
 function anchors() {
   const A = (w, n = 1) => T(w, n);
   K = { nggak1: A('nggak'), ada: A('ada'), tapi1: A('tapi'), tetep: A('tetep'), beli: A('beli'), obat1: A('obatnya'),
@@ -21,13 +21,13 @@ function anchors() {
     keluarin: A('keluarin'), tagline: A('tagline'), orang1: A('orang', 2), pintar1: A('Pintar'), minum1: A('Minum'),
     tolak2: A('Tolak', 2), angin3: A('angin', 3), tiba: A('Tiba-tiba'), minum2: A('minum', 2), kuno2: A('kuno'), lagi: A('lagi'),
     pinter: A('pinter'), nggak3: A('nggak', 3), dan: A('Dan'), nggak4: A('nggak', 4), pernah: A('pernah'), ngoreksi1: A('ngoreksi'),
-    masuk2: A('masuk', 2), angin4: A('angin', 4), masuk3: A('masuk', 3), angin5: A('angin', 5), ai1: A('AI'), gitu: A('gitu'),
-    ai2: A('AI', 2), bener: A('bener'), ngoreksi2: A('ngoreksi', 2), cuma: A('Cuma'), sesama: A('sesama'), manusia: A('manusia'),
-    ngikutin: A('ngikutin'), mereka2: A('mereka', 2), jadi1: A('jadi', 1), bilang2: A('bilang', 2), mereka3: A('mereka', 3), dilatih: A('dilatih'), bahasa: A('bahasa'), jadi2: A('jadi', 2), tim1: A('tim'), orang3: A('orang', 3), pintar2: A('pintar', 2),
+    masuk2: A('masuk', 2), angin4: A('angin', 4), masuk3: A('masuk', 3), angin5: A('angin', 5), angin5b: A('angin', 5),
+    mereka4: A('mereka', 4), jualan1: A('jualan'), obat3: A('obat'), jualan2: A('jualan', 2),
+    mereka2: A('mereka', 2), bilang2: A('bilang', 2), mereka3: A('mereka', 3), bahasa: A('bahasa'), jadi2: A('jadi', 1), tim1: A('tim'), orang3: A('orang', 3), pintar2: A('pintar', 2),
     tim2: A('tim', 2), kerokan: A('kerokan') };
   K.end = window.WORDS_DATA.duration;
   // panel start times (the camera arrives a beat before the first word)
-  K.p = [0, K.namanya, K.tapi2, K.dulu, K.terus, K.tiba, K.dan, K.cuma, K.jadi2];
+  K.p = [0, K.namanya, K.tapi2, K.dulu, K.terus, K.tiba, K.dan, K.mereka4, K.jadi2 + .35]   // the split waits out the pause after "Jadi," so "bahasa lo" can land;
 }
 // ---------- camera: glides down the strip; slow push while dwelling; tiny hand-held roll ----------
 // shots inside a panel (panel-local focus x, y, zoom), each a quick eased move landing ON the word
@@ -38,8 +38,8 @@ function shots() { const o = {
   2: [[K.tolak1 - .05, 540, 900, 1.0, 'cut']],
   3: [[K.jamu1 - .05, 500, 940, 1.08], [K.kampung - .05, 600, 940, 1.08]],
   5: [[K.pinter - .05, 450, 880, 1.22]],
-  6: [[K.mereka2 - .05, 540, 880, 1.0, 'cut'], [K.bilang2 - .05, 450, 920, 1.15, 'cut'], [K.mereka3 - .05, 600, 920, 1.15], [K.ai1 - .1, 540, 880, 1.0, 'cut'], [K.ai2 - .05, 870, 1150, 1.45, 'cut'], [K.jadi1 - .05, 540, 820, 1.06, 'cut']],
-  7: [[K.ngikutin - .05, 540, 900, 1.12]],
+  6: [[K.mereka2 - .05, 540, 880, 1.0, 'cut'], [K.bilang2 - .05, 450, 920, 1.15, 'cut'], [K.mereka3 - .05, 600, 920, 1.15]],
+  7: [[K.jualan2 - .05, 540, 900, 1.12]],
 };
   o[0].arr = [540, 800, 1.0]; o[0].end = 1.06;  // hook: whole claim + both figures, one slow push from frame 0
   o[1].arr = [540, 560, 1.25]; o[1].end = 1.08; // book: close on the headline, CUT wide on "Di buku", then a slow push to the ring
@@ -219,60 +219,37 @@ function P6(g, t) {
   penBox(g, 90, 220, 900, 340, { seed: 181, k: kd(t, t0 - .3, .5), lw: 3.4 });
   hand(g, 'nggak pernah', 140, 320, 96, { k: kd(t, K.nggak4 - .05, .35), col: S.cream });
   hand(g, 'ngoreksi', 140, 460, 112, { k: kd(t, K.ngoreksi1 - .05, .35), col: '#F0C3B8', under: true, underCol: S.cream, seed: 182 });
-  const wipe = prog(t, K.ai1 - .05, K.ai1 + .45, ease.inOut);                  // the board is wiped when the AI arrives
-  if (wipe > 0) { g.save(); g.fillStyle = '#445544'; g.fillRect(100, 232, 880 * wipe, 318); if (wipe < 1) { const ex = 100 + 880 * wipe; g.fillStyle = S.sand; g.fillRect(ex - 34, 300 + 40 * Math.sin(wipe * 18), 68, 150); } g.globalAlpha = .25; g.fillStyle = S.cream;
-    g.restore(); }
-  hand(g, 'AI: PASTI NGOREKSI', 540, 320, 66, { font: TYPE, w: 700, align: 'center', col: S.cream, rot: 0, k: prog(t, K.ai1 + .5, K.ai1 + 2.0, ease.lin) });
-  hand(g, '(kata gue)', 990, 600, 58, { align: 'right', col: S.ink, k: kd(t, K.ai2, .3) });
-  figure(g, t, { x: 330 - 14 * prog(t, K.ngoreksi2, K.ngoreksi2 + .08, ease.out), y: 1480 + hop(t, K.ngoreksi2, 16), s: 1.2, dir: 1, seed: 41, shirt: S.ochre, pants: S.violet, glasses: true, expr: t > K.ngoreksi2 ? 'shock' : 'calm', hl: { x: -60, y: -260 }, hr: { x: 120, y: -270 } });
+  figure(g, t, { x: 330, y: 1480 + hop(t, K.angin5b + .15, 16), s: 1.2, dir: 1, seed: 41, shirt: S.ochre, pants: S.violet, glasses: true, expr: t > K.angin5b + .15 ? 'smile' : 'calm', hl: { x: -60, y: -260 }, hr: { x: 120, y: -270 } });
   { g.save(); g.fillStyle = S.paper; g.globalAlpha = .9; g.fillRect(122, 1232, 516, 248); g.restore(); }
   penBox(g, 120, 1230, 520, 40, { seed: 183, k: kd(t, t0, .5) }); hatch(g, 130, 1270, 500, 210, { seed: 184, k: kd(t, t0 + .2, .5) });
-  // teacher with a red pencil that hovers and never lands (leaves when the robot arrives)
-  const tx = lerp(800, 1500, prog(t, K.ai1 - .5, K.ai1 - .1, ease.in));
-  if (tx < 1400) { const hov = Math.sin(t * 6) * 10;
+  // teacher with a red pencil that hovers and never corrects: on her echo it only ticks his words
+  const tx = 800;
+  { const hov = Math.sin(t * 6) * 10;
     figure(g, t, { x: tx, y: 1480, s: 1.25, dir: -1, seed: 191, shirt: S.teal, pants: S.violet, bun: true, glasses: true, expr: 'smile', hl: { x: -64, y: -212 }, hr: { x: 200, y: -330 + hov },
       held: (g2, h) => pen(g2, [[h.x - 10, h.y + 10], [h.x + 70, h.y + 60]], { seed: 192, lw: 9, col: S.red, over: 0, gap: false, wob: 0 }) }); }
-  const bOut = prog(t, K.ai1 - .25, K.ai1, ease.in);
   bubble(g, t, 330, 640, 400, 150, 'masuk angin', { k: kd(t, K.masuk2 - .05, .4), seed: 193, tail: -.05 });
   sachet(g, t, 560, 1228, .75, 196, 1);
-  if (t > K.masuk3 - .2) bubble(g, t, 760, 640, 400, 150, 'masuk angin', { k: kd(t, K.masuk3 - .05, .4) * (1 - prog(t, K.ai1 - .7, K.ai1 - .35, ease.lin)), seed: 195, tail: -.45, col: S.sachet2 });
-  // the robot: drawn with a ruler (no wobble), labels typed
-  if (t > K.ai1 - .3) { const rx = lerp(1450, 820, prog(t, K.ai1 - .3, K.ai1 + .25, ease.out)), straight = { wob: 0, over: 0, gap: false, lw: 3.4 };
-    const box = (x, y, w, h, s) => [[x, y, x + w, y], [x + w, y, x + w, y + h], [x + w, y + h, x, y + h], [x, y + h, x, y]].forEach((q, i) => pen(g, pts.line(...q), { ...straight, seed: s + i }));
-    wash(g, { poly: [[rx - 120, 920], [rx + 120, 920], [rx + 120, 1280], [rx - 120, 1280]] }, '#B9C3C9', { a: .6, seed: 200, off: 2 });
-    wash(g, { poly: [[rx - 95, 720], [rx + 95, 720], [rx + 95, 900], [rx - 95, 900]] }, '#B9C3C9', { a: .6, seed: 201, off: 2 });
-    box(rx - 120, 920, 240, 360, 201); box(rx - 95, 720, 190, 180, 205); pen(g, pts.line(rx - 20, 900, rx - 20, 920), straight); pen(g, pts.line(rx + 20, 900, rx + 20, 920), straight);
-    for (const e of [-1, 1]) { pen(g, pts.ell(rx + e * 45, 800, 28, 28), { ...straight, seed: 209 + e }); dab(g, rx + e * 45, 800, 12, S.ochre, { a: .85, seed: 211 + e }); }
-    pen(g, pts.line(rx, 720, rx, 670), { ...straight, seed: 213 }); dab(g, rx, 662, 14 + 8 * (Math.floor(t * 6) % 2) * (t > K.ai2), S.red, { a: .85, seed: 214 });
-    for (const w of [-1, 1]) pen(g, pts.ell(rx + w * 80, 1310, 36, 36), { ...straight, seed: 215 + w });
-    hand(g, 'AI', rx, 1030, 80, { font: TYPE, w: 700, align: 'center', rot: 0, k: kd(t, K.ai1, .2) });
-    hand(g, 'BENER', rx, 1160, 64, { font: TYPE, w: 700, align: 'center', col: S.ink, rot: 0, k: kd(t, K.bener - .05, .3) }); }
-  // the correction: a typed strip slapped over the board, and a SALAH stamp on the bubble
-  const st = prog(t, K.ngoreksi2 - .02, K.ngoreksi2 + .1, ease.lin);
-  if (st > 0) { const z = st < 1 ? lerp(1.9, .9, st) : 1 - .1 * Math.exp(-(t - K.ngoreksi2 - .1) * 18) * Math.cos((t - K.ngoreksi2 - .1) * 40), sk = st >= 1 ? Math.exp(-(t - K.ngoreksi2 - .1) * 14) * Math.sin(t * 90) * 6 : 0;
-    g.save(); g.translate(560 + sk, 770); g.rotate(-.12); g.scale(z * .75, z * .75); g.globalAlpha = .94;
-    g.lineWidth = 7; g.strokeStyle = S.red; g.strokeRect(-140, -46, 280, 92); g.font = `700 72px ${TYPE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = S.red; g.fillText('SALAH', 0, 4); g.restore();
-    pen(g, [[200, 642], [460, 636]], { wob: 0, over: 0, gap: false, lw: 5, col: S.red, k: prog(t, K.ngoreksi2 - .02, K.ngoreksi2 + .1, ease.lin) }); }
-  const sp = prog(t, K.bener - .05, K.bener + .1, ease.out);
-  if (sp > 0) { g.save(); g.translate(540, 462); g.rotate(-.025); const z = 1 + (1 - sp) * .15; g.scale(z, z);
-    g.fillStyle = S.cream; g.fillRect(-420, -62, 840, 124); g.lineWidth = 2; g.strokeStyle = S.ink; g.strokeRect(-420, -62, 840, 124); g.restore();
-    hand(g, 'BUKAN PENYAKIT.', 540, 464, 76, { font: TYPE, w: 700, align: 'center', rot: -.025, k: prog(t, K.bener + .1, K.bener + .7, ease.lin) }); }
+  if (t > K.masuk3 - .2) bubble(g, t, 760, 640, 400, 150, 'masuk angin', { k: kd(t, K.masuk3 - .05, .4), seed: 195, tail: .1, col: S.sachet2 });   // tail points down to the teacher (right)
+  pen(g, [[452, 588], [484, 624], [548, 540]], { seed: 196, lw: 9, col: S.red, over: 0, gap: false, k: kd(t, K.angin5b + .05, .22) });   // red tick, not a correction
 }
 // ---------- panel 7: home: kerokan, both say "masuk angin" ----------
 function P7(g, t) {
   const t0 = K.p[7], tb = twos12(t);
-  hand(g, 'sesama manusia', 130, 220, 124, { k: kd(t, K.sesama - .05, .5), under: true, seed: 220 });
+  hand(g, 'nggak jualan obat', 110, 200, 96, { k: kd(t, K.jualan1 - .25, .45) });
+  { const w0 = handWidth(g, 'nggak jualan ', 96), w1 = handWidth(g, 'obat', 96); pen(g, [[110 + w0 - 8, 186], [110 + w0 + w1 + 10, 176]], { seed: 219, lw: 7, col: S.red, over: 0, gap: false, k: kd(t, K.obat3 + .15, .2) }); }
+  { const w0 = handWidth(g, 'jualan ', 124); hand(g, 'jualan', 110, 360, 124, { k: kd(t, K.jualan2 - .1, .25) });
+    hand(g, 'bahasa lo', 110 + w0, 360, 124, { k: kd(t, K.bahasa - .08, .3), col: S.red, under: true, seed: 220 }); }
   wash(g, { poly: [[40, 1300], [1040, 1290], [1040, 1490], [40, 1490]] }, S.ochre, { a: .16, seed: 222 });
   pen(g, [[40, 1300], [1040, 1290]], { seed: 221, k: kd(t, t0 - .3, .5) });
   figure(g, t, { x: 700, y: 1480, s: 1.25, dir: 1, seed: 41, shirt: S.skin, pants: S.violet, expr: 'smile', hl: { x: -64, y: -212 }, hr: { x: 64, y: -212 } });
-  const sc = prog(t, t0, K.ngikutin, ease.lin);
+  const sc = prog(t, t0, K.bahasa, ease.lin);
   for (let j = 0; j < 7; j++) { const k = clamp(sc * 7 - j); if (k > 0) pen(g, [[632, 975 + j * 27], [632 + 42 * k, 975 + j * 27 + 22 * k]], { seed: 223 + j, lw: 7, col: S.red, over: 0, gap: false }); }
   pen(g, [[630, 965], [632, 1160]], { seed: 230, lw: 2, col: S.inkSoft });
   const cx = 660 + Math.sin(t * 14) * 30 * (sc < 1 ? 1 : 0), cy = 990 + ((t * 2.4) % 1) * 130;
   figure(g, t, { x: 380, y: 1480, s: 1.25, dir: 1, seed: 231, shirt: S.rose, pants: S.olive, bun: true, expr: 'smile', hl: { x: -64, y: -212 }, hr: { x: (cx - 380) / 1.25, y: (cy - 1480) / 1.25 } });
   dab(g, cx, cy, 18, S.ochre, { a: .85, seed: 232 }); pen(g, pts.ell(cx, cy, 18, 18), { seed: 233, boil: tb, over: 0, gap: false });
-  bubble(g, t, 370, 560, 380, 140, 'masuk angin', { k: kd(t, K.ngikutin - .05, .4), seed: 234, tail: .05, col: S.red });
-  bubble(g, t, 760, 600, 380, 140, 'masuk angin', { k: kd(t, K.bahasa - .05, .4), seed: 235, tail: -.05, col: S.red });
+  bubble(g, t, 370, 600, 380, 140, 'masuk angin', { k: kd(t, K.jualan2 - .05, .4), seed: 234, tail: .05, col: S.red });
+  bubble(g, t, 760, 640, 380, 140, 'masuk angin', { k: kd(t, K.bahasa + .1, .4), seed: 235, tail: -.05, col: S.red });
 }
 // ---------- panel 8: the split: tim orang pintar | tim kerokan ----------
 function P8(g, t) {

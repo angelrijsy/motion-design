@@ -12,8 +12,7 @@
     "Tiba-tiba minum jamu bukan soal kuno lagi... tapi soal lo pinter atau nggak.",
     "Dan perhatiin deh, mereka nggak pernah ngoreksi lo.",
     "Lo bilang masuk angin, mereka ikut bilang masuk angin.",
-    "{AI|ei ai} nggak bakal gitu. {AI|ei ai} dilatih buat bener, jadi dia bakal ngoreksi lo.",
-    "Cuma sesama manusia yang mau ngikutin bahasa lo.",
+    "Mereka nggak jualan obat. Mereka jualan bahasa lo.",
     "Jadi, lo tim orang pintar... atau tim {kerokan?|kerokan.}"
   ],
   "voice": {
@@ -22,7 +21,11 @@
     "rate": "+10%",
     "gap": 0.22,
     "gaps_before": {},
-    "pauses": {},
+    "pauses": {
+      "8": {
+        "set": 0.5
+      }
+    },
     "note": "same voice and pause controls as pocari_sweat (tools/voice_edge.py); colloquial schwa words checked by ear"
   },
   "sources": [
@@ -32,7 +35,6 @@
     "https://journal.asdkvi.or.id/index.php/Misterius/article/download/632/871/3544 (Misterius vol 2 no 2, Jun 2025, read 2026-12-02): tagline initiated by Irwan Hidayat so jamu is 'tidak lagi dianggap sebagai minuman kuno dan kampungan'; 'citra jamu yang kuno yang hanya diminum oleh orang desa' [P4, P5, P6]",
     "https://eprints.ums.ac.id/16140/ (UMS thesis, read 2026-12-02): image 'dari jamu yang dianggap kuno menjadi obat herbal modern'; old tagline 'Tolak Angin memang untuk masuk angin' replaced by 'orang pintar minum Tolak Angin' [P5, P8 'mereka ikut bilang masuk angin']",
     "Tagline year deliberately NOT stated: sources conflict (detik 1998, Merdeka 1999, academic papers ~2000, Rhenald Kasali's first ad ~2001)",
-    "Dispepsia NOT used: no confirmed statement from a medical professional could be read (KlikDokter refuses automated access); robot writes 'BUKAN PENYAKIT' (Alodokter)",
-    "P9-P10 are the narrator's opinion (AI is trained toward correct answers; humans follow your language)"
+    "Dispepsia NOT used: no confirmed statement from a medical professional could be read (KlikDokter refuses automated access); robot writes 'BUKAN PENYAKIT' (Alodokter)"
   ]
 }
