@@ -100,7 +100,10 @@ export function place(g, map, lon, lat, name, o = {}) {
   g.save(); g.fillStyle = PAL.ink; g.beginPath(); g.arc(x, y, o.dot || 7, 0, 7); g.fill();
   g.lineWidth = 2; g.strokeStyle = PAL.ink; g.beginPath(); g.arc(x, y, (o.dot || 7) + 5, 0, 7); g.stroke();
   g.font = `400 ${o.size || 30}px ${F.print}`; g.letterSpacing = (o.ls ?? 5) + 'px'; g.textAlign = o.align || 'left'; g.textBaseline = 'middle';
-  g.fillText(name.toUpperCase(), x + (o.dx ?? 22), y + (o.dy ?? 0)); g.restore();
+  const tx = x + (o.dx ?? 22), ty = y + (o.dy ?? 0), txt = name.toUpperCase();
+  if (o.bg) { const w = g.measureText(txt).width, x0 = g.textAlign === 'center' ? tx - w / 2 : g.textAlign === 'right' ? tx - w : tx, sz = o.size || 30;
+    g.save(); g.fillStyle = 'rgba(244,236,214,.88)'; g.fillRect(x0 - 10, ty - sz * .62, w + 14, sz * 1.24); g.restore(); }
+  g.fillText(txt, tx, ty); g.restore();
   return [x, y];
 }
 export function compass(g, x, y, s = 1) {
@@ -522,11 +525,11 @@ export function captionBox(g, words, t, Wd, y, o = {}) {
   g.restore();
 }
 // group words into one-line chunks (<= maxChars), break after punctuation when possible
-export function chunkWords(words, maxChars = 20) {
+export function chunkWords(words, maxChars = 20, glue = []) {   // glue: words that must stay with the next word (brand names)
   const out = []; let cur = [], len = 0;
   for (const w of words) {
-    const L = w.w.length + (cur.length ? 1 : 0);
-    if (cur.length && ((len + L > maxChars && !(/[.?!]$/.test(w.w) && len + L <= maxChars + 6)) || cur[0].p !== w.p)) { out.push(cur); cur = []; len = 0; }
+    const L = w.w.length + (cur.length ? 1 : 0), stick = cur.length && glue.includes(cur.at(-1).w.toLowerCase().replace(/[^a-z0-9]/g, ''));
+    if (cur.length && ((len + L > maxChars && !stick && !(/[.?!]$/.test(w.w) && len + L <= maxChars + 6)) || cur[0].p !== w.p)) { out.push(cur); cur = []; len = 0; }
     cur.push(w); len += w.w.length + (cur.length > 1 ? 1 : 0);
     if (/[.?!]$/.test(w.w) && len > 8) { out.push(cur); cur = []; len = 0; }
   }
