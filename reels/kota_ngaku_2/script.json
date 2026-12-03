@@ -4,35 +4,16 @@
   "lang": "id",
   "style": "PROPOSED: same comic-history page as jakarta_ngaku (series look); decide at STOP #1",
   "passages": [
-    "Lo kira brand-brand ini lahir di Jakarta? Part dua. Ada satu yang namanya aja udah ngecoh.",
-    "Surabaya ngasih kita Campina. Awalnya es krim rumahan, dijual pake sepeda, tahun {1972.|sembilan belas tujuh puluh dua.}",
-    "Surabaya juga ngasih Kapal Api, dari tahun {1927.|sembilan belas dua puluh tujuh.}",
-    "Solo ngasih kita Konimex, yang bikin Paramex.",
-    "Semarang ngasih kita Marimas, minuman serbuk andalan jaman sekolah.",
-    "Tangerang ngasih kita Alfamart. Toko pertamanya di Karawaci, tahun {1999.|sembilan belas sembilan puluh sembilan.}",
-    "Nah, yang ngecoh tadi: Ayam Bakar Wong Solo.",
-    "Pendirinya emang orang Solo. Tapi warung pertamanya buka di Medan, tahun {1991.|sembilan belas sembilan puluh satu.}",
-    "Kata pendirinya, Wong itu dari nama kakeknya, Wongso. Solo-nya dari kota asal dia.",
-    "Jadi nama kota di merek, belum tentu tempat lahirnya.",
-    "Kota lo nyumbang brand apa? Komen, biar masuk part tiga."
+    "Lo kira brand-brand ini lahir di Jakarta? Ada satu yang namanya aja udah ngecoh.",
+    "Surabaya ngasih Kapal Api dari tahun {1927.|sembilan belas dua puluh tujuh.}",
+    "Solo ngasih kita Paramex.",
+    "Semarang ngasih kita Sido Muncul.",
+    "Tangerang ngasih kita Kecap Bango.",
+    "Terus yang ngecoh apa? Ayam Bakar Wong Solo.",
+    "Pendirinya emang orang Solo, tapi warung pertamanya buka di Medan tahun {1991.|sembilan belas sembilan puluh satu.}",
+    "Kota lo nyumbang brand apa? Komen di bawah."
   ],
   "sources": [
-    {
-      "url": "https://www.idxchannel.com/inspirator/kisah-inspiratif-pendiri-es-krim-campina-mulai-usaha-sejak-1972-jualan-dengan-sepeda/all",
-      "proves": "Campina: Darmo Hadipranoto, home ice-cream business, Jl. Gembong Sawah Surabaya, 22 Jul 1972; first sold by bicycle (cites the official Campina site)"
-    },
-    {
-      "url": "https://www.idxchannel.com/inspirator/siapa-pendiri-es-krim-campina-merintis-bisnis-dari-sebuah-garasi/all",
-      "proves": "Campina started as a home/garage business in Surabaya"
-    },
-    {
-      "url": "https://www.emitennews.com/news/darmo-hadipranoto-pendiri-es-krim-campina-meninggal-dunia-dalam-usia-94-tahun",
-      "proves": "Darmo Hadipranoto = founder of PT Campina Ice Cream Industry Tbk (Surabaya)"
-    },
-    {
-      "url": "https://repositori.ukwms.ac.id/12647/2/bab%201.pdf",
-      "proves": "(supporting) Campina's early marketing by bicycle, 1972, Surabaya"
-    },
     {
       "url": "https://www.cnbcindonesia.com/market/20250802125530-17-654466/perantau-china-jualan-kopi-sukses-jadi-orang-terkaya-ri",
       "proves": "Kapal Api coffee business began in Surabaya"
@@ -58,24 +39,8 @@
       "proves": "Paramex is a Konimex product; Konimex founded 8 Jun 1967 in Solo (now based in Sukoharjo)"
     },
     {
-      "url": "https://finance.detik.com/wawancara-khusus/d-5707827/harjanto-halim-bos-marimas-lulusan-as-yang-tak-gengsi-terjun-ke-pasar/amp",
-      "proves": "Marimas founded by Harjanto Halim, Semarang"
-    },
-    {
-      "url": "https://kabar24.bisnis.com/read/20140319/78/212141/pt-marimas-incar-ekspor-produk-herbal",
-      "proves": "PT Marimas, powder-drink maker based in Semarang"
-    },
-    {
       "url": "https://www.cnbcindonesia.com/market/20261114211821-17-785286/dulu-penjaga-warung-di-petojo-sekarang-kaya-raya-punya-23000-toko",
       "proves": "First Alfa Minimart (now Alfamart) opened 18 Oct 1999, Jl. Beringin Raya, Karawaci, Tangerang"
-    },
-    {
-      "url": "https://money.kompas.com/read/2025/05/12/105357626/profil-pemilik-alfamart-djoko-susanto-dan-sejarah-pendiriannya",
-      "proves": "Alfamart founder Djoko Susanto; first store Karawaci, Tangerang, 1999"
-    },
-    {
-      "url": "https://blog.alfamart.co.id/2016/10/13/sejarah-singkat-dan-alamat-alfamart-di-seluruh-indonesia/",
-      "proves": "(official) first store Jl. Beringin Raya Karawaci, 18 Oct 1999"
     },
     {
       "url": "https://www.cnbcindonesia.com/market/20230316085425-17-422104/resign-dari-guru-pns-sosok-ini-pilih-jualan-ayam-kaya-raya",
@@ -88,9 +53,37 @@
     {
       "url": "https://kumparan.com/bengawannews/kisah-puspo-wardoyo-rintis-bisnis-bermodal-rp-2-4-juta-hingga-punya-283-restoran-1ynizrd7wz6",
       "proves": "First stall Polonia, Medan; 'Wong' from grandfather Wongso, 'Solo' from the city"
+    },
+    {
+      "url": "https://www.sidomuncul.co.id/en/history.html",
+      "proves": "(official) the couple opened the jamu business named Sido Muncul on Jl. Mlaten Trenggulun, Semarang"
+    },
+    {
+      "url": "https://www.cnbcindonesia.com/market/20240927100513-17-575067/sejarah-di-balik-berdirinya-sido-muncul-jamu-indonesia-yang-mendunia",
+      "proves": "1951: Sido Muncul factory founded by Rachmat Sulistio, first production at Jl. Mlaten Trenggulun, Semarang"
+    },
+    {
+      "url": "https://katadata.co.id/berita/industri/6ab681db1e945/irwan-hidayat-ungkap-makna-sido-muncul-dan-perjalanan-usaha-sejak-1951",
+      "proves": "Sido Muncul's company journey dated from 1951 (Semarang)"
+    },
+    {
+      "url": "https://www.thejakartapost.com/life/2018/02/15/story-of-tangerangs-sweet-soy-sauce",
+      "proves": "Bango: Tangerang (Benteng) sweet soy sauce origin"
+    },
+    {
+      "url": "https://swa.co.id/read/50114/empat-kunci-sukses-bango-merajai-kecap",
+      "proves": "Kecap Bango began 1928 as a home business in Benteng, Tangerang (Tjoa Pit Boen); acquired by Unilever 2001"
+    },
+    {
+      "url": "https://tirto.id/mereka-yang-bertahan-lebih-dari-1-abad-oSw",
+      "proves": "(supporting) Bango history, Tangerang 1928"
+    },
+    {
+      "url": "https://www.unilever.co.id/en/news/press-releases/2025/with-a-new-mission-bango-showcases-the-power-of-soy-sauce-in-blending-tradition-and-modernity/",
+      "proves": "(official) Bango heritage brand under Unilever Indonesia"
     }
   ],
-  "notes": "Part 2 of the jakarta_ngaku pillar, new content. Checked and dropped: Mayora (founded in Jakarta 1977; only its first factory was in Tangerang, so 'Tangerang ngasih Mayora' would overclaim); Batik Keris (sources disagree: 1920s vs 1946); Sido Muncul (born in Yogyakarta 1940, moved to Semarang 1951). Kapal Api already appeared in part 1 as Surabaya; kept per user request, framed as 'Surabaya juga'. Konimex is now based in Sukoharjo (Solo Raya) but was founded in Solo; line says 'Solo ngasih kita Konimex'. Marimas line makes no date claim (sources differ on 1995 vs the 2001 PT). Wong Solo name origin is the founder's own account (iNews, Kumparan), so it's framed 'Kata pendirinya'.",
+  "notes": "Part 2 of the jakarta_ngaku pillar, new content. v2 = the user's 8-line script; 'Part 2' is an on-screen stamp only. Replacements: Alfamart (used in another pillar) -> Kecap Bango, Tangerang (home business in Benteng, 1928; Unilever since 2001). Marimas -> Sido Muncul, Semarang: the brand Sido Muncul was founded in Semarang (official site; CNBC: 1951, Jl. Mlaten Trenggulun). Nuance: the founding family's jamu work (Tolak Angin) began in Yogyakarta in 1940, so the line names the brand Sido Muncul, not Tolak Angin, and gives no year. Paramex: made by Konimex, founded in Solo 1967 (now based in Sukoharjo, Solo Raya). Searched for a bigger brand with the Wong Solo pattern (named after a city, born in another): none found that fits better (closest hits were foreign-sounding names like Holland Bakery/HokBen, which were born in Jakarta and break the pillar). Wong Solo kept. Checked and dropped earlier: Mayora (founded in Jakarta), Batik Keris (dates disagree).",
   "voice": {
     "engine": "edge",
     "note": "same voice setup as the previous reels unless the user chooses otherwise"
