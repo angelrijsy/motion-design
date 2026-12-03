@@ -27,7 +27,7 @@ a(T('minuman') - .05, 'pen', .3, .5); a(T('kampung') - .05, 'pen', .3, .4); a(T(
 a(T('keluarin') - .1, 'swish', .25, 1.2)
 for w, n in [('Orang', 2), ('Pintar', 1), ('Minum', 1), ('Tolak', 2)]: a(T(w, n) - .05, 'pen', .3, .3)
 a(T('Tolak', 2) + .05, 'pop', .35)
-a(T('Jadi') + .35 - .42, 'swish', .22, .5)
+a(T('Jadi') + .55 - .42, 'swish', .22, .5)
 a(T('lagi'), 'pen', .35, .2); a(T('pinter') - .05, 'pen', .35, .3); a(T('pinter') + .2, 'pop', .3)
 a(T('nggak', 4) - .05, 'pen', .3, .35); a(T('ngoreksi') - .05, 'pen', .3, .35)
 a(T('masuk', 2) - .05, 'pop', .3); a(T('masuk', 3) - .05, 'pop', .3)

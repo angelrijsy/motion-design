@@ -196,7 +196,7 @@ export function captionHand(g, t, o = {}) {
     g.fillStyle = '#FFFCF3'; g.beginPath(); Q.forEach(([x, yy], k) => k ? g.lineTo(x, yy) : g.moveTo(x, yy)); g.fill(); g.restore(); }   // an opaque paper strip, taped on
   let x = W / 2 - tw / 2;
   c.forEach((w, i) => { const k = prog(t, w.s - .1, w.s + Math.min(.18, w.e - w.s), ease.lin), key = keys.has(w.w.toLowerCase().replace(/[^\w]/g, ''));
-    g.save(); g.globalAlpha = .5; hand(g, w.w, x, y, size, { k: 1, col: '#8A7B6C', rot: 0 }); g.restore();      // the whole phrase is pencilled in faintly,
+    g.save(); g.globalAlpha = .64; hand(g, w.w, x, y, size, { k: 1, col: '#8A7B6C', rot: 0 }); g.restore();      // the whole phrase is pencilled in faintly,
     hand(g, w.w, x, y, size, { k, col: key ? S.red : S.ink, rot: 0 }); x += ws[i] + sp; });                // then inked word by word as it is spoken
 }
 

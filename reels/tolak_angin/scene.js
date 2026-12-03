@@ -27,7 +27,7 @@ function anchors() {
     tim2: A('tim', 2), kerokan: A('kerokan') };
   K.end = window.WORDS_DATA.duration;
   // panel start times (the camera arrives a beat before the first word)
-  K.p = [0, K.namanya, K.tapi2, K.dulu, K.terus, K.tiba, K.dan, K.mereka4, K.jadi2 + .35]   // the split waits out the pause after "Jadi," so "bahasa lo" can land;
+  K.p = [0, K.namanya, K.tapi2, K.dulu, K.terus, K.tiba, K.dan, K.mereka4, K.jadi2 + .55]   // the split waits out the pause after "Jadi," so "bahasa lo" can land;
 }
 // ---------- camera: glides down the strip; slow push while dwelling; tiny hand-held roll ----------
 // shots inside a panel (panel-local focus x, y, zoom), each a quick eased move landing ON the word
@@ -63,7 +63,11 @@ function camKeys() {
     const nx = K.p[i + 1] ?? K.end + 1; put(nx - .42, cur.x + 6, cur.y + 16, cur.z * (sh[i]?.end ?? 1.03), ease.inOut); });
   return keys.sort((a, b) => a.t - b.t);
 }
-function camAt(t) { CAMKEYS = CAMKEYS || camKeys(); const c = track(CAMKEYS, t); c.r = Math.sin(t * .7) * .006; return c; }
+const HITS = () => [K.nggak1, K.tolak1, K.tolak2, K.ngoreksi1, K.bahasa, K.kerokan];
+function camAt(t) { CAMKEYS = CAMKEYS || camKeys(); const c = track(CAMKEYS, t); c.r = Math.sin(t * .7) * .006;
+  for (const h of HITS()) { const u = t - h; if (u < 0 || u > .35) continue; const a = Math.exp(-u * 13);   // impact jolt, settles in ~0.3 s
+    c.x += 14 * a * Math.sin(u * 95); c.y += 9 * a * Math.cos(u * 80); c.z *= 1 + .025 * a; c.r += .012 * a * Math.sin(u * 60); }
+  return c; }
 const cam = (g, c) => { g.translate(W / 2, H / 2); g.rotate(c.r); g.scale(c.z, c.z); g.translate(-c.x, -c.y); };
 const on = (t, i) => t > K.p[i] - 1.2 && t < (K.p[i + 1] ?? 99) + .8;          // panel visible range (culling)
 const hop = (t, t0, h = 26) => { const u = twos12(t) - t0; return u < 0 || u > .34 ? 0 : -h * Math.sin(Math.PI * u / .34); };
@@ -111,7 +115,7 @@ function P0(g, t) {
   const pay = prog(t, K.beli - .15, K.beli + .05, ease.out), sh = (1 - pay) * Math.sin(t * 48) * 7;
   figure(g, t, { x: 840 + sh, y: 1480, s: 1.3, dir: -1, seed: 41, shirt: S.ochre, pants: S.violet, expr: 'frown',
     hl: { x: -10, y: -275 + Math.sin(t * 30) * 4 }, hr: pay > .5 ? { x: 150, y: -240 } : { x: 28, y: -270 + Math.sin(t * 30 + 1) * 4 } });
-  wash(g, { poly: [[760 + sh, 900], [925 + sh, 900], [965 + sh, 1210], [720 + sh, 1210]] }, S.olive, { a: .55, seed: 42 });
+  wash(g, { poly: [[772 + sh, 905], [912 + sh, 905], [948 + sh, 1205], [738 + sh, 1205]] }, S.olive, { a: .5, seed: 42 });
   pen(g, [[765 + sh, 905], [725 + sh, 1205]], { seed: 43, boil: tb }); pen(g, [[920 + sh, 905], [960 + sh, 1205]], { seed: 44, boil: tb });
   for (let i = 0; i < 4; i++) pen(g, [[770 + i * 45 + sh, 1205], [785 + i * 45 + sh, 1090]], { seed: 47 + i, boil: tb, lw: 1.6, col: S.inkSoft });
   if (pay < .9) for (const sd of [-1, 1]) for (let i = 0; i < 2; i++) pen(g, [[840 + sd * (140 + i * 26), 960 + i * 50], [840 + sd * (158 + i * 26), 978 + i * 50], [840 + sd * (140 + i * 26), 996 + i * 50]], { seed: 45 + i, boil: tb, lw: 2.6, over: 1, gap: false });
@@ -141,7 +145,7 @@ function P1(g, t) {
 // ---------- panel 2: warung, sachet strips are the one coloured thing ----------
 function P2(g, t) {
   const t0 = K.p[2], tb = twos12(t);
-  hand(g, 'puluhan tahun!', 70, 200, 100, { k: kd(t, K.puluhan - .05, .5) });
+  hand(g, 'puluhan tahun!', 70, 270, 100, { k: kd(t, K.puluhan - .05, .5) });
   hand(g, 'TOLAK ANGIN', 70, 380, 150, { k: kd(t, K.tolak1 - .05, .45), col: S.red, under: true, seed: 111 });
   pen(g, [[300, 650], [650, 530], [1010, 650]], { seed: 80, k: kd(t, t0 - .35, .5), lw: 3.4 });       // warung roof
   penBox(g, 330, 650, 660, 680, { seed: 81, k: kd(t, t0 - .25, .6) }); penBox(g, 330, 1270, 660, 80, { seed: 82, k: kd(t, t0, .4) });
@@ -159,7 +163,7 @@ function P2(g, t) {
 // ---------- panel 3: "dulu": ink only, colour withheld (memory) ----------
 function P3(g, t) {
   const t0 = K.p[3];
-  hand(g, 'dulu...', 60, 150, 110, { k: kd(t, t0 - .1, .4), col: S.inkSoft });
+  hand(g, 'dulu...', 130, 250, 110, { k: kd(t, t0 - .1, .4), col: S.inkSoft });
   for (let i = 0; i < 3; i++) { const x = 60 + i * 340, o = { col: S.inkSoft, lw: 2.2 };
     pen(g, [[x, 780], [x + 140, 660], [x + 280, 780]], { ...o, seed: 120 + i, k: kd(t, t0 + i * .1, .5) });
     penBox(g, x + 20, 780, 240, 260, { ...o, seed: 124 + i, k: kd(t, t0 + .2 + i * .1, .5) }); }
@@ -187,7 +191,7 @@ function P4(g, t) {
   penBox(g, 100, 420, 880, 620, { seed: 164, k: kd(t, t0 - .1, .6), lw: 4 });
   const roll = prog(t, K.keluarin - .1, K.orang1 - .05, ease.inOut), out = prog(t, K.orang1 - .05, K.orang1 + .55, ease.in);
   if (roll > 0) wash(g, { poly: [[120, 430], [lerp(120, 960, roll), 430], [lerp(120, 960, roll), 1030], [120, 1030]] }, S.sachet, { a: .3, seed: 168, off: 0, bloom: false });
-  if (out < 1 && t > K.terus - .3) { const rx = lerp(120, 960, roll) + out * 700, fx = Math.max(170, rx - 190) + out * 500;
+  if (out < 1 && t > K.terus - .3) { const rx = lerp(120, 960, roll) + out * 700, fx = Math.max(300, rx - 190) + out * 500;
     pen(g, [[rx, 430], [rx, 1030]], { seed: 165, lw: 22, col: S.sachet, over: 0, gap: false, wob: 0 }); pen(g, [[rx, 740], [fx + 40, 1175]], { seed: 166, lw: 6 });
     figure(g, t, { x: fx, y: 1480, s: 1.1, dir: 1, seed: 251, shirt: S.leaf, pants: S.violet, expr: 'calm', hl: { x: 40, y: -250 }, hr: { x: 36, y: -273 } }); }
   [['ORANG', K.orang1, 540, S.ink], ['PINTAR', K.pintar1, 680, S.red], ['MINUM', K.minum1, 820, S.ink], ['TOLAK ANGIN', K.tolak2, 950, S.teal]].forEach(([w, t1, y, c]) =>
@@ -234,10 +238,10 @@ function P6(g, t) {
 // ---------- panel 7: home: kerokan, both say "masuk angin" ----------
 function P7(g, t) {
   const t0 = K.p[7], tb = twos12(t);
-  hand(g, 'nggak jualan obat', 110, 200, 96, { k: kd(t, K.jualan1 - .25, .45) });
-  { const w0 = handWidth(g, 'nggak jualan ', 96), w1 = handWidth(g, 'obat', 96); pen(g, [[110 + w0 - 8, 186], [110 + w0 + w1 + 10, 176]], { seed: 219, lw: 7, col: S.red, over: 0, gap: false, k: kd(t, K.obat3 + .15, .2) }); }
-  { const w0 = handWidth(g, 'jualan ', 124); hand(g, 'jualan', 110, 360, 124, { k: kd(t, K.jualan2 - .1, .25) });
-    hand(g, 'bahasa lo', 110 + w0, 360, 124, { k: kd(t, K.bahasa - .08, .3), col: S.red, under: true, seed: 220 }); }
+  hand(g, 'nggak jualan obat', 110, 270, 96, { k: kd(t, K.jualan1 - .25, .45) });
+  { const w0 = handWidth(g, 'nggak jualan ', 96), w1 = handWidth(g, 'obat', 96); pen(g, [[110 + w0 - 8, 256], [110 + w0 + w1 + 10, 246]], { seed: 219, lw: 7, col: S.red, over: 0, gap: false, k: kd(t, K.obat3 + .15, .2) }); }
+  { const w0 = handWidth(g, 'jualan ', 124); hand(g, 'jualan', 110, 420, 124, { k: kd(t, K.jualan2 - .1, .25) });
+    hand(g, 'bahasa lo', 110 + w0, 420, 124, { k: kd(t, K.bahasa - .08, .3), col: S.red, under: true, seed: 220 }); }
   wash(g, { poly: [[40, 1300], [1040, 1290], [1040, 1490], [40, 1490]] }, S.ochre, { a: .16, seed: 222 });
   pen(g, [[40, 1300], [1040, 1290]], { seed: 221, k: kd(t, t0 - .3, .5) });
   figure(g, t, { x: 700, y: 1480, s: 1.25, dir: 1, seed: 41, shirt: S.skin, pants: S.violet, expr: 'smile', hl: { x: -64, y: -212 }, hr: { x: 64, y: -212 } });
@@ -254,8 +258,8 @@ function P7(g, t) {
 function P8(g, t) {
   const t0 = K.p[8];
   pen(g, [[540, 120], [545, 1500]], { seed: 240, lw: 3.4, k: kd(t, t0 - .3, .5) });
-  wash(g, { poly: [[20, 140], [530, 140], [530, 1500], [20, 1500]] }, S.ochre, { a: .2, arrive: { x: 270, y: 800, r: lerp(0, 1100, prog(t, t0 - .1, t0 + .7)) }, seed: 241 });
-  wash(g, { poly: [[550, 140], [1060, 140], [1060, 1500], [550, 1500]] }, S.teal, { a: .2, arrive: { x: 810, y: 800, r: lerp(0, 1100, prog(t, t0 + .2, t0 + 1.0)) }, seed: 242 });
+  wash(g, { poly: [[20, 140], [530, 140], [530, 1500], [20, 1500]] }, S.ochre, { a: .2, arrive: { x: 270, y: 800, r: lerp(0, 1100, prog(t, t0 - .25, t0 + .3)) }, seed: 241 });
+  wash(g, { poly: [[550, 140], [1060, 140], [1060, 1500], [550, 1500]] }, S.teal, { a: .2, arrive: { x: 810, y: 800, r: lerp(0, 1100, prog(t, t0 - .15, t0 + .4)) }, seed: 242 });
   g.save(); g.globalAlpha = .45 * prog(t, t0, t0 + .3); for (const [w, x, y, z] of [['tim', 270, 260, 100], ['orang pintar', 270, 390, 90], ['tim', 810, 260, 100], ['kerokan', 810, 390, 116]]) hand(g, w, x, y, z, { align: 'center', col: '#8A7B6C' }); g.restore();
   hand(g, 'tim', 270, 260, 100, { k: kd(t, K.tim1 - .05, .2), align: 'center' }); hand(g, 'orang pintar', 270, 390, 90, { k: kd(t, K.orang3 - .05, .35), align: 'center', col: S.red });
   hand(g, 'tim', 810, 260, 100, { k: kd(t, K.tim2 - .05, .2), align: 'center' }); hand(g, 'kerokan', 810, 390, 116, { k: kd(t, K.kerokan - .05, .3), align: 'center', col: S.red });
@@ -263,7 +267,7 @@ function P8(g, t) {
     hl: { x: -64, y: -212 }, hr: { x: 110, y: -340 }, held: (g2, h) => sachet(g2, t, h.x + 8, h.y + 50, .6, 243) });
   figure(g, t, { x: 810, y: 1440 + hop(t, K.kerokan, 30), s: 1.05, dir: -1, seed: 41, shirt: S.skin, pants: S.violet, expr: 'smile', k: kd(t, t0 - .25, .6), hl: { x: -64, y: -212 }, hr: { x: 64, y: -212 } });
   for (let j = 0, hy = hop(t, K.kerokan, 30); j < 6; j++) pen(g, [[866, 1005 + j * 27 + hy], [828, 1005 + j * 27 + 20 + hy]], { seed: 244 + j, lw: 6, col: S.red, over: 0, gap: false, k: kd(t, t0 + j * .06, .15) });
-  if (t > K.kerokan - .1) { const p = prog(t, K.kerokan - .1, K.kerokan + .1, ease.out); const z = 1 + .25 * Math.exp(-Math.max(0, t - K.kerokan - .1) * 12); g.save(); g.translate(540, 800); g.scale(1.3 * z, 1.3 * z); g.translate(-540, -800);
+  if (t > K.kerokan - .1) { const p = 1, st = prog(t, K.kerokan - .1, K.kerokan + .02, ease.in), u = Math.max(0, t - K.kerokan - .02), z = st < 1 ? lerp(2.1, .9, st) : 1 - .1 * Math.exp(-u * 13) * Math.cos(u * 32); g.save(); g.translate(540, 800); g.scale(1.3 * z, 1.3 * z); g.translate(-540, -800);
     dab(g, 540, 800, 95 * p, S.cream, { a: .95, seed: 249, sq: 1 }); pen(g, pts.ell(540, 800, 95 * p, 95 * p), { seed: 248, lw: 3, over: 0, gap: false }); }
   pen(g, [...pts.ell(540, 775, 38, 36, Math.PI * 1.05, Math.PI * 2.35, 16), [540, 830], [540, 850]], { seed: 247, lw: 11, col: S.red, over: 0, gap: false, k: kd(t, K.kerokan, .18) });
   if (t > K.kerokan + .18) dab(g, 540, 892, 9, S.red, { a: .95, seed: 246, sq: 1 });

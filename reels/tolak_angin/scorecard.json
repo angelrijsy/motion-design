@@ -1,11 +1,11 @@
 {
-  "rounds": 8,
+  "rounds": 9,
   "judge": "fresh sub-agent per round, images + script + checklist + sync.json only (no code) | r7: fresh sub-agent, frames + strips + phone views + script + checklist only",
   "scores": {
-    "hook_2s": 7,
+    "hook_2s": 8,
     "story_twist": 8,
     "truth_labels": 8,
-    "motion_craft": 7,
+    "motion_craft": 6,
     "camera_one_take": 7,
     "every_2s_new": 7,
     "readability": 7,
@@ -42,14 +42,17 @@
     "client notes: AI passage cut (client asked; uncertain claim), line 10 -> 'Mereka nggak jualan obat. Mereka jualan bahasa lo.' (client picked), teacher's echo bubble points at her, red tick instead of a correction, 'obat' struck, final split waits 0.35 s so 'bahasa lo' lands; 33.4 s",
     "r8 (avg 7.4): story_twist 7 -> 8 after the AI cut; ending 8 -> 7 (1.1 s static tail); ghost legs through the counter; board/bubble at the left edge 26 s",
     "post-r8 fixes (not re-judged): tail 0.5 s, opaque counter, classroom framing 1.1 inside frame",
-    "sync_check: whisper on the final mix puts 'pinter' at 21.39 s (drift 0.25); the voice.wav envelope shows the plosive gap at 21.10 and onset at 21.13, so the caption time 21.14 is right. Reported, not overridden."
+    "sync_check: whisper on the final mix puts 'pinter' at 21.39 s (drift 0.25); the voice.wav envelope shows the plosive gap at 21.10 and onset at 21.13, so the caption time 21.14 is right. Reported, not overridden.",
+    "client notes: line 2 -> 'Istilah ini nggak ada di buku kedokteran' (pause before it -0.3 s), book page trimmed to header + one-line Alodokter source + pencilled 'masuk angin?' struck out in the empty index slot; painter rolls yellow from the left and stays on screen; captions moved up to y 1480 (app-UI safe)",
+    "word-time fixes: forced aligner collapsed pinter/atau and tim/orang; set from the voice.wav envelope at stop-consonant closures; sync_check passes (max 0.138 s)",
+    "r9 (avg 7.4): hook 7->8; motion_craft 6 (figures rigid, hits not sold with impact frames); text near top edge, near-empty 14 s and 30 s frames, ghost words too pale",
+    "PLATEAU: r7 7.4, r8 7.4, r9 7.4 -> stopped judging",
+    "post-r9 fixes (not re-judged): paper-jolt impact on nggak/Tolak/Tolak Angin tagline/ngoreksi/bahasa/kerokan, final '?' stamps in with overshoot, headers moved into the safe area, painter handle clears his face, split arrives after 'Jadi,' with faster washes, ghost words alpha .5->.64, patient wash fitted, 0.4 s tail"
   ],
   "gaps": [
-    "Hook: frame 0 is still a title card for ~0.3 s (spring slam reads small at phone size)",
-    "Billboard blank ~1.7 s at 14.6-16.3 s (client likes this section, left as is)",
-    "Figures stiff between beats",
-    "'tim' and 'orang' share a start time in the alignment at 31.44 s (1-frame flash)",
-    "Captions sit inside the bottom zone the Reels/TikTok UI covers",
+    "motion_craft: figures still mostly stand between beats (no full acting pass); the impact jolts were added after r9 and are not re-judged",
+    "every_2s_new: 0/2 s, 18/20 s and 24/26 s share layouts",
+    "Overclaim note: 'nggak ada' and 'dokter bilang' are stronger than Alodokter's 'bukan istilah medis / bukan penyakit' (client copy)",
     "Client removed ILUSTRASI/date labels (against the kit brief)"
   ]
 }
