@@ -23,9 +23,9 @@ add = lambda t, ty, g, **k: ev.append(dict(t=round(max(0, t), 3), type=ty, gain=
 
 # hook: six logo cards land (soft patter), JAKARTA? stamp, cards flick face-down, stack on "Ada", five leave on "satu", pen ring on "ngecoh"
 for i in range(0, 6, 2): add(.02 + i * .045, "pop", .16)
-add(T("jakarta") - .05, "stamp", .5)
+add(T("kira") - .02, "stamp", .5)
 for i in range(6): add(E("jakarta") + .12 + i * .06 + .1, "pop", .1)
-add(T("ada") - .05, "whoosh", .22, len=.35)
+add(T("ada") - .35, "whoosh", .3, len=.5)
 add(T("satu"), "whoosh", .3, len=.45)
 add(T("ngecoh") - .1, "type", .2, len=.35)
 # cities: camera whip, tear (zip) + flap flung (short whoosh), logo slip slapped down (soft thump)
@@ -38,7 +38,7 @@ add(T("1927"), "pop", .36)
 add(T("kalau") - .35 + .2, "whoosh", .3, len=.45); add(T("la") - .02, "stamp", .38); add(T("betul"), "boing", .22); add(T("jakarta", 2) - .05, "stamp", .42)
 # back to the mystery card: wobble, flip + ding on "Wong"
 add(T("terus") - .35 + .2, "whoosh", .3, len=.45); add(T("ngecoh", 2), "pop", .18)
-add(T("wong") - .06, "whoosh", .18, len=.25); add(T("wong") + .1, "ding", .26)
+add(T("wong") - .06, "whoosh", .18, len=.25); add(T("wong") + .05, "stamp", .35); add(T("wong") + .1, "ding", .26)
 # flies to Solo (pin), thread pulls taut, yank to Medan, stall slaps, 1991 tag
 add(T("pendirinya") + .05, "whoosh", .3, len=.6); add(T("solo", 3) - .02, "stamp", .3)
 add(T("warung"), "boing", .18); add(T("pertamanya") - .12, "whoosh", .42, len=.7)
@@ -46,6 +46,6 @@ add(T("medan") - .02, "stamp", .45); add(T("1991"), "pop", .36)
 # pull back over the page, push to the "?" patch, scissors snip, flip, hit on "bawah"
 add(T("kota") - 1.25 + .2, "whoosh", .3, len=.6); add(T("kota") + .05, "pop", .3)
 add(T("nyumbang") - .15, "whoosh", .25, len=.5); add(T("nyumbang") + .05, "type", .26, len=.45)
-add(T("nyumbang") + .55, "pop", .3); add(T("bawah"), "stamp", .4)
+add(T("nyumbang") + .55, "pop", .3); add(T("komen"), "type", .24, len=.6); add(T("bawah"), "stamp", .4)
 json.dump(sorted(ev, key=lambda e: e["t"]), open("sfx.json", "w"), indent=0)
 print(len(ev), "events")

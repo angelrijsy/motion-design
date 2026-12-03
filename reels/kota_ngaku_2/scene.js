@@ -37,7 +37,7 @@ let SOLO_SPOT, MEDAN_SPOT, MXY;
 function timing() {
   const t = (w, n = 1) => T(w, n), e = (w, n = 1) => E(w, n);
   K = {
-    hook: { pile: .02, q: t('lahir') - .02, flip0: e('jakarta', 1) + .12, conv: t('ada') - .05, satu: t('satu'), ring: t('ngecoh', 1) - .1, settle: e('ngecoh', 1) + .15 },
+    hook: { pile: -.12, q: t('kira') - .02, flip0: e('jakarta', 1) + .12, conv: t('ada') - .05, satu: t('satu'), ring: t('ngecoh', 1) - .1, settle: e('ngecoh', 1) + .15 },
     surabaya: { cam: t('surabaya') - .4, pop: t('surabaya') + .1, tear: t('kapal') - .05, slip: t('api'), year: t('1927') },
     solo: { cam: t('solo', 1) - .35, pop: t('solo', 1) + .05, tear: t('paramex') - .08, slip: t('paramex') + .15 },
     semarang: { cam: t('semarang') - .35, pop: t('semarang') + .1, tear: t('sido') - .05, slip: t('muncul') },
@@ -46,7 +46,7 @@ function timing() {
     q: { cam: t('terus') - .35, wob: t('ngecoh', 2), flip: t('wong') - .06, ring: t('wong') + .2 },
     fly: { t0: t('pendirinya') + .05, t1: t('solo', 3) - .02 },
     yank: { thread: t('tapi') - .05, taut: t('warung'), t0: t('pertamanya') - .12, t1: t('buka') + .08, stall: t('medan') - .02, year: t('1991') },
-    end: { cam: t('kota') - 1.25, q: t('kota') + .05, push: t('nyumbang') - .15, sc: t('kota') + .2, cut0: t('nyumbang') + .05, bawah: t('bawah'), cut: e('bawah') + .4 },
+    end: { komen: t('komen'), cam: t('kota') - 1.25, q: t('kota') + .05, push: t('nyumbang') - .15, sc: t('kota') + .2, cut0: t('nyumbang') + .05, bawah: t('bawah'), cut: e('bawah') + .4 },
   };
   K.tears = ['surabaya', 'solo', 'semarang', 'tangerang'].map(k => [k, K[k].tear]);
 }
@@ -63,7 +63,9 @@ function camera(t) {
   const k = K, [rx, ry] = REST;
   const hook = view(830, 1420, 1.15);
   const keys = [
-    { t: 0, ...hook },
+    { t: 0, ...view(990, 1335, 1.55) },
+    { t: k.hook.conv - .35, ...view(980, 1340, 1.6), e: ease.out },
+    { t: k.hook.conv + .2, ...hook, e: ease.inOutExpo },
     { t: k.hook.ring + .3, ...view(900, 1400, 1.22), e: ease.out },
     { t: k.surabaya.cam, ...view(900, 1400, 1.23), e: ease.out },
     { t: k.surabaya.cam + .45, ...onCity('surabaya', 1.42, 30), e: ease.inOutExpo },
@@ -74,24 +76,24 @@ function camera(t) {
     { t: k.tangerang.cam, ...onCity('semarang', 1.48, -40), e: ease.out },
     { t: k.tangerang.cam + .42, ...onCity('tangerang', 1.4, 80), e: ease.inOutExpo },
     { t: k.jak.cam, ...onCity('tangerang', 1.42, 85), e: ease.out },
-    { t: k.jak.cam + .4, ...view(600, 1390, 1.36), e: ease.inOutExpo },
-    { t: k.q.cam, ...view(610, 1385, 1.4), e: ease.out },
-    { t: k.q.cam + .45, ...view(rx + 20, ry + 150, 1.42), e: ease.inOutExpo },
-    { t: k.q.flip, ...view(rx + 20, ry + 150, 1.48), e: ease.out },
-    { t: k.q.flip + .3, ...view(rx + 20, ry + 150, 1.56), e: ease.outExpo },
-    { t: k.fly.t0, ...view(rx + 20, ry + 150, 1.58), e: ease.out },
+    { t: k.jak.cam + .4, ...view(770, 1390, 1.36), e: ease.inOutExpo },
+    { t: k.q.cam, ...view(780, 1385, 1.4), e: ease.out },
+    { t: k.q.cam + .45, ...view(rx + 60, ry + 150, 1.42), e: ease.inOutExpo },
+    { t: k.q.flip, ...view(rx + 40, ry + 110, 1.74), e: ease.inOut },
+    { t: k.q.flip + .3, ...view(rx + 40, ry + 140, 1.6), e: ease.outExpo },
+    { t: k.fly.t0, ...view(rx + 40, ry + 140, 1.62), e: ease.out },
     { t: k.fly.t1 + .1, ...view(1340, 1760, 1.38), e: ease.inOutExpo },
     { t: k.yank.taut, ...view(1340, 1740, 1.36), e: ease.out },
     { t: k.yank.t1 + .05, ...view(1215, 700, 1.3), e: ease.inOutExpo },
     { t: k.end.cam, ...view(1215, 700, 1.34), e: ease.out },
     { t: k.end.cam + .55, ...view(1000, 1250, .79), e: ease.inOutExpo },
     { t: k.end.push, ...view(1000, 1260, .81), e: ease.out },
-    { t: k.end.push + .5, ...view(1070, 1620, 1.28), e: ease.inOutExpo },
-    { t: k.end.cut + .2, ...view(1070, 1615, 1.33), e: ease.inOut },
+    { t: k.end.push + .5, ...view(1110, 1640, 1.24), e: ease.inOutExpo },
+    { t: k.end.cut + .2, ...view(1110, 1630, 1.28), e: ease.inOut },
   ];
   const c = track(keys, t);
   const hits = [[k.surabaya.slip, 7], [k.solo.slip, 7], [k.semarang.slip, 7], [k.tangerang.slip, 7], [k.jak.slip + .1, 10], [k.jak.tag, 6],
-    [k.q.flip + .2, 12], [k.fly.t1, 6], [k.yank.stall, 9], [k.yank.year, 5], [k.end.bawah, 9], [k.end.q, 6], [k.surabaya.year, 5]];
+    [k.q.flip + .2, 12], [k.q.wob, 6], [k.fly.t1, 6], [k.yank.stall, 9], [k.yank.year, 5], [k.end.bawah, 9], [k.end.q, 6], [k.surabaya.year, 5]];
   const sh = C.shake(t, hits);
   const v = safeFrame(clampToPage(c), t);
   return { x: v.x + sh.x / c.z, y: v.y + sh.y / c.z, z: c.z, r: (c.r || 0) + sh.r };
@@ -172,18 +174,21 @@ function hookPile(g, t) {
   const order = [2, 4, 0, 3, 1, 5];      // stacking after the shuffle: the kept card ends on top
   PILE.forEach((txt, i) => {
     if (i === KEEP && t >= H.satu) return;          // the kept card is drawn by mysteryCard from here on
-    const col = i % 2, row = Math.floor(i / 2), x0 = 790 + col * 330, y0 = 1190 + row * 135;
+    const col = i % 2, row = Math.floor(i / 2), x0 = 800 + col * 330, y0 = 1225 + row * 140;
     const s = C.slap(t, H.pile + i * .045, .16); if (!s.on) return;
     const f = clamp((t - H.flip0 - i * .06) / .2);
     const hang = t > H.q && t < H.conv ? .04 * Math.sin((t - H.q) * 9 + i * 1.7) * Math.min(1, (t - H.q) * 3) : 0;
     const k = order.indexOf(i), sat = clamp((t - H.satu - k * .03) / .5), sat2 = sat * sat;
     if (sat >= 1) return;
     const x = lerp(x0, cx + (k - 2.5) * 5, conv) + (k % 2 ? 1 : -1) * 900 * sat2, y = lerp(y0, cy - k * 5, conv) - 500 * sat + 150 * sat2;
-    card(g, x, y, txt, f, { sc: s.sc, h: Math.max(s.h, .5 * Math.sin(sat * Math.PI), .4 * Math.sin(f * Math.PI)), rot: lerp((i % 2 ? .04 : -.04) + hang, (k - 2.5) * .05, conv) + 1.4 * sat2 * (k % 2 ? 1 : -1) });
+    card(g, x, y, txt, f, { size: 52, sc: s.sc, h: Math.max(s.h, .5 * Math.sin(sat * Math.PI), .4 * Math.sin(f * Math.PI)), rot: lerp((i % 2 ? .04 : -.04) + hang, (k - 2.5) * .05, conv) + 1.4 * sat2 * (k % 2 ? 1 : -1) });
   });
-  // JAKARTA? stamp over the pile
+}
+// JAKARTA? stamp over the pile: drawn above the panel frames so the gutter never clips it
+function hookStamp(g, t) {
+  const H = K.hook;
   const q = C.slap(t, H.q, .16); if (q.on && t < H.conv + .4) { const fa = 1 - clamp((t - H.conv - .2) / .2), sc = 1 + .5 * (1 - C.eOut5(clamp((t - H.q) / .16)));
-    g.save(); g.translate(1000, 1092); g.scale(sc, sc); g.globalAlpha = .92 * fa; g.fillStyle = PAL.cap; g.fillRect(-280, -70, 560, 140); g.globalAlpha = 1; C.stampMark(g, 0, 0, 'JAKARTA?', fa, -.06, 74); g.restore(); }
+    g.save(); g.translate(1000, 1068); g.scale(sc, sc); g.globalAlpha = .92 * fa; g.fillStyle = PAL.cap; g.fillRect(-280, -70, 560, 140); g.globalAlpha = 1; C.stampMark(g, 0, 0, 'JAKARTA?', fa, -.06, 74); g.restore(); }
 }
 function cardPos(t) {
   const [rx, ry] = REST, F = K.fly, Y = K.yank;
@@ -205,10 +210,12 @@ function mysteryCard(g, t) {
   let size = 55 * (1 + .25 * C.eOut5(clamp((t - H.satu) / .3)) - .25 * C.eOut5(clamp((t - H.settle) / .4)));
   if (t >= Q.flip) size = 76 * hit; if (atMedan) size = 54;
   const rot = t < H.settle ? (k - 2.5) * .05 * (1 - C.eOut5(clamp((t - H.satu) / .3))) : -.04 + wob;
+  if (t >= K.fly.t1 && t < Y.t0 + .05) { g.save(); g.strokeStyle = PAL.ink; g.lineWidth = 3; g.beginPath(); g.moveTo(...XY.solo); g.lineTo(p.x - 150, p.y + 20); g.stroke(); g.restore(); }
   card(g, p.x, p.y - k * 5 * (t < H.settle ? 1 : 0), 'WONG SOLO', f, { size, sc: 1, h: Math.max(p.h, .4 * Math.sin(f * Math.PI)), rot: atMedan ? -.03 : rot, pin: p.h < .05 });
   // ring in the hook ('ngecoh') and again on the reveal
   if (t >= H.ring && t < K.surabaya.cam + .3) ring(g, cx, cy, 190, 120, H.ring, t, -.12);
   if (t >= Q.ring && t < K.fly.t0) ring(g, cx, cy, 270, 140, Q.ring, t, -.06);
+  C.inkBurst(g, cx, cy, t, Q.flip + .11, 230, 16, 4);
 }
 // red thread from Medan pulling the card north
 function thread(g, t) {
@@ -239,9 +246,9 @@ function drawJakarta(g, t) {
   if (a >= K.fly.t0) { st.expr = 'smug'; st.tgtF = [96, -232]; }
   C.puppet(g, CH.jak, st);
   // LA FONTE held overhead: his own brand
-  if (a >= J.cam + .2 && a < K.q.cam + .3) {
-    const s = C.slap(a, J.slip, .2), pf = a >= J.puff ? spring(a, J.puff, 1.6, 6) : 0, out = prog(a, K.q.cam, K.q.cam + .3, ease.in);
-    if (s.on) C.slip(g, x + 230, y - 400 - 30 * pf - 600 * out, 'LA FONTE', { size: 54, logoOnly: !!C.logoFor('LA FONTE'), sc: s.sc * (1 + .06 * pf), h: Math.max(s.h, out), rot: -.04 });
+  if (a >= J.cam + .2) {
+    const s = C.slap(a, J.slip, .2), pf = a >= J.puff ? spring(a, J.puff, 1.6, 6) : 0, out = prog(a, K.q.cam, K.q.cam + .3, ease.in), set = prog(a, K.q.cam, K.q.cam + .4, ease.inOut);
+    if (s.on) C.slip(g, x + lerp(230, 120, set), y - lerp(400, 415, set) - 30 * pf, 'LA FONTE', { size: lerp(54, 40, set), logoOnly: !!C.logoFor('LA FONTE'), sc: s.sc * (1 + .06 * pf), h: s.h, rot: -.04 });
     const tg = C.slap(a, J.tag, .16);
     if (tg.on && out < 1) { g.save(); g.globalAlpha = 1 - out; C.stampMark(g, x + 215, y - 318 - 30 * pf - 600 * out, 'BUKAN ITALIA', 1, -.08, 24); g.restore(); }
   }
@@ -266,7 +273,7 @@ function warung(g, t) {
 function drawP2(g, t) {
   C.drawMap(g, MAP2, P2, { gap: 12 });
   g.save(); C.clipRect(g, P2);
-  C.place(g, MAP2, ...MEDAN, 'medan', { dy: 44, dx: 0, size: 34, align: 'center', ls: 6 });
+  if (t >= K.yank.stall - .05) C.place(g, MAP2, ...MEDAN, 'medan', { dy: 44, dx: 0, size: 34, align: 'center', ls: 6 });
   g.save(); g.font = `400 30px ${C.F.print}`; g.letterSpacing = '10px'; g.fillStyle = PAL.inkL; g.textAlign = 'left'; g.fillText('SUMATERA', 160, 170); g.restore();
   warung(g, t);
   const y9 = C.slap(t, K.yank.year); if (y9.on) C.yearTag(g, MXY[0] + 235, MXY[1] - 250, '1991', y9.sc, y9.h);
@@ -285,6 +292,7 @@ function drawP1(g, t) {
   const holes = K.tears.filter(([, tt]) => t >= tt).map(([k]) => HOLES[k]);
   C.landPatch(g, JAVA, holes, PAL.jak, { h: 0, dilate: 22 });
   for (const k in LABEL) if (t >= K[k].tear) { const o = LABEL[k]; C.place(g, MAP1, ...CITY[k], k, { dy: o.dy, dx: o.dx ?? 0, size: 28, align: o.align || 'center', ls: 6 }); }
+  C.place(g, MAP1, ...CITY.jakarta, 'jakarta', { dy: -70, dx: -20, size: 28, align: 'center', ls: 6 });
   for (const k in LAYOUT) hung(g, t, K[k].slip, k);
   yearAt(g, t, 'surabaya', '1927', K.surabaya.year, K.solo.cam);
   for (const [k] of K.tears) flap(g, t, k);
@@ -297,15 +305,22 @@ function drawP1(g, t) {
 // the viewer's city: a "?" patch at the spot where the mystery card waited, cut out and flipped to KOTA LO: ____
 function ending(g, t) {
   const q = C.slap(t, K.end.q, .24); if (!q.on) return;
-  const [cx, cy] = REST, E0 = K.end.cut0;
+  const [cx, cy] = [1110, 1350], E0 = K.end.cut0;
   const cutK = prog(t, E0, E0 + .45, ease.inOut), flip = prog(t, E0 + .48, E0 + .78, ease.inOut), back = flip > .5;
   g.save(); g.translate(cx, cy); g.scale(q.sc * Math.max(.03, Math.abs(Math.cos(flip * Math.PI))), q.sc); g.rotate(-.06);
   if (!back) { const pts = C.tornPoly(0, 0, 160, 125, 77, 40, .1); C.patch(g, pts, PAL.cap, { h: Math.max(q.h, .6 * Math.sin(flip * Math.PI)) });
     g.save(); g.setLineDash([14, 10]); g.lineWidth = 4; g.strokeStyle = PAL.ink; g.beginPath(); g.ellipse(0, 0, 120, 90, 0, 0, 7); g.stroke(); g.restore();
     if (cutK > 0) { g.save(); g.lineWidth = 7; g.strokeStyle = PAL.ink; g.beginPath(); g.ellipse(0, 0, 120, 90, 0, -Math.PI / 2, -Math.PI / 2 + cutK * Math.PI * 2); g.stroke(); g.restore(); }
     g.font = `150px ${C.F.shout}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = PAL.red; g.fillText('?', 0, 10);
-  } else { const hit = t >= K.end.bawah ? C.eOut5((t - K.end.bawah) / .18) : 1; C.slip(g, 0, 0, 'KOTA LO: ____', { size: 64, rot: 0, sc: 1 + .14 * (1 - hit), h: .4 * Math.sin(flip * Math.PI) }); }
+  } else { const hit = t >= K.end.bawah ? C.eOut5((t - K.end.bawah) / .18) : 1; C.slip(g, 0, 0, 'KOTA LO: ____', { size: 64, rot: 0, sc: 1 + .14 * (1 - hit), h: .4 * Math.sin(flip * Math.PI) });
+    const u = prog(t, K.end.komen, K.end.bawah + .2, ease.lin);   // 'Komen': a red pen scribbles in the blank
+    if (u > 0) { g.save(); g.strokeStyle = PAL.red; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+      for (let i = 0; i <= 40 * u; i++) { const xx = 70 + i * 4.6, yy = -8 + Math.sin(i * 1.3) * 16 * (1 - i / 60); i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); g.restore(); } }
   g.restore();
+  // 'bawah': a red arrow points down to the comments, bobbing on twos
+  const ar = C.slap(t, K.end.bawah, .14);
+  if (ar.on) { const bob = 14 * Math.abs(Math.sin(C.step(t) * 7)); g.save(); g.translate(cx - 175, cy + 135 + bob); g.scale(ar.sc, ar.sc); g.fillStyle = PAL.red; g.strokeStyle = PAL.ink; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(-22, -70); g.lineTo(22, -70); g.lineTo(22, 10); g.lineTo(55, 10); g.lineTo(0, 75); g.lineTo(-55, 10); g.lineTo(-22, 10); g.closePath(); g.fill(); g.stroke(); g.restore(); }
   const sd = C.slap(t, K.end.sc, .22);
   if (sd.on && t < E0 + .7) { let x = cx + 220, y = cy + 40, ang = 2.6, open = .35 + .3 * Math.abs(Math.sin((t - K.end.sc) * 9));
     if (t >= E0) { const an = -Math.PI / 2 + cutK * Math.PI * 2; x = cx + Math.cos(an) * 120; y = cy + Math.sin(an) * 90; ang = an + Math.PI; open = .15 + .4 * Math.abs(Math.sin(t * 24)); }
@@ -322,6 +337,7 @@ function draw(g, t) {
   C.panelFrame(g, P2); C.panelFrame(g, P1);
   // PART 2: rubber-stamped on the gutter between the panels
   C.stampMark(g, 700, 1015, 'PART 2', 1, -.07, 46);
+  hookStamp(g, t);
   // the mystery card and its thread travel across both panels, so they sit above the frames
   thread(g, t);
   mysteryCard(g, t);
@@ -346,7 +362,7 @@ startToon({
     MAP1 = C.makeMap(D.rings, M1); JAVA = C.makeMap(D.java, M1).land; MAP2 = C.makeMap(S.rings, M2);
     for (const k in CITY) XY[k] = MAP1.proj(...CITY[k]);
     MXY = MAP2.proj(...MEDAN);
-    SOLO_SPOT = [XY.solo[0] + 270, XY.solo[1] - 10]; MEDAN_SPOT = [MXY[0] - 235, MXY[1] - 170];
+    SOLO_SPOT = [XY.solo[0] + 235, XY.solo[1] - 10]; MEDAN_SPOT = [MXY[0] - 235, MXY[1] - 170];
     timing(); buildHoles();
     await C.loadLogos(BASE, LOGO_FILES);
     MC = document.createElement('canvas').getContext('2d');

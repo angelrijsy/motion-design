@@ -1,0 +1,57 @@
+{
+  "rounds": 2,
+  "scores": {
+    "hook_2s": 6,
+    "story_twist": 7,
+    "truth_labels": 8,
+    "motion_craft": 7,
+    "camera_one_take": 8,
+    "every_2s_new": 7,
+    "readability": 7,
+    "style_consistency": 8,
+    "audio_mix": 8,
+    "ending": 6
+  },
+  "round_scores": {
+    "r1": {
+      "hook_2s": 6,
+      "story_twist": 6,
+      "truth_labels": 8,
+      "motion_craft": 6,
+      "camera_one_take": 7,
+      "every_2s_new": 8,
+      "readability": 6,
+      "style_consistency": 8,
+      "audio_mix": 7,
+      "ending": 6
+    },
+    "r2": {
+      "hook_2s": 6,
+      "story_twist": 7,
+      "truth_labels": 8,
+      "motion_craft": 7,
+      "camera_one_take": 8,
+      "every_2s_new": 7,
+      "readability": 7,
+      "style_consistency": 8,
+      "audio_mix": 8,
+      "ending": 6
+    }
+  },
+  "round_log": [
+    "r1 (fresh judge, v1): avg 6.8. Fixed: caption keep-out (reveal and ending cameras moved), ASLI JAKARTA overclaim replaced by sourced BUKAN ITALIA, La Fonte card cleared of the gutter, Jakarta stops pointing into frame edges, JAKARTA? stamp bigger and on 'lahir', dotted Solo-to-Medan route fills the empty sand.",
+    "r2 (fresh judge): avg 7.2. Fixed: hook opens pushed in on 52 px logo cards with JAKARTA? stamped from 0.1 s (above the panel frames), pull-out to Jakarta on 'Ada'; slow push on the '?' card with shake on 'ngecoh' and ink burst on 'Wong'; MEDAN label waits for 'Medan'; JAKARTA pin; La Fonte stays on the map; Wong Solo card tied to the Solo dot; ending: pen scribbles the blank on 'Komen', red arrow bobs down on 'bawah'."
+  ],
+  "evidence": [
+    "judge/t000.00.png",
+    "judge/t002.00.png",
+    "judge/t008.00.png",
+    "judge/t016.00.png",
+    "judge/t022.00.png",
+    "judge/t026.00.png",
+    "judge/t030.00.png"
+  ],
+  "gaps": [
+    "round 2 pending"
+  ]
+}
