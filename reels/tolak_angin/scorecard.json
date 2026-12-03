@@ -1,0 +1,30 @@
+{
+ "rounds": 2,
+ "judge": "fresh sub-agent per round, images + script + checklist + sync.json only (no code)",
+ "scores": {
+  "hook_2s": 7,
+  "story_twist": 8,
+  "truth_labels": 8,
+  "motion_craft": 7,
+  "camera_one_take": 7,
+  "every_2s_new": 6,
+  "readability": 6,
+  "style_consistency": 8,
+  "audio_mix": 8,
+  "ending": 8
+ },
+ "evidence": [
+  "judge/sheet.png",
+  "judge/phone/t032.png",
+  "judge/t000.00.png",
+  "judge/t026.00.png",
+  "judge/t038.00.png",
+  "judge/strips/12_salah_stamp.png",
+  "judge/strips/13_final_split.png"
+ ],
+ "round_log": [
+  "r1 (avg 6.7): ink dropout on final figures, blank caption tape, static 22-32 s classroom, stamp on the bubble, garbled '?' -> shots inside panels, ghost-pencilled captions, stamp beside bubble with overshoot, pen-drawn '?', sachet on counter from frame 0",
+  "r2 (avg 7.3): every_2s_new 6 + readability 6 (classroom compositions alike, caption over legs, crops at pushes), board contradicts AI beat, one-frame pops -> camera framed higher, gentler pushes, board wiped at 'AI' + typed 'AI: PASTI NGOREKSI', worker/roller exit together, sachet stays, split starts on 'Jadi', source note above book + ILUSTRASI tag"
+ ],
+ "gaps": "pending round 3"
+}

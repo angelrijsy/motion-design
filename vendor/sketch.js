@@ -95,7 +95,12 @@ export function wash(g, shape, col, o = {}) {
   const A = Math.min(.95, (o.a ?? .55) * 1.3);   // washes run rich, never muddy: colour must read on a phone
   g.globalCompositeOperation = 'multiply'; g.globalAlpha = A; path(); g.fillStyle = col; g.fill();
   GRAIN = GRAIN || buildGrain(); g.globalAlpha = A * .28; g.fillStyle = g.createPattern(GRAIN, 'repeat'); path(); g.fill();
-  g.globalAlpha = (o.rim ?? .35) * A * 1.2; g.strokeStyle = col; g.lineWidth = 3.5; path(); g.stroke();
+  if (o.bloom !== false) { path(); g.save(); g.clip(); let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of P) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+    const rr = Math.max(x1 - x0, y1 - y0) * .32;   // pigment pools: a few soft darker blooms inside the shape
+    for (let i = 0; i < 3; i++) { const bx = lerp(x0, x1, hash(seed * 3.1 + i)), by = lerp(y0, y1, hash(seed * 5.7 + i * 2)), gr = g.createRadialGradient(bx, by, 0, bx, by, rr);
+      gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.globalAlpha = A * .3; g.fillStyle = gr; g.fillRect(bx - rr, by - rr, rr * 2, rr * 2); }
+    g.restore(); }
+  g.globalAlpha = (o.rim ?? .45) * A * 1.3; g.strokeStyle = col; g.lineWidth = 3.5; path(); g.stroke();
   g.restore();
 }
 // a dab of colour (leaves, highlights, crowd blobs)
@@ -108,7 +113,7 @@ export function hand(g, txt, x, y, size, o = {}) {
   g.save(); g.font = `${o.w ?? 700} ${size}px ${o.font ?? HAND}`; g.textBaseline = 'middle'; g.textAlign = 'left';
   const w = g.measureText(txt).width, x0 = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
   g.translate(x0, y); g.rotate(o.rot ?? -.02);
-  g.beginPath(); g.rect(-10, -size, (w + 20) * k, size * 2); g.clip();
+  g.beginPath(); g.rect(-size * .2, -size, (w + size * .45) * k, size * 2); g.clip();
   g.fillStyle = o.col ?? S.ink; g.fillText(txt, 0, 0);
   g.restore();
   if (o.under && k > .9) { const u = clamp((k - .9) * 10); pen(g, [[x0, y + size * .52], [x0 + w * .55, y + size * .6], [x0 + w, y + size * .5]], { seed: o.seed ?? 7, lw: size * .05, k: u, col: o.underCol ?? S.red, over: 10 }); }
