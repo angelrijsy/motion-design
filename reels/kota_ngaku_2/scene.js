@@ -229,16 +229,16 @@ function drawJakarta(g, t) {
   if (a >= K.hook.conv && a < J.cam + .3) { st.expr = 'shock'; st.tgtF = [150, -560]; st.tgtB = [-150, -560]; }
   if (a >= K.tangerang.cam + .3 && a < J.cam + .3) st.f = -1;     // spins round: Tangerang is right behind him
   if (a >= J.cam + .3 && a < K.q.cam + .2) { const pf = a >= J.puff ? spring(a, J.puff, 1.6, 6) : 0; st.expr = a >= J.slip ? 'happy' : 'smug';
-    st.s = .6 * (1 + .08 * pf); st.lean = -.1 * pf; st.tgtF = [50, -610]; st.tgtB = [-50, -610]; }
+    st.s = .6 * (1 + .08 * pf); st.lean = -.1 * pf; st.tgtF = [96, -232]; st.tgtB = [-96, -232]; }
   if (a >= K.q.cam + .2) { st.expr = a >= K.q.flip ? 'shock' : 'smug'; st.tgtF = [260, -330]; st.tgtB = [-96, -232]; }
   if (a >= K.fly.t0) { st.expr = 'smug'; st.tgtF = [96, -232]; }
   C.puppet(g, CH.jak, st);
   // LA FONTE held overhead: his own brand
   if (a >= J.cam + .2 && a < K.q.cam + .3) {
     const s = C.slap(a, J.slip, .2), pf = a >= J.puff ? spring(a, J.puff, 1.6, 6) : 0, out = prog(a, K.q.cam, K.q.cam + .3, ease.in);
-    if (s.on) C.slip(g, x, y - 425 - 30 * pf - 600 * out, 'LA FONTE', { size: 44, sc: s.sc * (1 + .06 * pf), h: Math.max(s.h, out), rot: -.04 });
+    if (s.on) C.slip(g, x, y - 455 - 30 * pf - 600 * out, 'LA FONTE', { size: 44, sc: s.sc * (1 + .06 * pf), h: Math.max(s.h, out), rot: -.04 });
     const tg = C.slap(a, J.tag, .16);
-    if (tg.on && out < 1) { g.save(); g.globalAlpha = 1 - out; C.stampMark(g, x + 130, y - 370, 'BUKAN ITALIA', 1, -.1, 34); g.restore(); }
+    if (tg.on && out < 1) { g.save(); g.globalAlpha = 1 - out; C.stampMark(g, x + 70, y - 400 - 30 * pf - 600 * out, 'BUKAN ITALIA', 1, -.09, 28); g.restore(); }
   }
 }
 

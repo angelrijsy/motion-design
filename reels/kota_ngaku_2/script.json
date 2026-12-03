@@ -1,104 +1,110 @@
 {
-  "slug": "kota_ngaku_2",
-  "title": "Brand yang dikira dari Jakarta, part 2",
-  "lang": "id",
-  "style": "PROPOSED: same comic-history page as jakarta_ngaku (series look); decide at STOP #1",
-  "passages": [
-    "Lo kira brand-brand ini lahir di Jakarta? Ada satu yang namanya aja udah ngecoh.",
-    "Surabaya ngasih Kapal Api dari tahun {1927.|sembilan belas dua puluh tujuh.}",
-    "Solo ngasih kita Paramex.",
-    "Semarang ngasih kita Sido Muncul.",
-    "Tangerang ngasih kita Kecap Bango.",
-    "Jakarta ngasih kita La Fonte.",
-    "Terus yang ngecoh brand apa? Ayam Bakar Wong Solo.",
-    "Pendirinya emang orang Solo, tapi warung pertamanya buka di Medan tahun {1991.|sembilan belas sembilan puluh satu.}",
-    "Kota lo nyumbang brand apa? Komen di bawah."
-  ],
-  "sources": [
-    {
-      "url": "https://www.cnbcindonesia.com/market/20250802125530-17-654466/perantau-china-jualan-kopi-sukses-jadi-orang-terkaya-ri",
-      "proves": "Kapal Api coffee business began in Surabaya"
-    },
-    {
-      "url": "https://www.liputan6.com/hot/read/5141327/pt-santos-jaya-abadi-produsen-kopi-kapal-api-yang-legendaris",
-      "proves": "Kapal Api started 1927, Jl. Panggung, Surabaya"
-    },
-    {
-      "url": "https://www.idntimes.com/business/economy/pemilik-konimex-c1c2-01-6cnpl-72j77f",
-      "proves": "Konimex founded by Djoenaedi Joesoef in Solo, 1967"
-    },
-    {
-      "url": "https://www.idxchannel.com/inspirator/kisah-sukses-pendiri-konimex-awali-bisnis-dari-nol/all",
-      "proves": "Konimex founder and Solo origin"
-    },
-    {
-      "url": "https://megapolitan.antaranews.com/berita/304191/konimex-group-merayakan-hut-ke-57",
-      "proves": "Konimex Group age (founded 1967)"
-    },
-    {
-      "url": "https://www.halodoc.com/artikel/pt-konimex-profil-produk-dan-inovasi-farmasi-indonesia",
-      "proves": "Paramex is a Konimex product; Konimex founded 8 Jun 1967 in Solo (now based in Sukoharjo)"
-    },
-    {
-      "url": "https://www.cnbcindonesia.com/market/20261114211821-17-785286/dulu-penjaga-warung-di-petojo-sekarang-kaya-raya-punya-23000-toko",
-      "proves": "First Alfa Minimart (now Alfamart) opened 18 Oct 1999, Jl. Beringin Raya, Karawaci, Tangerang"
-    },
-    {
-      "url": "https://www.cnbcindonesia.com/market/20230316085425-17-422104/resign-dari-guru-pns-sosok-ini-pilih-jualan-ayam-kaya-raya",
-      "proves": "Puspo Wardoyo opened the first Ayam Bakar Wong Solo stall in Polonia, Medan"
-    },
-    {
-      "url": "https://www.inews.id/regional/jateng/kisah-sukses-pendiri-ayam-bakar-wong-solo-hanya-modal-rp24-juta-kini-punya-283-restoran/3",
-      "proves": "Puspo 'asli Solo'; started 1991 in Medan; name from grandfather Wongso"
-    },
-    {
-      "url": "https://kumparan.com/bengawannews/kisah-puspo-wardoyo-rintis-bisnis-bermodal-rp-2-4-juta-hingga-punya-283-restoran-1ynizrd7wz6",
-      "proves": "First stall Polonia, Medan; 'Wong' from grandfather Wongso, 'Solo' from the city"
-    },
-    {
-      "url": "https://www.sidomuncul.co.id/en/history.html",
-      "proves": "(official) the couple opened the jamu business named Sido Muncul on Jl. Mlaten Trenggulun, Semarang"
-    },
-    {
-      "url": "https://www.cnbcindonesia.com/market/20240927100513-17-575067/sejarah-di-balik-berdirinya-sido-muncul-jamu-indonesia-yang-mendunia",
-      "proves": "1951: Sido Muncul factory founded by Rachmat Sulistio, first production at Jl. Mlaten Trenggulun, Semarang"
-    },
-    {
-      "url": "https://katadata.co.id/berita/industri/6ab681db1e945/irwan-hidayat-ungkap-makna-sido-muncul-dan-perjalanan-usaha-sejak-1951",
-      "proves": "Sido Muncul's company journey dated from 1951 (Semarang)"
-    },
-    {
-      "url": "https://www.thejakartapost.com/life/2018/02/15/story-of-tangerangs-sweet-soy-sauce",
-      "proves": "Bango: Tangerang (Benteng) sweet soy sauce origin"
-    },
-    {
-      "url": "https://swa.co.id/read/50114/empat-kunci-sukses-bango-merajai-kecap",
-      "proves": "Kecap Bango began 1928 as a home business in Benteng, Tangerang (Tjoa Pit Boen); acquired by Unilever 2001"
-    },
-    {
-      "url": "https://tirto.id/mereka-yang-bertahan-lebih-dari-1-abad-oSw",
-      "proves": "(supporting) Bango history, Tangerang 1928"
-    },
-    {
-      "url": "https://www.unilever.co.id/en/news/press-releases/2025/with-a-new-mission-bango-showcases-the-power-of-soy-sauce-in-blending-tradition-and-modernity/",
-      "proves": "(official) Bango heritage brand under Unilever Indonesia"
-    },
-    {
-      "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-6335946/bukan-dari-italia-la-fonte-ternyata-produk-asli-ri-nih-yang-punya",
-      "proves": "La Fonte is a Bogasari (Indofood) brand, often mistaken for foreign because of its Italian name; Bogasari ran Indonesia's first pasta plant from 18 Dec 1991; Bogasari's mill at Tanjung Priok, Jakarta Utara"
-    },
-    {
-      "url": "https://www.idxchannel.com/milenomic/siapa-pemilik-la-fonte-brand-pasta-indonesia-yang-dikira-buatan-luar-negeri/all",
-      "proves": "La Fonte often mistaken for Italian pasta; Bogasari has its plant in Tanjung Priok, Jakarta Utara"
-    },
-    {
-      "url": "https://id.wikipedia.org/wiki/Bogasari",
-      "proves": "(supporting) 1991 pasta plant built inside Bogasari's Jakarta plant complex"
-    }
-  ],
-  "notes": "Part 2 of the jakarta_ngaku pillar, new content. v2 = the user's 8-line script; 'Part 2' is an on-screen stamp only. Replacements: Alfamart (used in another pillar) -> Kecap Bango, Tangerang (home business in Benteng, 1928; Unilever since 2001). Marimas -> Sido Muncul, Semarang: the brand Sido Muncul was founded in Semarang (official site; CNBC: 1951, Jl. Mlaten Trenggulun). Nuance: the founding family's jamu work (Tolak Angin) began in Yogyakarta in 1940, so the line names the brand Sido Muncul, not Tolak Angin, and gives no year. Paramex: made by Konimex, founded in Solo 1967 (now based in Sukoharjo, Solo Raya). Searched for a bigger brand with the Wong Solo pattern (named after a city, born in another): none found that fits better (closest hits were foreign-sounding names like Holland Bakery/HokBen, which were born in Jakarta and break the pillar). Wong Solo kept. Checked and dropped earlier: Mayora (founded in Jakarta), Batik Keris (dates disagree). v3: La Fonte added as 'Jakarta ngasih kita La Fonte.' La Fonte is Indonesian (Bogasari, a Jakarta company at Tanjung Priok); Detik and IDX Channel both say it is often mistaken for Italian. The pasta plant's exact site is stated only by Wikipedia (inside Bogasari's Jakarta complex), so the line credits Jakarta via the company and makes no claim about the plant address. On screen: a small 'BUKAN ITALIA' tag (Detik/IDX).",
-  "voice": {
-    "engine": "edge",
-    "note": "same voice setup as the previous reels unless the user chooses otherwise"
+ "slug": "kota_ngaku_2",
+ "title": "Brand yang dikira dari Jakarta, part 2",
+ "lang": "id",
+ "style": "PROPOSED: same comic-history page as jakarta_ngaku (series look); decide at STOP #1",
+ "passages": [
+  "Lo kira brand-brand ini lahir di Jakarta? Ada satu yang namanya aja udah ngecoh.",
+  "Surabaya ngasih Kapal Api dari tahun {1927.|sembilan belas dua puluh tujuh.}",
+  "Solo ngasih kita Paramex.",
+  "Semarang ngasih kita Sido Muncul.",
+  "Tangerang ngasih kita Kecap Bango.",
+  "Jakarta ngasih kita La Fonte.",
+  "Terus yang ngecoh brand apa? Ayam Bakar Wong Solo.",
+  "Pendirinya emang orang Solo, tapi warung pertamanya buka di Medan tahun {1991.|sembilan belas sembilan puluh satu.}",
+  "Kota lo nyumbang brand apa? Komen di bawah."
+ ],
+ "sources": [
+  {
+   "url": "https://www.cnbcindonesia.com/market/20250802125530-17-654466/perantau-china-jualan-kopi-sukses-jadi-orang-terkaya-ri",
+   "proves": "Kapal Api coffee business began in Surabaya"
+  },
+  {
+   "url": "https://www.liputan6.com/hot/read/5141327/pt-santos-jaya-abadi-produsen-kopi-kapal-api-yang-legendaris",
+   "proves": "Kapal Api started 1927, Jl. Panggung, Surabaya"
+  },
+  {
+   "url": "https://www.idntimes.com/business/economy/pemilik-konimex-c1c2-01-6cnpl-72j77f",
+   "proves": "Konimex founded by Djoenaedi Joesoef in Solo, 1967"
+  },
+  {
+   "url": "https://www.idxchannel.com/inspirator/kisah-sukses-pendiri-konimex-awali-bisnis-dari-nol/all",
+   "proves": "Konimex founder and Solo origin"
+  },
+  {
+   "url": "https://megapolitan.antaranews.com/berita/304191/konimex-group-merayakan-hut-ke-57",
+   "proves": "Konimex Group age (founded 1967)"
+  },
+  {
+   "url": "https://www.halodoc.com/artikel/pt-konimex-profil-produk-dan-inovasi-farmasi-indonesia",
+   "proves": "Paramex is a Konimex product; Konimex founded 8 Jun 1967 in Solo (now based in Sukoharjo)"
+  },
+  {
+   "url": "https://www.cnbcindonesia.com/market/20261114211821-17-785286/dulu-penjaga-warung-di-petojo-sekarang-kaya-raya-punya-23000-toko",
+   "proves": "First Alfa Minimart (now Alfamart) opened 18 Oct 1999, Jl. Beringin Raya, Karawaci, Tangerang"
+  },
+  {
+   "url": "https://www.cnbcindonesia.com/market/20230316085425-17-422104/resign-dari-guru-pns-sosok-ini-pilih-jualan-ayam-kaya-raya",
+   "proves": "Puspo Wardoyo opened the first Ayam Bakar Wong Solo stall in Polonia, Medan"
+  },
+  {
+   "url": "https://www.inews.id/regional/jateng/kisah-sukses-pendiri-ayam-bakar-wong-solo-hanya-modal-rp24-juta-kini-punya-283-restoran/3",
+   "proves": "Puspo 'asli Solo'; started 1991 in Medan; name from grandfather Wongso"
+  },
+  {
+   "url": "https://kumparan.com/bengawannews/kisah-puspo-wardoyo-rintis-bisnis-bermodal-rp-2-4-juta-hingga-punya-283-restoran-1ynizrd7wz6",
+   "proves": "First stall Polonia, Medan; 'Wong' from grandfather Wongso, 'Solo' from the city"
+  },
+  {
+   "url": "https://www.sidomuncul.co.id/en/history.html",
+   "proves": "(official) the couple opened the jamu business named Sido Muncul on Jl. Mlaten Trenggulun, Semarang"
+  },
+  {
+   "url": "https://www.cnbcindonesia.com/market/20240927100513-17-575067/sejarah-di-balik-berdirinya-sido-muncul-jamu-indonesia-yang-mendunia",
+   "proves": "1951: Sido Muncul factory founded by Rachmat Sulistio, first production at Jl. Mlaten Trenggulun, Semarang"
+  },
+  {
+   "url": "https://katadata.co.id/berita/industri/6ab681db1e945/irwan-hidayat-ungkap-makna-sido-muncul-dan-perjalanan-usaha-sejak-1951",
+   "proves": "Sido Muncul's company journey dated from 1951 (Semarang)"
+  },
+  {
+   "url": "https://www.thejakartapost.com/life/2018/02/15/story-of-tangerangs-sweet-soy-sauce",
+   "proves": "Bango: Tangerang (Benteng) sweet soy sauce origin"
+  },
+  {
+   "url": "https://swa.co.id/read/50114/empat-kunci-sukses-bango-merajai-kecap",
+   "proves": "Kecap Bango began 1928 as a home business in Benteng, Tangerang (Tjoa Pit Boen); acquired by Unilever 2001"
+  },
+  {
+   "url": "https://tirto.id/mereka-yang-bertahan-lebih-dari-1-abad-oSw",
+   "proves": "(supporting) Bango history, Tangerang 1928"
+  },
+  {
+   "url": "https://www.unilever.co.id/en/news/press-releases/2025/with-a-new-mission-bango-showcases-the-power-of-soy-sauce-in-blending-tradition-and-modernity/",
+   "proves": "(official) Bango heritage brand under Unilever Indonesia"
+  },
+  {
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-6335946/bukan-dari-italia-la-fonte-ternyata-produk-asli-ri-nih-yang-punya",
+   "proves": "La Fonte is a Bogasari (Indofood) brand, often mistaken for foreign because of its Italian name; Bogasari ran Indonesia's first pasta plant from 18 Dec 1991; Bogasari's mill at Tanjung Priok, Jakarta Utara"
+  },
+  {
+   "url": "https://www.idxchannel.com/milenomic/siapa-pemilik-la-fonte-brand-pasta-indonesia-yang-dikira-buatan-luar-negeri/all",
+   "proves": "La Fonte often mistaken for Italian pasta; Bogasari has its plant in Tanjung Priok, Jakarta Utara"
+  },
+  {
+   "url": "https://id.wikipedia.org/wiki/Bogasari",
+   "proves": "(supporting) 1991 pasta plant built inside Bogasari's Jakarta plant complex"
   }
+ ],
+ "notes": "Part 2 of the jakarta_ngaku pillar, new content. v2 = the user's 8-line script; 'Part 2' is an on-screen stamp only. Replacements: Alfamart (used in another pillar) -> Kecap Bango, Tangerang (home business in Benteng, 1928; Unilever since 2001). Marimas -> Sido Muncul, Semarang: the brand Sido Muncul was founded in Semarang (official site; CNBC: 1951, Jl. Mlaten Trenggulun). Nuance: the founding family's jamu work (Tolak Angin) began in Yogyakarta in 1940, so the line names the brand Sido Muncul, not Tolak Angin, and gives no year. Paramex: made by Konimex, founded in Solo 1967 (now based in Sukoharjo, Solo Raya). Searched for a bigger brand with the Wong Solo pattern (named after a city, born in another): none found that fits better (closest hits were foreign-sounding names like Holland Bakery/HokBen, which were born in Jakarta and break the pillar). Wong Solo kept. Checked and dropped earlier: Mayora (founded in Jakarta), Batik Keris (dates disagree). v3: La Fonte added as 'Jakarta ngasih kita La Fonte.' La Fonte is Indonesian (Bogasari, a Jakarta company at Tanjung Priok); Detik and IDX Channel both say it is often mistaken for Italian. The pasta plant's exact site is stated only by Wikipedia (inside Bogasari's Jakarta complex), so the line credits Jakarta via the company and makes no claim about the plant address. On screen: a small 'BUKAN ITALIA' tag (Detik/IDX).",
+ "voice": {
+  "engine": "edge",
+  "note": "same voice setup as the previous reels unless the user chooses otherwise"
+ },
+ "logo_sources": {
+  "kapal_api.png": "https://commons.wikimedia.org/wiki/File:KapalApi-Logo.png",
+  "sido_muncul.png": "https://commons.wikimedia.org/wiki/File:Logo_Official_SidoMuncul._Tbk.svg (Wikimedia 1280 px render; trademark of PT Industri Jamu dan Farmasi Sido Muncul Tbk)",
+  "bango.png": "https://id.wikipedia.org/wiki/Berkas:Kecap_Bango.png (160 px source, upscaled; non-free logo of PT Unilever Indonesia, used on Wikipedia as fair use)",
+  "paramex/la_fonte/wong_solo": "no clean official file reachable (brand sites blocked by the network proxy, none on Commons); these slips are text-only"
+ }
 }
