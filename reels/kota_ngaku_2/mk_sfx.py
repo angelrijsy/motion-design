@@ -23,7 +23,7 @@ add = lambda t, ty, g, **k: ev.append(dict(t=round(max(0, t), 3), type=ty, gain=
 
 # hook: six logo cards land (soft patter), JAKARTA? stamp, cards flick face-down, stack on "Ada", five leave on "satu", pen ring on "ngecoh"
 for i in range(0, 6, 2): add(.02 + i * .045, "pop", .16)
-add(T("kira") - .02, "stamp", .5)
+add(T("jakarta") - .04, "stamp", .55)
 for i in range(6): add(E("jakarta") + .12 + i * .06 + .1, "pop", .1)
 add(T("ada") - .35, "whoosh", .3, len=.5)
 add(T("satu"), "whoosh", .3, len=.45)
