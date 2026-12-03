@@ -5,7 +5,7 @@
   "style": "urban sketch pen & wash (vendor/sketch.js), 1080x1920, 30 fps",
   "passages": [
     "Dokter bilang penyakit ini nggak ada... tapi kita tetep beli obatnya.",
-    "Namanya masuk angin. Di buku kedokteran, nggak bakal ketemu.",
+    "Namanya masuk angin. Istilah ini nggak ada di buku kedokteran.",
     "Tapi ada satu brand yang puluhan tahun jualin obatnya. Tolak Angin.",
     "Dulu, jamu itu dianggap minuman orang kampung.",
     "Terus mereka keluarin satu tagline: Orang Pintar, Minum Tolak Angin.",
@@ -24,6 +24,9 @@
     "pauses": {
       "8": {
         "set": 0.5
+      },
+      "1": {
+        "delta": -0.3
       }
     },
     "note": "same voice and pause controls as pocari_sweat (tools/voice_edge.py); colloquial schwa words checked by ear"

@@ -15,7 +15,7 @@ function anchors() {
   const A = (w, n = 1) => T(w, n);
   K = { nggak1: A('nggak'), ada: A('ada'), tapi1: A('tapi'), tetep: A('tetep'), beli: A('beli'), obat1: A('obatnya'),
     namanya: A('Namanya'), masuk1: A('masuk'), angin1: A('angin'), di: A('Di'), buku: A('buku'), kedokteran: A('kedokteran'),
-    nggak2: A('nggak', 2), ketemu: A('ketemu'), tapi2: A('tapi', 2), puluhan: A('puluhan'), tahun: A('tahun'), jualin: A('jualin'),
+    nggak2: A('nggak', 2), istilah: A('Istilah'), ini2: A('ini', 2), tapi2: A('tapi', 2), puluhan: A('puluhan'), tahun: A('tahun'), jualin: A('jualin'),
     obat2: A('obatnya', 2), tolak1: A('Tolak'), angin2: A('angin', 2), dulu: A('Dulu'), jamu1: A('jamu'), dianggap: A('dianggap'),
     minuman1: A('minuman'), orang0: A('orang'), kampung: A('kampung'), terus: A('Terus'),
     keluarin: A('keluarin'), tagline: A('tagline'), orang1: A('orang', 2), pintar1: A('Pintar'), minum1: A('Minum'),
@@ -34,7 +34,7 @@ function anchors() {
 function shots() { const o = {
   // grammar: inside a panel the zoom only goes one way (slow push or hold). A new framing is a hard CUT on a word, never zoom in-out-in.
   0: [],
-  1: [[K.di - .05, 540, 900, 1.0, 'cut']],
+  1: [[K.istilah - .05, 540, 900, 1.0, 'cut']],
   2: [[K.tolak1 - .05, 540, 900, 1.0, 'cut']],
   3: [[K.jamu1 - .05, 500, 940, 1.08], [K.kampung - .05, 600, 940, 1.08]],
   5: [[K.pinter - .05, 450, 880, 1.22]],
@@ -42,8 +42,8 @@ function shots() { const o = {
   7: [[K.jualan2 - .05, 540, 900, 1.12]],
 };
   o[0].arr = [540, 800, 1.0]; o[0].end = 1.06;  // hook: whole claim + both figures, one slow push from frame 0
-  o[1].arr = [540, 560, 1.25]; o[1].end = 1.08; // book: close on the headline, CUT wide on "Di buku", then a slow push to the ring
-  o[2].arr = [285, 750, 1.32];      // warung: close on the calendar, CUT wide as the brand blooms on "Tolak"
+  o[1].arr = [540, 560, 1.25]; o[1].end = 1.08; // book: close on the headline, CUT wide on "Istilah", then a slow push to the blank slot
+  o[2].arr = [285, 900, 1.15];      // warung: close on the calendar, CUT wide as the brand blooms on "Tolak"
   o[6].arr = [560, 1100, 1.6];      // classroom opens close on the red pencil that never lands
   return o; }
 let CAMKEYS = null;
@@ -96,7 +96,7 @@ function P0(g, t) {
   wash(g, { poly: [[40, 560], [1040, 560], [1040, 1490], [40, 1490]] }, S.teal, { a: .2, arrive: { x: 300, y: 1000, r: lerp(800, 1300, prog(t, 0, .7)) }, seed: 1 });
   hand(g, 'Kata dokter, penyakit ini...', 50, 230, 86);                                         // frame 0 carries the claim
   { const k = 1, z = 1 + .16 * Math.exp(-twos12(t) * 9) * Math.cos(twos12(t) * 18) + .1 * Math.exp(-Math.max(0, t - K.nggak1) * 9) * (t >= K.nggak1); g.save(); g.translate(540, 410); g.scale(z, z); g.rotate(-.05 * Math.exp(-twos12(t) * 9) * Math.cos(twos12(t) * 18)); g.translate(-540, -410);
-    hand(g, 'NGGAK ADA!', 540, 410, 168, { k, col: S.red, align: 'center' }); { const w = handWidth(g, 'NGGAK ADA!', 168); pen(g, [[540 - w / 2, 498], [540, 504], [540 + w / 2, 494]], { seed: 3, lw: 8, col: S.red, over: 10, k: prog(t, K.ada - .05, K.ada + .2, ease.lin) }); } g.restore(); }
+    hand(g, 'NGGAK ADA!', 540, 410, 168, { k, col: S.red, align: 'center' }); { const w = handWidth(g, 'NGGAK ADA!', 168); pen(g, [[540 - w / 2, 498], [540, 504], [540 + w / 2, 494]], { seed: 3, lw: 8, col: S.red, over: 10, k: prog(t, 0, .45, ease.lin) }); } g.restore(); }
   sachet(g, t, 540, 1168, .5, 8, 0, { rot: .06 });                               // the product stays a mystery until 'Tolak Angin'
   g.save(); { const q = 1 + .07 * Math.sin(twos12(t) * 7); g.translate(540, 1132); g.scale(q, q); g.rotate(.05 * Math.sin(twos12(t) * 5)); g.translate(-540, -1132); }
   dab(g, 540, 1132, 62, S.cream, { a: .97, seed: 12, sq: 1 }); pen(g, pts.ell(540, 1132, 62, 62), { seed: 13, lw: 3, over: 0, gap: false });
@@ -125,19 +125,18 @@ function P0(g, t) {
 function P1(g, t) {
   const t0 = K.p[1];
   hand(g, 'MASUK ANGIN', 170, 210, 108, { k: kd(t, K.namanya - .1, .45) });
-  hand(g, '= ?', 790, 210, 108, { k: kd(t, K.angin1 - .05, .2), col: S.red });
   wash(g, { poly: [[120, 440], [960, 420], [970, 1400], [110, 1420]] }, S.rose, { a: .32, arrive: { x: 540, y: 900, r: lerp(0, 950, prog(t, K.namanya + .1, K.namanya + .9)) }, seed: 61 });
   penBox(g, 120, 440, 420, 960, { seed: 62, k: kd(t, t0 - .35, .5) }); penBox(g, 540, 440, 420, 960, { seed: 63, k: kd(t, t0 - .2, .5) });
-  hand(g, 'Buku Kedokteran', 160, 540, 60, { k: kd(t, t0 + .1, .4), w: 700 });
+  hand(g, 'Buku Kedokteran', 160, 540, 60, { k: kd(t, K.buku - .1, .4), w: 700 });
   for (let i = 0; i < 6; i++) pen(g, pts.line(160, 640 + i * 110, 500, 640 + i * 110 + (i % 2) * 4), { seed: 64 + i, lw: 1.6, col: S.inkSoft, k: kd(t, t0 - .1 + i * .06, .3) });
   ['Maag', 'Malaria', '', 'Migrain', 'Miopi', 'Morbili'].forEach((w, i) => { const y = 580 + i * 130;
     if (w) hand(g, w, 590, y, 70, { k: kd(t, t0 + i * .08, .25), w: 600 });
     else pen(g, pts.line(590, y + 26, 900, y + 22), { seed: 70, lw: 2, col: S.inkSoft, k: kd(t, t0 + i * .08, .25) }); });
   ring(g, 745, 840, 205, 64, { k: kd(t, K.kedokteran - .05, .45), seed: 71, lw: 5 });
-  hand(g, 'nggak', 170, 940, 96, { k: kd(t, K.nggak2 - .05, .3), col: S.red, rot: -.08 }); hand(g, 'ketemu!', 170, 1060, 96, { k: kd(t, K.ketemu - .05, .3), col: S.red, rot: -.08 });
-  arrow(g, [420, 960], [580, 860], { k: kd(t, K.ketemu + .2, .25), col: S.red, seed: 72, bend: -20, lw: 4 });
-  hand(g, 'Alodokter: "bukan istilah medis', 140, 330, 52, { k: kd(t, K.namanya + .4, .5), w: 600 });
-  hand(g, 'dan bukan pula suatu penyakit"', 140, 390, 52, { k: kd(t, K.namanya + .8, .5), w: 600 });
+  { const gone = prog(t, K.nggak2, K.nggak2 + .5); g.save(); g.globalAlpha = 1 - .7 * gone;     // pencilled where it should be, then struck out
+    hand(g, 'masuk angin?', 580, 846, 76, { k: kd(t, K.ini2 - .1, .35), col: '#8A7B6C', w: 600 }); g.restore(); }
+  pen(g, [[572, 834], [950, 818]], { seed: 72, lw: 9, col: S.red, over: 0, gap: false, k: kd(t, K.nggak2 - .02, .2) });
+  hand(g, 'Alodokter: "bukan istilah medis"', 140, 340, 62, { k: kd(t, K.istilah - .05, .5), w: 800 });
 }
 // ---------- panel 2: warung, sachet strips are the one coloured thing ----------
 function P2(g, t) {
@@ -187,10 +186,10 @@ function P4(g, t) {
   for (let i = 0; i < 2; i++) pen(g, [[300 + i * 480, 1470], [300 + i * 480, 1040]], { seed: 161 + i, lw: 5, k: kd(t, t0 - .2, .5) });
   penBox(g, 100, 420, 880, 620, { seed: 164, k: kd(t, t0 - .1, .6), lw: 4 });
   const roll = prog(t, K.keluarin - .1, K.orang1 - .05, ease.inOut), out = prog(t, K.orang1 - .05, K.orang1 + .55, ease.in);
-  if (roll > 0) wash(g, { poly: [[120, 430], [lerp(120, 960, roll), 430], [lerp(120, 960, roll), 1030], [120, 1030]] }, S.cream, { a: .8, seed: 168, off: 0 });
-  if (out < 1 && t > K.terus - .3) { const rx = lerp(120, 960, roll) + out * 520;
-    pen(g, [[rx, 430], [rx, 1030]], { seed: 165, lw: 22, col: S.ochre, over: 0, gap: false, wob: 0 }); pen(g, [[rx, 740], [rx + 160, 1180]], { seed: 166, lw: 6 });
-    figure(g, t, { x: rx + 200, y: 1480, s: 1.1, dir: -1, seed: 251, shirt: S.leaf, pants: S.violet, expr: 'calm', hl: { x: 40, y: -250 }, hr: { x: 36, y: -273 } }); }
+  if (roll > 0) wash(g, { poly: [[120, 430], [lerp(120, 960, roll), 430], [lerp(120, 960, roll), 1030], [120, 1030]] }, S.sachet, { a: .3, seed: 168, off: 0, bloom: false });
+  if (out < 1 && t > K.terus - .3) { const rx = lerp(120, 960, roll) + out * 700, fx = Math.max(170, rx - 190) + out * 500;
+    pen(g, [[rx, 430], [rx, 1030]], { seed: 165, lw: 22, col: S.sachet, over: 0, gap: false, wob: 0 }); pen(g, [[rx, 740], [fx + 40, 1175]], { seed: 166, lw: 6 });
+    figure(g, t, { x: fx, y: 1480, s: 1.1, dir: 1, seed: 251, shirt: S.leaf, pants: S.violet, expr: 'calm', hl: { x: 40, y: -250 }, hr: { x: 36, y: -273 } }); }
   [['ORANG', K.orang1, 540, S.ink], ['PINTAR', K.pintar1, 680, S.red], ['MINUM', K.minum1, 820, S.ink], ['TOLAK ANGIN', K.tolak2, 950, S.teal]].forEach(([w, t1, y, c]) =>
     hand(g, w, 540, y, w.length > 6 ? 120 : 132, { k: kd(t, t1 - .08, .22), align: 'center', col: c, rot: -.01 }));
   if (t > K.tolak2 - .1) { const p = prog(t, K.tolak2 - .1, K.tolak2 + .15, ease.out); sachet(g, t, 790, 1250 + (1 - p) * 40, 1.25 * (1 + (1 - p) * .2), 169, 1, { tape: true, rot: .07 }); }
@@ -285,5 +284,5 @@ function scene(g, t) {
 startSketch({
   build: async () => { anchors(); try { PIMG = await loadImg('./footage/product.png'); } catch (e) { PIMG = null; } },
   draw: (g, t) => scene(g, t),
-  overlay: (g, t) => { captionHand(g, t, { keys: KEYS, y: 1680, size: 82 }); finishSketch(g); },
+  overlay: (g, t) => { captionHand(g, t, { keys: KEYS, y: 1480, size: 82 }); finishSketch(g); },   // captions sit above the Reels/TikTok bottom UI
 });

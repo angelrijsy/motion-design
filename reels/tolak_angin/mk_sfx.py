@@ -21,7 +21,7 @@ def a(t, typ, gain=None, L=None):
 for w, n in [('Namanya', 1), ('Tapi', 2), ('Dulu', 1), ('Terus', 1), ('Tiba-tiba', 1), ('Dan', 1), ('Mereka', 4)]:
     a(T(w, n) - .42, 'swish', .22, .5)                       # camera glides to the next sketchbook panel
 a(T('nggak') - .04, 'pen', .45, .4); a(T('beli'), 'kaching', .3)
-a(T('masuk') - .05, 'pen', .35, .45); a(T('kedokteran') - .05, 'pen', .3, .45); a(T('nggak', 2) - .05, 'pen', .3, .3); a(T('ketemu') + .2, 'pop', .3)
+a(T('masuk') - .05, 'pen', .35, .45); a(T('kedokteran') - .05, 'pen', .3, .45); a(T('nggak', 2) - .05, 'pen', .3, .3); a(T('ini', 2) - .1, 'pen', .25, .35)
 a(T('puluhan') - .05, 'pen', .3, .5); a(T('Tolak') - .05, 'pen', .35, .45); a(T('Tolak'), 'ding', .25)
 a(T('minuman') - .05, 'pen', .3, .5); a(T('kampung') - .05, 'pen', .3, .4); a(T('kampung') + .3, 'pen', .35, .25)
 a(T('keluarin') - .1, 'swish', .25, 1.2)
