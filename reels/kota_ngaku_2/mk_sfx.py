@@ -18,7 +18,7 @@ def E(w, n=1):
             if k == n: return x["e"]
     raise SystemExit(f"missing {w} {n}")
 ev = []
-BOOST = {"stamp": 1.6, "whoosh": 1.5, "zip": 3.4, "type": 3.2, "pop": 3.4, "ding": 4.2, "boing": 3.2}  # measured: soft hits peak ~10-16 dB under the voice
+BOOST = {"stamp": 2.9, "whoosh": 1.5, "zip": 3.4, "type": 3.2, "pop": 3.4, "ding": 7.0, "boing": 3.2}  # measured: soft hits peak ~10-16 dB under the voice
 add = lambda t, ty, g, **k: ev.append(dict(t=round(max(0, t), 3), type=ty, gain=round(g * BOOST[ty], 3), **k))
 
 # hook: six logo cards land (soft patter), JAKARTA? stamp, cards flick face-down, stack on "Ada", five leave on "satu", pen ring on "ngecoh"
@@ -42,7 +42,7 @@ add(T("wong") - .06, "whoosh", .18, len=.25); add(T("wong") + .05, "stamp", .35)
 # flies to Solo (pin), thread pulls taut, yank to Medan, stall slaps, 1991 tag
 add(T("pendirinya") + .05, "whoosh", .3, len=.6); add(T("solo", 3) - .02, "stamp", .3)
 add(T("warung"), "boing", .18); add(T("pertamanya") - .12, "whoosh", .42, len=.7)
-add(T("medan") - .02, "stamp", .45); add(T("1991"), "pop", .36)
+add(T("medan") - .02, "stamp", .45); add(T("1991"), "pop", .36); add(T("1991") + .5, "pop", .2)
 # pull back over the page, push to the "?" patch, scissors snip, flip, hit on "bawah"
 add(T("kota") - 1.25 + .2, "whoosh", .3, len=.6); add(T("kota") + .05, "pop", .3)
 add(T("nyumbang") - .15, "whoosh", .25, len=.5); add(T("nyumbang") + .05, "type", .26, len=.45)
