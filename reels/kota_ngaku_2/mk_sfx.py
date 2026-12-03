@@ -22,7 +22,8 @@ BOOST = {"stamp": 2.9, "whoosh": 1.5, "zip": 3.4, "type": 3.2, "pop": 3.4, "ding
 add = lambda t, ty, g, **k: ev.append(dict(t=round(max(0, t), 3), type=ty, gain=round(g * BOOST[ty], 3), **k))
 
 # hook: six logo cards land (soft patter), JAKARTA? stamp, cards flick face-down, stack on "Ada", five leave on "satu", pen ring on "ngecoh"
-for i in (0, 2, 4, 5): add(W[i]["s"], "pop", .14)
+add(0.02, "stamp", .3)
+for i in (1, 2, 3, 4, 5): add(W[i]["s"] - .04 + .08, "pop", .12)
 add(T("jakarta") - .04, "stamp", .55)
 add(E("jakarta") + .25, "pop", .1); add(E("jakarta") + .5, "pop", .08)
 add(T("ada") - .35, "whoosh", .3, len=.5)
@@ -38,11 +39,11 @@ add(T("1927"), "pop", .36)
 add(T("kalau") - .35 + .2, "whoosh", .3, len=.45); add(T("la") - .02, "stamp", .38); add(T("betul"), "boing", .22); add(T("jakarta", 2) - .05, "stamp", .42)
 # back to the mystery card: wobble, flip + ding on "Wong"
 add(T("terus") - .35 + .2, "whoosh", .3, len=.45); add(T("ngecoh", 2), "pop", .14); add(T("brand", 1), "pop", .1)
-add(T("wong") - .06, "whoosh", .18, len=.25); add(T("wong") + .05, "stamp", .35); add(T("wong") + .1, "ding", .26)
+add(T("ayam") - .06, "whoosh", .18, len=.25); add(T("ayam") + .05, "stamp", .35); add(T("ayam") + .1, "ding", .26)
 # flies to Solo (pin), thread pulls taut, yank to Medan, stall slaps, 1991 tag
 add(T("pendirinya") + .05, "whoosh", .3, len=.6); add(T("solo", 3) - .02, "stamp", .3)
 add(T("warung"), "boing", .18); add(T("pertamanya") - .12, "whoosh", .42, len=.7)
-add(T("medan") - .02, "stamp", .45); add(T("1991"), "pop", .36); add(T("1991") + .5, "pop", .2)
+add(T("buka") + .1, "stamp", .45); add(T("la") + .75, "pop", .1); add(T("1991"), "pop", .36); add(T("1991") + .5, "pop", .2)
 # pull back over the page, push to the "?" patch, scissors snip, flip, hit on "bawah"
 add(T("kota") - 1.25 + .2, "whoosh", .3, len=.6); add(T("kota") + .05, "pop", .3)
 add(T("nyumbang") - .15, "whoosh", .25, len=.5); add(T("nyumbang") + .05, "type", .26, len=.45)

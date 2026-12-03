@@ -27,7 +27,7 @@ const CH = {
 // where each region's puppet stands (dx from its city) and which way it faces (-1 = looks west)
 const STAND = { surabaya: [160, -1], solo: [200, -1], semarang: [-270, 1], tangerang: [-190, 1] };
 // slip layout: [dx, dy, text, rot, size]; dy > 0 hangs below the dot, dy < 0 floats above it
-const LAYOUT = { surabaya: [-40, -150, 'KAPAL API', -.03, 54], solo: [0, 150, 'PARAMEX', .03, 54], semarang: [20, -150, 'SIDO MUNCUL', -.03, 54], tangerang: [-40, 150, 'BANGO', .03, 54] };
+const LAYOUT = { surabaya: [-40, -150, 'KAPAL API', -.03, 54], solo: [0, 150, 'PARAMEX', .03, 54], semarang: [90, -150, 'SIDO MUNCUL', -.03, 54], tangerang: [-40, 150, 'BANGO', .03, 54] };
 const LABEL = { surabaya: { dy: 38, dx: -10, align: 'right' }, semarang: { dy: 38 }, solo: { dy: -38 }, tangerang: { dy: 42, dx: -14, align: 'right' } };
 
 // ---------------- timing ----------------
@@ -45,12 +45,12 @@ function timing() {
     semarang: { cam: t('semarang') - .35, pop: t('semarang') + .1, tear: t('sido') - .05, slip: t('muncul') },
     tangerang: { cam: t('tangerang') - .35, pop: t('tangerang') + .1, tear: t('kecap') - .05, slip: t('bango') },
     jak: { cam: t('kalau') - .35, slip: t('la') - .02, puff: t('betul'), tag: t('jakarta', 2) - .05 },
-    q: { cam: t('terus') - .35, wob: t('ngecoh', 2), brand: t('brand', 1), apa: t('apa', 1), flip: t('wong') - .06, ring: t('wong') + .2 },
+    q: { cam: t('terus') - .35, wob: t('ngecoh', 2), brand: t('brand', 1), apa: t('apa', 1), flip: t('ayam') - .06, ring: t('ayam') + .2 },
     fly: { t0: t('pendirinya') + .05, t1: t('solo', 3) - .02 },
-    yank: { thread: t('tapi') - .05, taut: t('warung'), t0: t('pertamanya') - .12, t1: t('buka') + .08, stall: t('medan') - .02, year: t('1991') },
+    yank: { thread: t('tapi') - .05, taut: t('warung'), t0: t('pertamanya') - .12, t1: t('buka') + .08, stall: t('buka') + .1, year: t('1991') },
     end: { komen: t('komen'), cam: t('kota') - 1.25, q: t('kota') + .05, push: t('nyumbang') - .15, sc: t('kota') + .2, cut0: t('nyumbang') + .05, bawah: t('bawah'), cut: e('bawah') + .4 },
   };
-  K.hook.lands = window.WORDS_DATA.words.slice(0, 6).map((w, i) => Math.max(0, w.s - .04));   // Lo, kira, brand-brand, ini, lahir, di: one card per word
+  { const ws = window.WORDS_DATA.words; K.hook.lands = [1, 2, 3, 4, 5, 0].map(j => j ? ws[j].s - .04 : 0); }   // the '?' card is down on frame 1, then one logo per word: kira, brand-brand, ini, lahir, di
   K.tears = ['surabaya', 'solo', 'semarang', 'tangerang'].map(k => [k, K[k].tear]);
   K.end.hops = HOPS.map((_, i) => K.end.cam + .62 + i * .13);   // overview: every brand hops once, west to east then up to Medan
 }
@@ -67,8 +67,8 @@ function camera(t) {
   const k = K, [rx, ry] = REST;
   const hook = view(830, 1420, 1.15);
   const keys = [
-    { t: 0, ...view(1020, 1335, 1.5) },
-    { t: k.hook.conv - .35, ...view(1040, 1345, 1.62), e: ease.inOut },
+    { t: 0, ...view(1000, 1385, 1.72) },
+    { t: k.hook.conv - .35, ...view(1000, 1390, 1.84), e: ease.inOut },
     { t: k.hook.conv + .2, ...hook, e: ease.inOutExpo },
     { t: k.hook.ring + .3, ...view(900, 1400, 1.22), e: ease.out },
     { t: k.surabaya.cam, ...view(900, 1400, 1.23), e: ease.out },
@@ -84,18 +84,18 @@ function camera(t) {
     { t: k.jak.puff, ...view(470, 1385, 1.4), e: ease.out },
     { t: k.jak.puff + .3, ...view(440, 1450, 1.6), e: ease.outExpo },
     { t: k.q.cam, ...view(440, 1455, 1.66), e: ease.out },
-    { t: k.q.cam + .45, ...view(1000, 1250, 1.45), e: ease.inOutExpo },
-    { t: k.q.flip, ...view(1000, 1250, 1.62), e: ease.inOut },
-    { t: k.q.flip + .3, ...view(1000, 1260, 1.55), e: ease.outExpo },
-    { t: k.fly.t0, ...view(1000, 1260, 1.57), e: ease.out },
+    { t: k.q.cam + .45, ...view(1000, 1300, 1.62), e: ease.inOutExpo },
+    { t: k.q.flip, ...view(1000, 1310, 1.72), e: ease.inOut },
+    { t: k.q.flip + .3, ...view(1000, 1310, 1.66), e: ease.outExpo },
+    { t: k.fly.t0, ...view(1000, 1310, 1.68), e: ease.out },
     { t: k.fly.t1 + .1, ...view(1400, 1770, 1.38), e: ease.inOutExpo },
     { t: k.yank.taut, ...view(1400, 1750, 1.36), e: ease.out },
     { t: k.yank.t1 + .05, ...view(1215, 700, 1.3), e: ease.inOutExpo },
     { t: k.end.cam, ...view(1215, 690, 1.42), e: ease.inOut },
     { t: k.end.cam + .55, ...view(1000, 1250, .79), e: ease.inOutExpo },
-    { t: k.end.push, ...view(1000, 1260, .86), e: ease.inOut },
-    { t: k.end.push + .5, ...view(1060, 1610, 1.18), e: ease.inOutExpo },
-    { t: k.end.cut + .2, ...view(1060, 1580, 1.26), e: ease.inOut },
+    { t: k.end.push, ...view(1000, 1250, .84), e: ease.inOut },
+    { t: k.end.push + .55, ...view(900, 1095, .98), e: ease.inOutExpo },
+    { t: k.end.cut + .2, ...view(900, 1090, 1.0), e: ease.inOut },
   ];
   const c = track(keys, t);
   const hits = [[k.surabaya.slip, 7], [k.solo.slip, 7], [k.semarang.slip, 7], [k.tangerang.slip, 7], [k.jak.slip + .1, 10], [k.jak.tag, 6],
@@ -187,7 +187,7 @@ function hookPile(g, t) {
     const k = order.indexOf(i), sat = clamp((t - H.satu - k * .03) / .5), sat2 = sat * sat;
     if (sat >= 1) return;
     const x = lerp(x0, cx + (k - 2.5) * 5, conv) + (k % 2 ? 1 : -1) * 900 * sat2, y = lerp(y0, cy - k * 5, conv) - 500 * sat + 150 * sat2;
-    card(g, x, y, txt, f, { size: 48, sc: s.sc, h: Math.max(s.h, .5 * Math.sin(sat * Math.PI), .4 * Math.sin(f * Math.PI)), rot: lerp((i % 2 ? .04 : -.04) + hang, (k - 2.5) * .05, conv) + 1.4 * sat2 * (k % 2 ? 1 : -1) });
+    card(g, x, y, txt, f, { size: 52, sc: s.sc, h: Math.max(s.h, .5 * Math.sin(sat * Math.PI), .4 * Math.sin(f * Math.PI)), rot: lerp((i % 2 ? .04 : -.04) + hang, (k - 2.5) * .05, conv) + 1.4 * sat2 * (k % 2 ? 1 : -1) });
   });
 }
 // JAKARTA? stamp over the pile: drawn above the panel frames so the gutter never clips it
@@ -260,10 +260,10 @@ function drawJakarta(g, t) {
   // LA FONTE held overhead: his own brand
   if (a >= J.cam + .2) {
     const s = C.slap(a, J.slip, .2), pf = a >= J.puff ? spring(a, J.puff, 1.6, 6) : 0, out = prog(a, K.q.cam, K.q.cam + .3, ease.in), set = prog(a, K.q.cam, K.q.cam + .4, ease.inOut);
-    if (s.on) C.slip(g, x - lerp(230, 140, set), y - lerp(400, 415, set) - 30 * pf - 34 * hop(a, K.end.hops[1], .34), 'LA FONTE', { size: lerp(54, 40, set), logoOnly: !!C.logoFor('LA FONTE'), sc: s.sc * (1 + .06 * pf), h: s.h, rot: -.04 });
+    if (s.on) C.slip(g, x - lerp(230, 140, set), y - lerp(400, 415, set) - 30 * pf - 34 * hop(a, K.end.hops[1], .34) - 22 * hop(a, J.slip + .75, .3), 'LA FONTE', { size: lerp(54, 40, set), logoOnly: !!C.logoFor('LA FONTE'), sc: s.sc * (1 + .06 * pf), h: s.h, rot: -.04 });
     const bg = C.slap(a, J.tag, .16); if (bg.on && out < 1) { g.save(); g.globalAlpha = 1 - out; C.slip(g, x - 250, y - 232 - 600 * out, 'BOGASARI, JAKUT', { size: 24, sc: bg.sc, h: bg.h, rot: .03 }); g.restore(); }
     const tg = C.slap(a, J.puff + .05, .16);
-    if (tg.on && out < 1) { g.save(); g.globalAlpha = 1 - out; C.stampMark(g, x - 250, y - 318 - 30 * pf - 600 * out, 'BUKAN ITALIA', 1, -.08, 24); g.restore(); }
+    if (tg.on && out < 1) { g.save(); g.globalAlpha = 1 - out; g.translate(x - 250, y - 300 - 30 * pf - 600 * out); g.rotate(-.06); g.fillStyle = PAL.cap; g.fillRect(-205, -30, 410, 60); C.stampMark(g, 0, 0, 'BUKAN ITALIA', 1, 0, 27); g.restore(); }
   }
 }
 
@@ -287,7 +287,7 @@ function drawP2(g, t) {
   C.drawMap(g, MAP2, P2, { gap: 12 });
   g.save(); C.clipRect(g, P2);
   if (t >= K.yank.stall - .05) C.place(g, MAP2, ...MEDAN, 'medan', { dy: 44, dx: 0, size: 34, align: 'center', ls: 6 });
-  g.save(); g.font = `400 30px ${C.F.print}`; g.letterSpacing = '10px'; g.fillStyle = PAL.inkL; g.textAlign = 'left'; g.fillText('SUMATERA', 160, 170); g.font = `400 24px ${C.F.print}`; g.letterSpacing = '6px'; g.fillText('PETA TIDAK BERSKALA', 160, 215); g.restore();
+  g.save(); g.font = `400 30px ${C.F.print}`; g.letterSpacing = '10px'; g.fillStyle = PAL.inkL; g.textAlign = 'left'; g.fillText('SUMATERA', 160, 170); g.font = `400 24px ${C.F.print}`; g.letterSpacing = '6px'; g.textAlign = 'center'; g.fillText('PETA TIDAK BERSKALA', 1000, 135); g.restore();
   warung(g, t);
   const y9 = C.slap(t, K.yank.year); if (y9.on) C.yearTag(g, MXY[0] + 235, MXY[1] - 250, '1991', y9.sc, y9.h);
   const po = C.slap(t, K.yank.year + .5, .18); if (po.on) C.slip(g, MXY[0] + 205, MXY[1] + 62, 'POLONIA', { size: 30, sc: po.sc, h: po.h, rot: .05 });
@@ -310,7 +310,7 @@ function drawP1(g, t) {
   for (const [k] of K.tears) flap(g, t, k);
   for (const k in STAND) regionPuppet(g, t, k);
   drawJakarta(g, t);
-  for (const k in LABEL) if (t >= K[k].pop) { const o = LABEL[k]; C.place(g, MAP1, ...CITY[k], k, { dy: o.dy, dx: o.dx ?? 0, size: 30, align: o.align || 'center', ls: 6, bg: true }); }
+  for (const k in LABEL) if (t >= K[k].pop) { const o = k === 'semarang' && t >= K.end.cam + .3 ? { dy: -38, dx: -30 } : LABEL[k]; C.place(g, MAP1, ...CITY[k], k, { dy: o.dy, dx: o.dx ?? 0, size: 30, align: o.align || 'center', ls: 6, bg: true }); }
   C.place(g, MAP1, ...CITY.jakarta, 'jakarta', { dy: -70, dx: -20, size: 30, align: 'center', ls: 6, bg: true });
   hookPile(g, t);
   ending(g, t);
@@ -362,7 +362,7 @@ function overlay(g, t) {
   if (t < K.hook.conv + .5) { const p2 = C.slap(t, 0, .2), fa = 1 - clamp((t - K.hook.conv - .2) / .3); if (p2.on) { g.save(); g.globalAlpha = fa; C.stampMark(g, 200, 250, 'PART 2', 1, -.07, 64 * p2.sc); g.restore(); } }
   // 'bawah': a big red arrow drops over the caption, pointing down at the comments, bobbing on twos
   const ar = C.slap(t, K.end.bawah, .14);
-  if (ar.on) { const bob = 16 * Math.abs(Math.sin(C.step(t) * 7)); g.save(); g.translate(W / 2 - 290, 1420 + bob); g.scale(1.5 * ar.sc, 1.5 * ar.sc); g.fillStyle = PAL.red; g.strokeStyle = PAL.ink; g.lineWidth = 4;
+  if (ar.on) { const bob = 16 * Math.abs(Math.sin(C.step(t) * 7)); g.save(); g.translate(W / 2 - 40, 1420 + bob); g.scale(1.5 * ar.sc, 1.5 * ar.sc); g.fillStyle = PAL.red; g.strokeStyle = PAL.ink; g.lineWidth = 4;
     g.beginPath(); g.moveTo(-22, -70); g.lineTo(22, -70); g.lineTo(22, 10); g.lineTo(55, 10); g.lineTo(0, 75); g.lineTo(-55, 10); g.lineTo(-22, 10); g.closePath(); g.fill(); g.stroke(); g.restore(); }
   const v = g.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(60,30,10,0)'); v.addColorStop(1, 'rgba(40,20,8,.32)');
   g.fillStyle = v; g.fillRect(0, 0, W, H);
