@@ -1,9 +1,9 @@
 {
-  "rounds": 7,
+  "rounds": 8,
   "judge": "fresh sub-agent per round, images + script + checklist + sync.json only (no code) | r7: fresh sub-agent, frames + strips + phone views + script + checklist only",
   "scores": {
     "hook_2s": 7,
-    "story_twist": 7,
+    "story_twist": 8,
     "truth_labels": 8,
     "motion_craft": 7,
     "camera_one_take": 7,
@@ -11,7 +11,7 @@
     "readability": 7,
     "style_consistency": 8,
     "audio_mix": 8,
-    "ending": 8
+    "ending": 7
   },
   "evidence": [
     "judge/sheet.png",
@@ -38,13 +38,18 @@
     "r7 (avg 7.4): judge: frame 0 still reads static, 4 s lands on a half-written page, caption over torso 8-10 s, pale wipe band clips board text 28 s, 30 s robot close-up shows an empty board band, underline off-frame 34 s",
     "PLATEAU: r5 7.4, r6 7.6, r7 7.4 within +/-0.5 -> stopped judging per the plateau rule",
     "post-r7 objective fixes (not re-judged): damped-spring slam + tilt on frame 0, breathing '?' patch, book page filled and rose wash on 'Namanya', warung framing lowered (caption on legs), board-coloured wipe with felt eraser, clean robot close-up with '(kata gue)', header moved inside frame",
-    "post-r7 client notes (not re-judged): line 4 -> 'minuman orang kampung' (voice re-rendered + re-aligned), closing line spoken as a statement (pitch falls 113->83 Hz instead of rising 90->213 Hz; caption keeps '?'), 0.9 s end hold; camera grammar: one zoom direction per panel, reframes are hard cuts on words (book: close->cut wide on 'Di'; warung: close->cut wide on 'Tolak'; classroom: 1.6 close, cuts at mereka/bilang/AI/AI/jadi), P4-P5 untouched"
+    "post-r7 client notes (not re-judged): line 4 -> 'minuman orang kampung' (voice re-rendered + re-aligned), closing line spoken as a statement (pitch falls 113->83 Hz instead of rising 90->213 Hz; caption keeps '?'), 0.9 s end hold; camera grammar: one zoom direction per panel, reframes are hard cuts on words (book: close->cut wide on 'Di'; warung: close->cut wide on 'Tolak'; classroom: 1.6 close, cuts at mereka/bilang/AI/AI/jadi), P4-P5 untouched",
+    "client notes: AI passage cut (client asked; uncertain claim), line 10 -> 'Mereka nggak jualan obat. Mereka jualan bahasa lo.' (client picked), teacher's echo bubble points at her, red tick instead of a correction, 'obat' struck, final split waits 0.35 s so 'bahasa lo' lands; 33.4 s",
+    "r8 (avg 7.4): story_twist 7 -> 8 after the AI cut; ending 8 -> 7 (1.1 s static tail); ghost legs through the counter; board/bubble at the left edge 26 s",
+    "post-r8 fixes (not re-judged): tail 0.5 s, opaque counter, classroom framing 1.1 inside frame",
+    "sync_check: whisper on the final mix puts 'pinter' at 21.39 s (drift 0.25); the voice.wav envelope shows the plosive gap at 21.10 and onset at 21.13, so the caption time 21.14 is right. Reported, not overridden."
   ],
   "gaps": [
-    "Story: the AI turn (28-32 s) hangs on one line and reads as a side-step; a sharper bridge needs a script change",
-    "Truth note: on-screen 'NGGAK ADA!' says more than the source ('bukan penyakit'); spoken line is client copy",
-    "Monospace type on the board/robot is deliberate (AI types) but a judge read it as a style break",
-    "Figures still mostly stand between beats; more secondary motion would lift motion_craft",
-    "Client removed ILUSTRASI/KEMASAN labels (against the kit brief's labelling rule)"
+    "Hook: frame 0 is still a title card for ~0.3 s (spring slam reads small at phone size)",
+    "Billboard blank ~1.7 s at 14.6-16.3 s (client likes this section, left as is)",
+    "Figures stiff between beats",
+    "'tim' and 'orang' share a start time in the alignment at 31.44 s (1-frame flash)",
+    "Captions sit inside the bottom zone the Reels/TikTok UI covers",
+    "Client removed ILUSTRASI/date labels (against the kit brief)"
   ]
 }

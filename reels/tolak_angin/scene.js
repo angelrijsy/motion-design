@@ -38,7 +38,7 @@ function shots() { const o = {
   2: [[K.tolak1 - .05, 540, 900, 1.0, 'cut']],
   3: [[K.jamu1 - .05, 500, 940, 1.08], [K.kampung - .05, 600, 940, 1.08]],
   5: [[K.pinter - .05, 450, 880, 1.22]],
-  6: [[K.mereka2 - .05, 540, 880, 1.0, 'cut'], [K.bilang2 - .05, 450, 920, 1.15, 'cut'], [K.mereka3 - .05, 600, 920, 1.15]],
+  6: [[K.mereka2 - .05, 540, 880, 1.0, 'cut'], [K.bilang2 - .05, 490, 920, 1.1, 'cut'], [K.mereka3 - .05, 560, 920, 1.1]],
   7: [[K.jualan2 - .05, 540, 900, 1.12]],
 };
   o[0].arr = [540, 800, 1.0]; o[0].end = 1.06;  // hook: whole claim + both figures, one slow push from frame 0
@@ -220,7 +220,7 @@ function P6(g, t) {
   hand(g, 'nggak pernah', 140, 320, 96, { k: kd(t, K.nggak4 - .05, .35), col: S.cream });
   hand(g, 'ngoreksi', 140, 460, 112, { k: kd(t, K.ngoreksi1 - .05, .35), col: '#F0C3B8', under: true, underCol: S.cream, seed: 182 });
   figure(g, t, { x: 330, y: 1480 + hop(t, K.angin5b + .15, 16), s: 1.2, dir: 1, seed: 41, shirt: S.ochre, pants: S.violet, glasses: true, expr: t > K.angin5b + .15 ? 'smile' : 'calm', hl: { x: -60, y: -260 }, hr: { x: 120, y: -270 } });
-  { g.save(); g.fillStyle = S.paper; g.globalAlpha = .9; g.fillRect(122, 1232, 516, 248); g.restore(); }
+  { g.save(); g.fillStyle = S.paper; g.globalAlpha = 1; g.fillRect(122, 1232, 516, 248); g.restore(); }
   penBox(g, 120, 1230, 520, 40, { seed: 183, k: kd(t, t0, .5) }); hatch(g, 130, 1270, 500, 210, { seed: 184, k: kd(t, t0 + .2, .5) });
   // teacher with a red pencil that hovers and never corrects: on her echo it only ticks his words
   const tx = 800;
