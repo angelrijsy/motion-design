@@ -19,8 +19,8 @@
     "judge/phone/t010.00.png",
     "judge/t000.00.png",
     "judge/t004.00.png",
+    "judge/t026.00.png",
     "judge/t030.00.png",
-    "judge/t032.00.png",
     "judge/t038.00.png",
     "judge/strips/01_hook_frame0.png",
     "judge/strips/12_salah_stamp.png",
@@ -37,7 +37,8 @@
     "r6 (avg 7.6): acting beats (doctor shrug, patient clutch/shiver, graduate lift, Anto flinch, antenna blink), opaque caption strip; nothing below 7",
     "r7 (avg 7.4): judge: frame 0 still reads static, 4 s lands on a half-written page, caption over torso 8-10 s, pale wipe band clips board text 28 s, 30 s robot close-up shows an empty board band, underline off-frame 34 s",
     "PLATEAU: r5 7.4, r6 7.6, r7 7.4 within +/-0.5 -> stopped judging per the plateau rule",
-    "post-r7 objective fixes (not re-judged): damped-spring slam + tilt on frame 0, breathing '?' patch, book page filled and rose wash on 'Namanya', warung framing lowered (caption on legs), board-coloured wipe with felt eraser, clean robot close-up with '(kata gue)', header moved inside frame"
+    "post-r7 objective fixes (not re-judged): damped-spring slam + tilt on frame 0, breathing '?' patch, book page filled and rose wash on 'Namanya', warung framing lowered (caption on legs), board-coloured wipe with felt eraser, clean robot close-up with '(kata gue)', header moved inside frame",
+    "post-r7 client notes (not re-judged): line 4 -> 'minuman orang kampung' (voice re-rendered + re-aligned), closing line spoken as a statement (pitch falls 113->83 Hz instead of rising 90->213 Hz; caption keeps '?'), 0.9 s end hold; camera grammar: one zoom direction per panel, reframes are hard cuts on words (book: close->cut wide on 'Di'; warung: close->cut wide on 'Tolak'; classroom: 1.6 close, cuts at mereka/bilang/AI/AI/jadi), P4-P5 untouched"
   ],
   "gaps": [
     "Story: the AI turn (28-32 s) hangs on one line and reads as a side-step; a sharper bridge needs a script change",

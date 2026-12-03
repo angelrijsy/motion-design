@@ -17,13 +17,13 @@ function anchors() {
     namanya: A('Namanya'), masuk1: A('masuk'), angin1: A('angin'), di: A('Di'), buku: A('buku'), kedokteran: A('kedokteran'),
     nggak2: A('nggak', 2), ketemu: A('ketemu'), tapi2: A('tapi', 2), puluhan: A('puluhan'), tahun: A('tahun'), jualin: A('jualin'),
     obat2: A('obatnya', 2), tolak1: A('Tolak'), angin2: A('angin', 2), dulu: A('Dulu'), jamu1: A('jamu'), dianggap: A('dianggap'),
-    minuman1: A('minuman'), kuno1: A('kuno'), minuman2: A('minuman', 2), kampung: A('kampung'), terus: A('Terus'),
-    keluarin: A('keluarin'), tagline: A('tagline'), orang1: A('Orang'), pintar1: A('Pintar'), minum1: A('Minum'),
-    tolak2: A('Tolak', 2), angin3: A('angin', 3), tiba: A('Tiba-tiba'), minum2: A('minum', 2), kuno2: A('kuno', 2), lagi: A('lagi'),
+    minuman1: A('minuman'), orang0: A('orang'), kampung: A('kampung'), terus: A('Terus'),
+    keluarin: A('keluarin'), tagline: A('tagline'), orang1: A('orang', 2), pintar1: A('Pintar'), minum1: A('Minum'),
+    tolak2: A('Tolak', 2), angin3: A('angin', 3), tiba: A('Tiba-tiba'), minum2: A('minum', 2), kuno2: A('kuno'), lagi: A('lagi'),
     pinter: A('pinter'), nggak3: A('nggak', 3), dan: A('Dan'), nggak4: A('nggak', 4), pernah: A('pernah'), ngoreksi1: A('ngoreksi'),
     masuk2: A('masuk', 2), angin4: A('angin', 4), masuk3: A('masuk', 3), angin5: A('angin', 5), ai1: A('AI'), gitu: A('gitu'),
     ai2: A('AI', 2), bener: A('bener'), ngoreksi2: A('ngoreksi', 2), cuma: A('Cuma'), sesama: A('sesama'), manusia: A('manusia'),
-    ngikutin: A('ngikutin'), mereka2: A('mereka', 2), jadi1: A('jadi', 1), bilang2: A('bilang', 2), mereka3: A('mereka', 3), dilatih: A('dilatih'), bahasa: A('bahasa'), jadi2: A('jadi', 2), tim1: A('tim'), orang3: A('orang', 2), pintar2: A('pintar', 2),
+    ngikutin: A('ngikutin'), mereka2: A('mereka', 2), jadi1: A('jadi', 1), bilang2: A('bilang', 2), mereka3: A('mereka', 3), dilatih: A('dilatih'), bahasa: A('bahasa'), jadi2: A('jadi', 2), tim1: A('tim'), orang3: A('orang', 3), pintar2: A('pintar', 2),
     tim2: A('tim', 2), kerokan: A('kerokan') };
   K.end = window.WORDS_DATA.duration;
   // panel start times (the camera arrives a beat before the first word)
@@ -32,17 +32,18 @@ function anchors() {
 // ---------- camera: glides down the strip; slow push while dwelling; tiny hand-held roll ----------
 // shots inside a panel (panel-local focus x, y, zoom), each a quick eased move landing ON the word
 function shots() { const o = {
-  0: [[K.tapi1 - .05, 540, 900, 1.0], [K.beli - .05, 600, 1060, 1.2]],
-  1: [[K.di - .05, 540, 900, 1.0], [K.nggak2 - .05, 560, 1160, 1.2]],
-  2: [[K.tolak1 - .05, 540, 900, 1.0]],
+  // grammar: inside a panel the zoom only goes one way (slow push or hold). A new framing is a hard CUT on a word, never zoom in-out-in.
+  0: [],
+  1: [[K.di - .05, 540, 900, 1.0, 'cut']],
+  2: [[K.tolak1 - .05, 540, 900, 1.0, 'cut']],
   3: [[K.jamu1 - .05, 500, 940, 1.08], [K.kampung - .05, 600, 940, 1.08]],
   5: [[K.pinter - .05, 450, 880, 1.22]],
-  6: [[K.mereka2 - .05, 540, 880, 1.0], [K.bilang2 - .05, 430, 900, 1.25], [K.mereka3 - .05, 650, 960, 1.25], [K.ai1 - .1, 540, 880, 1.0], [K.ai2 - .05, 870, 1150, 1.45], [K.jadi1 - .05, 540, 820, 1.06]],
+  6: [[K.mereka2 - .05, 540, 880, 1.0, 'cut'], [K.bilang2 - .05, 450, 920, 1.15, 'cut'], [K.mereka3 - .05, 600, 920, 1.15], [K.ai1 - .1, 540, 880, 1.0, 'cut'], [K.ai2 - .05, 870, 1150, 1.45, 'cut'], [K.jadi1 - .05, 540, 820, 1.06, 'cut']],
   7: [[K.ngikutin - .05, 540, 900, 1.12]],
 };
-  o[0].arr = [540, 800, 1.0]; o[0].drift = 1.1;   // hook: whole claim + both figures, slow push from frame 0
-  o[1].arr = [540, 560, 1.25];      // book: open on the headline + source note, pull out on "Di buku"
-  o[2].arr = [285, 750, 1.32];      // warung: open close on the calendar flipping, pull out as the brand blooms
+  o[0].arr = [540, 800, 1.0]; o[0].end = 1.06;  // hook: whole claim + both figures, one slow push from frame 0
+  o[1].arr = [540, 560, 1.25]; o[1].end = 1.08; // book: close on the headline, CUT wide on "Di buku", then a slow push to the ring
+  o[2].arr = [285, 750, 1.32];      // warung: close on the calendar, CUT wide as the brand blooms on "Tolak"
   o[6].arr = [560, 1100, 1.6];      // classroom opens close on the red pencil that never lands
   return o; }
 let CAMKEYS = null;
@@ -53,10 +54,13 @@ function camKeys() {
     put(Math.max(0, t0 - .42), last ? last.x : ax, last ? last.y : ay, last ? last.z : az);
     put(t0 + .05, ax, ay, az, ease.inOut);
     let cur = { x: ax, y: ay, z: az };
-    for (const [ts, lx, ly, z] of sh[i] ?? []) { const dur = .38;
-      put(ts - dur, cur.x + 6, cur.y + 14, cur.z * (sh[i].drift && cur.z === az ? sh[i].drift : 1.02), ease.inOut);        // slow drift, then a quick move onto the word
+    for (const [ts, lx, ly, z, mode] of sh[i] ?? []) {
+      if (mode === 'cut') {                                                       // hold (tiny push), then a hard cut on the frame grid
+        const tc = Math.ceil(ts * 30) / 30; put(tc - .002, cur.x + 4, cur.y + 10, cur.z * 1.025, ease.inOut);
+        cur = { x: ox + lx, y: oy + ly + 50, z }; put(tc, cur.x, cur.y, z); continue; }
+      put(ts - .38, cur.x + 6, cur.y + 14, cur.z * 1.02, ease.inOut);           // slow drift, then a quick move onto the word
       cur = { x: ox + lx, y: oy + ly + 50, z }; put(ts, cur.x, cur.y, z, ease.inOut); }
-    const nx = K.p[i + 1] ?? K.end + 1; put(nx - .42, cur.x + 6, cur.y + 16, cur.z * 1.03, ease.inOut); });
+    const nx = K.p[i + 1] ?? K.end + 1; put(nx - .42, cur.x + 6, cur.y + 16, cur.z * (sh[i]?.end ?? 1.03), ease.inOut); });
   return keys.sort((a, b) => a.t - b.t);
 }
 function camAt(t) { CAMKEYS = CAMKEYS || camKeys(); const c = track(CAMKEYS, t); c.r = Math.sin(t * .7) * .006; return c; }
@@ -169,10 +173,10 @@ function P3(g, t) {
   if (offer > .3) { const gx = 300 + 200 * 1.25, gy = 1480 - 350 * 1.25; penBox(g, gx - 18, gy - 70, 36, 64, { seed: 142, lw: 2.4 }); }
   const turn = prog(t, K.kampung - .1, K.kampung + .15, ease.out);
   figure(g, t, { x: 820 + turn * 50, y: 1480, s: 1.2, dir: turn > .5 ? 1 : -1, seed: 41, col: 0, expr: 'frown',
-    hl: { x: -64, y: -212 }, hr: turn < .5 && t > K.kuno1 ? { x: 120, y: -440 } : { x: 64, y: -212 } });
-  hand(g, '"minuman kuno..."', 330, 330, 88, { k: kd(t, K.minuman1 - .05, .5) });
-  hand(g, '"minuman kampung"', 330, 460, 88, { k: kd(t, K.minuman2 - .05, .5) });
-  pen(g, [[320, 492], [960, 480]], { seed: 150, lw: 5, col: S.red, k: kd(t, K.kampung + .15, .25) });
+    hl: { x: -64, y: -212 }, hr: turn < .5 && t > K.minuman1 ? { x: 120, y: -440 } : { x: 64, y: -212 } });
+  hand(g, '"minuman orang', 330, 330, 88, { k: kd(t, K.minuman1 - .05, .5) });
+  hand(g, 'kampung"', 400, 460, 88, { k: kd(t, K.kampung - .05, .4) });
+  pen(g, [[390, 492], [760, 482]], { seed: 150, lw: 5, col: S.red, k: kd(t, K.kampung + .3, .25) });
 }
 // ---------- panel 4: the tagline; colour floods the page ----------
 function P4(g, t) {

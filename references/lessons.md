@@ -51,3 +51,5 @@
 - Ghost-then-ink captions on a cream wash read as "faint" on a phone (readability 6). Fix: put the line on an opaque paper strip (#FFFCF3 + soft shadow), ghost the whole phrase at alpha .5, then ink each word on its time. Judges moved readability 6 -> 7 with no other change.
 - `node --check` does not catch every scene.js syntax slip (a stray `}; };` passed it). Load the page in Playwright and listen to `pageerror` to get the real line; render.py only shows a blank frame.
 - Curiosity hook with a real product photo: draw the photo but cover it with a paper patch + pen "?" until the brand word is spoken. The reveal lands on the voice, not on frame 0.
+- Clients feel tweened zoom in-out-in within ~2 s as dizzy. Grammar that keeps retention without it: one zoom direction per panel (slow push or hold), and any reframe is a hard cut snapped to the frame grid on a spoken word (`Math.ceil(t*30)/30`, keys 2 ms apart).
+- edge-tts reads a closing "...?" with a rising tail (90 -> 213 Hz) that sounds like more is coming. Speak it with a full stop and keep the "?" on screen via `{kerokan?|kerokan.}`; check the last-word F0 with a quick autocorrelation before re-aligning.
