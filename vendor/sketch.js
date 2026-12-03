@@ -6,9 +6,9 @@ import { W, H, clamp, lerp, ease, prog, hash, T, startToon } from './toon.js';
 export { W, H, clamp, lerp, ease, prog, hash, T };
 
 export const S = {
-  paper: '#F3EBDA', paper2: '#E9DEC6', ink: '#3A2A1E', inkSoft: 'rgba(58,42,30,.35)', red: '#C8372D', redSoft: '#E07A63',
-  sky: '#9FBCD6', teal: '#6FA6A0', olive: '#9DAA5E', leaf: '#7FA04A', ochre: '#D9A441', sand: '#D8C6A0', rose: '#D98C7A',
-  violet: '#8E86A8', skin: '#EBC7A4', hair: '#4A3A30', sachet: '#E8A23A', sachet2: '#C9572E', cream: '#FBF6EA',
+  paper: '#F3EBDA', paper2: '#E9DEC6', ink: '#33241A', inkSoft: 'rgba(51,36,26,.38)', red: '#D7322A', redSoft: '#EE7A63',
+  sky: '#7DB9E8', teal: '#38A89D', olive: '#A3BE4C', leaf: '#6FB043', ochre: '#F2B233', sand: '#E8CF98', rose: '#F08A74',
+  violet: '#7F78C2', skin: '#F2C39C', hair: '#3D2B22', sachet: '#F7D51E', sachet2: '#D7262B', cream: '#FBF6EA',
 };
 export const HAND = 'Caveat', TYPE = '"Courier Prime"';
 export const twos12 = t => Math.floor(t * 12 + 1e-6) / 12;   // figures boil at 12 fps; the page itself never boils
@@ -92,9 +92,10 @@ export function wash(g, shape, col, o = {}) {
   if (o.arrive) { const { x, y, r } = o.arrive; if (r <= 0) { g.restore(); return; } g.beginPath();
     for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2, rr = r * (1 + fbm1(i * .4 + seed * 2) * .14); i ? g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : g.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
     g.closePath(); g.clip(); }
-  g.globalCompositeOperation = 'multiply'; g.globalAlpha = o.a ?? .55; path(); g.fillStyle = col; g.fill();
-  GRAIN = GRAIN || buildGrain(); g.globalAlpha = (o.a ?? .55) * .5; g.fillStyle = g.createPattern(GRAIN, 'repeat'); path(); g.fill();
-  g.globalAlpha = (o.rim ?? .35) * (o.a ?? .55) * 1.4; g.strokeStyle = col; g.lineWidth = 3.5; path(); g.stroke();
+  const A = Math.min(.95, (o.a ?? .55) * 1.3);   // washes run rich, never muddy: colour must read on a phone
+  g.globalCompositeOperation = 'multiply'; g.globalAlpha = A; path(); g.fillStyle = col; g.fill();
+  GRAIN = GRAIN || buildGrain(); g.globalAlpha = A * .28; g.fillStyle = g.createPattern(GRAIN, 'repeat'); path(); g.fill();
+  g.globalAlpha = (o.rim ?? .35) * A * 1.2; g.strokeStyle = col; g.lineWidth = 3.5; path(); g.stroke();
   g.restore();
 }
 // a dab of colour (leaves, highlights, crowd blobs)
@@ -199,4 +200,4 @@ export async function startSketch({ build, draw, overlay }) {
   return startToon({ build, draw: (g, t, ctx) => { g.fillStyle = S.paper; g.fillRect(0, 0, W, H); draw(g, t, ctx); }, overlay, blurSamples: 1 });
 }
 // warm vignette only (the paper is drawn in world space)
-export function finishSketch(g) { const v = g.createRadialGradient(W / 2, H * .48, H * .3, W / 2, H / 2, H * .8); v.addColorStop(0, 'rgba(90,60,30,0)'); v.addColorStop(1, 'rgba(90,60,30,.18)'); g.save(); g.fillStyle = v; g.fillRect(0, 0, W, H); g.restore(); }
+export function finishSketch(g) { const v = g.createRadialGradient(W / 2, H * .48, H * .3, W / 2, H / 2, H * .8); v.addColorStop(0, 'rgba(90,60,30,0)'); v.addColorStop(1, 'rgba(90,60,30,.11)'); g.save(); g.fillStyle = v; g.fillRect(0, 0, W, H); g.restore(); }

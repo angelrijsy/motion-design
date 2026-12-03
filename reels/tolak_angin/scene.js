@@ -3,7 +3,7 @@
 // ada"); the camera glides down the strip panel to panel: a true one-take. Line before colour; the "dulu" memory is
 // ink only (colour withheld); colour floods in when the tagline arrives. Humans write by hand; the AI robot types.
 // One hero, Anto (ochre shirt). Every beat anchored to T('word'). Facts: see script.json.sources.
-import { W, H, clamp, lerp, ease, prog, hash, T, S, HAND, TYPE, twos12, paper, pen, pts, penBox, hatch, wash, dab, hand,
+import { W, H, clamp, lerp, ease, prog, hash, T, S, HAND, TYPE, twos12, fbm1, paper, pen, pts, penBox, hatch, wash, dab, hand,
   handWidth, ring, arrow, figure, captionHand, startSketch, finishSketch } from '../../vendor/sketch.js';
 import { track, loadImg } from '../../vendor/toon.js';
 
@@ -43,17 +43,21 @@ const cam = (g, c) => { g.translate(W / 2, H / 2); g.rotate(c.r); g.scale(c.z, c
 const on = (t, i) => t > K.p[i] - 1.2 && t < (K.p[i + 1] ?? 99) + .8;          // panel visible range (culling)
 const kd = (t, t0, d = .7) => prog(t, t0, t0 + d, ease.lin);                    // draw-on progress
 
-// the product: the client's photo taped into the sketchbook (two strips of tape), else a sketched sachet with colour
-function sachet(g, t, x, y, s = 1, seed = 5, colK = 1) {
-  if (PIMG) { const h = 220 * s, w = h * PIMG.naturalWidth / PIMG.naturalHeight; g.save(); g.translate(x, y - h / 2); g.rotate(-.04 + hash(seed) * .08);
-    g.drawImage(PIMG, -w / 2, -h / 2, w, h); for (const sd of [-1, 1]) wash(g, { poly: [[sd * w * .3 - 40, sd * h * .5 - 18], [sd * w * .3 + 40, sd * h * .5 - 26], [sd * w * .3 + 44, sd * h * .5 + 14], [sd * w * .3 - 36, sd * h * .5 + 22]] }, S.cream, { a: .8, seed: seed + sd, off: 0 }); g.restore(); return; }
-  const w = 120 * s, h = 190 * s, tb = twos12(t);
-  if (colK > 0) { wash(g, { poly: [[x - w / 2, y - h], [x + w / 2, y - h], [x + w / 2, y], [x - w / 2, y]] }, S.sachet, { a: .7 * colK, seed });
-    wash(g, { poly: [[x - w / 2, y - h * .62], [x + w / 2, y - h * .62], [x + w / 2, y - h * .34], [x - w / 2, y - h * .34]] }, S.sachet2, { a: .7 * colK, seed: seed + 1 }); }
-  const zz = (yy, up) => Array.from({ length: 9 }, (_, i) => [x - w / 2 + w * i / 8, yy + (i % 2 ? (up ? -7 : 7) * s : 0)]);
-  pen(g, zz(y - h, true), { seed, lw: 2.2, gap: false, over: 2 }); pen(g, zz(y, false), { seed: seed + 1, lw: 2.2, gap: false, over: 2 });
-  pen(g, pts.line(x - w / 2, y - h, x - w / 2, y), { seed: seed + 2, lw: 2.2 }); pen(g, pts.line(x + w / 2, y - h, x + w / 2, y), { seed: seed + 3, lw: 2.2 });
-  pen(g, pts.ell(x, y - h * .48, 16 * s, 22 * s), { seed: seed + 4, lw: 2, over: 0, gap: false });
+// the product: the client's sachet photo, sitting inside a sketched outline. Ink first; the photo arrives like a wash
+// (a ragged circle grows from the centre) when colK > 0. y = bottom centre. o: {flip, tape, rot}
+function sachet(g, t, x, y, s = 1, seed = 5, colK = 1, o = {}) {
+  const w = 230 * s, h = PIMG ? w * PIMG.naturalHeight / PIMG.naturalWidth : w * .6;
+  g.save(); g.translate(x, y - h / 2); g.rotate(o.rot ?? (-.03 + hash(seed) * .06)); if (o.flip) g.scale(-1, 1);
+  const lw = Math.max(1.4, 2.4 * Math.min(1, s * 1.4));
+  if (colK > 0) { g.save(); const r = colK * Math.hypot(w, h) * .62; g.beginPath();
+    for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, rr = r * (1 + fbm1(i * .5 + seed) * .12); i ? g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : g.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+    g.clip(); if (PIMG) g.drawImage(PIMG, -w / 2, -h / 2, w, h); else { g.fillStyle = S.sachet; g.fillRect(-w / 2, -h / 2, w, h); } g.restore(); }
+  const zz = xx => Array.from({ length: 7 }, (_, i) => [xx + (i % 2 ? 6 * s : 0), -h / 2 + h * i / 6]);
+  pen(g, pts.line(-w / 2, -h / 2, w / 2, -h / 2), { seed, lw, over: 3 }); pen(g, pts.line(-w / 2, h / 2, w / 2, h / 2), { seed: seed + 1, lw, over: 3 });
+  pen(g, zz(-w / 2), { seed: seed + 2, lw, gap: false, over: 1 }); pen(g, zz(w / 2), { seed: seed + 3, lw, gap: false, over: 1 });
+  if (colK <= 0 || !PIMG) { pen(g, pts.line(-w * .3, -h * .05, w * .3, -h * .05), { seed: seed + 4, lw: lw * .8, col: S.inkSoft }); pen(g, pts.line(-w * .22, h * .15, w * .22, h * .15), { seed: seed + 5, lw: lw * .8, col: S.inkSoft }); }
+  if (o.tape) for (const sd of [-1, 1]) { g.save(); g.translate(sd * w * .42, -h * .5); g.rotate(sd * .5); g.globalAlpha = .75; g.fillStyle = '#EDE3C8'; g.fillRect(-36, -14, 72, 28); g.globalAlpha = 1; g.restore(); }
+  g.restore();
 }
 const bubble = (g, t, x, y, w, h, txt, o = {}) => { const k = o.k ?? 1; if (k <= 0) return;
   pen(g, [...pts.ell(x, y, w / 2, h / 2, Math.PI * .62, Math.PI * 2.5, 36), [x + (o.tail ?? -.2) * w, y + h * .9]], { seed: o.seed ?? 21, lw: 2.6, k: clamp(k * 1.6), gap: false, over: 2 });
@@ -113,7 +117,7 @@ function P2(g, t) {
   hatch(g, 340, 1350, 640, 130, { seed: 83, k: kd(t, t0 + .2, .5) });
   const col = prog(t, K.tolak1 - .2, K.tolak1 + .5);
   for (let i = 0; i < 3; i++) { const x = 470 + i * 190, sw = Math.sin(t * 2 + i) * 4; pen(g, [[x, 660], [x + sw, 700]], { seed: 90 + i, boil: tb });
-    for (let j = 0; j < 3; j++) sachet(g, t, x + sw, 860 + j * 180, .75, 100 + i * 5 + j, clamp(col * 3 - Math.hypot(i - 1, j - 1) * .5)); }
+    for (let j = 0; j < 4; j++) sachet(g, t, x + sw, 822 + j * 112, .75, 100 + i * 5 + j, clamp(col * 3 - Math.hypot(i - 1, j - 1.5) * .5), { rot: 0 }); }
   // calendar on the wall: 1940 -> 2026 on "puluhan tahun ... obatnya"
   const fl = prog(t, K.puluhan - .1, K.obat2, ease.inOut), yr = Math.round(lerp(1940, 2026, fl));
   penBox(g, 100, 560, 160, 150, { seed: 110, k: kd(t, t0 - .2, .4) }); pen(g, [[100, 600], [260, 600]], { seed: 112, k: kd(t, t0, .3) });
@@ -155,6 +159,7 @@ function P4(g, t) {
     pen(g, [[rx, 430], [rx, 1030]], { seed: 165, lw: 22, col: S.ochre, over: 0, gap: false, wob: 0 }); pen(g, [[rx, 740], [rx + 160, 1180]], { seed: 166, lw: 6 }); }
   [['ORANG', K.orang1, 540, S.ink], ['PINTAR', K.pintar1, 680, S.red], ['MINUM', K.minum1, 820, S.ink], ['TOLAK ANGIN', K.tolak2, 950, S.teal]].forEach(([w, t1, y, c]) =>
     hand(g, w, 540, y, w.length > 6 ? 120 : 132, { k: kd(t, t1 - .05, .3), align: 'center', col: c, rot: -.01 }));
+  if (t > K.tolak2 - .1) { const p = prog(t, K.tolak2 - .1, K.tolak2 + .15, ease.out); sachet(g, t, 790, 1250 + (1 - p) * 40, 1.25 * (1 + (1 - p) * .2), 169, 1, { tape: true, rot: .07 }); }
   hand(g, 'lalu keluar satu tagline:', 70, 180, 74, { k: kd(t, K.terus - .1, .7) });
 }
 // ---------- panel 5: street, Anto now "pinter" ----------
@@ -164,7 +169,7 @@ function P5(g, t) {
   pen(g, [[0, 1240], [1080, 1222]], { seed: 171, k: kd(t, t0 - .3, .5) });
   const sip = prog(t, K.minum2 - .15, K.minum2 + .15, ease.out);
   figure(g, t, { x: 780, y: 1480, s: 1.35, dir: -1, seed: 41, shirt: S.ochre, pants: S.violet, glasses: true, cap: true, expr: 'smile', k: kd(t, t0 - .35, .6),
-    hl: { x: -64, y: -212 }, hr: { x: lerp(110, 70, sip), y: lerp(-300, -470, sip) }, held: (g2, h) => sachet(g2, t, h.x + 6, h.y + 60, .45, 175) });
+    hl: { x: -64, y: -212 }, hr: { x: lerp(110, 90, sip), y: lerp(-300, -400, sip) }, held: (g2, h) => sachet(g2, t, h.x + 20, h.y + 36, .42, 175, 1, { flip: true, rot: -.5 }) });
   hand(g, 'kuno', 80, 560, 130, { k: kd(t, K.kuno2 - .05, .3) });
   pen(g, [[60, 510], [370, 610]], { seed: 176, lw: 8, col: S.red, k: kd(t, K.lagi, .2) });
   hand(g, 'pinter?', 70, 840, 160, { k: kd(t, K.pinter - .05, .3), col: S.red, rot: -.08 });
@@ -187,7 +192,7 @@ function P6(g, t) {
       held: (g2, h) => pen(g2, [[h.x - 10, h.y + 10], [h.x + 70, h.y + 60]], { seed: 192, lw: 9, col: S.red, over: 0, gap: false, wob: 0 }) }); }
   const bOut = prog(t, K.ai1 - .25, K.ai1, ease.in);
   bubble(g, t, 330, 640, 400, 150, 'masuk angin', { k: kd(t, K.masuk2 - .05, .4), seed: 193, tail: -.05 });
-  if (bOut < 1) sachet(g, t, 560, 1228, .6, 196, 1);
+  if (bOut < 1) sachet(g, t, 560, 1228, .75, 196, 1);
   if (bOut < 1 && t > K.masuk3 - .2) bubble(g, t, 760, 640, 400, 150, 'masuk angin', { k: kd(t, K.masuk3 - .05, .4), seed: 195, tail: -.45, col: S.sachet2 });
   // the robot: drawn with a ruler (no wobble), labels typed
   if (t > K.ai1 - .3) { const rx = lerp(1450, 820, prog(t, K.ai1 - .3, K.ai1 + .25, ease.out)), straight = { wob: 0, over: 0, gap: false, lw: 3.4 };
@@ -234,7 +239,7 @@ function P8(g, t) {
   hand(g, 'tim', 270, 260, 100, { k: kd(t, K.tim1 - .05, .2), align: 'center' }); hand(g, 'orang pintar', 270, 390, 100, { k: kd(t, K.orang3 - .05, .35), align: 'center', col: S.red });
   hand(g, 'tim', 810, 260, 100, { k: kd(t, K.tim2 - .05, .2), align: 'center' }); hand(g, 'kerokan', 810, 390, 116, { k: kd(t, K.kerokan - .05, .3), align: 'center', col: S.red });
   figure(g, t, { x: 270, y: 1440, s: 1.05, dir: 1, seed: 41, shirt: S.ochre, pants: S.violet, glasses: true, cap: true, expr: 'smile', k: kd(t, K.tim1 - .2, .6),
-    hl: { x: -64, y: -212 }, hr: { x: 110, y: -340 }, held: (g2, h) => sachet(g2, t, h.x + 8, h.y + 60, .55, 243) });
+    hl: { x: -64, y: -212 }, hr: { x: 110, y: -340 }, held: (g2, h) => sachet(g2, t, h.x + 8, h.y + 50, .6, 243) });
   figure(g, t, { x: 810, y: 1440, s: 1.05, dir: -1, seed: 41, shirt: S.skin, pants: S.violet, expr: 'smile', k: kd(t, K.tim2 - .2, .6), hl: { x: -64, y: -212 }, hr: { x: 64, y: -212 } });
   for (let i = 0; i < 3; i++) if (t > K.tim2 + .2) wash(g, { poly: [[812 + i * 20, 1000], [822 + i * 20, 1000], [830 + i * 20, 1150], [820 + i * 20, 1150]] }, S.red, { a: .8, seed: 244 + i, off: 0 });
   hand(g, '?', 540, 820, 230, { k: kd(t, K.kerokan + .1, .2), align: 'center', col: S.red, rot: .1 });

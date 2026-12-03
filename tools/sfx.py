@@ -30,7 +30,10 @@ def typing(L=1.0):
 def zip_(): t = tt(.1); f = 600 + 4000 * t / .1; return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), .005, .05) * .18
 def swish(L=1.2): x = bp(rng.standard_normal(int(L * SR)), 3000, 9000); return x * np.sin(np.linspace(0, np.pi, len(x))) * .25
 def ding(): t = tt(.6); return (np.sin(2 * np.pi * 1568 * t) + .4 * np.sin(2 * np.pi * 3136 * t)) * np.exp(-t * 7) * .25
-GEN = {'whoosh': whoosh, 'pop': pop, 'stamp': stamp, 'kaching': kaching, 'boing': boing, 'type': typing, 'zip': zip_, 'swish': swish, 'ding': ding}
+def pen_(L=.4):  # soft fineliner scratch on paper
+    x = bp(rng.standard_normal(int(L * SR)), 1800, 6000); t = np.arange(len(x)) / SR
+    return x * (.55 + .45 * np.sin(2 * np.pi * 11 * t)) * np.sin(np.linspace(0, np.pi, len(x))) * .12
+GEN = {'pen': pen_, 'whoosh': whoosh, 'pop': pop, 'stamp': stamp, 'kaching': kaching, 'boing': boing, 'type': typing, 'zip': zip_, 'swish': swish, 'ding': ding}
 
 def lp(x, hz): b, a = butter(2, hz / (SR / 2), 'low'); return lfilter(b, a, x)
 
@@ -49,7 +52,7 @@ def main():
     if mix.ndim > 1: mix = mix.mean(1)
     fx = np.zeros_like(mix)
     for e in json.loads((d / 'sfx.json').read_text()):
-        f = GEN[e['type']]; x = f(e['len']) if 'len' in e and e['type'] in ('whoosh', 'type', 'swish') else f()
+        f = GEN[e['type']]; x = f(e['len']) if 'len' in e and e['type'] in ('whoosh', 'type', 'swish', 'pen') else f()
         x = x * e.get('gain', 1.0); i = int(e['t'] * SR)
         if e['type'] == 'whoosh': i -= len(x) // 2
         i = max(0, i); j = min(len(fx), i + len(x)); fx[i:j] += x[:j - i]
