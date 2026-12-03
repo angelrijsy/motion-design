@@ -27,7 +27,7 @@ const CH = {
 // where each region's puppet stands (dx from its city) and which way it faces (-1 = looks west)
 const STAND = { surabaya: [160, -1], solo: [200, -1], semarang: [-270, 1], tangerang: [-190, 1] };
 // slip layout: [dx, dy, text, rot, size]; dy > 0 hangs below the dot, dy < 0 floats above it
-const LAYOUT = { surabaya: [-40, -150, 'KAPAL API', -.03, 46], solo: [0, 150, 'PARAMEX', .03, 46], semarang: [70, -150, 'SIDO MUNCUL', -.03, 46], tangerang: [-40, 150, 'BANGO', .03, 46] };
+const LAYOUT = { surabaya: [-40, -150, 'KAPAL API', -.03, 54], solo: [0, 150, 'PARAMEX', .03, 54], semarang: [70, -150, 'SIDO MUNCUL', -.03, 54], tangerang: [-40, 150, 'BANGO', .03, 54] };
 const LABEL = { surabaya: { dy: 38 }, semarang: { dy: 38 }, solo: { dy: -38 }, tangerang: { dy: 42, dx: -14, align: 'right' } };
 
 // ---------------- timing ----------------
@@ -203,7 +203,7 @@ function mysteryCard(g, t) {
   const hit = t >= Q.flip + .11 ? 1 + .25 * (1 - C.eOut5(clamp((t - Q.flip - .11) / .3))) : 1;
   const atMedan = t >= Y.t1;
   let size = 55 * (1 + .25 * C.eOut5(clamp((t - H.satu) / .3)) - .25 * C.eOut5(clamp((t - H.settle) / .4)));
-  if (t >= Q.flip) size = 58 * hit; if (atMedan) size = 46;
+  if (t >= Q.flip) size = 76 * hit; if (atMedan) size = 54;
   const rot = t < H.settle ? (k - 2.5) * .05 * (1 - C.eOut5(clamp((t - H.satu) / .3))) : -.04 + wob;
   card(g, p.x, p.y - k * 5 * (t < H.settle ? 1 : 0), 'WONG SOLO', f, { size, sc: 1, h: Math.max(p.h, .4 * Math.sin(f * Math.PI)), rot: atMedan ? -.03 : rot, pin: p.h < .05 });
   // ring in the hook ('ngecoh') and again on the reveal
@@ -236,7 +236,7 @@ function drawJakarta(g, t) {
   // LA FONTE held overhead: his own brand
   if (a >= J.cam + .2 && a < K.q.cam + .3) {
     const s = C.slap(a, J.slip, .2), pf = a >= J.puff ? spring(a, J.puff, 1.6, 6) : 0, out = prog(a, K.q.cam, K.q.cam + .3, ease.in);
-    if (s.on) C.slip(g, x, y - 455 - 30 * pf - 600 * out, 'LA FONTE', { size: 44, logoOnly: !!C.logoFor('LA FONTE'), sc: s.sc * (1 + .06 * pf), h: Math.max(s.h, out), rot: -.04 });
+    if (s.on) C.slip(g, x, y - 455 - 30 * pf - 600 * out, 'LA FONTE', { size: 54, logoOnly: !!C.logoFor('LA FONTE'), sc: s.sc * (1 + .06 * pf), h: Math.max(s.h, out), rot: -.04 });
     const tg = C.slap(a, J.tag, .16);
     if (tg.on && out < 1) { g.save(); g.globalAlpha = 1 - out; C.stampMark(g, x + 250, y - 440 - 600 * out, 'ASLI JAKARTA', 1, -.08, 28); g.restore(); }
   }
