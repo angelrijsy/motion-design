@@ -1,16 +1,21 @@
-# Kota Ngaku Part 2: beat table v2 (draft; times are estimates until the voice is aligned)
+# Kota Ngaku Part 2: beat table v3 (times from the aligned voice, words.json)
 
-Proposed style: the same comic-history page as part 1 (jakarta_ngaku), so it reads as one series.
+Style: the same comic-history page as part 1 (jakarta_ngaku), so it reads as one series. One page, two panels:
+Java (bottom, Jakarta's blue patch) and north Sumatra (top, Medan). The camera travels; nothing cuts.
 
-| t (est.) | line | on screen | SFX |
+| t (s) | line | on screen | SFX |
 |---|---|---|---|
-| 0.0-4.2 | Lo kira brand-brand ini lahir di Jakarta? Ada satu yang namanya aja udah ngecoh. | Jakarta puppet holds 5 brand cards; a "PART 2" stamp lands on the corner (silent in the voice); on "ngecoh" one face-down "?" card wobbles | card fan, stamp, wobble |
-| 4.5-7.4 | Surabaya ngasih Kapal Api dari tahun 1927. | whip to SURABAYA; KAPAL API slip tears off Jakarta's stack; year tag 1927 | tear, tag |
-| 7.7-9.0 | Solo ngasih kita Paramex. | SOLO; PARAMEX slip | tear |
-| 9.3-10.8 | Semarang ngasih kita Sido Muncul. | SEMARANG; SIDO MUNCUL slip | tear |
-| 11.1-12.6 | Tangerang ngasih kita Kecap Bango. | TANGERANG; BANGO slip, a soy-sauce drip | tear, drip |
-| 13.0-15.6 | Terus yang ngecoh apa? Ayam Bakar Wong Solo. | back to the "?" card; it flips on "Wong": WONG SOLO | flip, hit |
-| 16.0-20.6 | Pendirinya emang orang Solo, tapi warung pertamanya buka di Medan tahun 1991. | the slip flies to SOLO on "Solo", then a red thread yanks it to MEDAN on "Medan"; year tag 1991 | whoosh, soft scratch |
-| 21.0-23.8 | Kota lo nyumbang brand apa? Komen di bawah. | Jakarta's "?" patch flips to KOTA LO: ____ ; comment box types | type, pop |
+| 0.0-1.9 | Lo kira brand-brand ini lahir di Jakarta? | Jakarta puppet beside 6 brand cards in the sea; "PART 2" stamped on the page gutter; JAKARTA? stamp on "Jakarta" | card slaps, stamp |
+| 1.9-4.9 | Ada satu yang namanya aja udah ngecoh. | cards flip face-down and stack on "Ada"; five fly off on "satu"; one "?" card stays, red ring on "ngecoh" | flips, whoosh, marker |
+| 5.0-8.0 | Surabaya ngasih Kapal Api dari tahun 1927. | whip to SURABAYA; puppet tears a hole in Jakarta's patch; KAPAL API slip; 1927 tag | tear, slap, tag |
+| 8.9-10.6 | Solo ngasih kita Paramex. | SOLO; tear; PARAMEX slip | tear, slap |
+| 10.7-12.6 | Semarang ngasih kita Sido Muncul. | SEMARANG; tear; SIDO MUNCUL slip | tear, slap |
+| 12.7-14.6 | Tangerang ngasih kita Kecap Bango. | TANGERANG, right behind Jakarta (he spins round); tear; BANGO slip | tear, slap |
+| 14.6-16.6 | Jakarta ngasih kita La Fonte. | Jakarta, smug, holds LA FONTE overhead; "BUKAN ITALIA" stamp | slap, stamp |
+| 16.6-19.9 | Terus yang ngecoh brand apa? Ayam Bakar Wong Solo. | back to the "?" card; it wobbles on "ngecoh", flips on "Wong": WONG SOLO, red ring | wobble, flip hit |
+| 20.4-21.6 | Pendirinya emang orang Solo, | the card flies to SOLO and pins beside it | whoosh, pin |
+| 22.4-24.9 | tapi warung pertamanya buka di Medan tahun 1991. | a red thread from the top panel goes taut on "warung", yanks the card up into the Sumatra panel; a warung stall slaps down at MEDAN; 1991 tag | thread twang, whoosh, slap |
+| 25.3-26.6 | (pause) | pull back: the whole page, every torn hole and slip | soft whoosh |
+| 26.5-29.7 | Kota lo nyumbang brand apa? Komen di bawah. | push into a "?" patch where the mystery card waited; scissors cut it out, it flips to KOTA LO: ____; hit on "bawah" | snip, flip, pop |
 
-Words: 71 spoken · estimated 24-26 s.
+Words: 69 spoken · voice 29.3 s · reel ≈ 29.7 s.

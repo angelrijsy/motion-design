@@ -9,7 +9,8 @@
     "Solo ngasih kita Paramex.",
     "Semarang ngasih kita Sido Muncul.",
     "Tangerang ngasih kita Kecap Bango.",
-    "Terus yang ngecoh apa? Ayam Bakar Wong Solo.",
+    "Jakarta ngasih kita La Fonte.",
+    "Terus yang ngecoh brand apa? Ayam Bakar Wong Solo.",
     "Pendirinya emang orang Solo, tapi warung pertamanya buka di Medan tahun {1991.|sembilan belas sembilan puluh satu.}",
     "Kota lo nyumbang brand apa? Komen di bawah."
   ],
@@ -81,9 +82,21 @@
     {
       "url": "https://www.unilever.co.id/en/news/press-releases/2025/with-a-new-mission-bango-showcases-the-power-of-soy-sauce-in-blending-tradition-and-modernity/",
       "proves": "(official) Bango heritage brand under Unilever Indonesia"
+    },
+    {
+      "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-6335946/bukan-dari-italia-la-fonte-ternyata-produk-asli-ri-nih-yang-punya",
+      "proves": "La Fonte is a Bogasari (Indofood) brand, often mistaken for foreign because of its Italian name; Bogasari ran Indonesia's first pasta plant from 18 Dec 1991; Bogasari's mill at Tanjung Priok, Jakarta Utara"
+    },
+    {
+      "url": "https://www.idxchannel.com/milenomic/siapa-pemilik-la-fonte-brand-pasta-indonesia-yang-dikira-buatan-luar-negeri/all",
+      "proves": "La Fonte often mistaken for Italian pasta; Bogasari has its plant in Tanjung Priok, Jakarta Utara"
+    },
+    {
+      "url": "https://id.wikipedia.org/wiki/Bogasari",
+      "proves": "(supporting) 1991 pasta plant built inside Bogasari's Jakarta plant complex"
     }
   ],
-  "notes": "Part 2 of the jakarta_ngaku pillar, new content. v2 = the user's 8-line script; 'Part 2' is an on-screen stamp only. Replacements: Alfamart (used in another pillar) -> Kecap Bango, Tangerang (home business in Benteng, 1928; Unilever since 2001). Marimas -> Sido Muncul, Semarang: the brand Sido Muncul was founded in Semarang (official site; CNBC: 1951, Jl. Mlaten Trenggulun). Nuance: the founding family's jamu work (Tolak Angin) began in Yogyakarta in 1940, so the line names the brand Sido Muncul, not Tolak Angin, and gives no year. Paramex: made by Konimex, founded in Solo 1967 (now based in Sukoharjo, Solo Raya). Searched for a bigger brand with the Wong Solo pattern (named after a city, born in another): none found that fits better (closest hits were foreign-sounding names like Holland Bakery/HokBen, which were born in Jakarta and break the pillar). Wong Solo kept. Checked and dropped earlier: Mayora (founded in Jakarta), Batik Keris (dates disagree).",
+  "notes": "Part 2 of the jakarta_ngaku pillar, new content. v2 = the user's 8-line script; 'Part 2' is an on-screen stamp only. Replacements: Alfamart (used in another pillar) -> Kecap Bango, Tangerang (home business in Benteng, 1928; Unilever since 2001). Marimas -> Sido Muncul, Semarang: the brand Sido Muncul was founded in Semarang (official site; CNBC: 1951, Jl. Mlaten Trenggulun). Nuance: the founding family's jamu work (Tolak Angin) began in Yogyakarta in 1940, so the line names the brand Sido Muncul, not Tolak Angin, and gives no year. Paramex: made by Konimex, founded in Solo 1967 (now based in Sukoharjo, Solo Raya). Searched for a bigger brand with the Wong Solo pattern (named after a city, born in another): none found that fits better (closest hits were foreign-sounding names like Holland Bakery/HokBen, which were born in Jakarta and break the pillar). Wong Solo kept. Checked and dropped earlier: Mayora (founded in Jakarta), Batik Keris (dates disagree). v3: La Fonte added as 'Jakarta ngasih kita La Fonte.' La Fonte is Indonesian (Bogasari, a Jakarta company at Tanjung Priok); Detik and IDX Channel both say it is often mistaken for Italian. The pasta plant's exact site is stated only by Wikipedia (inside Bogasari's Jakarta complex), so the line credits Jakarta via the company and makes no claim about the plant address. On screen: a small 'BUKAN ITALIA' tag (Detik/IDX).",
   "voice": {
     "engine": "edge",
     "note": "same voice setup as the previous reels unless the user chooses otherwise"
