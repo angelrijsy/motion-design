@@ -37,12 +37,12 @@ function shots() { const o = {
   2: [[K.tolak1 - .05, 540, 900, 1.0]],
   3: [[K.jamu1 - .05, 500, 940, 1.08], [K.kampung - .05, 600, 940, 1.08]],
   5: [[K.pinter - .05, 450, 880, 1.22]],
-  6: [[K.mereka2 - .05, 540, 880, 1.0], [K.bilang2 - .05, 430, 900, 1.25], [K.mereka3 - .05, 650, 960, 1.25], [K.ai1 - .1, 540, 880, 1.0], [K.ai2 - .05, 790, 990, 1.38], [K.jadi1 - .05, 540, 820, 1.06]],
+  6: [[K.mereka2 - .05, 540, 880, 1.0], [K.bilang2 - .05, 430, 900, 1.25], [K.mereka3 - .05, 650, 960, 1.25], [K.ai1 - .1, 540, 880, 1.0], [K.ai2 - .05, 870, 1150, 1.45], [K.jadi1 - .05, 540, 820, 1.06]],
   7: [[K.ngikutin - .05, 540, 900, 1.12]],
 };
   o[0].arr = [540, 800, 1.0]; o[0].drift = 1.1;   // hook: whole claim + both figures, slow push from frame 0
   o[1].arr = [540, 560, 1.25];      // book: open on the headline + source note, pull out on "Di buku"
-  o[2].arr = [285, 640, 1.55];      // warung: open close on the calendar flipping, pull out as the brand blooms
+  o[2].arr = [285, 750, 1.32];      // warung: open close on the calendar flipping, pull out as the brand blooms
   o[6].arr = [560, 1100, 1.6];      // classroom opens close on the red pencil that never lands
   return o; }
 let CAMKEYS = null;
@@ -91,11 +91,12 @@ function P0(g, t) {
   const tb = twos12(t);
   wash(g, { poly: [[40, 560], [1040, 560], [1040, 1490], [40, 1490]] }, S.teal, { a: .2, arrive: { x: 300, y: 1000, r: lerp(800, 1300, prog(t, 0, .7)) }, seed: 1 });
   hand(g, 'Kata dokter, penyakit ini...', 50, 230, 86);                                         // frame 0 carries the claim
-  { const k = 1, z = 1 + .22 * Math.exp(-twos12(t) * 14) + .1 * Math.exp(-Math.max(0, t - K.nggak1) * 9) * (t >= K.nggak1); g.save(); g.translate(540, 410); g.scale(z, z); g.translate(-540, -410);
+  { const k = 1, z = 1 + .16 * Math.exp(-twos12(t) * 9) * Math.cos(twos12(t) * 18) + .1 * Math.exp(-Math.max(0, t - K.nggak1) * 9) * (t >= K.nggak1); g.save(); g.translate(540, 410); g.scale(z, z); g.rotate(-.05 * Math.exp(-twos12(t) * 9) * Math.cos(twos12(t) * 18)); g.translate(-540, -410);
     hand(g, 'NGGAK ADA!', 540, 410, 168, { k, col: S.red, align: 'center' }); { const w = handWidth(g, 'NGGAK ADA!', 168); pen(g, [[540 - w / 2, 498], [540, 504], [540 + w / 2, 494]], { seed: 3, lw: 8, col: S.red, over: 10, k: prog(t, K.ada - .05, K.ada + .2, ease.lin) }); } g.restore(); }
   sachet(g, t, 540, 1168, .5, 8, 0, { rot: .06 });                               // the product stays a mystery until 'Tolak Angin'
+  g.save(); { const q = 1 + .07 * Math.sin(twos12(t) * 7); g.translate(540, 1132); g.scale(q, q); g.rotate(.05 * Math.sin(twos12(t) * 5)); g.translate(-540, -1132); }
   dab(g, 540, 1132, 62, S.cream, { a: .97, seed: 12, sq: 1 }); pen(g, pts.ell(540, 1132, 62, 62), { seed: 13, lw: 3, over: 0, gap: false });
-  pen(g, [...pts.ell(540, 1116, 18, 17, Math.PI * 1.05, Math.PI * 2.35, 12), [540, 1142], [540, 1150]], { seed: 14, lw: 7, col: S.red, over: 0, gap: false, boil: twos12(t) }); dab(g, 540, 1170, 6, S.red, { a: .95, seed: 15, sq: 1 });
+  pen(g, [...pts.ell(540, 1116, 18, 17, Math.PI * 1.05, Math.PI * 2.35, 12), [540, 1142], [540, 1150]], { seed: 14, lw: 7, col: S.red, over: 0, gap: false, boil: twos12(t) }); dab(g, 540, 1170, 6, S.red, { a: .95, seed: 15, sq: 1 }); g.restore();
   // little counter between them
   penBox(g, 470, 1170, 250, 40, { seed: 4 }); pen(g, [[490, 1210], [490, 1480]], { seed: 5 }); pen(g, [[700, 1210], [700, 1480]], { seed: 6 });
   hatch(g, 495, 1215, 200, 260, { seed: 7 });
@@ -119,15 +120,15 @@ function P0(g, t) {
 // ---------- panel 1: the medical book, a blank where "masuk angin" should be ----------
 function P1(g, t) {
   const t0 = K.p[1];
-  hand(g, 'MASUK ANGIN', 170, 210, 108, { k: kd(t, K.masuk1 - .05, .45) });
-  hand(g, '= ?', 790, 210, 108, { k: kd(t, K.angin1 + .25, .2), col: S.red });
-  wash(g, { poly: [[120, 440], [960, 420], [970, 1400], [110, 1420]] }, S.rose, { a: .32, arrive: { x: 540, y: 900, r: lerp(0, 950, prog(t, K.di - .4, K.di + .6)) }, seed: 61 });
+  hand(g, 'MASUK ANGIN', 170, 210, 108, { k: kd(t, K.namanya - .1, .45) });
+  hand(g, '= ?', 790, 210, 108, { k: kd(t, K.angin1 - .05, .2), col: S.red });
+  wash(g, { poly: [[120, 440], [960, 420], [970, 1400], [110, 1420]] }, S.rose, { a: .32, arrive: { x: 540, y: 900, r: lerp(0, 950, prog(t, K.namanya + .1, K.namanya + .9)) }, seed: 61 });
   penBox(g, 120, 440, 420, 960, { seed: 62, k: kd(t, t0 - .35, .5) }); penBox(g, 540, 440, 420, 960, { seed: 63, k: kd(t, t0 - .2, .5) });
-  hand(g, 'Buku Kedokteran', 160, 540, 60, { k: kd(t, K.di - .1, .5), w: 700 });
-  for (let i = 0; i < 6; i++) pen(g, pts.line(160, 640 + i * 110, 500, 640 + i * 110 + (i % 2) * 4), { seed: 64 + i, lw: 1.6, col: S.inkSoft, k: kd(t, t0 + .2 + i * .08, .4) });
+  hand(g, 'Buku Kedokteran', 160, 540, 60, { k: kd(t, t0 + .1, .4), w: 700 });
+  for (let i = 0; i < 6; i++) pen(g, pts.line(160, 640 + i * 110, 500, 640 + i * 110 + (i % 2) * 4), { seed: 64 + i, lw: 1.6, col: S.inkSoft, k: kd(t, t0 - .1 + i * .06, .3) });
   ['Maag', 'Malaria', '', 'Migrain', 'Miopi', 'Morbili'].forEach((w, i) => { const y = 580 + i * 130;
-    if (w) hand(g, w, 590, y, 70, { k: kd(t, t0 + .3 + i * .12, .3), w: 600 });
-    else pen(g, pts.line(590, y + 26, 900, y + 22), { seed: 70, lw: 2, col: S.inkSoft, k: kd(t, t0 + .3 + i * .12, .3) }); });
+    if (w) hand(g, w, 590, y, 70, { k: kd(t, t0 + i * .08, .25), w: 600 });
+    else pen(g, pts.line(590, y + 26, 900, y + 22), { seed: 70, lw: 2, col: S.inkSoft, k: kd(t, t0 + i * .08, .25) }); });
   ring(g, 745, 840, 205, 64, { k: kd(t, K.kedokteran - .05, .45), seed: 71, lw: 5 });
   hand(g, 'nggak', 170, 940, 96, { k: kd(t, K.nggak2 - .05, .3), col: S.red, rot: -.08 }); hand(g, 'ketemu!', 170, 1060, 96, { k: kd(t, K.ketemu - .05, .3), col: S.red, rot: -.08 });
   arrow(g, [420, 960], [580, 860], { k: kd(t, K.ketemu + .2, .25), col: S.red, seed: 72, bend: -20, lw: 4 });
@@ -215,7 +216,7 @@ function P6(g, t) {
   hand(g, 'nggak pernah', 140, 320, 96, { k: kd(t, K.nggak4 - .05, .35), col: S.cream });
   hand(g, 'ngoreksi', 140, 460, 112, { k: kd(t, K.ngoreksi1 - .05, .35), col: '#F0C3B8', under: true, underCol: S.cream, seed: 182 });
   const wipe = prog(t, K.ai1 - .05, K.ai1 + .45, ease.inOut);                  // the board is wiped when the AI arrives
-  if (wipe > 0) { g.save(); g.fillStyle = '#4C6151'; g.fillRect(100, 232, 880 * wipe, 318); g.globalAlpha = .25; g.fillStyle = S.cream;
+  if (wipe > 0) { g.save(); g.fillStyle = '#445544'; g.fillRect(100, 232, 880 * wipe, 318); if (wipe < 1) { const ex = 100 + 880 * wipe; g.fillStyle = S.sand; g.fillRect(ex - 34, 300 + 40 * Math.sin(wipe * 18), 68, 150); } g.globalAlpha = .25; g.fillStyle = S.cream;
     g.restore(); }
   hand(g, 'AI: PASTI NGOREKSI', 540, 320, 66, { font: TYPE, w: 700, align: 'center', col: S.cream, rot: 0, k: prog(t, K.ai1 + .5, K.ai1 + 2.0, ease.lin) });
   hand(g, '(kata gue)', 990, 600, 58, { align: 'right', col: S.ink, k: kd(t, K.ai2, .3) });
@@ -256,7 +257,7 @@ function P6(g, t) {
 // ---------- panel 7: home: kerokan, both say "masuk angin" ----------
 function P7(g, t) {
   const t0 = K.p[7], tb = twos12(t);
-  hand(g, 'sesama manusia', 70, 220, 124, { k: kd(t, K.sesama - .05, .5), under: true, seed: 220 });
+  hand(g, 'sesama manusia', 130, 220, 124, { k: kd(t, K.sesama - .05, .5), under: true, seed: 220 });
   wash(g, { poly: [[40, 1300], [1040, 1290], [1040, 1490], [40, 1490]] }, S.ochre, { a: .16, seed: 222 });
   pen(g, [[40, 1300], [1040, 1290]], { seed: 221, k: kd(t, t0 - .3, .5) });
   figure(g, t, { x: 700, y: 1480, s: 1.25, dir: 1, seed: 41, shirt: S.skin, pants: S.violet, expr: 'smile', hl: { x: -64, y: -212 }, hr: { x: 64, y: -212 } });
