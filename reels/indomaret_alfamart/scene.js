@@ -1,6 +1,7 @@
 // Indomaret vs Alfamart: one isometric street, the camera travels along it. Engine: kit.js / engine.js (MIT, lemo-opuscar).
 import { clamp, lerp, ease, T, E, track, startToon } from '../../vendor/toon.js';
 import { iso, tri, C, TOPS, LEGS, onPlane, rect, fillPoly, phraseLayout, floorType, drawPerson, hash, seg, ss, eo, eio, mix, hex } from './kit.js';
+import { IDN } from './indonesia.js';
 const BASE = new URL('./', import.meta.url).href;
 const W = 1080, H = 1920;
 const t = (w, n = 1) => T(w, n), e = (w, n = 1) => E(w, n);
@@ -80,9 +81,12 @@ function walkers(t0, x0, x1, n, seed) {
 
 function tree(x, y) { iso.box(x - .12, y - .12, 0, .24, .24, 1.4, tri('#8A6A4A')); iso.sphere(x, y, 2.2, 1.05, tri('#6E9B5E'), { hi: false }); }
 function moto(x, y, col, i, rider = true) {
-  iso.box(x - .8, y - .2, .25, 1.6, .4, .45, tri(col));
-  iso.box(x - .9, y - .14, 0, .3, .28, .3, tri('#2F3331')); iso.box(x + .6, y - .14, 0, .3, .28, .3, tri('#2F3331'));
-  if (rider) iso.bill(x, y, .55, g => drawPerson(g, { h: 1.3, top: i % 3 ? TOPS[i % 4] : '#2E9E5B', legs: LEGS[i % 4] }, {}));
+  const dk = tri('#2F3331');
+  iso.box(x - 1.0, y - .1, 0, .46, .2, .46, dk); iso.box(x + .55, y - .1, 0, .46, .2, .46, dk);       // wheels
+  iso.box(x - .75, y - .16, .3, 1.35, .32, .36, tri(col));                                        // body
+  iso.box(x - .65, y - .18, .66, .65, .36, .12, dk);                                               // seat
+  iso.box(x + .6, y - .05, .4, .12, .1, .75, dk); iso.box(x + .56, y - .38, 1.1, .1, .76, .08, dk); // fork + handlebar
+  if (rider) iso.bill(x - .3, y, .35, g => drawPerson(g, { h: 1.2, top: i % 3 ? TOPS[i % 4] : '#2E9E5B', legs: LEGS[i % 4] }, {}));
 }
 function backRow() {
   for (let x = -60; x < 300; x += 7.2) { const h = 5 + 4 * hash(x * 1.7), c = ['#E8A87C', '#8DB6A8', '#E9C46A', '#B6A5C9', '#F0C9A0', '#90A9C9'][Math.floor(hash(x * 5) * 6)];
@@ -113,20 +117,18 @@ function place(P) {   // put the phrase's centre on screen point (sx, sy) for th
 }
 function phrases() {
   PH = [];
-  ph('q', 540, 1300, K.q + .3, K.pad + .1, [[['TETANGGAAN', 'n'], ['?', 'na']]], 1.05);
-  BAR.forEach(b => { const P = { id: b.id, x: b.x, y: b.y0, z: .01, t0: b.t0, t1: K.lo - .4, scale: 3.4, step: .1, lines: [[[b.num, 'n'], [' ' + b.name, 'ns']]] }; const L = phraseLayout(P); b.len = Math.max(...L.map(c => c.u + c.cw)); PH.push([P, L, true]); });
-  ph('sep', 540, 1150, K.n0 + .3, K.n1 - .3, [[['SEP', 'n'], [' 2025', 'na']]], 3.0);
-  ph('src', 540, 1360, K.n1, K.lo - .4, [[['Katadata, Sep 2025', 'en']]], 3.0);
+  ph('q', 540, 1300, K.q + .3, K.pad - .15, [[['TETANGGAAN', 'n'], ['?', 'na']]], 1.05);
+  if (false) BAR.forEach(b => { const P = { id: b.id, x: b.x, y: b.y0, z: .01, t0: b.t0, t1: K.lo - .4, scale: 3.4, step: .1, lines: [[[b.num, 'n'], [' ' + b.name, 'ns']]] }; const L = phraseLayout(P); b.len = Math.max(...L.map(c => c.u + c.cw)); PH.push([P, L, true]); });
   ph('jauh', 540, 1120, K.jauh - .1, K.nempel - .1, [[['MENJAUH', 'n']]], .8);
   ph('nempel', 540, 1330, K.nempel + .15, K.yus - .5, [[['NEMPEL', 'na']]], 1.35);
     ph('pasar', 540, 1430, K.pasar - .1, K.dateng - .6, [[['BANGUN PASAR', 'n']]], .6);
-  ph('survei', 560, 1300, K.survei - .15, K.hot - .5, [[['TANPA SURVEI', 'na']]], .58);
+  ph('survei', 600, 1300, K.survei - .15, K.hot - .5, [[['TANPA SURVEI', 'n']]], .58);
   ph('dekat', 470, 1330, K.dekat - .1, K.cek - .5, [[['MENDEKAT', 'na']]], .75);
-  ph('1929', 540, 1200, K.y29 - .2, K.dua - .15, [[['1929', 'na']]], 2.6);
+  ph('1929', 540, 1330, K.y29 - .2, K.dua - .15, [[['1929', 'na']]], 2.2);
   ph('rame', 540, 1330, K.rame - .1, K.nongol - .1, [[['RAME', 'n']]], .9);
-  ph('nongol', 560, 1440, K.nongol - .05, K.balik - .2, [[['NONGOL', 'na']]], .6);
+  ph('nongol', 600, 1370, K.nongol - .05, K.balik - .2, [[['NONGOL', 'na']]], .6);
   ph('balik', 540, 1330, K.balik - .05, K.lawan - .5, [[['SEBALIKNYA', 'n']]], .5);
-  ph('pr', 540, 1260, K.pr - .15, K.end - .4, [[['PR RISET', 'na']]], 1.5);
+  ph('pr', 540, 1260, K.pr - .15, K.end - .4, [[['PR RISET', 'n']]], 1.5);
   Object.assign(ph('deket', 0, 0, K.deket - .1, 99, [[['DEKETIN', 'na']]], 1.0), { wx: 241.4, wy: -4.5 });
   Object.assign(ph('jauh2', 0, 0, K.jauh2 - .1, 99, [[['JAUHIN', 'n']]], 1.0), { wx: 254, wy: -4.5 });
   for (const p of PH) if (!p[2]) p[1] = place(p[0]);
@@ -138,20 +140,22 @@ function camera(tt) {
   const sign = (x0, k, tt, e) => cam(x0 + 3, FRONT, k, tt, e, 3.0);        // straight onto a store's sign
   const pair = (x0, k, tt, e, z = 1.6) => cam(x0 + 6.2, -2.6, k, tt, e, z); // a pair (x0 = left store)
   const bi = BAR[0], ba = BAR[1], bc = b => (b.y0 - ((b.len || 16) + 1.2 + b.v * .85) / 2);
+  // calmer grammar (v3): slow inOut travel, ~1.5 s holds, only three hard punches (padahal, nempel, rame)
   const keys = [
-    pair(0, 74, 0), pair(0, 76, K.im1 - .05, ease.out), sign(0, 150, K.im1 + .18, ease.outExpo), sign(0, 156, K.al1 - .08, ease.out),
-    sign(6.4, 150, K.al1 + .12, ease.outExpo), sign(6.4, 154, K.ham - .05, ease.out), pair(0, 80, K.ham + .3, ease.inOut), pair(0, 82, K.q - .05, ease.out),
-    pair(0, 30, K.q + .45, ease.inOutExpo), pair(0, 32, K.pad - .05, ease.out), pair(0, 92, K.pad + .35, ease.inOutExpo), pair(0, 96, K.n0 - .25, ease.out),
-    cam(34, 22, 15, K.n0 + .35, ease.inOutExpo), cam(34, 22, 16, K.im2 - .1, ease.out),
-    cam(bi.x - 2.5, bc(bi), 20, K.im2 + .35, ease.inOutExpo), cam(bi.x - 2.5, bc(bi), 21, K.al2 - .1, ease.out),
-    cam(ba.x - 2.5, bc(ba), 20, K.al2 + .3, ease.inOutExpo), cam(ba.x - 2.5, bc(ba), 21, K.n2 - .05, ease.out),
-    cam((bi.x + ba.x) / 2 - 4, bc(bi) + 1, 14, K.n2 + .4, ease.inOutExpo), cam((bi.x + ba.x) / 2 - 4, bc(bi) + 1, 15, K.lo - .5, ease.out),
-    pair(0, 50, K.lo - .05, ease.inOutExpo), pair(5, 46, K.jauh + .1, ease.inOut), pair(0, 58, K.nempel - .1, ease.inOut), pair(0, 92, K.nempel + .2, ease.outExpo), pair(0, 95, K.yus - .45, ease.out),
-    cam(66.2, -2.6, 62, K.yus - .05, ease.inOutExpo, 5.4), cam(66.2, -2.6, 66, K.dateng - .2, ease.out, 5.4),
-    sign(66.4, 92, K.dateng + .3, ease.outExpo), cam(72, -1.5, 90, K.survei + .1, ease.inOut, 1.2), cam(72, -1.5, 94, K.hot - .5, ease.out, 1.2),
-    cam(120, 6.5, 30, K.hot - .05, ease.inOutExpo, 6), cam(120, 6.5, 32, K.dua - .2, ease.out, 6), cam(106, 2.5, 72, K.pj + .1, ease.inOutExpo), cam(108, 2.5, 74, K.mirip - .15, ease.out), cam(133, 2.5, 72, K.mirip + .2, ease.inOutExpo), cam(130, 2.5, 74, K.dekat - .1, ease.out), cam(120, 2.5, 84, K.dekat + .35, ease.outExpo), cam(118, 4.5, 56, K.lepas2 + .1, ease.inOut), cam(118, 4.5, 58, K.cek - .5, ease.out),
-    pair(150, 52, K.cek - .05, ease.inOutExpo), pair(170, 60, K.rame - .5, ease.inOut), cam(173, -.5, 92, K.rame + .25, ease.outExpo, 1.2), sign(176.4, 100, K.nongol + .2, ease.outExpo), pair(170, 66, K.nongol + .9, ease.inOut),
-    pair(205, 62, K.balik + .2, ease.inOutExpo), pair(205, 66, K.lawan - .5, ease.out), cam(194, 1.5, 30, K.lawan + .1, ease.inOutExpo), cam(194, 1.5, 32, K.pr - .2, ease.out), cam(204, 3.5, 52, K.pr + .25, ease.outExpo), cam(204, 3.5, 54, K.end - .4, ease.out),
+    pair(0, 74, 0), pair(0, 80, K.im1 - .05, ease.out),
+    sign(0, 116, K.im1 + .5, ease.inOut), sign(0, 120, K.al1 - .1, ease.out),
+    sign(6.4, 116, K.al1 + .45, ease.inOut), sign(6.4, 119, K.ham - .05, ease.out),
+    pair(0, 30, K.q + .55, ease.inOut), pair(0, 32, K.pad - .1, ease.out),
+    pair(0, 84, K.pad + .4, ease.inOutExpo), pair(0, 88, K.n0 - .3, ease.out),
+    pair(0, 64, K.n0 + .2, ease.inOut), pair(0, 50, K.lo + .1, ease.inOut), pair(5, 46, K.jauh + .2, ease.inOut), pair(0, 56, K.nempel - .1, ease.inOut),
+    pair(0, 84, K.nempel + .3, ease.outExpo), pair(0, 88, K.yus - .5, ease.out),
+    cam(66.2, -2.6, 62, K.yus + .05, ease.inOut, 5.4), cam(66.2, -2.6, 66, K.dateng - .2, ease.out, 5.4),
+    cam(70, -1.5, 74, K.dateng + .5, ease.inOut, 1.2), cam(71, -1.5, 78, K.hot - .5, ease.out, 1.2),
+    cam(120, 7, 40, K.hot + .2, ease.inOut, 5), cam(120, 7, 42, K.dua - .3, ease.out, 5), cam(120, 6.5, 33, K.dua + .4, ease.inOut, 4), cam(120, 6.5, 35, K.mirip + .1, ease.out, 4),
+    cam(120, 6.5, 58, K.dekat - .1, ease.inOut, 3), cam(120, 6.5, 66, K.dekat + .45, ease.out, 3), cam(120, 6.5, 62, K.cek - .5, ease.out, 3),
+    pair(170, 60, K.rame - .4, ease.inOut), cam(173, -.5, 80, K.rame + .3, ease.outExpo, 1.2), cam(174, -.5, 83, K.balik - .4, ease.out, 1.2),
+    pair(205, 66, K.balik + .4, ease.inOut), pair(205, 68, K.lawan - .5, ease.out),
+    cam(194, 1.5, 32, K.lawan + .25, ease.inOut), cam(194, 1.5, 34, K.pr - .3, ease.out), cam(204, 3.5, 50, K.pr + .45, ease.inOut), cam(204, 3.5, 52, K.end - .4, ease.out),
     cam(246, -2.4, 42, K.end + .05, ease.inOutExpo), cam(241.4, -4, 60, K.deket + .2, ease.inOutExpo), cam(254, -4, 60, K.jauh2 + .2, ease.inOutExpo), cam(247, -2.4, 40, K.komen + .1, ease.inOutExpo), cam(247, -2.4, 42, 99, ease.out),
   ];
   keys.sort((a, b) => a.t - b.t);
@@ -160,14 +164,14 @@ function camera(tt) {
 
 // ---------- the film ----------
 function draw(g, tt) {
-  iso.g = g; iso.cam = tt < .02 ? { x: 6.2, y: FRONT, z: 2.4, k: 118 } : camera(tt);
+  iso.g = g; iso.cam = tt < .02 ? { x: 6.2, y: FRONT, z: 1.4, k: 104 } : camera(tt);
   g.fillStyle = '#EFE6D5'; g.fillRect(0, 0, W, H);
   ground(g);
   const TOP = new Set(['deket', 'jauh2']);   // plot labels sit above passing motos
   for (const [P, L] of PH) if (!TOP.has(P.id)) floorType(g, tt, P, L);
   // bars on the ground for the store counts: each bar continues its number's line, length in proportion
   const bo = 1 - seg(tt, K.lo - .5, K.lo - .2);
-  if (bo > 0) for (const b of BAR) { const k = eo(seg(tt, b.t0 + .25, b.t0 + 1.0)); if (k <= 0) continue;
+  if (false) for (const b of BAR) { const k = eo(seg(tt, b.t0 + .25, b.t0 + 1.0)); if (k <= 0) continue;
     const ys = b.y0 - b.len - 1.2, len = b.v * .85 * k; g.save(); g.globalAlpha = bo; fillPoly(g, rect(b.x - 3.4, b.x - .2, ys - len, ys).map(p => iso.P(p[0], p[1], .02)), b.col); g.restore(); }
   // shophouses
   for (const f of FILL) house(f.x, f.h, f.c);
@@ -184,8 +188,8 @@ function draw(g, tt) {
   surveyBoard(g, tt);
   // stop 3: Hotelling's line of buyers and two carts drifting to the middle
   const m = eio(seg(tt, K.dua, K.dekat + .4));
-  for (let i = 0; i < 13; i++) person(105 + i * 2.5, 5.0, 300 + i);
-  cart(lerp(104, 119.3, m), 2.0, '#3D6B59'); cart(lerp(136, 120.7, m), 2.0, '#D0573A');
+  for (let i = 0; i < 13; i++) person(105 + i * 2.5, 8.0, 300 + i);
+  cart(lerp(104, 119.3, m), 5.6, '#3D6B59'); cart(lerp(136, 120.7, m), 5.6, '#D0573A');
   // stop 4: wherever one is busy, the other turns up next door (and the other way round)
   store(170, 'indomaret', 1, { crowd: Math.round(9 * seg(tt, K.rame - .6, K.rame + .4)), seed: 171 });
   store(176.4, 'alfamart', seg(tt, K.nongol - .25, K.nongol + .35), { crowd: Math.round(3 * seg(tt, K.nongol + .4, K.nongol + 1.2)), seed: 177 });
@@ -212,7 +216,7 @@ function plot(g, x, lit) {   // an empty lot outlined on the ground; the accent 
 }
 function surveyBoard(g, tt) {   // a 'SURVEI LOKASI' board on a stand that tips over when the second store skips it
   if (tt < K.dateng - .5 || tt > K.hot) return;
-  const fall = eio(seg(tt, K.survei - .1, K.survei + .45)), x = 74.6, y = -1.2;
+  const fall = eio(seg(tt, K.survei - .1, K.survei + .45)), x = 73.4, y = -1.8;
   iso.bill(x, y, 0, g2 => {
     g2.save(); g2.rotate(fall * 1.35);
     g2.fillStyle = '#6B6255'; g2.fillRect(-.05, -1.4, .1, 1.4);
@@ -255,10 +259,11 @@ function commentBox(g, tt) {
   g.restore();
 }
 // b-roll: a real photo card slides in when a person is named (photo credit on the card)
-function photoCard(g, tt, img, t0, t1, name, sub, credit) {
+function photoCard(g, tt, img, t0, t1, name, sub, credit, td = 99) {
   const a = seg(tt, t0 - .1, t0 + .25), b = seg(tt, t1 - .25, t1); if (a <= 0 || b >= 1) return;
-  const e1 = eo(a), e2 = ss(b), x = 540 + 700 * (1 - e1) - 700 * e2, y = 560, w = 560, h = 640, rot = -.04 + .04 * (1 - e1);
-  g.save(); g.translate(x, y); g.rotate(rot);
+  const d = eio(seg(tt, td, td + .5)), e1 = eo(a), e2 = ss(b), w = 560, h = 640, rot = -.04 + .04 * (1 - e1);
+  const x = lerp(540 + 700 * (1 - e1), 190, d) - 700 * e2, y = lerp(560, 270, d), sc = lerp(1, .4, d);
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc);
   g.fillStyle = 'rgba(40,30,20,.22)'; g.fillRect(-w / 2 + 14, -h / 2 + 18, w + 20, h + 170);
   g.fillStyle = '#FBF7EE'; g.fillRect(-w / 2 - 18, -h / 2 - 18, w + 36, h + 190);
   g.save(); g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.clip();
@@ -271,21 +276,76 @@ function photoCard(g, tt, img, t0, t1, name, sub, credit) {
 // frame 1 only: the thumbnail (a true question, made loud)
 function thumb(g) {
   g.save();
-  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(20,16,12,.72)'); gr.addColorStop(.36, 'rgba(20,16,12,.0)'); gr.addColorStop(.62, 'rgba(20,16,12,.0)'); gr.addColorStop(1, 'rgba(20,16,12,.78)');
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(20,16,12,.85)'); gr.addColorStop(.36, 'rgba(20,16,12,.0)'); gr.addColorStop(.62, 'rgba(20,16,12,.0)'); gr.addColorStop(1, 'rgba(20,16,12,.85)');
   g.fillStyle = gr; g.fillRect(0, 0, W, H);
   const big = (txt, y, size, fill, stroke = '#141010') => { g.font = `700 ${size}px Newsreader`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round'; g.lineWidth = size * .14; g.strokeStyle = stroke; g.strokeText(txt, W / 2, y); g.fillStyle = fill; g.fillText(txt, W / 2, y); };
-  big('MUSUHAN,', 250, 150, '#FFFFFF'); big('TAPI KOK', 400, 120, '#F5C518');
-  g.save(); g.translate(W / 2, 1560); g.rotate(-.04); g.fillStyle = '#D7262E'; g.fillRect(-470, -118, 940, 170); g.restore();
-  big('TETANGGAAN?!', 1590, 112, '#FFFFFF', '#7A1010');
+  big('MUSUHAN,', 425, 150, '#FFFFFF'); big('TAPI KOK', 545, 108, '#F5C518');
+  g.save(); g.translate(W / 2, 1360); g.rotate(-.04); g.fillStyle = '#D7262E'; g.fillRect(-470, -118, 940, 170); g.restore();
+  big('TETANGGAAN?!', 1390, 112, '#FFFFFF', '#7A1010');
   const arrow = (x0, y0, x1, y1) => { g.save(); g.strokeStyle = '#F5C518'; g.lineWidth = 22; g.lineCap = 'round'; g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo((x0 + x1) / 2 + 60, (y0 + y1) / 2, x1, y1); g.stroke();
     const a = Math.atan2(y1 - y0, x1 - x0); g.fillStyle = '#F5C518'; g.beginPath(); g.moveTo(x1 + Math.cos(a) * 40, y1 + Math.sin(a) * 40); g.lineTo(x1 + Math.cos(a + 2.4) * 46, y1 + Math.sin(a + 2.4) * 46); g.lineTo(x1 + Math.cos(a - 2.4) * 46, y1 + Math.sin(a - 2.4) * 46); g.closePath(); g.fill(); g.restore(); };
-  arrow(230, 1380, 290, 1060); arrow(850, 1380, 790, 1120);
+  arrow(170, 1235, 225, 770); arrow(960, 1225, 905, 1080);
+  g.restore();
+}
+// ---------- the counts: a flat map of Indonesia, a blue dot and a red dot side by side (spread is illustrative) ----------
+const MAP = { lon0: 94.6, lon1: 141.4, lat0: 6.4, lat1: -11.4, X: 14, Y: 500, Wd: 1052 };
+const mp = (lon, lat) => { const s = MAP.Wd / (MAP.lon1 - MAP.lon0); return [MAP.X + (lon - MAP.lon0) * s, MAP.Y + (MAP.lat0 - lat) * s]; };
+let DOTS = [];
+function inRing(x, y, r) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+function buildDots() {   // denser on Java, Bali, Sumatra; sparse further east. Order: outward from Jakarta.
+  const W8 = [[105, 114.7, -8.9, -5.8, 1], [114.4, 116.8, -9, -8, .55], [95, 106, -6, 6, .3], [118.8, 125.3, -5.8, 1.8, .14], [108.5, 119, -4.3, 4.5, .08]];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  DOTS = []; let n = 0;
+  while (DOTS.length < 170 && n++ < 200000) {
+    const lon = 95 + rnd() * 46, lat = -11 + rnd() * 17; if (!IDN.some(r => inRing(lon, lat, r))) continue;
+    const w = (W8.find(([a, b, c, d]) => lon >= a && lon <= b && lat >= c && lat <= d) || [0, 0, 0, 0, .02])[4]; if (rnd() > w) continue;
+    DOTS.push({ lon, lat, d: Math.hypot(lon - 106.8, lat + 6.2) + rnd() * 2 });
+  }
+  DOTS.sort((a, b) => a.d - b.d); DOTS.forEach((d, i) => d.o = i / DOTS.length);
+}
+const fmt = v => Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+function mapPanel(g, tt) {
+  const a = seg(tt, K.n0 - .35, K.n0 - .02), b = seg(tt, K.lo - .4, K.lo - .05); if (a <= 0 || b >= 1) return;
+  const yOff = H * (1 - eo(a)) - H * eio(b);
+  g.save(); g.translate(0, yOff);
+  g.fillStyle = '#F4ECDD'; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(160,140,110,.08)'; for (let i = 0; i < 260; i++) { const h = hash(i * 7.1); g.fillRect(h * W, hash(i * 3.3) * H, 2, 2); }
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillStyle = C.accent; g.font = '600 34px Newsreader'; g.fillText('JUMLAH TOKO', W / 2, 300);
+  g.fillStyle = C.ink; g.font = '700 80px Newsreader'; g.fillText('Per September 2025', W / 2, 395);
+  // map, slowly pushing in
+  const zk = 1 + .05 * seg(tt, K.n0, K.lo), cx = W / 2, cy = MAP.Y + 200;
+  g.save(); g.translate(cx, cy); g.scale(zk, zk); g.translate(-cx, -cy);
+  g.fillStyle = '#CDBF9F'; g.strokeStyle = '#B09E7A'; g.lineWidth = 1.5;
+  for (const r of IDN) { g.beginPath(); r.forEach(([lo, la], i) => { const [x, y] = mp(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); g.stroke(); }
+  const pi = seg(tt, K.im2 - .1, K.n1 + .6), pa = seg(tt, K.al2 - .1, K.n2 + .4);
+  for (const d of DOTS) { const [x, y] = mp(d.lon, d.lat);
+    const ki = eo(clamp((pi - d.o * .85) / .15, 0, 1)), ka = eo(clamp((pa - d.o * .85) / .15, 0, 1));
+    if (ki > 0) { g.fillStyle = '#1B5DB0'; g.beginPath(); g.arc(x - 4, y, 7 * ki, 0, 7); g.fill(); }
+    if (ka > 0) { g.fillStyle = '#D7262E'; g.beginPath(); g.arc(x + 4, y + 2.5, 7 * ka, 0, 7); g.fill(); } }
+  g.restore();
+  // counters
+  const row = (y, logo, v, t0, t1, c) => { const k = seg(tt, t0, t1); if (k <= 0) return; const e1 = eo(seg(tt, t0, t0 + .3));
+    g.save(); g.globalAlpha = e1; g.translate(60 * (1 - e1), 0); const im = LOGO[logo], lh = 70, lw = im.width * lh / im.height; g.drawImage(im, 300 - lw, y - 50 - lh / 2, lw, lh);
+    g.fillStyle = c; g.font = '700 140px Newsreader'; g.textAlign = 'left'; g.fillText(fmt(v * eo(k)), 340, y); g.restore(); };
+  row(1100, 'indomaret', 23441, K.im2 - .05, K.n1 + .45, '#1B5DB0'); row(1270, 'alfamart', 20925, K.al2 - .05, K.n2 + .35, '#D7262E');
+  g.fillStyle = '#5F574B'; g.font = '600 36px Newsreader'; g.fillText('Sumber: Katadata (Databoks), Sep 2025', W / 2, 1375); g.fillText('● ILUSTRASI sebaran titik', W / 2, 1422);
+  g.restore();
+}
+function hookTitle(g, tt) {   // 0-2 s: the question, big, for people watching on mute
+  const a = seg(tt, .03, .3), b = seg(tt, K.q - .1, K.q + .2); if (a <= 0 || b >= 1) return;
+  const k = eo(a) * (1 - ss(b));
+  g.save(); g.globalAlpha = k; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+  const big = (txt, y, size, fill) => { g.font = `700 ${size}px Newsreader`; g.lineWidth = size * .14; g.strokeStyle = '#141010'; g.strokeText(txt, W / 2, y); g.fillStyle = fill; g.fillText(txt, W / 2, y); };
+  g.translate(W / 2, 360); g.scale(.9 + .1 * eo(a), .9 + .1 * eo(a)); g.translate(-W / 2, -360);
+  big('MUSUHAN,', 330, 112, '#FFFFFF'); big('TAPI TETANGGAAN?', 440, 86, '#F5C518');
   g.restore();
 }
 function overlay(g, tt) {
   if (tt < .02) { thumb(g); return; }
   photoCard(g, tt, PHOTO.yuswohady, K.yus - .05, K.pasar + .45, 'Yuswohady', 'Pakar marketing', 'Foto: yuswohady.com');
-  photoCard(g, tt, PHOTO.hotelling, K.hot - .05, K.dua - .15, 'Harold Hotelling', 'Ekonom · paper 1929', 'Foto: MacTutor, Univ. of St Andrews');
+  photoCard(g, tt, PHOTO.hotelling, K.hot - .05, K.cek - .4, 'Harold Hotelling', 'Ekonom · paper 1929', 'Foto: MacTutor, Univ. of St Andrews', K.dua - .5);
+  hookTitle(g, tt); mapPanel(g, tt);
   commentBox(g, tt); caption(g, tt);
 }
 
@@ -295,7 +355,7 @@ startToon({
     for (const [w, f] of [['500', 'newsreader-latin-500-normal.woff2'], ['600', 'newsreader-latin-600-normal.woff2'], ['700', 'newsreader-latin-700-normal.woff2']]) { const ff = new FontFace('Newsreader', `url(${BASE}fonts/${f})`, { weight: w }); await ff.load(); document.fonts.add(ff); }
     for (const k of ['indomaret', 'alfamart']) { const im = new Image(); im.src = BASE + 'logos/' + k + '.png'; await im.decode(); LOGO[k] = im; }
     for (const k of ['yuswohady', 'hotelling']) { const im = new Image(); im.src = BASE + 'people/' + k + '.jpg'; await im.decode(); PHOTO[k] = im; }
-    timing(); phrases(); CH = chunks(window.WORDS_DATA.words);
+    timing(); phrases(); buildDots(); CH = chunks(window.WORDS_DATA.words);
   },
   draw, overlay,
 });
