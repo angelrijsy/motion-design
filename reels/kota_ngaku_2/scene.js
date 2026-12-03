@@ -37,7 +37,7 @@ let SOLO_SPOT, MEDAN_SPOT, MXY;
 function timing() {
   const t = (w, n = 1) => T(w, n), e = (w, n = 1) => E(w, n);
   K = {
-    hook: { pile: .02, q: t('jakarta', 1) - .05, flip0: e('jakarta', 1) + .12, conv: t('ada') - .05, satu: t('satu'), ring: t('ngecoh', 1) - .1, settle: e('ngecoh', 1) + .15 },
+    hook: { pile: .02, q: t('lahir') - .02, flip0: e('jakarta', 1) + .12, conv: t('ada') - .05, satu: t('satu'), ring: t('ngecoh', 1) - .1, settle: e('ngecoh', 1) + .15 },
     surabaya: { cam: t('surabaya') - .4, pop: t('surabaya') + .1, tear: t('kapal') - .05, slip: t('api'), year: t('1927') },
     solo: { cam: t('solo', 1) - .35, pop: t('solo', 1) + .05, tear: t('paramex') - .08, slip: t('paramex') + .15 },
     semarang: { cam: t('semarang') - .35, pop: t('semarang') + .1, tear: t('sido') - .05, slip: t('muncul') },
@@ -76,18 +76,18 @@ function camera(t) {
     { t: k.jak.cam, ...onCity('tangerang', 1.42, 85), e: ease.out },
     { t: k.jak.cam + .4, ...view(600, 1390, 1.36), e: ease.inOutExpo },
     { t: k.q.cam, ...view(610, 1385, 1.4), e: ease.out },
-    { t: k.q.cam + .45, ...view(rx - 20, ry + 120, 1.42), e: ease.inOutExpo },
-    { t: k.q.flip, ...view(rx - 20, ry + 110, 1.48), e: ease.out },
-    { t: k.q.flip + .3, ...view(rx - 10, ry + 100, 1.56), e: ease.outExpo },
-    { t: k.fly.t0, ...view(rx - 10, ry + 100, 1.58), e: ease.out },
+    { t: k.q.cam + .45, ...view(rx + 20, ry + 150, 1.42), e: ease.inOutExpo },
+    { t: k.q.flip, ...view(rx + 20, ry + 150, 1.48), e: ease.out },
+    { t: k.q.flip + .3, ...view(rx + 20, ry + 150, 1.56), e: ease.outExpo },
+    { t: k.fly.t0, ...view(rx + 20, ry + 150, 1.58), e: ease.out },
     { t: k.fly.t1 + .1, ...view(1340, 1760, 1.38), e: ease.inOutExpo },
     { t: k.yank.taut, ...view(1340, 1740, 1.36), e: ease.out },
     { t: k.yank.t1 + .05, ...view(1215, 700, 1.3), e: ease.inOutExpo },
     { t: k.end.cam, ...view(1215, 700, 1.34), e: ease.out },
     { t: k.end.cam + .55, ...view(1000, 1250, .79), e: ease.inOutExpo },
     { t: k.end.push, ...view(1000, 1260, .81), e: ease.out },
-    { t: k.end.push + .5, ...view(rx, ry + 140, 1.2), e: ease.inOutExpo },
-    { t: k.end.cut + .2, ...view(rx, ry + 130, 1.25), e: ease.inOut },
+    { t: k.end.push + .5, ...view(1070, 1620, 1.28), e: ease.inOutExpo },
+    { t: k.end.cut + .2, ...view(1070, 1615, 1.33), e: ease.inOut },
   ];
   const c = track(keys, t);
   const hits = [[k.surabaya.slip, 7], [k.solo.slip, 7], [k.semarang.slip, 7], [k.tangerang.slip, 7], [k.jak.slip + .1, 10], [k.jak.tag, 6],
@@ -183,7 +183,7 @@ function hookPile(g, t) {
   });
   // JAKARTA? stamp over the pile
   const q = C.slap(t, H.q, .16); if (q.on && t < H.conv + .4) { const fa = 1 - clamp((t - H.conv - .2) / .2), sc = 1 + .5 * (1 - C.eOut5(clamp((t - H.q) / .16)));
-    g.save(); g.translate(1000, 1110); g.scale(sc, sc); g.globalAlpha = .92 * fa; g.fillStyle = PAL.cap; g.fillRect(-235, -60, 470, 120); g.globalAlpha = 1; C.stampMark(g, 0, 0, 'JAKARTA?', fa, -.06, 62); g.restore(); }
+    g.save(); g.translate(1000, 1092); g.scale(sc, sc); g.globalAlpha = .92 * fa; g.fillStyle = PAL.cap; g.fillRect(-280, -70, 560, 140); g.globalAlpha = 1; C.stampMark(g, 0, 0, 'JAKARTA?', fa, -.06, 74); g.restore(); }
 }
 function cardPos(t) {
   const [rx, ry] = REST, F = K.fly, Y = K.yank;
@@ -212,7 +212,12 @@ function mysteryCard(g, t) {
 }
 // red thread from Medan pulling the card north
 function thread(g, t) {
-  const Y = K.yank; if (t < Y.thread || t > Y.t1 + .3) return;
+  const Y = K.yank; if (t < Y.thread || t > K.end.cam + .7) return;
+  if (t >= Y.t1) {   // after the yank: the route stays printed on the page, Solo to the warung in Medan
+    const [ax, ay] = SOLO_SPOT, bx = MEDAN_SPOT[0], by = MEDAN_SPOT[1] + 70, u = C.eOut5(clamp((t - Y.t1) / .5));
+    g.save(); g.setLineDash([22, 16]); g.lineWidth = 7; g.strokeStyle = PAL.red; g.lineCap = 'round'; g.globalAlpha = .85;
+    g.beginPath(); g.moveTo(bx, by); g.quadraticCurveTo((ax + bx) / 2 + 260, (ay + by) / 2, lerp(bx, ax, u), lerp(by, ay, u)); g.stroke(); g.restore();
+    C.pin(g, bx, by, 10); return; }
   const p = cardPos(t), [mx, my] = MXY, grow = C.eOut5(clamp((t - Y.thread) / .3)), taut = prog(t, Y.taut - .1, Y.taut + .1, ease.out);
   const ex = lerp(p.x, mx, grow), ey = lerp(p.y, my, grow), sag = (1 - taut) * 160;
   g.save(); g.strokeStyle = PAL.red; g.lineWidth = 7; g.lineCap = 'round';
@@ -230,15 +235,15 @@ function drawJakarta(g, t) {
   if (a >= K.tangerang.cam + .3 && a < J.cam + .3) st.f = -1;     // spins round: Tangerang is right behind him
   if (a >= J.cam + .3 && a < K.q.cam + .2) { const pf = a >= J.puff ? spring(a, J.puff, 1.6, 6) : 0; st.expr = a >= J.slip ? 'happy' : 'smug';
     st.s = .6 * (1 + .08 * pf); st.lean = -.1 * pf; st.tgtF = [96, -232]; st.tgtB = [-96, -232]; }
-  if (a >= K.q.cam + .2) { st.expr = a >= K.q.flip ? 'shock' : 'smug'; st.tgtF = [260, -330]; st.tgtB = [-96, -232]; }
+  if (a >= K.q.cam + .2) { st.expr = a >= K.q.flip ? 'shock' : 'smug'; st.tgtF = [96, -232]; st.tgtB = [-96, -232]; }
   if (a >= K.fly.t0) { st.expr = 'smug'; st.tgtF = [96, -232]; }
   C.puppet(g, CH.jak, st);
   // LA FONTE held overhead: his own brand
   if (a >= J.cam + .2 && a < K.q.cam + .3) {
     const s = C.slap(a, J.slip, .2), pf = a >= J.puff ? spring(a, J.puff, 1.6, 6) : 0, out = prog(a, K.q.cam, K.q.cam + .3, ease.in);
-    if (s.on) C.slip(g, x, y - 455 - 30 * pf - 600 * out, 'LA FONTE', { size: 54, logoOnly: !!C.logoFor('LA FONTE'), sc: s.sc * (1 + .06 * pf), h: Math.max(s.h, out), rot: -.04 });
+    if (s.on) C.slip(g, x + 230, y - 400 - 30 * pf - 600 * out, 'LA FONTE', { size: 54, logoOnly: !!C.logoFor('LA FONTE'), sc: s.sc * (1 + .06 * pf), h: Math.max(s.h, out), rot: -.04 });
     const tg = C.slap(a, J.tag, .16);
-    if (tg.on && out < 1) { g.save(); g.globalAlpha = 1 - out; C.stampMark(g, x + 250, y - 440 - 600 * out, 'ASLI JAKARTA', 1, -.08, 28); g.restore(); }
+    if (tg.on && out < 1) { g.save(); g.globalAlpha = 1 - out; C.stampMark(g, x + 215, y - 318 - 30 * pf - 600 * out, 'BUKAN ITALIA', 1, -.08, 24); g.restore(); }
   }
 }
 
@@ -318,8 +323,8 @@ function draw(g, t) {
   // PART 2: rubber-stamped on the gutter between the panels
   C.stampMark(g, 700, 1015, 'PART 2', 1, -.07, 46);
   // the mystery card and its thread travel across both panels, so they sit above the frames
+  thread(g, t);
   mysteryCard(g, t);
-  if (t >= K.yank.thread && t < K.yank.t1 + .3) thread(g, t);
   C.paperGrain(g, PAGE.x, PAGE.y, PAGE.w, PAGE.h, .55);
   g.restore();
 }

@@ -162,6 +162,7 @@ def align_whisper(wav, text, lang):
         for m in range(i, k):
             a0 = t0 + (t1 - t0) * acc / tot; acc += lens[m - i]; out[m] = (target[m], a0, max(a0 + .05, t0 + (t1 - t0) * acc / tot))
         i = k
+    out = [(w, onset(s0, e0), e0) for w, s0, e0 in out]  # spread (unmatched) words never start in silence
     print(f"whisper match ratio {sm.ratio():.3f} (below 0.9: fix numbers/brand names, re-run)")
     return out, None
 
