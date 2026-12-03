@@ -136,7 +136,9 @@ export function figure(g, t, o) {
   const hl = o.hl ?? { x: -64, y: -212 }, hr = o.hr ?? { x: 64, y: -212 };
   // two-bone arm: shoulder -> elbow -> hand (elbow bends down/outward)
   const arm = (sx, sy, h, side) => { let dx = h.x - sx, dy = h.y - sy, dd = Math.hypot(dx, dy) || 1; const L = 104; if (dd > 2 * L - 2) { h = { x: sx + dx / dd * (2 * L - 2), y: sy + dy / dd * (2 * L - 2) }; dx = h.x - sx; dy = h.y - sy; dd = 2 * L - 2; }
-    const m = Math.sqrt(Math.max(0, L * L - dd * dd / 4)), px = -dy / dd * side, py = dx / dd * side; return { e: { x: (sx + h.x) / 2 + px * m, y: (sy + h.y) / 2 + py * m }, h }; };
+    const m = Math.sqrt(Math.max(0, L * L - dd * dd / 4)), px = -dy / dd, py = dx / dd, mx = (sx + h.x) / 2, my = (sy + h.y) / 2;
+    const e1 = { x: mx + px * m, y: my + py * m }, e2 = { x: mx - px * m, y: my - py * m }, sc = e => e.y + .6 * Math.abs(e.x);   // elbows hang down and out
+    return { e: sc(e1) >= sc(e2) ? e1 : e2, h }; };
   const A = arm(-48, sh + 16, hl, 1), B = arm(48, sh + 16, hr, -1);
   const torso = [[-50, sh + 4], [-20, sh - 8], [20, sh - 8], [50, sh + 4], [58, hip + 6], [-58, hip + 6]];
   if (cw > 0) {   // wash first (under the ink), misregistered
@@ -190,10 +192,11 @@ export function captionHand(g, t, o = {}) {
   if (!c) return;
   g.save(); g.font = `700 ${size}px ${HAND}`; const sp = size * .3, ws = c.map(w => g.measureText(w.w).width), tw = ws.reduce((a, b) => a + b, 0) + sp * (c.length - 1); g.restore();
   // pale wash band behind (a strip of paper, not a box)
-  wash(g, { poly: [[W / 2 - tw / 2 - 46, y - size * .55], [W / 2 + tw / 2 + 46, y - size * .6], [W / 2 + tw / 2 + 52, y + size * .55], [W / 2 - tw / 2 - 40, y + size * .62]] }, S.cream, { a: .92, seed: Math.round(c[0].s * 10), off: 0, rim: .1 });
+  { const Q = [[W / 2 - tw / 2 - 46, y - size * .55], [W / 2 + tw / 2 + 46, y - size * .6], [W / 2 + tw / 2 + 52, y + size * .55], [W / 2 - tw / 2 - 40, y + size * .62]]; g.save(); g.fillStyle = 'rgba(60,40,20,.16)'; g.beginPath(); Q.forEach(([x, yy], k) => k ? g.lineTo(x + 5, yy + 7) : g.moveTo(x + 5, yy + 7)); g.fill();
+    g.fillStyle = '#FFFCF3'; g.beginPath(); Q.forEach(([x, yy], k) => k ? g.lineTo(x, yy) : g.moveTo(x, yy)); g.fill(); g.restore(); }   // an opaque paper strip, taped on
   let x = W / 2 - tw / 2;
   c.forEach((w, i) => { const k = prog(t, w.s - .1, w.s + Math.min(.18, w.e - w.s), ease.lin), key = keys.has(w.w.toLowerCase().replace(/[^\w]/g, ''));
-    g.save(); g.globalAlpha = .22; hand(g, w.w, x, y, size, { k: 1, col: S.ink, rot: 0 }); g.restore();      // the whole phrase is pencilled in faintly,
+    g.save(); g.globalAlpha = .5; hand(g, w.w, x, y, size, { k: 1, col: '#8A7B6C', rot: 0 }); g.restore();      // the whole phrase is pencilled in faintly,
     hand(g, w.w, x, y, size, { k, col: key ? S.red : S.ink, rot: 0 }); x += ws[i] + sp; });                // then inked word by word as it is spoken
 }
 
