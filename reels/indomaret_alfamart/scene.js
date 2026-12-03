@@ -1,6 +1,6 @@
 // Indomaret vs Alfamart: one isometric street, the camera travels along it. Engine: kit.js / engine.js (MIT, lemo-opuscar).
 import { clamp, lerp, ease, T, E, track, startToon } from '../../vendor/toon.js';
-import { iso, tri, C, TOPS, LEGS, onPlane, rect, fillPoly, phraseLayout, floorType, drawPerson, hash, seg, ss, eo, eio, mix, hex } from './kit.js';
+import { iso, tri, C, TOPS, LEGS, onPlane, rect, fillPoly, phraseLayout, phraseWorld, floorType, drawPerson, hash, seg, ss, eo, eio, mix, hex } from './kit.js';
 import { IDN } from './indonesia.js';
 const BASE = new URL('./', import.meta.url).href;
 const W = 1080, H = 1920;
@@ -151,24 +151,34 @@ function camera(tt) {
     pair(0, 84, K.nempel + .3, ease.outExpo), pair(0, 88, K.yus - .5, ease.out),
     cam(66.2, -2.6, 62, K.yus + .05, ease.inOut, 5.4), cam(66.2, -2.6, 66, K.dateng - .2, ease.out, 5.4),
     cam(70, -1.5, 74, K.dateng + .5, ease.inOut, 1.2), cam(71, -1.5, 78, K.hot - .5, ease.out, 1.2),
-    cam(120, 7, 40, K.hot + .2, ease.inOut, 5), cam(120, 7, 42, K.dua - .3, ease.out, 5), cam(120, 6.5, 33, K.dua + .4, ease.inOut, 4), cam(120, 6.5, 35, K.mirip + .1, ease.out, 4),
-    cam(120, 6.5, 58, K.dekat - .1, ease.inOut, 3), cam(120, 6.5, 66, K.dekat + .45, ease.out, 3), cam(120, 6.5, 62, K.cek - .5, ease.out, 3),
-    pair(170, 60, K.rame - .4, ease.inOut), cam(173, -.5, 80, K.rame + .3, ease.outExpo, 1.2), cam(174, -.5, 83, K.balik - .4, ease.out, 1.2),
+    cam(120, 5, 40, K.hot + .2, ease.inOut, 5), cam(120, 5, 42, K.dua - .3, ease.out, 5), cam(120, 4.6, 34, K.dua + .4, ease.inOut, 4), cam(120, 4.6, 36, K.mirip + .1, ease.out, 4),
+    cam(120, 5, 58, K.dekat - .1, ease.inOut, 3), cam(120, 5, 66, K.dekat + .45, ease.out, 3), cam(120, 5, 62, K.cek - .6, ease.out, 3),
+    pair(170, 58, K.cek + .9, ease.inOut), pair(170, 62, K.rame - .3, ease.out), cam(173, -.5, 80, K.rame + .3, ease.outExpo, 1.2), cam(174, -.5, 83, K.balik - .4, ease.out, 1.2),
     pair(205, 66, K.balik + .4, ease.inOut), pair(205, 68, K.lawan - .5, ease.out),
     cam(194, 1.5, 32, K.lawan + .25, ease.inOut), cam(194, 1.5, 34, K.pr - .3, ease.out), cam(204, 3.5, 50, K.pr + .45, ease.inOut), cam(204, 3.5, 52, K.end - .4, ease.out),
     cam(246, -2.4, 42, K.end + .05, ease.inOutExpo), cam(241.4, -4, 60, K.deket + .2, ease.inOutExpo), cam(254, -4, 60, K.jauh2 + .2, ease.inOutExpo), cam(247, -2.4, 40, K.komen + .1, ease.inOutExpo), cam(247, -2.4, 42, 99, ease.out),
   ];
   keys.sort((a, b) => a.t - b.t);
-  const c = track(keys, tt); return { x: c.x, y: c.y, z: c.z, k: c.k };
+  const c = track(keys, tt), dn = tt - K.nempel - .3, sh = dn > 0 ? Math.exp(-dn * 9) * Math.sin(dn * 55) * .18 : 0;
+  return { x: c.x + sh, y: c.y - sh * .5, z: c.z, k: c.k };
 }
 
 // ---------- the film ----------
+const TAG = new Set(['jauh', 'nempel', 'pasar', 'survei', 'dekat', 'rame', 'nongol', 'balik', 'pr']);
+function tagUnder(g, tt, P, L) {   // a cream paper tag stamped under a road word
+  const a = eo(seg(tt, P.t0 - .05, P.t0 + .18)) * (1 - ss(seg(tt, P.t1, P.t1 + .3))); if (a <= 0) return;
+  const [x0, x1, y0, y1] = phraseWorld(P, L), pd = L[0].size * .32, sc = lerp(1.15, 1, eo(seg(tt, P.t0 - .05, P.t0 + .25)));
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hx = (x1 - x0) / 2 * sc + pd, hy = (y1 - y0) / 2 * sc + pd;
+  g.save(); g.globalAlpha = a;
+  fillPoly(g, rect(cx - hx + .12, cx + hx + .12, cy - hy + .12, cy + hy + .12).map(p => iso.P(p[0], p[1], .004)), 'rgba(40,30,20,.18)');
+  fillPoly(g, rect(cx - hx, cx + hx, cy - hy, cy + hy).map(p => iso.P(p[0], p[1], .006)), '#F7F0E2'); g.restore();
+}
 function draw(g, tt) {
   iso.g = g; iso.cam = tt < .02 ? { x: 6.2, y: FRONT, z: 1.4, k: 104 } : camera(tt);
   g.fillStyle = '#EFE6D5'; g.fillRect(0, 0, W, H);
   ground(g);
   const TOP = new Set(['deket', 'jauh2']);   // plot labels sit above passing motos
-  for (const [P, L] of PH) if (!TOP.has(P.id)) floorType(g, tt, P, L);
+  for (const [P, L] of PH) if (!TOP.has(P.id)) { if (TAG.has(P.id)) tagUnder(g, tt, P, L); floorType(g, tt, P, L); }
   // bars on the ground for the store counts: each bar continues its number's line, length in proportion
   const bo = 1 - seg(tt, K.lo - .5, K.lo - .2);
   if (false) for (const b of BAR) { const k = eo(seg(tt, b.t0 + .25, b.t0 + 1.0)); if (k <= 0) continue;
@@ -314,8 +324,9 @@ function mapPanel(g, tt) {
   g.fillStyle = C.accent; g.font = '600 34px Newsreader'; g.fillText('JUMLAH TOKO', W / 2, 300);
   g.fillStyle = C.ink; g.font = '700 80px Newsreader'; g.fillText('Per September 2025', W / 2, 395);
   // map, slowly pushing in
-  const zk = 1 + .05 * seg(tt, K.n0, K.lo), cx = W / 2, cy = MAP.Y + 200;
-  g.save(); g.translate(cx, cy); g.scale(zk, zk); g.translate(-cx, -cy);
+  const pj = eio(seg(tt, K.al2 - .15, K.al2 + .55)) * (1 - eio(seg(tt, K.n2 - .1, K.n2 + .5))), zk = 1 + .05 * seg(tt, K.n0, K.lo) + .75 * pj, cx = W / 2, cy = MAP.Y + 200;
+  const [jx, jy] = mp(109.5, -6.2), px = lerp(cx, jx, pj), py = lerp(cy, jy, pj);
+  g.save(); g.beginPath(); g.rect(0, 440, W, 560); g.clip(); g.translate(cx, cy); g.scale(zk, zk); g.translate(-px, -py);
   g.fillStyle = '#CDBF9F'; g.strokeStyle = '#B09E7A'; g.lineWidth = 1.5;
   for (const r of IDN) { g.beginPath(); r.forEach(([lo, la], i) => { const [x, y] = mp(lo, la); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.fill(); g.stroke(); }
   const pi = seg(tt, K.im2 - .1, K.n1 + .6), pa = seg(tt, K.al2 - .1, K.n2 + .4);
@@ -333,18 +344,18 @@ function mapPanel(g, tt) {
   g.restore();
 }
 function hookTitle(g, tt) {   // 0-2 s: the question, big, for people watching on mute
-  const a = seg(tt, .03, .3), b = seg(tt, K.q - .1, K.q + .2); if (a <= 0 || b >= 1) return;
-  const k = eo(a) * (1 - ss(b));
+  const a = seg(tt, .02, .22), b = seg(tt, K.q - .1, K.q + .2); if (a <= 0 || b >= 1) return;
+  const k = Math.min(1, a * 3) * (1 - ss(b));
   g.save(); g.globalAlpha = k; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
   const big = (txt, y, size, fill) => { g.font = `700 ${size}px Newsreader`; g.lineWidth = size * .14; g.strokeStyle = '#141010'; g.strokeText(txt, W / 2, y); g.fillStyle = fill; g.fillText(txt, W / 2, y); };
-  g.translate(W / 2, 360); g.scale(.9 + .1 * eo(a), .9 + .1 * eo(a)); g.translate(-W / 2, -360);
+  g.translate(W / 2, 360); const po = .8 + .2 * eo(a) + .1 * Math.sin(Math.PI * a); g.scale(po, po); g.translate(-W / 2, -360);
   big('MUSUHAN,', 330, 112, '#FFFFFF'); big('TAPI TETANGGAAN?', 440, 86, '#F5C518');
   g.restore();
 }
 function overlay(g, tt) {
   if (tt < .02) { thumb(g); return; }
   photoCard(g, tt, PHOTO.yuswohady, K.yus - .05, K.pasar + .45, 'Yuswohady', 'Pakar marketing', 'Foto: yuswohady.com');
-  photoCard(g, tt, PHOTO.hotelling, K.hot - .05, K.cek - .4, 'Harold Hotelling', 'Ekonom · paper 1929', 'Foto: MacTutor, Univ. of St Andrews', K.dua - .5);
+  photoCard(g, tt, PHOTO.hotelling, K.hot - .05, K.dekat - .1, 'Harold Hotelling', 'Ekonom · paper 1929', 'Foto: MacTutor, Univ. of St Andrews', K.dua - .5);
   hookTitle(g, tt); mapPanel(g, tt);
   commentBox(g, tt); caption(g, tt);
 }
