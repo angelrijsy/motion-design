@@ -1,16 +1,16 @@
 {
- "rounds": 2,
+ "rounds": 7,
  "scores": {
-  "hook_2s": 6,
-  "story_twist": 7,
-  "truth_labels": 8,
-  "motion_craft": 7,
-  "camera_one_take": 8,
-  "every_2s_new": 7,
+  "hook_2s": 7,
+  "story_twist": 8,
+  "truth_labels": 9,
+  "motion_craft": 8,
+  "camera_one_take": 9,
+  "every_2s_new": 9,
   "readability": 7,
   "style_consistency": 8,
   "audio_mix": 8,
-  "ending": 6
+  "ending": 8
  },
  "round_scores": {
   "r1": {
@@ -84,6 +84,18 @@
    "style_consistency": 9,
    "audio_mix": 8,
    "ending": 7
+  },
+  "r7": {
+   "hook_2s": 7,
+   "story_twist": 8,
+   "truth_labels": 9,
+   "motion_craft": 8,
+   "camera_one_take": 9,
+   "every_2s_new": 9,
+   "readability": 7,
+   "style_consistency": 8,
+   "audio_mix": 8,
+   "ending": 8
   }
  },
  "round_log": [
@@ -92,18 +104,33 @@
   "r3 (avg 7.6): static hook 0.5-2 s, JAKARTA?/PART 2 stamps clash, frozen '?' card in the twist, La Fonte sitting next to the '?' card, Wong Solo card covering SOLO/Surabaya labels, Tangerang label late, near-static ending. Fixed in v4.",
   "r4 (avg 7.2, stricter judge): Wong Solo logo visible in the hook (spoils the question), cards all landed by 0.25 s, oversized plate behind JAKARTA?, PART 2 cropped by the camera, route started east of Solo, labels under puppets, small BUKAN ITALIA, arrow over Paramex, 'Kapal | Api' caption split, hot mix in gaps. Script-level notes (list pattern, CTA ending) left as the client approved them. Fixed in v5.",
   "r5 (avg 7.3): captions colliding with labels/cards in the La Fonte and twist framings, three ~1.1 s dead pauses in the VO, blue tear splat reading as a blob, puppet shrinking on exit, ending losing the Medan route, map not to scale unlabelled, Bogasari qualifier missing, hits too quiet. Fixed in v6: VO pauses trimmed (reel 31.5 -> 30.0 s), reframed twist/La Fonte/ending, fast flap, slide-off exits, persistent Solo->Medan route, PETA TIDAK BERSKALA, BOGASARI, JAKUT tag, POLONIA tag, louder stamps/ding at -2 dBFS peak.",
-  "r6 (avg 7.8, none below 7): small cards and no claim on frame 1, reveal landing on 'Wong' not 'Ayam', captions over Semarang/Sido in the twist, thin BUKAN ITALIA stamp, empty frame after the Medan whip, ending framed on Java without the twist. Fixed in v7: '?' card on frame 1 + one logo per word at 1.72x, flip on 'Ayam', caption-safe twist framing, BUKAN ITALIA on a plate, warung lands on 'buka', ending holds a page view with the Medan stall, the Solo->Medan route and KOTA LO, pops on card landings."
+  "r6 (avg 7.8, none below 7): small cards and no claim on frame 1, reveal landing on 'Wong' not 'Ayam', captions over Semarang/Sido in the twist, thin BUKAN ITALIA stamp, empty frame after the Medan whip, ending framed on Java without the twist. Fixed in v7: '?' card on frame 1 + one logo per word at 1.72x, flip on 'Ayam', caption-safe twist framing, BUKAN ITALIA on a plate, warung lands on 'buka', ending holds a page view with the Medan stall, the Solo->Medan route and KOTA LO, pops on card landings.",
+  "r7 (avg 8.1, none below 7): passes. Remaining notes: JAKARTA? lands at 1.4 s (on the word) not frame 1; city beats share one choreography; blue tear scrap crosses the Kapal Api card; BUKAN ITALIA/BOGASARI tags small and brief; Semarang label grazes the caption at 18-21 s; Java blue vs Sumatra tan; scissors prop unclear; dense whooshes."
  ],
  "evidence": [
   "judge/t000.00.png",
   "judge/t002.00.png",
+  "judge/t004.00.png",
+  "judge/t006.00.png",
   "judge/t008.00.png",
+  "judge/t010.00.png",
+  "judge/t012.00.png",
+  "judge/t014.00.png",
   "judge/t016.00.png",
+  "judge/t018.00.png",
+  "judge/t020.00.png",
   "judge/t022.00.png",
+  "judge/t024.00.png",
   "judge/t026.00.png",
+  "judge/t028.00.png",
   "judge/t030.00.png"
  ],
  "gaps": [
-  "round 2 pending"
+  "Hook claim lands on the spoken word 'Jakarta?' at 1.4 s, not on frame 1 (judge wants it at 0 s).",
+  "Four city beats reuse the same whip/tear/slip choreography, so the middle reads as a list.",
+  "BUKAN ITALIA and BOGASARI, JAKUT tags are small and on screen ~1.2 s.",
+  "Semarang label still grazes the caption box at 18-21 s; final frame has edge-cropped cards.",
+  "Java land is blue while Sumatra is tan; the scissors prop in the ending is a one-off.",
+  "Voice is edge TTS (id-ID-ArdiNeural), not ElevenLabs 'Will' as the brief asks."
  ]
 }
