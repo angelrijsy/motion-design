@@ -1,30 +1,37 @@
 {
- "rounds": 2,
+ "rounds": 4,
  "judge": "fresh sub-agent per round, images + script + checklist + sync.json only (no code)",
  "scores": {
-  "hook_2s": 7,
+  "hook_2s": 8,
   "story_twist": 8,
   "truth_labels": 8,
   "motion_craft": 7,
   "camera_one_take": 7,
   "every_2s_new": 6,
-  "readability": 6,
+  "readability": 7,
   "style_consistency": 8,
   "audio_mix": 8,
   "ending": 8
  },
  "evidence": [
   "judge/sheet.png",
-  "judge/phone/t032.png",
+  "judge/phone/t026.png",
   "judge/t000.00.png",
-  "judge/t026.00.png",
+  "judge/t006.00.png",
+  "judge/t018.00.png",
+  "judge/t032.00.png",
   "judge/t038.00.png",
+  "judge/strips/06_sachet_bloom.png",
   "judge/strips/12_salah_stamp.png",
   "judge/strips/13_final_split.png"
  ],
  "round_log": [
   "r1 (avg 6.7): ink dropout on final figures, blank caption tape, static 22-32 s classroom, stamp on the bubble, garbled '?' -> shots inside panels, ghost-pencilled captions, stamp beside bubble with overshoot, pen-drawn '?', sachet on counter from frame 0",
-  "r2 (avg 7.3): every_2s_new 6 + readability 6 (classroom compositions alike, caption over legs, crops at pushes), board contradicts AI beat, one-frame pops -> camera framed higher, gentler pushes, board wiped at 'AI' + typed 'AI: PASTI NGOREKSI', worker/roller exit together, sachet stays, split starts on 'Jadi', source note above book + ILUSTRASI tag"
+  "r2 (avg 7.3): every_2s_new 6 + readability 6 (classroom compositions alike, caption over legs, crops at pushes), board contradicts AI beat, one-frame pops -> camera framed higher, gentler pushes, board wiped at 'AI' + typed 'AI: PASTI NGOREKSI', worker/roller exit together, sachet stays, split starts on 'Jadi', source note above book + ILUSTRASI tag",
+  "r3 (avg 7.5): every_2s_new 6 (classroom 24-32 s same composition, blank board at 30 s), kerokan read as striped shirt, modern pack photo in past scenes undated, AI line unlabelled opinion, orphan red bubble tail when robot enters, clipped '!' -> shots onto faces/bubbles + robot close-up, board typed from 28.4 s, kerokan herringbone on the back + seeded on the patient's nape at 0 s, 'KEMASAN SEKARANG' labels, '(kata gue)', bubble writes off before the robot, text floor raised, pigment blooms in washes",
+  "r4 (avg 7.5): every_2s_new 6 (28/30/32 s still one layout; 8/10, 12/14, 20/22 pairs), camera 7 (board text clipped during pushes), readability 7 (small labels, SALAH on robot face), muddy legs under ground washes",
+  "PLATEAU: r2 7.3, r3 7.5, r4 7.5 within +/-0.5 -> stopped judging per the plateau rule",
+  "post-r4 objective fixes (not re-judged): stamp off the robot, gentler classroom pushes inside the frame, robot close-up settled by 30 s, 'KEMASAN 2026' 40 px labels, '(kata gue)' in ink outside the board, ILUSTRASI on the clinic, lighter ground washes, bigger final '?' with an impact, 'tiba-tiba...' fills the empty 20 s frame"
  ],
- "gaps": "pending round 3"
+ "gaps": "Gate not passed (judged 7.5, plateau). Not a 10 because: figures are stiff stick-and-wash mannequins (no walk cycles, few acted poses); the 24-33 s classroom still reads as one location with camera moves rather than new pictures; washes are flat-ish shapes, not real watercolour; small labels (ILUSTRASI, KEMASAN 2026) are tag-sized; voice is free edge-tts (client approved); the mix is unheard by anyone."
 }

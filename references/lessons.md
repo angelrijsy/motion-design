@@ -41,3 +41,10 @@
 - Pauses are a director's tool: control them in voice_edge.py (voice.gaps_before, voice.pauses) instead of rewriting punctuation. "DBD" spelled plainly is read letter by letter by id-ID voices; "de be de" is read as a word ("debi di").
 - A real product photo in a drawn world: cut it out with a border flood-fill + hole fill (clear plastic is as white as the background), TRACE the outline to a vector polygon, clip the photo to it and stroke the house ink line. A blurred alpha edge scaled up reads as a cheap halo. Never show a photo above ~1.5x its source pixels; ask for a bigger pack shot instead.
 - TTS vowel quality you can't hear can still be measured: compare the vowel's F1/F2 (LPC) against a reference word with the target vowel in the same consonant frame ('tengah' for the schwa in 'dateng'). 'datěng' gave the pepet; 'dateng'/'datêng' gave é.
+
+## Tolak Angin (urban sketch pen & wash, vendor/sketch.js)
+- Two-bone arms: each arm needs its own elbow side or the forearms cross the torso; with long bones and hands near the hips every figure stands akimbo. Bone 104 px, resting hands at (±64, -212) read as relaxed.
+- Multiply washes darken everything under them: a ground band at alpha .45 turns every trouser leg standing in it to mud. Keep ground/floor washes at ≤ .2 or keep figures out of them.
+- Shots inside a panel are anchored with T(word, n): count n across the WHOLE script (the 2nd "mereka" was in a different passage and fired the zoom 3 s early). Check every judge timestamp after adding a push; pushes above ~1.15x crop headlines and drop legs under the caption.
+- Handwriting fonts overhang their measured width (Caveat "!" lost its right half): the write-on clip rect needs ~0.45 em of slack.
+- Real product photos in past-era scenes need a date label ("● KEMASAN 2026"); the judge flags a modern pack on a 1940 shelf as a truth issue.
