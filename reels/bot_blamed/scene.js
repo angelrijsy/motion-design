@@ -71,8 +71,8 @@ function wipe(g, L, X, Y, size, i0, i1, k, col, pad = .18) {
   for (const l of lines) { if (left <= 0) break; const w = Math.min(l.x1 - l.x0, left); g.fillRect(X + l.x0 - 6, Y + l.y - size * (.78 + pad / 2), w + 12, size * (1 + pad)); left -= l.x1 - l.x0; }
 }
 function tag(g, str, x, y, a = 1, o = {}) {
-  setFont(g, FN.mo, o.size || 28, 500); g.letterSpacing = (o.ls ?? 3) + 'px'; g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic';
-  g.globalAlpha = a * (o.op ?? .8); g.fillStyle = o.c || COL.title; g.fillText(str.toUpperCase(), x, y);
+  setFont(g, FN.mo, o.size || 30, 500); g.letterSpacing = (o.ls ?? 3) + 'px'; g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic';
+  g.globalAlpha = a * (o.op ?? .92); g.fillStyle = o.c || COL.title; g.fillText(str.toUpperCase(), x, y);
   g.letterSpacing = '0px'; g.textAlign = 'left'; g.globalAlpha = 1;
 }
 const fadeIn = (t, t0, d = .12) => sine(prog(t, t0, t0 + d, x => x));   // type cuts in within ~3 frames, no bounce
@@ -165,7 +165,7 @@ ST[0] = {
     const L = ST[0].L || (ST[0].L = lay(g, 'This airline\nblamed its own\nchatbot', 130, FN.sr, 400, 900, 1.08)), ws = ['this', 'airline', 'blamed', 'its', 'own', 'chatbot'];
     drawLaid(g, L, 96, 430, 130, FN.sr, 400, { alpha: i => i < 2 ? 1 : fadeIn(t, K[ws[i]] - .05) });
     // the admission is on the table from frame 1, out of focus; it sharpens as he says "misleading"
-    const sk = prog(t, K.misleading - .3, K.misleading + .05, sine), sa = .55 + .45 * sk, sb = 11 * (1 - sk);
+    const sk = prog(t, .45, 1.15, sine), sa = .55 + .45 * sk, sb = 11 * (1 - sk);
     { g.save(); g.globalAlpha = sa; if (sb > .3) g.filter = `blur(${sb.toFixed(1)}px)`; sheet(g, 170, 1390, 790, 230, -.045, g2 => { setFont(g2, FN.si, 84, 400); g2.fillStyle = COL.ink; g2.fillText('“misleading words.”', 46, 140); }); g.restore(); }
     tag(g, 'the airline’s own words · 8 Feb 2023', 200, 1690, fadeIn(t, K.misleading + .15, .2));
   },
@@ -245,7 +245,7 @@ ST[3] = {
       for (let i = 0; i < 6; i++) { g2.fillStyle = 'rgba(20,26,42,.16)'; g2.fillRect(54, 240 + i * 50, [640, 520, 600, 460, 580, 300][i], 14); }
       setFont(g2, FN.mo, 24, 500); g2.fillStyle = COL.inkL; g2.fillText('SUBMITTED 17 NOV 2022', 54, 530);
       const k = prog(t, K.refused - .1, K.refused, ease.in);      // the refusal: a stamp pressed in three frames, no bounce
-      if (t >= K.refused - .1 && STAMP) { g2.save(); g2.translate(420, 330); g2.rotate(-.13); const sc = lerp(1.35, 1, k); g2.scale(sc, sc);
+      if (t >= K.refused - .1 && STAMP) { g2.save(); g2.translate(420, 330); g2.rotate(-.13); const sc = t < K.refused ? lerp(1.35, .965, k) : lerp(.965, 1, prog(t, K.refused, K.refused + .1, sine)); g2.scale(sc, sc);
         g2.globalAlpha = clamp(k * 1.6) * .92; g2.globalCompositeOperation = 'multiply'; g2.drawImage(STAMP, -STAMP.width / 2, -STAMP.height / 2); g2.restore(); }
     });
   },
@@ -370,7 +370,7 @@ ST[9] = {
     if (t > K.soQ - .2) { g.globalAlpha = blink; g.fillStyle = COL.cyan; g.shadowColor = COL.cyan; g.shadowBlur = 18;
       const cx = t >= times[0] - .05 ? 96 + p.x + p.wd + 18 : 96, cy = Y + 640 + (t >= times[0] - .05 ? p.y : 0); g.fillRect(cx, cy - 80, 8, 92); g.shadowBlur = 0; g.globalAlpha = 1; }
     tag(g, 'Moffatt v. Air Canada · 2024 BCCRT 149', 96, Y + 470, fadeIn(t, K.soQ - .1, .3), { op: .75 });
-    const la = fadeIn(t, K.says + .1, .4);
+    const la = fadeIn(t, K.says + .46, .3);
     if (la > 0 && LOGO) { g.globalAlpha = la * .92; const lw = 300, lh = lw * LOGO.height / LOGO.width; g.drawImage(LOGO, 540 - lw / 2, Y + 1380, lw, lh); g.globalAlpha = 1; }
   },
   lights: () => [],
@@ -392,8 +392,8 @@ function camKeys() {
   const LA = PG.A.L, ly = w => PG.A.y + PG.A.my + LA[idx(LA, w)].y - 20;
   P(K.tribunal, 540, ly('separate'), 1.1, glide); P(K.pay2 - .6, 540, ly('submission') + 10, 1.14);
   const L = PG.B.L, i = idx(L, '$812.02');
-  P(K.pay2 - .02, 540, PG.B.y + PG.B.my + L[i].y - 40, 1.24, glide); P(K.and6 + .3, 540, PG.B.y + PG.B.my + L[i].y - 40, 1.32);
-  P(K.and6 + .85, 530, YS(6) + 430, 1.14, glide); P(K.linked - .1, 530, YS(6) + 440, 1.19);
+  P(K.pay2 - .02, 540, PG.B.y + PG.B.my + L[i].y - 40, 1.16, glide); P(K.and6 + .52, 540, PG.B.y + PG.B.my + L[i].y - 40, 1.23);
+  P(K.and6 + 1.07, 530, YS(6) + 430, 1.14, glide); P(K.linked - .1, 530, YS(6) + 440, 1.19);
   P(K.policy, 540, YS(6) + 1500, 1.0, glide); P(K.a - .5, 540, YS(6) + 1560, 1.04);
   P(K.a + .3, 540, YS(7) + 860, 1.0, glide); P(K.real2 - .42, 540, YS(7) + 880, 1.05);
   P(K.real2 + .14, 540, YS(8) + 860, 1.0, glide); P(K.soQ - G + .1, 540, YS(8) + 880, 1.04);
@@ -435,7 +435,7 @@ function buildCaptions() {
     if (!short && (!n || n.p !== w.p || /[,.!?:…]$/.test(w.w) || (len >= 18 && !tail) || n.s - w.e > .35)) { CH.push(cur); cur = []; } });
 }
 function captions(g, t) {
-  if (t < K.for1 - .1 || t > K.soQ - .1) return;                      // hook title and the question carry their own words
+  if (t < K.misleading - .1 || t > K.soQ - .1) return;                      // hook title and the question carry their own words
   let c = null; for (let i = 0; i < CH.length; i++) { const s = CH[i][0].s - .06, e = CH[i + 1] ? CH[i + 1][0].s - .06 : CH[i].at(-1).e + .6; if (t >= s && t < Math.min(e, CH[i].at(-1).e + .9)) { c = CH[i]; break; } }
   if (!c) return;
   const size = 56; g.save(); setFont(g, FN.mr, size, 600); g.textBaseline = 'alphabetic';
@@ -486,7 +486,7 @@ startToon({
     g.setTransform(1, 0, 0, 1, 0, 0);
     // travel through the dark: the faster the camera glides, the darker the frame (no strobing type mid-move)
     const c0 = cam(t - 1 / 60), c1 = cam(t + 1 / 60), v = Math.hypot(c1.x - c0.x, c1.y - c0.y) * c.z + Math.abs(c1.z - c0.z) * 900;
-    const dim = .6 * sine(clamp((v - 10) / 45));
+    const dim = .38 * sine(clamp((v - 10) / 45));
     if (dim > .005) { g.fillStyle = `rgba(1,2,6,${dim})`; g.fillRect(0, 0, W, H); }
   },
   overlay(g, t) {
