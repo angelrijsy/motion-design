@@ -80,7 +80,8 @@ def align_whisper(wav, text, lang):
     from faster_whisper import WhisperModel  # pip install faster-whisper; needs huggingface.co reachable
     import difflib
     m = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(str(wav), language=lang, word_timestamps=True, beam_size=5, initial_prompt=text[:200])
+    pcm = np.frombuffer(subprocess.run(["ffmpeg", "-v", "quiet", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)  # decode with ffmpeg: some PyAV builds reject faster-whisper's open() args
+    segs, _ = m.transcribe(pcm, language=lang, word_timestamps=True, beam_size=5)  # no initial_prompt: it made whisper skip the opening words (match 0.76)
     heard = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words if norm(w.word)]
     target = [w for w in text.split() if norm(w)]
     sm = difflib.SequenceMatcher(None, [norm(w) for w in target], [norm(h[0]) for h in heard], autojunk=False)

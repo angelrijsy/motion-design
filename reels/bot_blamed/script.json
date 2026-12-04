@@ -4,17 +4,22 @@
  "lang": "en",
  "passages": [
   "This airline blamed its own chatbot for lying to a grieving man.",
-  "His grandma had just died. He asked Air Canada's chatbot about bereavement fares.",
+  "Jake Moffatt's grandma had just died, so he asked Air Canada's chatbot about bereavement fares.",
   "The bot said he could pay full price and claim the discount later.",
   "So he booked. Later, Air Canada refused the discount.",
   "The airline's defence? The bot was a separate legal entity.",
   "The tribunal didn't buy it, and made them pay.",
-  "Worst part? The bot linked to the real policy, and still got it wrong.",
-  "A demo only needs AI to sound right. Real customers need it to be right. And you pay when it isn't."
+  "And the worst part? The bot linked to the real policy, and still got it wrong.",
+  "A demo only needs AI to {sound|SOUND} right. Real customers... {need|NEED} it to {be|BE} right... and you pay when it isn't.",
+  "So, should a company be on the hook for every word its AI says?"
  ],
  "voice": {
-  "engine": "free TTS (edge-tts or Kokoro), aligned with faster-whisper on the final wav",
-  "pick": "pending audition"
+  "engine": "edge-tts",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "-4%",
+  "tempo": 1.1,
+  "aligner": "whisper",
+  "note": "free TTS, user pick A"
  },
  "sources": [
   "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html (PRIMARY: Moffatt v. Air Canada, 2024 BCCRT 149, issued 14 Feb 2024. NOT OPENED: CanLII returns 403 bot-protection to headless Chrome; every fact below cross-checked in 2+ independent outlets instead)",
@@ -31,5 +36,10 @@
  "verify_before_voice": [
   "Open the CanLII decision and confirm: date of death (reported as 11 Nov 2022), the 90-day chatbot wording, the exact 'separate legal entity' passage, total award C$812.02",
   "'Air Canada refuses' = refused the partial refund request (CBS/CBC); confirm wording in decision"
+ ],
+ "emphasis": [
+  "sound",
+  "need",
+  "be"
  ]
 }
