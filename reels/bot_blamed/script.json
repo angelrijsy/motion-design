@@ -1,0 +1,32 @@
+{
+ "slug": "bot_blamed",
+ "title": "His grandmother died. The airline's AI lied. Then the airline blamed the AI.",
+ "lang": "en",
+ "passages": [
+  "His grandmother died. An airline's AI lied to him.",
+  "Then the airline blamed the AI.",
+  "November {2022.|twenty twenty-two.} He asks Air Canada's chatbot about bereavement fares.",
+  "It says: pay full fare now, claim the discount within {90|ninety} days.",
+  "He flies, applies, and Air Canada refuses.",
+  "Their defence: the chatbot is a separate legal entity, responsible for its own actions.",
+  "The tribunal called that remarkable.",
+  "It's part of your website. Pay him {$812.|eight hundred and twelve dollars.}",
+  "A demo proves your AI can talk.",
+  "Production asks who pays when it's wrong."
+ ],
+ "voice": {"voice_id": "bIHbv24MWmeRgasZH58o", "model": "eleven_v3", "fallback_voice_id": "7QN34D2r3hCNwbOYIeK0", "note": "pick a premium native-English voice before STOP #2; Will retires 31 Dec 2026"},
+ "sources": [
+  "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html (PRIMARY: Moffatt v. Air Canada, 2024 BCCRT 149, issued 14 Feb 2024. NOT OPENED: host blocked by this session's network; every fact below cross-checked in 2+ independent outlets instead)",
+  "https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416 (grandmother died; chatbot said he could apply for bereavement rate later; tribunal ordered Air Canada to pay $812)",
+  "https://www.washingtonpost.com/travel/2024/02/18/air-canada-airline-chatbot-ruling/ (ruling, chatbot advice)",
+  "https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/ (company liable for chatbot information)",
+  "https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada (Air Canada argued chatbot was 'a separate legal entity that is responsible for its own actions'; member Christopher Rivers called it 'a remarkable submission'; 'it is still just a part of Air Canada's website')",
+  "https://www.mccarthy.ca/en/insights/blogs/techlex/moffatt-v-air-canada-misrepresentation-ai-chatbot (negligent misrepresentation; C$812 award)",
+  "https://www.cbsnews.com/news/aircanada-chatbot-discount-customer/ (chatbot told him to submit within 90 days of ticket issue; Air Canada refused the refund)",
+  "https://8nabler.com/resources/blog/why-ai-demos-fail-production (brief's article: demo vs production gap; policy constraints, governance, handoff. NOT OPENED: host blocked; thesis known only from a search summary)"
+ ],
+ "verify_before_voice": [
+  "Open the CanLII decision and confirm: date of death (reported as 11 Nov 2022), the 90-day chatbot wording, the exact 'separate legal entity' passage, total award C$812.02",
+  "'Air Canada refuses' = refused the partial refund request (CBS/CBC); confirm wording in decision"
+ ]
+}
