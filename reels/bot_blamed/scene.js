@@ -471,6 +471,10 @@ startToon({
     applyLight(g, c, t, near);
     toWorld(); for (const i of near) { g.save(); ST[i].emit(g, t, c); g.restore(); }
     g.setTransform(1, 0, 0, 1, 0, 0);
+    // travel through the dark: the faster the camera glides, the darker the frame (no strobing type mid-move)
+    const c0 = cam(t - 1 / 60), c1 = cam(t + 1 / 60), v = Math.hypot(c1.x - c0.x, c1.y - c0.y) * c.z + Math.abs(c1.z - c0.z) * 900;
+    const dim = .92 * sine(clamp((v - 10) / 45));
+    if (dim > .005) { g.fillStyle = `rgba(1,2,6,${dim})`; g.fillRect(0, 0, W, H); }
   },
   overlay(g, t) {
     // grain: new every frame, lifts the blacks a touch
