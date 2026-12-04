@@ -29,7 +29,8 @@ def main():
                                 capture_output=True, text=True).stdout or 0)
     res = {"max_abs_drift": abs(worst["drift"]), "worst": worst, "last_word_present": words[-1]["e"] <= film - 0.1,
            "film_duration": film, "rows": rows}
-    res["pass"] = res["max_abs_drift"] <= 0.15 and res["last_word_present"]
+    res["max_abs_drift"] = float(res["max_abs_drift"]); res["last_word_present"] = bool(res["last_word_present"])
+    res["pass"] = bool(res["max_abs_drift"] <= 0.15 and res["last_word_present"])   # numpy bools are not JSON serialisable
     (D / "sync.json").write_text(json.dumps(res, indent=1)); wav.unlink(missing_ok=True)
     print(("SYNC OK" if res["pass"] else "SYNC FAIL"), f"max drift {res['max_abs_drift']:.3f}s at '{worst['w']}', last word present: {res['last_word_present']}")
 

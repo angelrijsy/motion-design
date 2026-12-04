@@ -40,3 +40,4 @@
 - `idx()` lookups strip punctuation: search 'fares', not 'fares…'. Clear `stills/` before re-rendering or old frames sit in the sheet.
 - Judge caught paraphrase shown as quote: if the words are the tribunal's summary, the tag must say so ("as summarised", "as described in ..."). "Paid" vs "fare": check which number the record calls what.
 - The Write tool keeps \u escapes literal in JS strings: type the real character (’ · “).
+- Inserted pauses fool the whisper aligner: it stretches the next word back over the silence (bot_blamed "should" at 35.80 while the waveform is silent until 36.36). Set that word's start from the energy onset and expect sync_check to flag it; check the waveform before "fixing" the caption.

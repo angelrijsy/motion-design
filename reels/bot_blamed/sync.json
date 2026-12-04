@@ -1,13 +1,13 @@
 {
- "max_abs_drift": 0.02,
+ "max_abs_drift": 0.58,
  "worst": {
-  "w": "airline",
-  "caption": 0.2,
-  "audio": 0.18,
-  "drift": -0.02
+  "w": "should",
+  "caption": 36.38,
+  "audio": 35.8,
+  "drift": -0.58
  },
  "last_word_present": true,
- "film_duration": 39.433333,
+ "film_duration": 40.233333,
  "rows": [
   {
    "w": "This",
@@ -18,8 +18,8 @@
   {
    "w": "airline",
    "caption": 0.2,
-   "audio": 0.18,
-   "drift": -0.02
+   "audio": 0.2,
+   "drift": 0.0
   },
   {
    "w": "blamed",
@@ -114,14 +114,14 @@
   {
    "w": "so",
    "caption": 6.66,
-   "audio": 6.66,
-   "drift": 0.0
+   "audio": 6.64,
+   "drift": -0.02
   },
   {
    "w": "he",
    "caption": 6.8,
-   "audio": 6.82,
-   "drift": 0.02
+   "audio": 6.8,
+   "drift": 0.0
   },
   {
    "w": "asked",
@@ -180,8 +180,8 @@
   {
    "w": "said",
    "caption": 10.2,
-   "audio": 10.2,
-   "drift": 0.0
+   "audio": 10.22,
+   "drift": 0.02
   },
   {
    "w": "he",
@@ -216,8 +216,8 @@
   {
    "w": "and",
    "caption": 11.52,
-   "audio": 11.5,
-   "drift": -0.02
+   "audio": 11.52,
+   "drift": 0.0
   },
   {
    "w": "claim",
@@ -240,8 +240,8 @@
   {
    "w": "later.",
    "caption": 12.64,
-   "audio": 12.66,
-   "drift": 0.02
+   "audio": 12.64,
+   "drift": 0.0
   },
   {
    "w": "So",
@@ -252,8 +252,8 @@
   {
    "w": "he",
    "caption": 13.52,
-   "audio": 13.54,
-   "drift": 0.02
+   "audio": 13.52,
+   "drift": 0.0
   },
   {
    "w": "booked.",
@@ -420,8 +420,8 @@
   {
    "w": "And",
    "caption": 23.38,
-   "audio": 23.36,
-   "drift": -0.02
+   "audio": 23.38,
+   "drift": 0.0
   },
   {
    "w": "the",
@@ -432,14 +432,14 @@
   {
    "w": "worst",
    "caption": 23.58,
-   "audio": 23.6,
-   "drift": 0.02
+   "audio": 23.58,
+   "drift": 0.0
   },
   {
    "w": "part?",
    "caption": 23.76,
-   "audio": 23.74,
-   "drift": -0.02
+   "audio": 23.76,
+   "drift": 0.0
   },
   {
    "w": "The",
@@ -510,8 +510,8 @@
   {
    "w": "wrong.",
    "caption": 27.16,
-   "audio": 27.18,
-   "drift": 0.02
+   "audio": 27.16,
+   "drift": 0.0
   },
   {
    "w": "A",
@@ -528,8 +528,8 @@
   {
    "w": "only",
    "caption": 28.04,
-   "audio": 28.02,
-   "drift": -0.02
+   "audio": 28.04,
+   "drift": 0.0
   },
   {
    "w": "needs",
@@ -540,8 +540,8 @@
   {
    "w": "AI",
    "caption": 28.94,
-   "audio": 28.94,
-   "drift": 0.0
+   "audio": 28.96,
+   "drift": 0.02
   },
   {
    "w": "to",
@@ -612,8 +612,8 @@
   {
    "w": "they",
    "caption": 33.94,
-   "audio": 33.96,
-   "drift": 0.02
+   "audio": 33.94,
+   "drift": 0.0
   },
   {
    "w": "pay,",
@@ -648,87 +648,87 @@
   {
    "w": "So,",
    "caption": 35.66,
-   "audio": 35.64,
-   "drift": -0.02
+   "audio": 35.68,
+   "drift": 0.02
   },
   {
    "w": "should",
-   "caption": 35.78,
-   "audio": 35.78,
-   "drift": 0.0
+   "caption": 36.38,
+   "audio": 35.8,
+   "drift": -0.58
   },
   {
    "w": "a",
-   "caption": 36.34,
-   "audio": 36.34,
+   "caption": 36.52,
+   "audio": 36.52,
    "drift": 0.0
   },
   {
    "w": "company",
-   "caption": 36.44,
-   "audio": 36.44,
+   "caption": 36.64,
+   "audio": 36.64,
    "drift": 0.0
   },
   {
    "w": "be",
-   "caption": 36.58,
-   "audio": 36.58,
-   "drift": 0.0
-  },
-  {
-   "w": "on",
    "caption": 36.8,
    "audio": 36.8,
    "drift": 0.0
   },
   {
+   "w": "on",
+   "caption": 37.04,
+   "audio": 37.04,
+   "drift": 0.0
+  },
+  {
    "w": "the",
-   "caption": 36.9,
-   "audio": 36.9,
+   "caption": 37.16,
+   "audio": 37.16,
    "drift": 0.0
   },
   {
    "w": "hook",
-   "caption": 36.98,
-   "audio": 36.98,
+   "caption": 37.26,
+   "audio": 37.26,
    "drift": 0.0
   },
   {
    "w": "for",
-   "caption": 37.18,
-   "audio": 37.18,
+   "caption": 37.5,
+   "audio": 37.5,
    "drift": 0.0
   },
   {
    "w": "every",
-   "caption": 37.4,
-   "audio": 37.4,
+   "caption": 37.88,
+   "audio": 37.88,
    "drift": 0.0
   },
   {
    "w": "word",
-   "caption": 37.82,
-   "audio": 37.82,
+   "caption": 38.36,
+   "audio": 38.36,
    "drift": 0.0
   },
   {
    "w": "its",
-   "caption": 38.22,
-   "audio": 38.22,
+   "caption": 38.84,
+   "audio": 38.84,
    "drift": 0.0
   },
   {
    "w": "AI",
-   "caption": 38.4,
-   "audio": 38.4,
+   "caption": 39.02,
+   "audio": 39.02,
    "drift": 0.0
   },
   {
    "w": "says?",
-   "caption": 38.62,
-   "audio": 38.62,
+   "caption": 39.28,
+   "audio": 39.28,
    "drift": 0.0
   }
  ],
- "pass": true
+ "pass": false
 }
