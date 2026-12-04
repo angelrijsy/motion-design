@@ -2,6 +2,7 @@
 
 One continuous take across a dark evidence table. No cuts: the camera glides (0.5 to 0.8 s, motion blurred) between pieces of evidence, then pushes in slowly.
 Light carries the story: everything sits in near black until a lamp or a screen finds it. Cyan = the machine's own light. Paper = the record. Coral appears 3 times only: the REFUSED stamp, $812.02 and the final question mark.
+Captions: Manrope 600 56 px, baseline y 1525 (clear of Instagram's profile/username/caption overlay, about the bottom 340 px).
 Type: Newsreader serif = the law and the story. Space Grotesk = the bot. IBM Plex Mono tags only where they name a legal source (the admission date, Air Canada's argument, the order date, the case citation).
 v3 changes (user notes): no Air Canada reveal in the hook (logo blurred), year on the phone, recreation labels removed, chat excerpts shortened and fully typed before the camera moves, REFUSED is a stamp, new closing line.
 
@@ -22,5 +23,5 @@ Music (mk_music.py, synthesised, original): a low D pedal under the whole film; 
 | 23.4 | And the worst part? The bot linked to the real policy, | the link in the bot's answer glows, a cyan thread runs down to the "Bereavement travel" page (para 16) | follows the thread | soft air |
 | 25.6 | and still got it wrong. | under the page, para 17: the policy does not apply after travel is completed; tag "the policy page, as described in 2024 BCCRT 149"; thread flickers dead on "wrong" | slow push | soft air |
 | 27.3 | A demo only needs AI to SOUND right. | one bubble alone under a cyan stage light; "sound right." | glide, push | soft air |
-| 30.7 | Real customers... NEED it... to BE right... and they pay, even when it isn't. | endless real conversations out of focus; serif "need it to" / "be right." | glide, push | soft air |
-| 35.6 | So, should a company be on the hook for every word its AI says? | black; the question writes itself, coral "?"; tag "Moffatt v. Air Canada · 2024 BCCRT 149"; 8nabler logo at the end | slow push in to 1.15 | soft air, then silence; closing: 0.25 s beat after "So,", "should a company be on the hook" read slower, "for every word its AI says?" as before; cut 0.42 s after "says?" (film 40.21 s) |
+| 30.7 | Real customers... NEED it... to BE right, and they pay, even when it isn't. (pause after "right" cut to 0.15 s) | endless real conversations out of focus; serif "need it to" / "be right." | glide, push | soft air |
+| 35.6 | So, should a company be on the hook for every word its AI says? | black; the question writes itself, coral "?"; tag "Moffatt v. Air Canada · 2024 BCCRT 149"; 8nabler logo at the end | slow push in to 1.15 | soft air, then silence; closing: 0.25 s beat after "So,", "should a company be on the hook" read slower, "for every word its AI says?" as before; cut 0.42 s after "says?" (film 39.86 s) |

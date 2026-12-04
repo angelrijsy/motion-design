@@ -1,13 +1,13 @@
 {
- "max_abs_drift": 0.386,
+ "max_abs_drift": 0.396,
  "worst": {
   "w": "should",
-  "caption": 36.186,
-  "audio": 35.8,
-  "drift": -0.386
+  "caption": 35.836,
+  "audio": 35.44,
+  "drift": -0.396
  },
  "last_word_present": true,
- "film_duration": 40.2,
+ "film_duration": 39.867,
  "rows": [
   {
    "w": "This",
@@ -24,8 +24,8 @@
   {
    "w": "blamed",
    "caption": 0.6,
-   "audio": 0.62,
-   "drift": 0.02
+   "audio": 0.6,
+   "drift": 0.0
   },
   {
    "w": "its",
@@ -78,8 +78,8 @@
   {
    "w": "Jake",
    "caption": 4.36,
-   "audio": 4.36,
-   "drift": 0.0
+   "audio": 4.38,
+   "drift": 0.02
   },
   {
    "w": "Moffatt's",
@@ -114,8 +114,8 @@
   {
    "w": "so",
    "caption": 6.66,
-   "audio": 6.74,
-   "drift": 0.08
+   "audio": 6.72,
+   "drift": 0.06
   },
   {
    "w": "he",
@@ -252,8 +252,8 @@
   {
    "w": "he",
    "caption": 13.52,
-   "audio": 13.54,
-   "drift": 0.02
+   "audio": 13.52,
+   "drift": 0.0
   },
   {
    "w": "booked.",
@@ -270,8 +270,8 @@
   {
    "w": "Air",
    "caption": 14.96,
-   "audio": 14.98,
-   "drift": 0.02
+   "audio": 15.0,
+   "drift": 0.04
   },
   {
    "w": "Canada",
@@ -288,8 +288,8 @@
   {
    "w": "the",
    "caption": 15.94,
-   "audio": 15.92,
-   "drift": -0.02
+   "audio": 15.94,
+   "drift": 0.0
   },
   {
    "w": "discount.",
@@ -366,8 +366,8 @@
   {
    "w": "The",
    "caption": 21.0,
-   "audio": 21.02,
-   "drift": 0.02
+   "audio": 21.0,
+   "drift": 0.0
   },
   {
    "w": "tribunal",
@@ -378,14 +378,14 @@
   {
    "w": "didn't",
    "caption": 21.46,
-   "audio": 21.46,
-   "drift": 0.0
+   "audio": 21.48,
+   "drift": 0.02
   },
   {
    "w": "buy",
    "caption": 21.74,
-   "audio": 21.74,
-   "drift": 0.0
+   "audio": 21.72,
+   "drift": -0.02
   },
   {
    "w": "it,",
@@ -402,8 +402,8 @@
   {
    "w": "made",
    "caption": 22.46,
-   "audio": 22.44,
-   "drift": -0.02
+   "audio": 22.46,
+   "drift": 0.0
   },
   {
    "w": "them",
@@ -438,14 +438,14 @@
   {
    "w": "part?",
    "caption": 23.76,
-   "audio": 23.76,
-   "drift": 0.0
+   "audio": 23.74,
+   "drift": -0.02
   },
   {
    "w": "The",
    "caption": 24.38,
-   "audio": 24.38,
-   "drift": 0.0
+   "audio": 24.42,
+   "drift": 0.04
   },
   {
    "w": "bot",
@@ -504,20 +504,20 @@
   {
    "w": "it",
    "caption": 27.04,
-   "audio": 27.06,
-   "drift": 0.02
+   "audio": 27.04,
+   "drift": 0.0
   },
   {
    "w": "wrong.",
    "caption": 27.16,
-   "audio": 27.18,
-   "drift": 0.02
+   "audio": 27.16,
+   "drift": 0.0
   },
   {
    "w": "A",
    "caption": 27.32,
-   "audio": 27.34,
-   "drift": 0.02
+   "audio": 27.32,
+   "drift": 0.0
   },
   {
    "w": "demo",
@@ -605,129 +605,129 @@
   },
   {
    "w": "and",
-   "caption": 33.3,
+   "caption": 33.51,
    "audio": 33.3,
-   "drift": 0.0
+   "drift": -0.21
   },
   {
    "w": "they",
-   "caption": 33.94,
-   "audio": 33.96,
-   "drift": 0.02
+   "caption": 33.65,
+   "audio": 33.6,
+   "drift": -0.05
   },
   {
    "w": "pay,",
-   "caption": 34.08,
-   "audio": 34.08,
-   "drift": 0.0
+   "caption": 33.87,
+   "audio": 33.72,
+   "drift": -0.15
   },
   {
    "w": "even",
-   "caption": 34.34,
-   "audio": 34.34,
-   "drift": 0.0
+   "caption": 33.99,
+   "audio": 34.0,
+   "drift": 0.01
   },
   {
    "w": "when",
-   "caption": 34.62,
-   "audio": 34.62,
-   "drift": 0.0
+   "caption": 34.27,
+   "audio": 34.26,
+   "drift": -0.01
   },
   {
    "w": "it",
-   "caption": 34.76,
-   "audio": 34.76,
-   "drift": 0.0
+   "caption": 34.41,
+   "audio": 34.42,
+   "drift": 0.01
   },
   {
    "w": "isn't.",
-   "caption": 34.86,
-   "audio": 34.86,
-   "drift": 0.0
+   "caption": 34.51,
+   "audio": 34.5,
+   "drift": -0.01
   },
   {
    "w": "So,",
-   "caption": 35.66,
-   "audio": 35.58,
-   "drift": -0.08
+   "caption": 35.31,
+   "audio": 35.14,
+   "drift": -0.17
   },
   {
    "w": "should",
-   "caption": 36.186,
-   "audio": 35.8,
-   "drift": -0.386
+   "caption": 35.836,
+   "audio": 35.44,
+   "drift": -0.396
   },
   {
    "w": "a",
-   "caption": 36.349,
-   "audio": 36.34,
-   "drift": -0.009
+   "caption": 35.999,
+   "audio": 35.98,
+   "drift": -0.019
   },
   {
    "w": "company",
-   "caption": 36.489,
-   "audio": 36.46,
-   "drift": -0.029
+   "caption": 36.139,
+   "audio": 36.1,
+   "drift": -0.039
   },
   {
    "w": "be",
-   "caption": 36.674,
-   "audio": 36.68,
-   "drift": 0.006
+   "caption": 36.324,
+   "audio": 36.32,
+   "drift": -0.004
   },
   {
    "w": "on",
-   "caption": 36.953,
-   "audio": 36.96,
-   "drift": 0.007
+   "caption": 36.603,
+   "audio": 36.6,
+   "drift": -0.003
   },
   {
    "w": "the",
-   "caption": 37.093,
-   "audio": 37.1,
-   "drift": 0.007
+   "caption": 36.743,
+   "audio": 36.76,
+   "drift": 0.017
   },
   {
    "w": "hook",
-   "caption": 37.209,
-   "audio": 37.22,
-   "drift": 0.011
+   "caption": 36.859,
+   "audio": 36.86,
+   "drift": 0.001
   },
   {
    "w": "for",
-   "caption": 37.488,
-   "audio": 37.48,
-   "drift": -0.008
+   "caption": 37.138,
+   "audio": 37.12,
+   "drift": -0.018
   },
   {
    "w": "every",
-   "caption": 37.868,
-   "audio": 37.86,
-   "drift": -0.008
+   "caption": 37.518,
+   "audio": 37.52,
+   "drift": 0.002
   },
   {
    "w": "word",
-   "caption": 38.348,
-   "audio": 38.36,
-   "drift": 0.012
+   "caption": 37.998,
+   "audio": 38.0,
+   "drift": 0.002
   },
   {
    "w": "its",
-   "caption": 38.828,
-   "audio": 38.82,
-   "drift": -0.008
+   "caption": 38.478,
+   "audio": 38.48,
+   "drift": 0.002
   },
   {
    "w": "AI",
-   "caption": 39.008,
-   "audio": 39.0,
-   "drift": -0.008
+   "caption": 38.658,
+   "audio": 38.64,
+   "drift": -0.018
   },
   {
    "w": "says?",
-   "caption": 39.268,
-   "audio": 39.26,
-   "drift": -0.008
+   "caption": 38.918,
+   "audio": 38.9,
+   "drift": -0.018
   }
  ],
  "pass": false

@@ -43,3 +43,4 @@
 - Inserted pauses fool the whisper aligner: it stretches the next word back over the silence (bot_blamed "should" at 35.80 while the waveform is silent until 36.36). Set that word's start from the energy onset and expect sync_check to flag it; check the waveform before "fixing" the caption.
 - Music bed in code (bot_blamed/mk_music.py): pedal + chords tied to word times, lowpassed, about 20 dB under speech RMS and ducked. tools/sfx.py has no __main__ guard, so copy duck_env instead of importing it.
 - To re-pace one line, stretch only that span of the final voice.wav (ffmpeg atempo) and map the word times through the edit; the earlier audio stays bit-identical.
+- Instagram Reels covers roughly the bottom 340 px (profile picture, username, caption) and a strip on the right: keep captions at baseline about 1525 or higher, and compose stations so nothing important sits between 1480 and 1560 where the caption lives.

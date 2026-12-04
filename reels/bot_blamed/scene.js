@@ -346,10 +346,10 @@ ST[8] = {
       const lv = Math.min(3, Math.round(dz * 2.2)), spr = BUB[i][lv];                     // pre-blurred sprite, 4 focus levels
       g.globalAlpha = .85 - Math.min(.55, dz * .3); g.drawImage(spr, x - 60, y - 60); g.globalAlpha = 1;
     }
-    tag(g, 'in production · real customers', 96, Y + 1060, fadeIn(t, K.real2 - .05, .2));
+    tag(g, 'in production · real customers', 96, Y + 990, fadeIn(t, K.real2 - .05, .2));
     const L = ST[8].L || (ST[8].L = lay(g, 'need it to', 64, FN.sr, 400, 900));
-    drawLaid(g, L, 96, Y + 1160, 64, FN.sr, 400, { alpha: i => fadeIn(t, [K.need, K.it3, K.to3][i] - .05) });
-    setFont(g, FN.sr, 170, 400); g.globalAlpha = fadeIn(t, K.be1 - .05, .12); g.fillStyle = COL.title; g.fillText('be right.', 90, Y + 1350); g.globalAlpha = 1;
+    drawLaid(g, L, 96, Y + 1090, 64, FN.sr, 400, { alpha: i => fadeIn(t, [K.need, K.it3, K.to3][i] - .05) });
+    setFont(g, FN.sr, 170, 400); g.globalAlpha = fadeIn(t, K.be1 - .05, .12); g.fillStyle = COL.title; g.fillText('be right.', 90, Y + 1280); g.globalAlpha = 1;
   },
   lights: () => [],
 };
@@ -439,7 +439,7 @@ function captions(g, t) {
   let c = null; for (let i = 0; i < CH.length; i++) { const s = CH[i][0].s - .06, e = CH[i + 1] ? CH[i + 1][0].s - .06 : CH[i].at(-1).e + .6; if (t >= s && t < Math.min(e, CH[i].at(-1).e + .9)) { c = CH[i]; break; } }
   if (!c) return;
   const size = 56; g.save(); setFont(g, FN.mr, size, 600); g.textBaseline = 'alphabetic';
-  const sp = size * .26; let x = 96; const y = 1640;
+  const sp = size * .26; let x = 96; const y = 1525;   // above Instagram's bottom overlay (profile, username, caption: about the bottom 340 px)
   g.shadowColor = 'rgba(0,0,0,.85)'; g.shadowBlur = 18;
   c.forEach(w => { const act = t >= w.s - .03; g.fillStyle = act ? '#EEF1F6' : 'rgba(238,241,246,.38)'; g.fillText(w.w, x, y); x += g.measureText(w.w).width + sp; });
   g.restore();
