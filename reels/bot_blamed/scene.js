@@ -13,7 +13,20 @@ const glide = t => ease.inOut(clamp(t));
 const YS = i => i * 2200;                                              // station origins down the table
 
 // ---------------------------------------------------------------- textures ----------------------------------------------------------------
-let FIBRE = null, GRAIN = [], LOGO = null, BUB = [];
+let FIBRE = null, GRAIN = [], LOGO = null, BUB = [], STAMP = null, AC = null;
+// the airline's logo on its chat window; blur in px (the hook keeps it unreadable)
+function brand(g, x, y, w, blur, a) {
+  if (!AC) return; const h = w * AC.height / AC.width; g.save(); g.globalAlpha = a; if (blur > .3) g.filter = `blur(${blur.toFixed(1)}px)`; g.drawImage(AC, x, y, w, h); g.restore();
+}
+function buildStamp() {
+  const c = document.createElement('canvas'); c.width = 620; c.height = 260; const g = c.getContext('2d'); g.translate(310, 130);
+  g.strokeStyle = COL.coral; g.fillStyle = COL.coral; g.lineWidth = 9; g.strokeRect(-290, -110, 580, 220); g.lineWidth = 3; g.strokeRect(-272, -92, 544, 184);
+  setFont(g, FN.sg, 112, 700); g.textAlign = 'center'; g.letterSpacing = '10px'; g.fillText('REFUSED', 6, 30); g.letterSpacing = '4px';
+  setFont(g, FN.mo, 22, 500); g.fillText('NO RETROACTIVE APPLICATIONS', 2, 72); g.letterSpacing = '0px';
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'destination-out';           // ink breakup, inside the stamp only
+  for (let i = 0; i < 900; i++) { g.globalAlpha = .25 + hash(i * 3.3) * .6; g.beginPath(); g.arc(hash(i * 1.7) * 620, hash(i * 2.9) * 260, .6 + hash(i * 5.1) * 2.2, 0, 7); g.fill(); }
+  g.globalAlpha = .18; g.drawImage(FIBRE, 0, 0); return c;
+}
 const BW = i => 300 + hash(i * 3) * 380;
 function buildBubbles() {
   for (let i = 0; i < 16; i++) { BUB[i] = []; const left = i % 2 === 0, w = BW(i);
@@ -58,8 +71,8 @@ function wipe(g, L, X, Y, size, i0, i1, k, col, pad = .18) {
   for (const l of lines) { if (left <= 0) break; const w = Math.min(l.x1 - l.x0, left); g.fillRect(X + l.x0 - 6, Y + l.y - size * (.78 + pad / 2), w + 12, size * (1 + pad)); left -= l.x1 - l.x0; }
 }
 function tag(g, str, x, y, a = 1, o = {}) {
-  setFont(g, FN.mo, o.size || 24, 500); g.letterSpacing = (o.ls ?? 3) + 'px'; g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic';
-  g.globalAlpha = a * (o.op ?? .62); g.fillStyle = o.c || COL.title; g.fillText(str.toUpperCase(), x, y);
+  setFont(g, FN.mo, o.size || 28, 500); g.letterSpacing = (o.ls ?? 3) + 'px'; g.textAlign = o.align || 'left'; g.textBaseline = 'alphabetic';
+  g.globalAlpha = a * (o.op ?? .8); g.fillStyle = o.c || COL.title; g.fillText(str.toUpperCase(), x, y);
   g.letterSpacing = '0px'; g.textAlign = 'left'; g.globalAlpha = 1;
 }
 const fadeIn = (t, t0, d = .12) => sine(prog(t, t0, t0 + d, x => x));   // type cuts in within ~3 frames, no bounce
@@ -93,6 +106,8 @@ function dots(g, x, y, t, a = 1) { for (let i = 0; i < 3; i++) { const k = .35 +
 // ---------------------------------------------------------------- the record (verbatim) ----------------------------------------------------------------
 const Q = {
   bot1: 'Air Canada offers reduced bereavement fares if you need to travel because of an imminent death or a death in your immediate family.',
+  bot1s: 'Air Canada offers reduced bereavement fares…',
+  bot2s: '…have already travelled and would like to submit your ticket for a reduced bereavement rate, kindly do so within 90 days of the date your ticket was issued…',
   bot2: 'If you need to travel immediately or have already travelled and would like to submit your ticket for a reduced bereavement rate, kindly do so within 90 days of the date your ticket was issued by completing our Ticket Refund Application form.',
   p27: '27. Air Canada argues it cannot be held liable for information provided by one of its agents, servants, or representatives – including a chatbot. It does not explain why it believes that is the case. In effect, Air Canada suggests the chatbot is a separate legal entity that is responsible for its own actions. This is a remarkable submission. While a chatbot has an interactive component, it is still just a part of Air Canada’s website. It should be obvious to Air Canada that it is responsible for all the information on its website.',
   p44: '44. Within 14 days of the date of this order, I order Air Canada to pay Mr. Moffatt a total of $812.02, broken down as follows:',
@@ -145,12 +160,14 @@ ST[0] = {
     panel(g, 120, 900, 840, 1150, .9);
     bubble(g, 170, 980, 520, 150, { a: .9 }); for (let i = 0; i < 3; i++) { g.fillStyle = 'rgba(191,249,255,.35)'; g.fillRect(205, 1022 + i * 34, [420, 380, 250][i], 12); }
     bubble(g, 170, 1170, 240, 96, { a: .9 }); dots(g, 230, 1218, t, .9);
-    tag(g, 'Moffatt v. Air Canada · 2024 BCCRT 149', 96, 250, fadeIn(t, 0, .2));
-    const L = ST[0].L || (ST[0].L = lay(g, 'This airline\nblamed its own\nchatbot', 116, FN.sr, 400, 900, 1.08)), ws = ['this', 'airline', 'blamed', 'its', 'own', 'chatbot'];
-    drawLaid(g, L, 96, 420, 116, FN.sr, 400, { alpha: i => fadeIn(t, K[ws[i]] - .05) });
-    const sa = fadeIn(t, K.misleading - .08, .2);
-    if (sa > 0) { g.save(); g.globalAlpha = sa; sheet(g, 170, 1390, 790, 230, -.045, g2 => { setFont(g2, FN.si, 84, 400); g2.fillStyle = COL.ink; g2.fillText('“misleading words.”', 46, 140); }); g.restore(); }
-    tag(g, 'Air Canada representative · 8 Feb 2023 · para 22', 200, 1690, fadeIn(t, K.misleading + .15, .2));
+    tag(g, 'A real case · 2024 ruling', 96, 250, fadeIn(t, 0, .2));
+    brand(g, 742, 930, 215, 9, .85);
+    const L = ST[0].L || (ST[0].L = lay(g, 'This airline\nblamed its own\nchatbot', 130, FN.sr, 400, 900, 1.08)), ws = ['this', 'airline', 'blamed', 'its', 'own', 'chatbot'];
+    drawLaid(g, L, 96, 430, 130, FN.sr, 400, { alpha: i => i < 2 ? 1 : fadeIn(t, K[ws[i]] - .05) });
+    // the admission is on the table from frame 1, out of focus; it sharpens as he says "misleading"
+    const sk = prog(t, K.misleading - .3, K.misleading + .05, sine), sa = .55 + .45 * sk, sb = 11 * (1 - sk);
+    { g.save(); g.globalAlpha = sa; if (sb > .3) g.filter = `blur(${sb.toFixed(1)}px)`; sheet(g, 170, 1390, 790, 230, -.045, g2 => { setFont(g2, FN.si, 84, 400); g2.fillStyle = COL.ink; g2.fillText('“misleading words.”', 46, 140); }); g.restore(); }
+    tag(g, 'the airline’s own words · 8 Feb 2023', 200, 1690, fadeIn(t, K.misleading + .15, .2));
   },
   lights: () => [],
 };
@@ -163,12 +180,11 @@ ST[1] = {
     rr(g, -230, -440, 460, 880, 64); g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 40; g.fillStyle = '#06070C'; g.fill(); g.shadowBlur = 0;
     rr(g, -212, -422, 424, 844, 50); const sg = g.createLinearGradient(0, -422, 0, 422); sg.addColorStop(0, '#1E2946'); sg.addColorStop(1, '#0B1022'); g.fillStyle = sg; g.fill();
     g.textAlign = 'center'; setFont(g, FN.mr, 38, 500); g.fillStyle = 'rgba(230,234,242,.8)'; g.fillText('Friday', 0, -250);
-    setFont(g, FN.mr, 84, 300); g.fillStyle = 'rgba(230,234,242,.95)'; g.fillText('November 11', 0, -160); g.textAlign = 'left';
+    setFont(g, FN.mr, 74, 300); g.fillStyle = 'rgba(230,234,242,.95)'; g.fillText('November 11', 0, -160);
+    setFont(g, FN.mr, 64, 300); g.fillStyle = 'rgba(230,234,242,.85)'; g.fillText('2022', 0, -80); g.textAlign = 'left';
     g.restore();
     const L = ST[1].L || (ST[1].L = lay(g, 'Jake Moffatt', 112, FN.sr, 400, 900));
     drawLaid(g, L, 96, Y + 330, 112, FN.sr, 400, { alpha: i => fadeIn(t, i ? K.moffatts - .05 : K.jake - .05) });
-    tag(g, '11 Nov 2022 · his grandmother dies in Ontario', 96, Y + 410, fadeIn(t, K.died - .05, .2));
-    tag(g, 'para 13', 96, Y + 450, fadeIn(t, K.died + .1, .2), { op: .4 });
   },
   lights: t => [{ x: 560, y: YS(1) + 1020, r: 760, a: .55 }],
 };
@@ -177,32 +193,31 @@ ST[2] = {
   diffuse() {},
   emit(g, t) {
     const Y = YS(2);
-    tag(g, 'Recreation · bot text verbatim from the decision · para 15', 96, Y + 250, fadeIn(t, K.soAsked - .3, .3), { size: 21, ls: 2 });
-    panel(g, 70, Y + 290, 940, 1420);
-    // his message: redacted
+    panel(g, 70, Y + 290, 940, 1300);
+    brand(g, 740, Y + 318, 230, 14 * (1 - prog(t, K.air1 - .1, K.air1 + .35, sine)), 1);
+    g.fillStyle = 'rgba(58,240,253,.12)'; g.fillRect(110, Y + 410, 860, 2);
+    // his message: we only know he asked about bereavement fares, so it stays blank
     const ua = fadeIn(t, K.asked - .05, .15);
-    bubble(g, 470, Y + 340, 480, 110, { a: ua, fill: '#1A2340', glow: 10 });
-    g.globalAlpha = ua; g.fillStyle = 'rgba(230,234,242,.22)'; g.fillRect(500, Y + 372, 300, 18); g.fillRect(500, Y + 404, 200, 18); g.globalAlpha = 1;
-    tag(g, 'his question is not in the record', 950, Y + 482, ua, { align: 'right', size: 19, ls: 2, op: .45 });
-    // reply 1, typed
-    const L1 = ST[2].L1 || (ST[2].L1 = lay(g, Q.bot1, 40, FN.sg, 400, 760, 1.38)), n1 = Math.floor(clamp((t - K.chatbot2 + .05) * 62 / 1) / 1);
-    const c1 = chars(L1, (t - (K.chatbot2 - .05)) * 62);
+    bubble(g, 470, Y + 450, 480, 110, { a: ua, fill: '#1A2340', glow: 10 });
+    g.globalAlpha = ua; g.fillStyle = 'rgba(230,234,242,.22)'; g.fillRect(500, Y + 482, 300, 18); g.fillRect(500, Y + 514, 200, 18); g.globalAlpha = 1;
+    // reply 1 (verbatim excerpt, para 15)
+    const L1 = ST[2].L1 || (ST[2].L1 = lay(g, Q.bot1s, 40, FN.sg, 400, 760, 1.38)), c1 = Math.max(0, (t - (K.chatbot2 - .05)) * 62);
     if (c1 > 0) {
-      bubble(g, 100, Y + 520, 840, 290);
+      bubble(g, 100, Y + 610, 840, 160);
       const li = idx(L1, 'bereavement'), lf = idx(L1, 'fares');
-      typed(g, L1, 140, Y + 588, 40, FN.sg, c1, i => (i === li || i === lf) ? COL.cyan : '#E3E9F6');
-      if (c1 > charsTo(L1, lf + 1)) { g.fillStyle = COL.cyan; g.shadowColor = COL.cyan; g.shadowBlur = 12; g.fillRect(140 + L1[li].x, Y + 588 + L1[li].y + 8, L1[lf].x + L1[lf].wd - L1[li].x, 3); g.shadowBlur = 0; }
+      typed(g, L1, 140, Y + 678, 40, FN.sg, c1, i => (i === li || i === lf) ? COL.cyan : '#E3E9F6');
+      if (c1 > charsTo(L1, lf + 1) - 2) { g.fillStyle = COL.cyan; g.shadowColor = COL.cyan; g.shadowBlur = 12; g.fillRect(140 + L1[li].x, Y + 678 + L1[li].y + 8, L1[lf].x + L1[lf].wd - 20 - L1[li].x, 3); g.shadowBlur = 0; }
     }
-    // reply 2, typed: the instruction
-    const L2 = ST[2].L2 || (ST[2].L2 = lay(g, Q.bot2, 40, FN.sg, 400, 760, 1.38)), c2 = chars(L2, (t - (K.bot1 - .1)) * 78);
+    // reply 2 (verbatim excerpt, para 15): the instruction
+    const L2 = ST[2].L2 || (ST[2].L2 = lay(g, Q.bot2s, 40, FN.sg, 400, 760, 1.38)), c2 = Math.max(0, (t - (K.bot1 - .1)) * 70);
     if (c2 > 0) {
-      bubble(g, 100, Y + 850, 840, 520);
-      const h1 = [idx(L2, 'have'), idx(L2, 'travelled')], h2 = [idx(L2, 'within'), idx(L2, 'days')];
+      bubble(g, 100, Y + 810, 840, 340);
+      const h1 = [idx(L2, 'already'), idx(L2, 'travelled')], h2 = [idx(L2, 'within'), idx(L2, 'days')];
       g.save(); g.globalCompositeOperation = 'screen';
-      wipe(g, L2, 140, Y + 918, 40, h1[0], h1[1], prog(t, K.full, K.full + .45, sine), 'rgba(58,240,253,.28)');
-      wipe(g, L2, 140, Y + 918, 40, h2[0], h2[1], prog(t, K.claim, K.claim + .45, sine), 'rgba(58,240,253,.28)');
+      wipe(g, L2, 140, Y + 878, 40, h1[0], h1[1], prog(t, K.full, K.full + .45, sine), 'rgba(58,240,253,.28)');
+      wipe(g, L2, 140, Y + 878, 40, h2[0], h2[1], prog(t, K.claim, K.claim + .45, sine), 'rgba(58,240,253,.28)');
       g.restore();
-      typed(g, L2, 140, Y + 918, 40, FN.sg, c2, () => '#E3E9F6');
+      typed(g, L2, 140, Y + 878, 40, FN.sg, c2, () => '#E3E9F6');
     }
   },
   lights: () => [],
@@ -220,8 +235,8 @@ ST[3] = {
     sheet(g, 120, Y + 520, 700, 300, -.06, g2 => {
       g2.fillStyle = COL.bg; for (let i = 0; i < 9; i++) { g2.beginPath(); g2.arc(520, 22 + i * 32, 7, 0, 7); g2.fill(); }
       setFont(g2, FN.mo, 26, 500); g2.fillStyle = COL.inkL; g2.fillText('ONE WAY · DEP 12 NOV 2022', 44, 70);
-      setFont(g2, FN.mo, 46, 500); g2.fillStyle = COL.ink; g2.fillText('VANCOUVER → TORONTO', 44, 150);
-      setFont(g2, FN.mo, 24, 500); g2.fillStyle = COL.inkL; g2.fillText('FARE PAID', 44, 230); setFont(g2, FN.mo, 44, 500); g2.fillStyle = COL.ink; g2.fillText('$794.98', 220, 236);
+      setFont(g2, FN.mo, 40, 500); g2.fillStyle = COL.ink; g2.fillText('VANCOUVER → TORONTO', 44, 150);
+      setFont(g2, FN.mo, 24, 500); g2.fillStyle = COL.inkL; g2.fillText('TOTAL PAID', 44, 230); setFont(g2, FN.mo, 44, 500); g2.fillStyle = COL.ink; g2.fillText('$794.98', 220, 236);
       setFont(g2, FN.mo, 22, 500); g2.fillStyle = COL.inkL; g2.fillText('BOOKED', 560, 70); g2.fillText('11 NOV', 560, 104);
     });
     sheet(g, 170, Y + 1040, 780, 560, .035, g2 => {
@@ -229,16 +244,14 @@ ST[3] = {
       setFont(g2, FN.mo, 24, 500); g2.fillStyle = COL.inkL; g2.fillText('REASON  ·  REDUCED BEREAVEMENT RATE', 54, 176);
       for (let i = 0; i < 6; i++) { g2.fillStyle = 'rgba(20,26,42,.16)'; g2.fillRect(54, 240 + i * 50, [640, 520, 600, 460, 580, 300][i], 14); }
       setFont(g2, FN.mo, 24, 500); g2.fillStyle = COL.inkL; g2.fillText('SUBMITTED 17 NOV 2022', 54, 530);
-      const s = prog(t, K.refused - .04, K.refused + .1, sine);   // the refusal: one coral strike
-      if (s > 0) { g2.fillStyle = COL.coral; g2.fillRect(44, 92, 700 * s, 7); }
+      const k = prog(t, K.refused - .1, K.refused, ease.in);      // the refusal: a stamp pressed in three frames, no bounce
+      if (t >= K.refused - .1 && STAMP) { g2.save(); g2.translate(420, 330); g2.rotate(-.13); const sc = lerp(1.35, 1, k); g2.scale(sc, sc);
+        g2.globalAlpha = clamp(k * 1.6) * .92; g2.globalCompositeOperation = 'multiply'; g2.drawImage(STAMP, -STAMP.width / 2, -STAMP.height / 2); g2.restore(); }
     });
   },
   emit(g, t) {
     const Y = YS(3);
-    tag(g, 'recreation · booked 11 Nov 2022 · para 18', 140, Y + 900, fadeIn(t, K.booked - .05, .2));
-    tag(g, 'recreation · refund applied 17 Nov 2022 · para 20', 190, Y + 1680, fadeIn(t, K.later2 - .05, .2));
-    const r = fadeIn(t, K.refused + .02, .12);
-    tag(g, 'refused: no retroactive applications · para 2', 190, Y + 1730, r, { c: COL.coral, op: .95 });
+    tag(g, 'Air Canada’s position: no retroactive applications · para 2', 150, Y + 1665, fadeIn(t, K.refused + .2, .25), { size: 21, ls: 1.5 });
   },
   lights: t => {
     const Y = YS(3), dip = 1 - .75 * prog(t, K.air2 - .1, K.air2 + .2, sine) * (1 - prog(t, K.refused - .03, K.refused + .02, x => x));
@@ -264,7 +277,7 @@ ST[4] = {
     tag(g, 'the airline’s defence', 96, Y + 300, fadeIn(t, K.airlines - .05, .2));
     const L = ST[4].L || (ST[4].L = lay(g, '“…cannot be held liable for information provided by … a chatbot.”', 62, FN.sr, 400, 880, 1.22));
     drawLaid(g, L, 96, Y + 1040, 62, FN.sr, 400, { alpha: () => fadeIn(t, K.wasnt - .08, .15) });
-    tag(g, 'Air Canada’s argument, as recorded · para 27', 96, Y + 1270, fadeIn(t, K.wasnt + .1, .2));
+    tag(g, 'Air Canada’s argument, as summarised · para 27', 96, Y + 1270, fadeIn(t, K.wasnt + .1, .2));
   },
   lights: t => [{ x: 470, y: YS(4) + 2300, r: 820, a: .82 * fadeIn(t, K.tribunal - .9, .4) }],
 };
@@ -277,7 +290,7 @@ ST[5] = {
       if (s > 0) { g2.fillStyle = COL.coral; g2.fillRect(p.x + p.mx + L[i].x, p.y + p.my + L[i].y + 12, L[i].wd * s, 5); }
     });
   },
-  emit(g, t) { const p = PG.B, L = p.L, i = idx(L, '$812.02'); tag(g, 'ordered · 14 Feb 2024 · para 44', p.x + p.mx + L[i].x, p.y + p.my + L[i].y + 150, fadeIn(t, K.pay2 + .05, .2), { size: 13, ls: 1.5, c: COL.title, op: .8 }); },
+  emit(g, t) { const p = PG.B, L = p.L, i = idx(L, '$812.02'); tag(g, 'ordered · 14 Feb 2024', p.x + p.mx + L[i].x, p.y + p.my + L[i].y + 150, fadeIn(t, K.pay2 + .05, .2), { size: 22, ls: 2, c: COL.title, op: .85 }); },
   lights: t => [{ x: 470, y: YS(5) + 1300, r: 700, a: .85 * fadeIn(t, K.pay2 - .5, .3) }],
 };
 // 6 the link: the underline in the bot's answer becomes a thread down to the real policy page
@@ -295,17 +308,16 @@ ST[6] = {
     bubble(g, 100, Y + 300, 880, 230);
     setFont(g, FN.sg, 40, 400); g.fillStyle = '#E3E9F6'; g.fillText('Air Canada offers reduced', 140, Y + 380);
     g.fillStyle = COL.cyan; g.fillText('bereavement fares', 140, Y + 436); const uw = g.measureText('bereavement fares').width;
-    g.fillStyle = '#E3E9F6'; g.fillText(' if you need to', 140 + uw, Y + 436);
+    g.fillStyle = '#E3E9F6'; g.fillText(' if you need to travel…', 140 + uw, Y + 436);
     // the thread: from the link down to the page, drawn as the camera follows it; it fails on "wrong"
     const k = prog(t, K.linked - .05, K.policy, sine), dead = t > K.wrong - .02 ? (Math.floor((t - K.wrong) * 30) % 3 === 0 ? .2 : .06) : 1;
     g.save(); g.shadowColor = COL.cyan; g.shadowBlur = 16; g.fillStyle = COL.cyan; g.globalAlpha = dead;
     g.fillRect(140, Y + 444, uw, 3);
     if (k > 0) { g.beginPath(); g.moveTo(140 + uw / 2, Y + 446); g.bezierCurveTo(140 + uw / 2, Y + 700, 520, Y + 900, 470, Y + 1180 * k + 446 * (1 - k)); g.lineWidth = 3; g.strokeStyle = COL.cyan; g.stroke(); }
     g.restore();
-    tag(g, 'recreation · the page the bot linked to · para 16', 110, Y + 1110, fadeIn(t, K.policy - .1, .2));
     const L = ST[6].L || (ST[6].L = lay(g, Q.p17, 48, FN.sr, 400, 860, 1.28));
     drawLaid(g, L, 110, Y + 1860, 48, FN.sr, 400, { alpha: () => fadeIn(t, K.policy + .05, .2) });
-    tag(g, 'the policy page, as described in the decision · para 17', 110, Y + 1860 + 48 * 1.28 * 3 + 10, fadeIn(t, K.policy + .2, .2), { size: 21, ls: 2 });
+    tag(g, 'the policy page, as described in 2024 BCCRT 149', 110, Y + 2050, fadeIn(t, K.policy + .3, .25), { size: 26, ls: 2, op: .95 });
   },
   lights: t => [{ x: 540, y: YS(6) + 1460, r: 760, a: fadeIn(t, K.linked + .1, .4) }],
 };
@@ -357,7 +369,7 @@ ST[9] = {
     const p = L[n], blink = (Math.floor(t * 2.2) % 2 === 0) ? 1 : .15;
     if (t > K.soQ - .2) { g.globalAlpha = blink; g.fillStyle = COL.cyan; g.shadowColor = COL.cyan; g.shadowBlur = 18;
       const cx = t >= times[0] - .05 ? 96 + p.x + p.wd + 18 : 96, cy = Y + 640 + (t >= times[0] - .05 ? p.y : 0); g.fillRect(cx, cy - 80, 8, 92); g.shadowBlur = 0; g.globalAlpha = 1; }
-    tag(g, 'Moffatt v. Air Canada · 2024 BCCRT 149', 96, Y + 470, fadeIn(t, K.soQ - .1, .3), { op: .4 });
+    tag(g, 'Moffatt v. Air Canada · 2024 BCCRT 149', 96, Y + 470, fadeIn(t, K.soQ - .1, .3), { op: .75 });
     const la = fadeIn(t, K.says + .1, .4);
     if (la > 0 && LOGO) { g.globalAlpha = la * .92; const lw = 300, lh = lw * LOGO.height / LOGO.width; g.drawImage(LOGO, 540 - lw / 2, Y + 1380, lw, lh); g.globalAlpha = 1; }
   },
@@ -369,23 +381,23 @@ let CAM = [];
 function camKeys() {
   const k = [], P = (t, x, y, z, e = sine) => k.push({ t, x, y, z, e });
   const G = .8;                                                         // glide time between stations
-  P(-1, 540, 960, 1.0); P(K.misleading - .25, 540, 1000, 1.03);         // hook: slow push on the title and the glowing window
-  P(K.misleading + .25, 560, 1240, 1.12, glide); P(K.jake - G, 560, 1290, 1.15);
-  P(K.jake - .05, 540, YS(1) + 800, 1.0, glide); P(K.soAsked - G + .1, 545, YS(1) + 820, 1.05);
-  P(K.soAsked + .1, 540, YS(2) + 820, .96, glide); P(K.bot1 - .35, 540, YS(2) + 860, .99);
-  P(K.bot1 + .3, 540, YS(2) + 1110, 1.16, glide); P(K.soBooked - G + .2, 540, YS(2) + 1120, 1.2);
+  P(-1, 540, 960, 1.0); P(K.misleading - .25, 540, 990, 1.06);         // hook: slow push on the title and the glowing window
+  P(K.misleading + .25, 560, 1240, 1.12, glide); P(T('man') + .25, 560, 1290, 1.15);
+  P(K.jake + .08, 540, YS(1) + 800, 1.0, glide); P(T('died') + .36, 545, YS(1) + 820, 1.05);
+  P(K.soAsked + .2, 540, YS(2) + 820, .96, glide); P(K.bot1 - .35, 540, YS(2) + 860, .99);
+  P(K.full - .1, 540, YS(2) + 960, 1.18); P(K.soBooked - G + .2, 540, YS(2) + 975, 1.23);
   P(K.soBooked + .15, 480, YS(3) + 740, 1.08, glide); P(K.later2 - .2, 480, YS(3) + 760, 1.12);
   P(K.later2 + .45, 550, YS(3) + 1300, 1.12, glide); P(K.airlines - G + .2, 550, YS(3) + 1310, 1.17);
   P(K.airlines + .15, 540, YS(4) + 860, 1.0, glide); P(K.tribunal - .75, 540, YS(4) + 900, 1.04);
   const LA = PG.A.L, ly = w => PG.A.y + PG.A.my + LA[idx(LA, w)].y - 20;
   P(K.tribunal, 540, ly('separate'), 1.1, glide); P(K.pay2 - .6, 540, ly('submission') + 10, 1.14);
   const L = PG.B.L, i = idx(L, '$812.02');
-  P(K.pay2 - .02, PG.B.x + PG.B.mx + L[i].x + L[i].wd / 2, PG.B.y + PG.B.my + L[i].y - 16, 1.85, glide); P(K.and6 - .5, PG.B.x + PG.B.mx + L[i].x + L[i].wd / 2, PG.B.y + PG.B.my + L[i].y - 16, 1.92);
-  P(K.and6 + .3, 420, YS(6) + 430, 1.5, glide); P(K.linked - .1, 420, YS(6) + 440, 1.56);
+  P(K.pay2 - .02, 540, PG.B.y + PG.B.my + L[i].y - 40, 1.24, glide); P(K.and6 + .3, 540, PG.B.y + PG.B.my + L[i].y - 40, 1.32);
+  P(K.and6 + .85, 530, YS(6) + 430, 1.14, glide); P(K.linked - .1, 530, YS(6) + 440, 1.19);
   P(K.policy, 540, YS(6) + 1500, 1.0, glide); P(K.a - .5, 540, YS(6) + 1560, 1.04);
   P(K.a + .3, 540, YS(7) + 860, 1.0, glide); P(K.real2 - .42, 540, YS(7) + 880, 1.05);
   P(K.real2 + .14, 540, YS(8) + 860, 1.0, glide); P(K.soQ - G + .1, 540, YS(8) + 880, 1.04);
-  P(K.soQ + .1, 540, YS(9) + 900, 1.0, glide); P(K.says + 1.5, 540, YS(9) + 920, 1.05);
+  P(K.soQ + .1, 540, YS(9) + 900, 1.0, glide); P(K.says + .7, 540, YS(9) + 880, 1.15);
   return k;
 }
 function cam(t) {
@@ -436,7 +448,7 @@ function captions(g, t) {
 // ---------------------------------------------------------------- runtime ----------------------------------------------------------------
 const HITS = () => [K.refused, K.pay2];
 startToon({
-  blurSamples: 6, shutter: .5,
+  blurSamples: t => { const c0 = cam(t - 1 / 60), c1 = cam(t + 1 / 60); return Math.hypot(c1.x - c0.x, c1.y - c0.y) * c0.z + Math.abs(c1.z - c0.z) * 900 > 12 ? 16 : 6; }, shutter: .5,
   async build() {
     for (const [fam, url, style] of [[FN.sg, '/vendor/SpaceGrotesk-wght.ttf'], [FN.mr, '/vendor/Manrope-wght.ttf'], [FN.sr, '/vendor/Newsreader-var.ttf'], [FN.si, '/vendor/Newsreader-Italic-var.ttf'], [FN.mo, '/vendor/IBMPlexMono-Medium.ttf']]) {
       const f = new FontFace(fam, `url(${url})`, { weight: fam === FN.mo ? '500' : '200 800' }); await f.load(); document.fonts.add(f);
@@ -449,7 +461,7 @@ startToon({
     const w = (s, n = 1) => T(s, n);
     Object.assign(K, { this: w('this'), airline: w('airline'), blamed: w('blamed'), its: w('its'), own: w('own'), chatbot: w('chatbot'), for1: w('for'), misleading: w('misleading'),
       grieving: w('grieving'), jake: w('jake'), moffatts: w("moffatt's"), grandma: w('grandma'), died: w('died'), soAsked: w('so', 1), asked: w('asked'), chatbot2: w('chatbot', 2),
-      bot1: w('bot'), pay1: w('pay'), full: w('full'), claim: w('claim'), later1: w('later'), soBooked: w('so', 2), booked: w('booked'), later2: w('later', 2), air2: w('air', 2),
+      bot1: w('bot'), air1: w('air'), pay1: w('pay'), full: w('full'), claim: w('claim'), later1: w('later'), soBooked: w('so', 2), booked: w('booked'), later2: w('later', 2), air2: w('air', 2),
       refused: w('refused'), airlines: w("airline's"), defence: w('defence'), wasnt: w("wasn't"), tribunal: w('tribunal'), didnt: w("didn't"), pay2: w('pay', 2),
       worst: w('worst'), linked: w('linked'), policy: w('policy'), still: w('still'), wrong: w('wrong'), demo: w('demo'), sound: w('sound'), real2: w('real', 2),
       need: w('need'), be1: w('be'), pay3: w('pay', 3), soQ: w('so', 3), should: w('should'), company: w('company'), be2: w('be', 2),
@@ -460,7 +472,8 @@ startToon({
     const ni = Wd.findIndex(x => x.s === K.need); K.it3 = Wd[ni + 1].s; K.to3 = Wd[ni + 2].s;
     const ai = Wd.findIndex(x => x.s === K.wrong); K.a = Wd[ai + 1].s;                                  // "A demo"
     const pi = Wd.findIndex(x => x.s === K.pay2); K.and6 = Wd[pi + 1].s;                               // "And the worst part"
-    buildPages(); buildBubbles(); CAM = camKeys(); buildCaptions();
+    buildPages(); buildBubbles(); STAMP = buildStamp();
+    AC = await new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = './assets/aircanada_white.png'; }); CAM = camKeys(); buildCaptions();
   },
   draw(g, t) {
     const c = cam(t);
@@ -473,7 +486,7 @@ startToon({
     g.setTransform(1, 0, 0, 1, 0, 0);
     // travel through the dark: the faster the camera glides, the darker the frame (no strobing type mid-move)
     const c0 = cam(t - 1 / 60), c1 = cam(t + 1 / 60), v = Math.hypot(c1.x - c0.x, c1.y - c0.y) * c.z + Math.abs(c1.z - c0.z) * 900;
-    const dim = .92 * sine(clamp((v - 10) / 45));
+    const dim = .6 * sine(clamp((v - 10) / 45));
     if (dim > .005) { g.fillStyle = `rgba(1,2,6,${dim})`; g.fillRect(0, 0, W, H); }
   },
   overlay(g, t) {

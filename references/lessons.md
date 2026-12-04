@@ -31,3 +31,12 @@
 ## Paper one-take
 - Keep in-world seals ≤1.6 units wide and let `seal()` auto-size (explicit size overflowed long words).
 - Never put a station behind a backdrop band; far "sky" objects with fog off are visible from everywhere, gate them by time.
+
+## bot_blamed (dark cinematic one-take, 2026-12)
+- ElevenLabs blocked: edge-tts needs the proxy CA (certifi bundle) and retries; whisper alignment must decode via ffmpeg and run without initial_prompt (it hallucinated words). sync_check runs with `--aligner whisper`.
+- Run every TTS take through whisper before trusting it: "for misleading" came out as "from a sleeting" (fixed with "mis-leading"), and a short "it" got swallowed (fixed by inserting silence with numpy, ellipses alone do nothing).
+- ctx.filter blur per element per motion-blur subsample stalled the render: pre-blur sprites once in build().
+- Stacked text strobes during fast glides: dim the frame by camera speed, but keep the floor near 40% brightness or the line under it plays over black.
+- `idx()` lookups strip punctuation: search 'fares', not 'fares…'. Clear `stills/` before re-rendering or old frames sit in the sheet.
+- Judge caught paraphrase shown as quote: if the words are the tribunal's summary, the tag must say so ("as summarised", "as described in ..."). "Paid" vs "fare": check which number the record calls what.
+- The Write tool keeps \u escapes literal in JS strings: type the real character (’ · “).

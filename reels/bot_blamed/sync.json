@@ -1,0 +1,734 @@
+{
+ "max_abs_drift": 0.02,
+ "worst": {
+  "w": "airline",
+  "caption": 0.2,
+  "audio": 0.18,
+  "drift": -0.02
+ },
+ "last_word_present": true,
+ "film_duration": 39.433333,
+ "rows": [
+  {
+   "w": "This",
+   "caption": 0.0,
+   "audio": 0.0,
+   "drift": 0.0
+  },
+  {
+   "w": "airline",
+   "caption": 0.2,
+   "audio": 0.18,
+   "drift": -0.02
+  },
+  {
+   "w": "blamed",
+   "caption": 0.6,
+   "audio": 0.6,
+   "drift": 0.0
+  },
+  {
+   "w": "its",
+   "caption": 0.96,
+   "audio": 0.96,
+   "drift": 0.0
+  },
+  {
+   "w": "own",
+   "caption": 1.22,
+   "audio": 1.22,
+   "drift": 0.0
+  },
+  {
+   "w": "chatbot",
+   "caption": 1.48,
+   "audio": 1.48,
+   "drift": 0.0
+  },
+  {
+   "w": "for",
+   "caption": 2.02,
+   "audio": 2.02,
+   "drift": 0.0
+  },
+  {
+   "w": "misleading",
+   "caption": 2.26,
+   "audio": 2.26,
+   "drift": 0.0
+  },
+  {
+   "w": "a",
+   "caption": 2.8,
+   "audio": 2.8,
+   "drift": 0.0
+  },
+  {
+   "w": "grieving",
+   "caption": 3.3,
+   "audio": 3.3,
+   "drift": 0.0
+  },
+  {
+   "w": "man.",
+   "caption": 3.6,
+   "audio": 3.6,
+   "drift": 0.0
+  },
+  {
+   "w": "Jake",
+   "caption": 4.36,
+   "audio": 4.36,
+   "drift": 0.0
+  },
+  {
+   "w": "Moffatt's",
+   "caption": 4.54,
+   "audio": 4.54,
+   "drift": 0.0
+  },
+  {
+   "w": "grandma",
+   "caption": 5.12,
+   "audio": 5.12,
+   "drift": 0.0
+  },
+  {
+   "w": "had",
+   "caption": 5.34,
+   "audio": 5.34,
+   "drift": 0.0
+  },
+  {
+   "w": "just",
+   "caption": 5.66,
+   "audio": 5.66,
+   "drift": 0.0
+  },
+  {
+   "w": "died,",
+   "caption": 5.94,
+   "audio": 5.94,
+   "drift": 0.0
+  },
+  {
+   "w": "so",
+   "caption": 6.66,
+   "audio": 6.66,
+   "drift": 0.0
+  },
+  {
+   "w": "he",
+   "caption": 6.8,
+   "audio": 6.82,
+   "drift": 0.02
+  },
+  {
+   "w": "asked",
+   "caption": 6.96,
+   "audio": 6.96,
+   "drift": 0.0
+  },
+  {
+   "w": "Air",
+   "caption": 7.24,
+   "audio": 7.24,
+   "drift": 0.0
+  },
+  {
+   "w": "Canada's",
+   "caption": 7.44,
+   "audio": 7.44,
+   "drift": 0.0
+  },
+  {
+   "w": "chatbot",
+   "caption": 7.9,
+   "audio": 7.9,
+   "drift": 0.0
+  },
+  {
+   "w": "about",
+   "caption": 8.38,
+   "audio": 8.38,
+   "drift": 0.0
+  },
+  {
+   "w": "bereavement",
+   "caption": 8.6,
+   "audio": 8.6,
+   "drift": 0.0
+  },
+  {
+   "w": "fares.",
+   "caption": 9.12,
+   "audio": 9.12,
+   "drift": 0.0
+  },
+  {
+   "w": "The",
+   "caption": 10.0,
+   "audio": 10.0,
+   "drift": 0.0
+  },
+  {
+   "w": "bot",
+   "caption": 10.04,
+   "audio": 10.04,
+   "drift": 0.0
+  },
+  {
+   "w": "said",
+   "caption": 10.2,
+   "audio": 10.2,
+   "drift": 0.0
+  },
+  {
+   "w": "he",
+   "caption": 10.4,
+   "audio": 10.4,
+   "drift": 0.0
+  },
+  {
+   "w": "could",
+   "caption": 10.52,
+   "audio": 10.52,
+   "drift": 0.0
+  },
+  {
+   "w": "pay",
+   "caption": 10.62,
+   "audio": 10.62,
+   "drift": 0.0
+  },
+  {
+   "w": "full",
+   "caption": 10.82,
+   "audio": 10.82,
+   "drift": 0.0
+  },
+  {
+   "w": "price",
+   "caption": 11.12,
+   "audio": 11.12,
+   "drift": 0.0
+  },
+  {
+   "w": "and",
+   "caption": 11.52,
+   "audio": 11.5,
+   "drift": -0.02
+  },
+  {
+   "w": "claim",
+   "caption": 11.96,
+   "audio": 11.96,
+   "drift": 0.0
+  },
+  {
+   "w": "the",
+   "caption": 12.24,
+   "audio": 12.24,
+   "drift": 0.0
+  },
+  {
+   "w": "discount",
+   "caption": 12.38,
+   "audio": 12.38,
+   "drift": 0.0
+  },
+  {
+   "w": "later.",
+   "caption": 12.64,
+   "audio": 12.66,
+   "drift": 0.02
+  },
+  {
+   "w": "So",
+   "caption": 13.34,
+   "audio": 13.34,
+   "drift": 0.0
+  },
+  {
+   "w": "he",
+   "caption": 13.52,
+   "audio": 13.54,
+   "drift": 0.02
+  },
+  {
+   "w": "booked.",
+   "caption": 13.64,
+   "audio": 13.64,
+   "drift": 0.0
+  },
+  {
+   "w": "Later,",
+   "caption": 14.36,
+   "audio": 14.36,
+   "drift": 0.0
+  },
+  {
+   "w": "Air",
+   "caption": 14.96,
+   "audio": 14.98,
+   "drift": 0.02
+  },
+  {
+   "w": "Canada",
+   "caption": 15.16,
+   "audio": 15.16,
+   "drift": 0.0
+  },
+  {
+   "w": "refused",
+   "caption": 15.5,
+   "audio": 15.5,
+   "drift": 0.0
+  },
+  {
+   "w": "the",
+   "caption": 15.94,
+   "audio": 15.94,
+   "drift": 0.0
+  },
+  {
+   "w": "discount.",
+   "caption": 16.28,
+   "audio": 16.28,
+   "drift": 0.0
+  },
+  {
+   "w": "The",
+   "caption": 17.08,
+   "audio": 17.1,
+   "drift": 0.02
+  },
+  {
+   "w": "airline's",
+   "caption": 17.16,
+   "audio": 17.16,
+   "drift": 0.0
+  },
+  {
+   "w": "defence?",
+   "caption": 17.6,
+   "audio": 17.6,
+   "drift": 0.0
+  },
+  {
+   "w": "It",
+   "caption": 18.48,
+   "audio": 18.48,
+   "drift": 0.0
+  },
+  {
+   "w": "wasn't",
+   "caption": 18.6,
+   "audio": 18.6,
+   "drift": 0.0
+  },
+  {
+   "w": "liable",
+   "caption": 18.9,
+   "audio": 18.9,
+   "drift": 0.0
+  },
+  {
+   "w": "for",
+   "caption": 19.26,
+   "audio": 19.26,
+   "drift": 0.0
+  },
+  {
+   "w": "what",
+   "caption": 19.64,
+   "audio": 19.64,
+   "drift": 0.0
+  },
+  {
+   "w": "its",
+   "caption": 19.76,
+   "audio": 19.76,
+   "drift": 0.0
+  },
+  {
+   "w": "chatbot",
+   "caption": 19.86,
+   "audio": 19.86,
+   "drift": 0.0
+  },
+  {
+   "w": "said.",
+   "caption": 20.34,
+   "audio": 20.34,
+   "drift": 0.0
+  },
+  {
+   "w": "The",
+   "caption": 21.0,
+   "audio": 21.0,
+   "drift": 0.0
+  },
+  {
+   "w": "tribunal",
+   "caption": 21.1,
+   "audio": 21.1,
+   "drift": 0.0
+  },
+  {
+   "w": "didn't",
+   "caption": 21.46,
+   "audio": 21.46,
+   "drift": 0.0
+  },
+  {
+   "w": "buy",
+   "caption": 21.74,
+   "audio": 21.74,
+   "drift": 0.0
+  },
+  {
+   "w": "it,",
+   "caption": 21.94,
+   "audio": 21.96,
+   "drift": 0.02
+  },
+  {
+   "w": "and",
+   "caption": 22.16,
+   "audio": 22.16,
+   "drift": 0.0
+  },
+  {
+   "w": "made",
+   "caption": 22.46,
+   "audio": 22.44,
+   "drift": -0.02
+  },
+  {
+   "w": "them",
+   "caption": 22.62,
+   "audio": 22.62,
+   "drift": 0.0
+  },
+  {
+   "w": "pay.",
+   "caption": 22.74,
+   "audio": 22.74,
+   "drift": 0.0
+  },
+  {
+   "w": "And",
+   "caption": 23.38,
+   "audio": 23.36,
+   "drift": -0.02
+  },
+  {
+   "w": "the",
+   "caption": 23.5,
+   "audio": 23.5,
+   "drift": 0.0
+  },
+  {
+   "w": "worst",
+   "caption": 23.58,
+   "audio": 23.6,
+   "drift": 0.02
+  },
+  {
+   "w": "part?",
+   "caption": 23.76,
+   "audio": 23.74,
+   "drift": -0.02
+  },
+  {
+   "w": "The",
+   "caption": 24.38,
+   "audio": 24.38,
+   "drift": 0.0
+  },
+  {
+   "w": "bot",
+   "caption": 24.48,
+   "audio": 24.48,
+   "drift": 0.0
+  },
+  {
+   "w": "linked",
+   "caption": 24.72,
+   "audio": 24.72,
+   "drift": 0.0
+  },
+  {
+   "w": "to",
+   "caption": 25.04,
+   "audio": 25.04,
+   "drift": 0.0
+  },
+  {
+   "w": "the",
+   "caption": 25.26,
+   "audio": 25.26,
+   "drift": 0.0
+  },
+  {
+   "w": "real",
+   "caption": 25.36,
+   "audio": 25.36,
+   "drift": 0.0
+  },
+  {
+   "w": "policy,",
+   "caption": 25.58,
+   "audio": 25.58,
+   "drift": 0.0
+  },
+  {
+   "w": "and",
+   "caption": 26.1,
+   "audio": 26.08,
+   "drift": -0.02
+  },
+  {
+   "w": "still",
+   "caption": 26.66,
+   "audio": 26.66,
+   "drift": 0.0
+  },
+  {
+   "w": "got",
+   "caption": 26.9,
+   "audio": 26.9,
+   "drift": 0.0
+  },
+  {
+   "w": "it",
+   "caption": 27.04,
+   "audio": 27.04,
+   "drift": 0.0
+  },
+  {
+   "w": "wrong.",
+   "caption": 27.16,
+   "audio": 27.18,
+   "drift": 0.02
+  },
+  {
+   "w": "A",
+   "caption": 27.32,
+   "audio": 27.34,
+   "drift": 0.02
+  },
+  {
+   "w": "demo",
+   "caption": 27.78,
+   "audio": 27.78,
+   "drift": 0.0
+  },
+  {
+   "w": "only",
+   "caption": 28.04,
+   "audio": 28.02,
+   "drift": -0.02
+  },
+  {
+   "w": "needs",
+   "caption": 28.44,
+   "audio": 28.44,
+   "drift": 0.0
+  },
+  {
+   "w": "AI",
+   "caption": 28.94,
+   "audio": 28.94,
+   "drift": 0.0
+  },
+  {
+   "w": "to",
+   "caption": 29.44,
+   "audio": 29.44,
+   "drift": 0.0
+  },
+  {
+   "w": "sound",
+   "caption": 29.88,
+   "audio": 29.88,
+   "drift": 0.0
+  },
+  {
+   "w": "right.",
+   "caption": 30.12,
+   "audio": 30.12,
+   "drift": 0.0
+  },
+  {
+   "w": "Real",
+   "caption": 30.74,
+   "audio": 30.74,
+   "drift": 0.0
+  },
+  {
+   "w": "customers...",
+   "caption": 30.88,
+   "audio": 30.88,
+   "drift": 0.0
+  },
+  {
+   "w": "need",
+   "caption": 31.36,
+   "audio": 31.36,
+   "drift": 0.0
+  },
+  {
+   "w": "it",
+   "caption": 32.2,
+   "audio": 32.2,
+   "drift": 0.0
+  },
+  {
+   "w": "to",
+   "caption": 32.38,
+   "audio": 32.38,
+   "drift": 0.0
+  },
+  {
+   "w": "be",
+   "caption": 32.86,
+   "audio": 32.86,
+   "drift": 0.0
+  },
+  {
+   "w": "right...",
+   "caption": 33.0,
+   "audio": 33.0,
+   "drift": 0.0
+  },
+  {
+   "w": "and",
+   "caption": 33.3,
+   "audio": 33.3,
+   "drift": 0.0
+  },
+  {
+   "w": "they",
+   "caption": 33.94,
+   "audio": 33.96,
+   "drift": 0.02
+  },
+  {
+   "w": "pay,",
+   "caption": 34.08,
+   "audio": 34.08,
+   "drift": 0.0
+  },
+  {
+   "w": "even",
+   "caption": 34.34,
+   "audio": 34.34,
+   "drift": 0.0
+  },
+  {
+   "w": "when",
+   "caption": 34.62,
+   "audio": 34.62,
+   "drift": 0.0
+  },
+  {
+   "w": "it",
+   "caption": 34.76,
+   "audio": 34.76,
+   "drift": 0.0
+  },
+  {
+   "w": "isn't.",
+   "caption": 34.86,
+   "audio": 34.86,
+   "drift": 0.0
+  },
+  {
+   "w": "So,",
+   "caption": 35.66,
+   "audio": 35.64,
+   "drift": -0.02
+  },
+  {
+   "w": "should",
+   "caption": 35.78,
+   "audio": 35.78,
+   "drift": 0.0
+  },
+  {
+   "w": "a",
+   "caption": 36.34,
+   "audio": 36.34,
+   "drift": 0.0
+  },
+  {
+   "w": "company",
+   "caption": 36.44,
+   "audio": 36.44,
+   "drift": 0.0
+  },
+  {
+   "w": "be",
+   "caption": 36.58,
+   "audio": 36.58,
+   "drift": 0.0
+  },
+  {
+   "w": "on",
+   "caption": 36.8,
+   "audio": 36.8,
+   "drift": 0.0
+  },
+  {
+   "w": "the",
+   "caption": 36.9,
+   "audio": 36.9,
+   "drift": 0.0
+  },
+  {
+   "w": "hook",
+   "caption": 36.98,
+   "audio": 36.98,
+   "drift": 0.0
+  },
+  {
+   "w": "for",
+   "caption": 37.18,
+   "audio": 37.18,
+   "drift": 0.0
+  },
+  {
+   "w": "every",
+   "caption": 37.4,
+   "audio": 37.4,
+   "drift": 0.0
+  },
+  {
+   "w": "word",
+   "caption": 37.82,
+   "audio": 37.82,
+   "drift": 0.0
+  },
+  {
+   "w": "its",
+   "caption": 38.22,
+   "audio": 38.22,
+   "drift": 0.0
+  },
+  {
+   "w": "AI",
+   "caption": 38.4,
+   "audio": 38.4,
+   "drift": 0.0
+  },
+  {
+   "w": "says?",
+   "caption": 38.62,
+   "audio": 38.62,
+   "drift": 0.0
+  }
+ ],
+ "pass": true
+}

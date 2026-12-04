@@ -232,7 +232,7 @@ export async function startToon({ build, draw, overlay, blurSamples = 5, shutter
   const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const tg = tmp.getContext('2d');
   document.body.appendChild(out);
   window.renderFrame = (t, type = 'image/jpeg') => {
-    const n = blurSamples;
+    const n = typeof blurSamples === 'function' ? blurSamples(t) : blurSamples;   // a function lets fast moves take more samples
     g.globalAlpha = 1; g.clearRect(0, 0, W, H);
     for (let i = 0; i < n; i++) {
       const ts = n > 1 ? t + (i / (n - 1) - .5) * shutter / 30 : t;
