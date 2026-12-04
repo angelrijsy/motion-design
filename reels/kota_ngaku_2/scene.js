@@ -5,12 +5,12 @@ const { PAL } = C;
 const BASE = new URL('./', import.meta.url).href;
 
 // ---------------- world layout (page units) ----------------
-const PAGE = { x: 0, y: 0, w: 2000, h: 2500 };
-const P2 = { x: 80, y: 80, w: 1840, h: 900 };      // north Sumatra: where the first warung opened
-const P1 = { x: 80, y: 1050, w: 1840, h: 1370 };   // Java: Jakarta's patch, torn city by city
-const M1 = { lon0: 105.2, lat0: -7.0, x0: 80, y0: 1735, s: 210, latc: 0, lonA: 105, lonB: 114, latA: -10, latB: -4, grat: 1 };
-const M2 = { lon0: 96, lat0: 3.59, x0: 80, y0: 500, s: 438, latc: 0, lonA: 96, lonB: 100.5, latA: 2, latB: 5, grat: .5 };
-let MAP1, MAP2, JAVA;
+// one map at true geography (lon 94.6-117, lat -9.7-6.3): Sumatra north-west of Java, Kalimantan to the north.
+// Jakarta's blue patch covers every Indonesian island; neighbours (MY, SG, BN) stay plain paper.
+const PAGE = { x: -2260, y: -1180, w: 4900, h: 3700 };
+const P1 = { x: -2180, y: -1100, w: 4740, h: 3520 };
+const M1 = { lon0: 105.2, lat0: -7.0, x0: 80, y0: 1735, s: 210, latc: 0, lonA: 95, lonB: 117, latA: -10, latB: 6, grat: 1 };
+let MAP1, JAVA;
 
 const CITY = { jakarta: [106.85, -6.2], tangerang: [106.63, -6.18], semarang: [110.42, -6.97], solo: [110.82, -7.57], surabaya: [112.75, -7.26] };
 const MEDAN = [98.67, 3.59];
@@ -51,14 +51,16 @@ function timing() {
     end: { komen: t('komen'), cam: t('kota') - 1.25, q: t('kota') + .05, push: t('nyumbang') - .15, sc: t('kota') + .2, cut0: t('nyumbang') + .05, bawah: t('bawah'), cut: e('bawah') + .4 },
   };
   { const ws = window.WORDS_DATA.words; K.hook.lands = [1, 2, 3, 4, 5, 0].map(j => j ? ws[j].s - .04 : 0); }   // the '?' card is down on frame 1, then one logo per word: kira, brand-brand, ini, lahir, di
-  K.tears = ['surabaya', 'solo', 'semarang', 'tangerang'].map(k => [k, K[k].tear]);
+  K.medan = { tear: K.yank.stall - .12 };
+  K.tears = ['surabaya', 'solo', 'semarang', 'tangerang', 'medan'].map(k => [k, K[k].tear]);
   K.end.hops = HOPS.map((_, i) => K.end.cam + .62 + i * .13);   // overview: every brand hops once, west to east then up to Medan
 }
 
 // ---------------- Jakarta's patch over Java ----------------
 const HOLES = {};
-const HOLE_R = { surabaya: [92, 78], solo: [80, 68], semarang: [80, 66], tangerang: [64, 56] };
-function buildHoles() { let sd = 11; for (const k in HOLE_R) { const [x, y] = XY[k]; HOLES[k] = C.tornPoly(x, y, HOLE_R[k][0], HOLE_R[k][1], sd++); } }
+const HOLE_R = { surabaya: [92, 78], solo: [80, 68], semarang: [80, 66], tangerang: [40, 36], medan: [96, 80] };
+const HOLE_DX = { tangerang: -26 };   // Tangerang sits 46 px from Jakarta: keep its hole clear of Jakarta's dot
+function buildHoles() { let sd = 11; for (const k in HOLE_R) { const [x, y] = XY[k]; HOLES[k] = C.tornPoly(x + (HOLE_DX[k] || 0), y, HOLE_R[k][0], HOLE_R[k][1], sd++); } }
 
 // ---------------- camera ----------------
 const view = (cx, cy, z, r = 0) => ({ x: cx, y: cy, z, r });
@@ -90,10 +92,12 @@ function camera(t) {
     { t: k.fly.t0, ...view(1000, 1310, 1.68), e: ease.out },
     { t: k.fly.t1 + .1, ...view(1400, 1770, 1.38), e: ease.inOutExpo },
     { t: k.yank.taut, ...view(1400, 1750, 1.36), e: ease.out },
-    { t: k.yank.t1 + .05, ...view(1215, 700, 1.3), e: ease.inOutExpo },
-    { t: k.end.cam, ...view(1215, 690, 1.42), e: ease.inOut },
-    { t: k.end.cam + .55, ...view(1000, 1250, .79), e: ease.inOutExpo },
-    { t: k.end.push, ...view(1000, 1250, .84), e: ease.inOut },
+    { t: k.yank.t0, ...view(1400, 1750, 1.36), e: ease.out },
+    { t: (k.yank.t0 + k.yank.t1) / 2, ...view((1400 + MXY[0]) / 2, (1750 + MXY[1]) / 2, .62), e: ease.inOut },
+    { t: k.yank.t1 + .05, ...view(MXY[0] - 34, MXY[1] + 200, 1.3), e: ease.inOut },
+    { t: k.end.cam, ...view(MXY[0] - 34, MXY[1] + 190, 1.42), e: ease.inOut },
+    { t: k.end.cam + .55, ...view(-450, 660, .56), e: ease.inOutExpo },   // the route from Medan runs down-right to Solo: drift along it
+    { t: k.end.push, ...view(250, 670, .56), e: ease.inOut },
     { t: k.end.push + .55, ...view(900, 1095, .98), e: ease.inOutExpo },
     { t: k.end.cut + .2, ...view(900, 1090, 1.0), e: ease.inOut },
   ];
@@ -106,8 +110,8 @@ function camera(t) {
 }
 function clampToPage(c) {
   const hw = W / 2 / c.z, hh = H / 2 / c.z, o = { ...c };
-  o.x = PAGE.w > 2 * hw ? clamp(c.x, PAGE.x + hw, PAGE.x + PAGE.w - hw) : PAGE.x + PAGE.w / 2;
-  o.y = PAGE.h > 2 * hh ? clamp(c.y, PAGE.y + hh, PAGE.y + PAGE.h - hh) : PAGE.y + PAGE.h / 2;
+  o.x = P1.w > 2 * hw ? clamp(c.x, P1.x + hw, P1.x + P1.w - hw) : P1.x + P1.w / 2;   // keep the frame inside the map border
+  o.y = P1.h > 2 * hh ? clamp(c.y, P1.y + hh, P1.y + P1.h - hh) : P1.y + P1.h / 2;
   return o;
 }
 // every slip being talked about must sit >= 60 px inside the frame and above the caption band
@@ -283,14 +287,19 @@ function warung(g, t) {
   for (let i = 0; i < 3; i++) { const ph = C.step(t) * 3 + i * 2.1, ox = -95 + i * 35; g.beginPath(); for (let k = 0; k <= 10; k++) { const yy = -160 - k * 9, xx = ox + Math.sin(ph + k * .6) * 8; k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); }
   g.restore(); g.restore();
 }
-function drawP2(g, t) {
-  C.drawMap(g, MAP2, P2, { gap: 12 });
-  g.save(); C.clipRect(g, P2);
-  if (t >= K.yank.stall - .05) C.place(g, MAP2, ...MEDAN, 'medan', { dy: 44, dx: 0, size: 34, align: 'center', ls: 6 });
-  g.save(); g.font = `400 30px ${C.F.print}`; g.letterSpacing = '10px'; g.fillStyle = PAL.inkL; g.textAlign = 'left'; g.fillText('SUMATERA', 160, 170); g.font = `400 24px ${C.F.print}`; g.letterSpacing = '6px'; g.textAlign = 'center'; g.fillText('PETA TIDAK BERSKALA', 1000, 135); g.restore();
+// Medan, north Sumatra: the first warung, in its own torn hole of the same patch
+function drawMedan(g, t) {
+  if (t >= K.yank.stall - .05) C.place(g, MAP1, ...MEDAN, 'medan', { dy: 44, dx: 0, size: 34, align: 'center', ls: 6, bg: true });
   warung(g, t);
   const y9 = C.slap(t, K.yank.year); if (y9.on) C.yearTag(g, MXY[0] + 235, MXY[1] - 250, '1991', y9.sc, y9.h);
   const po = C.slap(t, K.yank.year + .5, .18); if (po.on) C.slip(g, MXY[0] + 205, MXY[1] + 62, 'POLONIA', { size: 30, sc: po.sc, h: po.h, rot: .05 });
+}
+// island names in light tracked print, so a gap of sea never reads as a hole in the map
+const REGION = [['SUMATERA', 101.2, .2, 44], ['KALIMANTAN', 113.2, -1.2, 44], ['MADURA', 113.95, -7.02, 24], ['BALI', 115.15, -8.4, 22]];
+function regionLabels(g) {
+  g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const [n, lo, la, sz] of REGION) { const [x, y] = MAP1.proj(lo, la); g.font = `400 ${sz}px ${C.F.print}`; g.letterSpacing = Math.round(sz * .35) + 'px';
+    g.fillStyle = 'rgba(251,246,232,.82)'; g.fillText(n, x, y); }
   g.restore();
 }
 
@@ -305,13 +314,15 @@ function drawP1(g, t) {
   g.save(); C.clipRect(g, P1);
   const holes = K.tears.filter(([, tt]) => t >= tt).map(([k]) => HOLES[k]);
   C.landPatch(g, JAVA, holes, PAL.jak, { h: 0, dilate: 22 });
+  regionLabels(g);
+  drawMedan(g, t);
   for (const k in LAYOUT) hung(g, t, K[k].slip, k);
   yearAt(g, t, 'surabaya', '1927', K.surabaya.year, K.solo.cam);
   for (const [k] of K.tears) flap(g, t, k);
   for (const k in STAND) regionPuppet(g, t, k);
   drawJakarta(g, t);
   for (const k in LABEL) if (t >= K[k].pop) { const o = k === 'semarang' && t >= K.end.cam + .3 ? { dy: -38, dx: -30 } : LABEL[k]; C.place(g, MAP1, ...CITY[k], k, { dy: o.dy, dx: o.dx ?? 0, size: 30, align: o.align || 'center', ls: 6, bg: true }); }
-  C.place(g, MAP1, ...CITY.jakarta, 'jakarta', { dy: -70, dx: -20, size: 30, align: 'center', ls: 6, bg: true });
+  if (t >= K.jak.cam) C.place(g, MAP1, ...CITY.jakarta, 'jakarta', { dy: -70, dx: -20, size: 30, align: 'center', ls: 6, bg: true });   // named only when its own brand is
   hookPile(g, t);
   ending(g, t);
   g.restore();
@@ -343,9 +354,8 @@ function draw(g, t) {
   const c = camera(t);
   g.save(); g.translate(W / 2, H / 2); g.rotate(c.r); g.scale(c.z, c.z); g.translate(-c.x, -c.y);
   C.table(g); C.page(g, PAGE);
-  drawP2(g, t); drawP1(g, t);
-  C.panelFrame(g, P2); C.panelFrame(g, P1);
-  // PART 2: rubber-stamped on the gutter between the panels
+  drawP1(g, t);
+  C.panelFrame(g, P1);
   hookStamp(g, t);
   // the mystery card and its thread travel across both panels, so they sit above the frames
   thread(g, t);
@@ -373,10 +383,10 @@ startToon({
   blurSamples: 1, shutter: .5,
   build: async () => {
     await C.loadFonts(BASE); C.initPaper();
-    const D = await (await fetch(BASE + 'data/java.json')).json(), S = await (await fetch(BASE + 'data/sumatra.json')).json();
-    MAP1 = C.makeMap(D.rings, M1); JAVA = C.makeMap(D.java, M1).land; MAP2 = C.makeMap(S.rings, M2);
+    const D = await (await fetch(BASE + 'data/indo.json')).json();
+    MAP1 = C.makeMap([...D.idn, ...D.foreign], M1); JAVA = C.makeMap(D.idn, M1).land;
     for (const k in CITY) XY[k] = MAP1.proj(...CITY[k]);
-    MXY = MAP2.proj(...MEDAN);
+    MXY = MAP1.proj(...MEDAN); XY.medan = MXY;
     SOLO_SPOT = [XY.solo[0] + 345, XY.solo[1] + 150]; MEDAN_SPOT = [MXY[0] - 235, MXY[1] - 170];
     timing(); buildHoles();
     await C.loadLogos(BASE, LOGO_FILES);

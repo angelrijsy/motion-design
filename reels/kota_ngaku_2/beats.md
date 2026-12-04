@@ -1,7 +1,8 @@
-# Kota Ngaku Part 2: beat table v7 (times from the aligned voice, words.json)
+# Kota Ngaku Part 2: beat table v8 (times from the aligned voice, words.json)
 
-Style: the same comic-history page as part 1 (jakarta_ngaku), so it reads as one series. One page, two panels:
-Java (bottom, Jakarta's blue patch) and north Sumatra (top, Medan). The camera travels; nothing cuts.
+Style: the same paper-map language as part 1 (jakarta_ngaku). v8: one map at true geography (Natural Earth): Sumatra north-west
+of Java, Kalimantan north. Jakarta's blue patch covers every Indonesian island and is torn open city by city, Medan included;
+Malaysia/Singapore/Brunei stay plain paper. The camera travels; nothing cuts.
 
 | t (s) | line | on screen | SFX |
 |---|---|---|---|
