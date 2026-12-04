@@ -1,0 +1,11 @@
+{"rounds": 5,
+ "scores": {"hook_2s": 6, "story_twist": 7, "truth_labels": 8, "motion_craft": 7, "camera_one_take": 7, "every_2s_new": 7, "readability": 7, "style_consistency": 8, "audio_mix": 8, "ending": 7},
+ "evidence": ["judge/t000.00.png", "judge/t002.00.png", "judge/t012.00.png", "judge/t016.00.png", "judge/t020.00.png", "judge/t022.00.png", "judge/t024.00.png", "judge/t026.00.png", "judge/t034.00.png", "judge/t038.00.png", "judge/sheet.png"],
+ "round_log": [
+  "r1 avg 7.0: stamp tag, 'fare paid' vs total (para 38), quote shown as Air Canada's own words, policy paraphrase untagged, ticket text through perforation, bubble clipped -> total paid, 'as summarised' and 'as described' tags, para 2 source under stamp, ticket re-set, camera pulled back",
+  "r2 avg 7.1: $812.02 page cropped and too short, glides landing on key words, static ending, long tail -> para 44 framed and held, glides moved off 'man.', ending push-in, tail cut to 0.35 s",
+  "r3 avg 7.5: hook weak, stepped motion blur, stamp tag wording -> admission strip out of focus from frame 1, adaptive 16-sample blur on fast moves, tag cites Air Canada's position",
+  "r4 avg 7.3: hook, short $812.02 hold, glide dim too deep, caption duplicating headline, faint tags -> strip sharp by 1.2 s, hold through 'part?', dim 0.38, captions off under the hook title, tags 30 px, stamp settle, logo after last word",
+  "r5 avg 7.2: hook still 6; no fact errors in any round since r2"
+ ],
+ "gaps": "Gate not met (avg 7.2, hook 6). Judges want a louder first frame (REFUSED or $812.02 on frame 0), which fights the client's quiet premium direction and 'don't reveal the airline yet'; needs a client call. Also: repeated compositions in pairs (18/20, 28/30, 32/34), the demo/production section leaves the evidence table, 'para 27' tag near the right edge at 20 s, policy tag faint, ending reads as an end card. Mix is unheard."}
