@@ -1,19 +1,23 @@
-# bot_blamed: beat table (Spy Titles cut paper, 8nabler palette)
+# bot_blamed v2: "The Record" (beat table)
 
-One continuous take: the camera drops down one tall page, 9 stations. Cyan = the demo world; a torn edge on "refused" drops us into navy = production. Puppets on twos, camera on ones, no dissolves.
+One continuous take across a dark evidence table. No cuts: the camera glides (0.5 to 0.8 s, motion blurred) between pieces of evidence, then pushes in slowly (2 to 5% per second).
+Light carries the story: everything sits in near black until a lamp or a screen finds it. Cyan = the machine's own light. Paper = the record. Coral appears 3 times only: the refusal, $812.02 and the final question mark.
+Type: Newsreader serif = the law and the story. Space Grotesk = the bot. IBM Plex Mono tags = the source of every on-screen fact, with its paragraph number in 2024 BCCRT 149.
 
 | time | line | on screen | camera | SFX (soft, ducked) |
 |---|---|---|---|---|
-| 0.0 | This airline blamed its own chatbot | giant black hand points at a cowering blue bot; THIS AIRLINE / BLAMED / ITS OWN BOT slam in | slight push | paper slap on BLAMED |
-| 2.3 | for lying to a grieving man. | coral LIED stamps; small bowed man rises bottom left | hold | low thud on LIED |
-| 4.1 | Jake Moffatt's grandma had just died | paper sun circle, grandma's oval portrait, black ribbon on "died"; JAKE MOFFATT as the ground | whip down | soft paper whoosh |
-| 6.5 | so he asked Air Canada's chatbot about bereavement fares. | he lifts a phone, the bot pops out, BEREAVEMENT FARE ticket | push in | phone tick, pop |
-| 9.8 | The bot said he could pay full price and claim the discount later. | big smug bot, PAY FULL PRICE / CLAIM IT / LATER., "paraphrased" label | whip down | soft chime |
-| 13.3 | So he booked. Later, | plane crosses with a paper contrail, BOOKED | whip down | airy pass |
-| 15.6 | Air Canada refused the discount. | whip into navy, ticket tears in two, coral REFUSED stamp, 2-frame inversion | hard whip + shake | tear + stamp thud |
-| 17.3 | The airline's defence? The bot was a separate legal entity. | paper tail fin (no logo), scissors cut the strip, bot drifts off, SEPA / RATE split | whip down | scissor snips |
-| 20.9 | The tribunal didn't buy it, and made them pay. | bot snapped back in 3 frames, DIDN'T BUY IT, PAID C$812 stamp | shake | snap, stamp |
-| 23.5 | And the worst part? The bot linked to the real policy, and still got it wrong. | CLAIM IT LATER card chained to the BEREAVEMENT TRAVEL POLICY page, "NOT AFTER TRAVEL." underlined, coral slash + WRONG. | whip down | chain clink, slash |
-| 27.0 | A demo only needs AI to SOUND right. | cyan demo stage cuts in diagonally, bot beaming on a spotlight, SOUND / RIGHT | whip down | soft stage hum, short |
-| 30.7 | Real customers need it to BE right, and you pay when it isn't. | row of customer silhouettes, NEED IT TO / BE RIGHT; coral receipt drops, the bot gets caught | push | receipt tear |
-| 35.0 | So, should a company be on the hook for every word its AI says? | bot lowered on a paper hook, SHOULD A COMPANY / BE ON THE / HOOK?, paper scraps fall | slow push, end on the question | none, voice alone |
+| 0.0 | This airline blamed its own chatbot | serif title builds word by word over a glowing chat window; tag "Moffatt v. Air Canada · 2024 BCCRT 149" | slow push | low room tone swell, very quiet |
+| 2.0 | for misleading a grieving man. | paper slip: "misleading words." (Air Canada's own admission, 8 Feb 2023, para 22) | glide down to the slip | paper slide |
+| 4.2 | Jake Moffatt's grandma had just died, | a phone face up in the dark, lock screen "Friday, November 11"; serif "Jake Moffatt"; tag "11 Nov 2022 · his grandmother dies in Ontario · para 13" | glide, slow push | none |
+| 6.5 | so he asked Air Canada's chatbot about bereavement fares. | recreated chat: his question redacted ("not in the record"), the bot's reply types out verbatim (para 15), "bereavement fares" is a cyan link | glide into the window | soft key ticks |
+| 9.9 | The bot said he could pay full price and claim the discount later. | second reply types out verbatim; "have already travelled" and "within 90 days" highlight as he says them | push in to macro | soft key ticks |
+| 13.3 | So he booked. Later, | ticket YVR to YYZ, dep 12 Nov 2022, $794.98 (para 18); the refund application, submitted 17 Nov 2022 (para 20) | glide, push | paper |
+| 15.1 | Air Canada refused the discount. | the lamp dips, then one coral strike through "Ticket Refund Application"; coral tag "refused: no retroactive applications · para 2"; 2-frame exposure lift | hold | low thump |
+| 17.3 | The airline's defence? It wasn't liable for what its chatbot said. | the bot's bubble drifts free of its dashed window; quote "...cannot be held liable for information provided by ... a chatbot." (para 27) | glide, push | soft air |
+| 20.9 | The tribunal didn't buy it, | the decision page, para 27, soft focus with one sharp band: "separate legal entity that is responsible for its own actions" and "This is a remarkable submission." highlight | glide down the page | pen-like swipe, quiet |
+| 22.4 | and made them pay. | same document, para 44: "$812.02" underlined in coral; 2-frame exposure lift | glide + macro push | low thump |
+| 23.4 | And the worst part? The bot linked to the real policy, | the link in the bot's answer glows; a cyan thread runs from it down to the page titled "Bereavement travel" (para 16) | the camera follows the thread | soft rising tone |
+| 25.5 | and still got it wrong. | under the page: the tribunal's description "the bereavement policy does not apply to requests ... after travel has been completed" (para 17); the thread flickers dead on "wrong" | slow push | tiny electrical tick |
+| 27.3 | A demo only needs AI to SOUND right. | one bubble alone under a cyan stage light; "sound right." in the bot's typeface | glide, push | none |
+| 31.0 | Real customers... NEED it, to BE right... and you pay when it isn't. | endless real conversations scroll past out of focus; serif "need it to" / "be right." | glide, push | none |
+| 35.2 | So, should a company be on the hook for every word its AI says? | black; the question writes itself word by word in serif, cursor blinking, coral "?"; 8nabler logo fades in small at the end | slow push, hold | silence under the voice |

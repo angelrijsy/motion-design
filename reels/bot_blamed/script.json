@@ -3,14 +3,14 @@
  "title": "This airline blamed its own chatbot for lying to a grieving man",
  "lang": "en",
  "passages": [
-  "This airline blamed its own chatbot for lying to a grieving man.",
+  "This airline blamed its own chatbot for {misleading|mis-leading} a grieving man.",
   "Jake Moffatt's grandma had just died, so he asked Air Canada's chatbot about bereavement fares.",
   "The bot said he could pay full price and claim the discount later.",
   "So he booked. Later, Air Canada refused the discount.",
-  "The airline's defence? The bot was a separate legal entity.",
+  "The airline's defence? It wasn't liable for what its chatbot said.",
   "The tribunal didn't buy it, and made them pay.",
   "And the worst part? The bot linked to the real policy, and still got it wrong.",
-  "A demo only needs AI to {sound|SOUND} right. Real customers... {need|NEED} it to {be|BE} right... and you pay when it isn't.",
+  "A demo only needs AI to {sound|SOUND} right. Real customers... {need|NEED} {it|it,} to {be|BE} right... and you pay when it isn't.",
   "So, should a company be on the hook for every word its AI says?"
  ],
  "voice": {
@@ -22,6 +22,7 @@
   "note": "free TTS, user pick A"
  },
  "sources": [
+  "https://s3.amazonaws.com/IGG/AI+Part+1+-+Materials/Moffatt+v.+Air+Canada.pdf (PRIMARY, READ IN FULL 2026-12-04: CanLII print of Moffatt v. Air Canada, 2024 BCCRT 149, issued 14 Feb 2024, Tribunal Member Christopher C. Rivers; text saved as decision_2024bccrt149.txt. Para 13: grandmother died 11 Nov 2022 in Ontario, same day he visited Air Canada's site to book Vancouver to Toronto with bereavement rates. Para 15: chatbot quote 'If you need to travel immediately or have already travelled and would like to submit your ticket for a reduced bereavement rate, kindly do so within 90 days of the date your ticket was issued by completing our Ticket Refund Application form.' Para 16-17: 'bereavement fares' hyperlinked to the 'Bereavement travel' page, which says the policy does not apply to requests after travel has been completed. Para 18: booked $794.98 (12 Nov) and $845.38 (18 Nov). Para 2: later learned Air Canada did not permit retroactive applications. Para 22: on 8 Feb 2023 Air Canada admitted the chatbot provided 'misleading words'. Para 27: Air Canada argues it cannot be held liable for information provided by its agents including a chatbot; 'In effect, Air Canada suggests the chatbot is a separate legal entity that is responsible for its own actions. This is a remarkable submission.' Para 28: 'I find Air Canada did not take reasonable care to ensure its chatbot was accurate.' Para 29: 'one section of Air Canada's webpage is accurate, and another is not.' Para 32: negligent misrepresentation. Para 44: pay $812.02 = $650.88 damages + $36.14 interest + $125 CRT fees)",
   "https://www.canlii.org/en/bc/bccrt/doc/2024/2024bccrt149/2024bccrt149.html (PRIMARY: Moffatt v. Air Canada, 2024 BCCRT 149, issued 14 Feb 2024. NOT OPENED: CanLII returns 403 bot-protection to headless Chrome; every fact below cross-checked in 2+ independent outlets instead)",
   "https://www.cbc.ca/news/canada/british-columbia/air-canada-chatbot-lawsuit-1.7116416 (grandmother died; chatbot said he could apply for bereavement rate later; tribunal ordered Air Canada to pay $812)",
   "https://www.washingtonpost.com/travel/2024/02/18/air-canada-airline-chatbot-ruling/ (ruling, chatbot advice)",
@@ -41,5 +42,10 @@
   "sound",
   "need",
   "be"
+ ],
+ "fact_notes": [
+  "Line 1 changed 'lying' to 'misleading': the tribunal found negligent misrepresentation and Air Canada admitted 'misleading words' (para 22); nothing says the bot lied.",
+  "Line 5 changed: Air Canada argued it was not liable for what the chatbot said (para 27); 'separate legal entity' is the tribunal's own description ('In effect...'), so it is shown on screen as a verbatim quote instead of being put in the airline's mouth.",
+  "Pronoun: the decision uses 'Mr. Moffatt' with they/them (CRT style); 'man' and 'he' rest on the title 'Mr.'"
  ]
 }
