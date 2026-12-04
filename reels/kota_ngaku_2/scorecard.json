@@ -1,14 +1,14 @@
 {
- "rounds": 7,
+ "rounds": 9,
  "scores": {
-  "hook_2s": 7,
-  "story_twist": 8,
+  "hook_2s": 8,
+  "story_twist": 7,
   "truth_labels": 9,
   "motion_craft": 8,
-  "camera_one_take": 9,
-  "every_2s_new": 9,
+  "camera_one_take": 8,
+  "every_2s_new": 8,
   "readability": 7,
-  "style_consistency": 8,
+  "style_consistency": 9,
   "audio_mix": 8,
   "ending": 8
  },
@@ -96,6 +96,30 @@
    "style_consistency": 8,
    "audio_mix": 8,
    "ending": 8
+  },
+  "r8": {
+   "hook_2s": 7,
+   "story_twist": 7,
+   "truth_labels": 8,
+   "motion_craft": 6,
+   "camera_one_take": 7,
+   "every_2s_new": 8,
+   "readability": 6,
+   "style_consistency": 8,
+   "audio_mix": 8,
+   "ending": 7
+  },
+  "r9": {
+   "hook_2s": 8,
+   "story_twist": 7,
+   "truth_labels": 9,
+   "motion_craft": 8,
+   "camera_one_take": 8,
+   "every_2s_new": 8,
+   "readability": 7,
+   "style_consistency": 9,
+   "audio_mix": 8,
+   "ending": 8
   }
  },
  "round_log": [
@@ -105,7 +129,10 @@
   "r4 (avg 7.2, stricter judge): Wong Solo logo visible in the hook (spoils the question), cards all landed by 0.25 s, oversized plate behind JAKARTA?, PART 2 cropped by the camera, route started east of Solo, labels under puppets, small BUKAN ITALIA, arrow over Paramex, 'Kapal | Api' caption split, hot mix in gaps. Script-level notes (list pattern, CTA ending) left as the client approved them. Fixed in v5.",
   "r5 (avg 7.3): captions colliding with labels/cards in the La Fonte and twist framings, three ~1.1 s dead pauses in the VO, blue tear splat reading as a blob, puppet shrinking on exit, ending losing the Medan route, map not to scale unlabelled, Bogasari qualifier missing, hits too quiet. Fixed in v6: VO pauses trimmed (reel 31.5 -> 30.0 s), reframed twist/La Fonte/ending, fast flap, slide-off exits, persistent Solo->Medan route, PETA TIDAK BERSKALA, BOGASARI, JAKUT tag, POLONIA tag, louder stamps/ding at -2 dBFS peak.",
   "r6 (avg 7.8, none below 7): small cards and no claim on frame 1, reveal landing on 'Wong' not 'Ayam', captions over Semarang/Sido in the twist, thin BUKAN ITALIA stamp, empty frame after the Medan whip, ending framed on Java without the twist. Fixed in v7: '?' card on frame 1 + one logo per word at 1.72x, flip on 'Ayam', caption-safe twist framing, BUKAN ITALIA on a plate, warung lands on 'buka', ending holds a page view with the Medan stall, the Solo->Medan route and KOTA LO, pops on card landings.",
-  "r7 (avg 8.1, none below 7): passes. Remaining notes: JAKARTA? lands at 1.4 s (on the word) not frame 1; city beats share one choreography; blue tear scrap crosses the Kapal Api card; BUKAN ITALIA/BOGASARI tags small and brief; Semarang label grazes the caption at 18-21 s; Java blue vs Sumatra tan; scissors prop unclear; dense whooshes."
+  "r7 (avg 8.1, none below 7): passes. Remaining notes: JAKARTA? lands at 1.4 s (on the word) not frame 1; city beats share one choreography; blue tear scrap crosses the Kapal Api card; BUKAN ITALIA/BOGASARI tags small and brief; Semarang label grazes the caption at 18-21 s; Java blue vs Sumatra tan; scissors prop unclear; dense whooshes.",
+  "Owner review after r7: Madura Strait read as a hole, Tangerang's tear looked like Jakarta cropped early, Sumatra cut by the panel and tan, Medan in a separate panel above Java. v8 rebuilt the page as one map at true geography (Natural Earth): Sumatra NW of Java, every Indonesian island under Jakarta's blue patch, Medan torn in place, island labels, Jakarta named only on its own beat.",
+  "r8 (avg 7.2) on v8: Semarang puppet slid through the Tangerang shot on exit, caption grazing SEMARANG, BUKAN ITALIA on the man's face, border showing during shakes, camera leaving Medan mid-'sembilan puluh satu'. Fixed in v9.",
+  "r9 (avg 8.0, none below 7): passes. Notes: JAKARTA? lands at 1.3 s; twist told by caption more than picture; Medan stall shot near-static; KOTA LO patch sits in the Java Sea; SOLO label grazes the caption at 18-21 s; edge-cropped cards in the last frame; '1991' word highlight ends ~1 s before the voice."
  ],
  "evidence": [
   "judge/t000.00.png",
@@ -126,11 +153,11 @@
   "judge/t030.00.png"
  ],
  "gaps": [
-  "Hook claim lands on the spoken word 'Jakarta?' at 1.4 s, not on frame 1 (judge wants it at 0 s).",
-  "Four city beats reuse the same whip/tear/slip choreography, so the middle reads as a list.",
-  "BUKAN ITALIA and BOGASARI, JAKUT tags are small and on screen ~1.2 s.",
-  "Semarang label still grazes the caption box at 18-21 s; final frame has edge-cropped cards.",
-  "Java land is blue while Sumatra is tan; the scissors prop in the ending is a one-off.",
+  "JAKARTA? claim lands on the spoken word at 1.3 s, not on frame 1.",
+  "The Solo-vs-Medan twist is carried by the caption; no on-screen strike-through of SOLO.",
+  "Medan stall shot is near-static for ~2 s; KOTA LO patch sits in open sea.",
+  "SOLO label grazes the caption box at 18-21 s; La Fonte/Bango/Paramex cards cropped at the edges of the last frame.",
+  "Caption highlight for '1991' (and '1927') ends before the spoken number does (aligner end time).",
   "Voice is edge TTS (id-ID-ArdiNeural), not ElevenLabs 'Will' as the brief asks."
  ]
 }
