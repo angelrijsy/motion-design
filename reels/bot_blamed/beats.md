@@ -5,6 +5,8 @@ Light carries the story: everything sits in near black until a lamp or a screen 
 Type: Newsreader serif = the law and the story. Space Grotesk = the bot. IBM Plex Mono tags only where they name a legal source (the admission date, Air Canada's argument, the order date, the case citation).
 v3 changes (user notes): no Air Canada reveal in the hook (logo blurred), year on the phone, recreation labels removed, chat excerpts shortened and fully typed before the camera moves, REFUSED is a stamp, new closing line.
 
+Music (mk_music.py, synthesised, original): a low D pedal under the whole film; Dm for the setup, Bb/D on "refused" with a slow soft heartbeat, Gm/D on "pay", A/D on "the worst part", Dm add9 building with a high shimmer and faster heartbeat through the demo / real customers lines, then it drops to one thin high tone under the closing question. About 20 dB under the voice, ducked under speech, nothing above 2 kHz.
+
 | time | line | on screen | camera | SFX (soft, ducked) |
 |---|---|---|---|---|
 | 0.0 | This airline blamed its own chatbot | serif title builds word by word over a glowing chat window; the airline logo in its corner is blurred (no name yet); the "misleading words." strip already lies below, out of focus; tag "A real case · 2024 ruling" | slow push | none |
@@ -21,4 +23,4 @@ v3 changes (user notes): no Air Canada reveal in the hook (logo blurred), year o
 | 25.6 | and still got it wrong. | under the page, para 17: the policy does not apply after travel is completed; tag "the policy page, as described in 2024 BCCRT 149"; thread flickers dead on "wrong" | slow push | soft air |
 | 27.3 | A demo only needs AI to SOUND right. | one bubble alone under a cyan stage light; "sound right." | glide, push | soft air |
 | 30.7 | Real customers... NEED it... to BE right... and they pay, even when it isn't. | endless real conversations out of focus; serif "need it to" / "be right." | glide, push | soft air |
-| 35.6 | So, should a company be on the hook for every word its AI says? | black; the question writes itself, coral "?"; tag "Moffatt v. Air Canada · 2024 BCCRT 149"; 8nabler logo at the end | slow push in to 1.15 | soft air, then silence; closing line read slower with short beats after "So," and "hook" (client note); cut 0.42 s after "says?" (film 40.22 s) |
+| 35.6 | So, should a company be on the hook for every word its AI says? | black; the question writes itself, coral "?"; tag "Moffatt v. Air Canada · 2024 BCCRT 149"; 8nabler logo at the end | slow push in to 1.15 | soft air, then silence; closing: 0.25 s beat after "So,", "should a company be on the hook" read slower, "for every word its AI says?" as before; cut 0.42 s after "says?" (film 40.21 s) |

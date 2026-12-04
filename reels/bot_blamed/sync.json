@@ -1,13 +1,13 @@
 {
- "max_abs_drift": 0.58,
+ "max_abs_drift": 0.386,
  "worst": {
   "w": "should",
-  "caption": 36.38,
+  "caption": 36.186,
   "audio": 35.8,
-  "drift": -0.58
+  "drift": -0.386
  },
  "last_word_present": true,
- "film_duration": 40.233333,
+ "film_duration": 40.2,
  "rows": [
   {
    "w": "This",
@@ -18,20 +18,20 @@
   {
    "w": "airline",
    "caption": 0.2,
-   "audio": 0.2,
-   "drift": 0.0
+   "audio": 0.18,
+   "drift": -0.02
   },
   {
    "w": "blamed",
    "caption": 0.6,
-   "audio": 0.6,
-   "drift": 0.0
+   "audio": 0.62,
+   "drift": 0.02
   },
   {
    "w": "its",
    "caption": 0.96,
-   "audio": 0.96,
-   "drift": 0.0
+   "audio": 0.98,
+   "drift": 0.02
   },
   {
    "w": "own",
@@ -96,8 +96,8 @@
   {
    "w": "had",
    "caption": 5.34,
-   "audio": 5.34,
-   "drift": 0.0
+   "audio": 5.38,
+   "drift": 0.04
   },
   {
    "w": "just",
@@ -114,14 +114,14 @@
   {
    "w": "so",
    "caption": 6.66,
-   "audio": 6.64,
-   "drift": -0.02
+   "audio": 6.74,
+   "drift": 0.08
   },
   {
    "w": "he",
    "caption": 6.8,
-   "audio": 6.8,
-   "drift": 0.0
+   "audio": 6.82,
+   "drift": 0.02
   },
   {
    "w": "asked",
@@ -144,8 +144,8 @@
   {
    "w": "chatbot",
    "caption": 7.9,
-   "audio": 7.9,
-   "drift": 0.0
+   "audio": 7.92,
+   "drift": 0.02
   },
   {
    "w": "about",
@@ -180,8 +180,8 @@
   {
    "w": "said",
    "caption": 10.2,
-   "audio": 10.22,
-   "drift": 0.02
+   "audio": 10.2,
+   "drift": 0.0
   },
   {
    "w": "he",
@@ -216,8 +216,8 @@
   {
    "w": "and",
    "caption": 11.52,
-   "audio": 11.52,
-   "drift": 0.0
+   "audio": 11.5,
+   "drift": -0.02
   },
   {
    "w": "claim",
@@ -240,20 +240,20 @@
   {
    "w": "later.",
    "caption": 12.64,
-   "audio": 12.64,
-   "drift": 0.0
+   "audio": 12.68,
+   "drift": 0.04
   },
   {
    "w": "So",
    "caption": 13.34,
-   "audio": 13.34,
-   "drift": 0.0
+   "audio": 13.42,
+   "drift": 0.08
   },
   {
    "w": "he",
    "caption": 13.52,
-   "audio": 13.52,
-   "drift": 0.0
+   "audio": 13.54,
+   "drift": 0.02
   },
   {
    "w": "booked.",
@@ -264,8 +264,8 @@
   {
    "w": "Later,",
    "caption": 14.36,
-   "audio": 14.36,
-   "drift": 0.0
+   "audio": 14.34,
+   "drift": -0.02
   },
   {
    "w": "Air",
@@ -288,8 +288,8 @@
   {
    "w": "the",
    "caption": 15.94,
-   "audio": 15.94,
-   "drift": 0.0
+   "audio": 15.92,
+   "drift": -0.02
   },
   {
    "w": "discount.",
@@ -300,8 +300,8 @@
   {
    "w": "The",
    "caption": 17.08,
-   "audio": 17.1,
-   "drift": 0.02
+   "audio": 17.08,
+   "drift": 0.0
   },
   {
    "w": "airline's",
@@ -318,8 +318,8 @@
   {
    "w": "It",
    "caption": 18.48,
-   "audio": 18.48,
-   "drift": 0.0
+   "audio": 18.5,
+   "drift": 0.02
   },
   {
    "w": "wasn't",
@@ -366,8 +366,8 @@
   {
    "w": "The",
    "caption": 21.0,
-   "audio": 21.0,
-   "drift": 0.0
+   "audio": 21.02,
+   "drift": 0.02
   },
   {
    "w": "tribunal",
@@ -420,8 +420,8 @@
   {
    "w": "And",
    "caption": 23.38,
-   "audio": 23.38,
-   "drift": 0.0
+   "audio": 23.36,
+   "drift": -0.02
   },
   {
    "w": "the",
@@ -432,8 +432,8 @@
   {
    "w": "worst",
    "caption": 23.58,
-   "audio": 23.58,
-   "drift": 0.0
+   "audio": 23.6,
+   "drift": 0.02
   },
   {
    "w": "part?",
@@ -486,8 +486,8 @@
   {
    "w": "and",
    "caption": 26.1,
-   "audio": 26.08,
-   "drift": -0.02
+   "audio": 26.1,
+   "drift": 0.0
   },
   {
    "w": "still",
@@ -504,14 +504,14 @@
   {
    "w": "it",
    "caption": 27.04,
-   "audio": 27.04,
-   "drift": 0.0
+   "audio": 27.06,
+   "drift": 0.02
   },
   {
    "w": "wrong.",
    "caption": 27.16,
-   "audio": 27.16,
-   "drift": 0.0
+   "audio": 27.18,
+   "drift": 0.02
   },
   {
    "w": "A",
@@ -588,8 +588,8 @@
   {
    "w": "to",
    "caption": 32.38,
-   "audio": 32.38,
-   "drift": 0.0
+   "audio": 32.4,
+   "drift": 0.02
   },
   {
    "w": "be",
@@ -612,8 +612,8 @@
   {
    "w": "they",
    "caption": 33.94,
-   "audio": 33.94,
-   "drift": 0.0
+   "audio": 33.96,
+   "drift": 0.02
   },
   {
    "w": "pay,",
@@ -648,86 +648,86 @@
   {
    "w": "So,",
    "caption": 35.66,
-   "audio": 35.68,
-   "drift": 0.02
+   "audio": 35.58,
+   "drift": -0.08
   },
   {
    "w": "should",
-   "caption": 36.38,
+   "caption": 36.186,
    "audio": 35.8,
-   "drift": -0.58
+   "drift": -0.386
   },
   {
    "w": "a",
-   "caption": 36.52,
-   "audio": 36.52,
-   "drift": 0.0
+   "caption": 36.349,
+   "audio": 36.34,
+   "drift": -0.009
   },
   {
    "w": "company",
-   "caption": 36.64,
-   "audio": 36.64,
-   "drift": 0.0
+   "caption": 36.489,
+   "audio": 36.46,
+   "drift": -0.029
   },
   {
    "w": "be",
-   "caption": 36.8,
-   "audio": 36.8,
-   "drift": 0.0
+   "caption": 36.674,
+   "audio": 36.68,
+   "drift": 0.006
   },
   {
    "w": "on",
-   "caption": 37.04,
-   "audio": 37.04,
-   "drift": 0.0
+   "caption": 36.953,
+   "audio": 36.96,
+   "drift": 0.007
   },
   {
    "w": "the",
-   "caption": 37.16,
-   "audio": 37.16,
-   "drift": 0.0
+   "caption": 37.093,
+   "audio": 37.1,
+   "drift": 0.007
   },
   {
    "w": "hook",
-   "caption": 37.26,
-   "audio": 37.26,
-   "drift": 0.0
+   "caption": 37.209,
+   "audio": 37.22,
+   "drift": 0.011
   },
   {
    "w": "for",
-   "caption": 37.5,
-   "audio": 37.5,
-   "drift": 0.0
+   "caption": 37.488,
+   "audio": 37.48,
+   "drift": -0.008
   },
   {
    "w": "every",
-   "caption": 37.88,
-   "audio": 37.88,
-   "drift": 0.0
+   "caption": 37.868,
+   "audio": 37.86,
+   "drift": -0.008
   },
   {
    "w": "word",
-   "caption": 38.36,
+   "caption": 38.348,
    "audio": 38.36,
-   "drift": 0.0
+   "drift": 0.012
   },
   {
    "w": "its",
-   "caption": 38.84,
-   "audio": 38.84,
-   "drift": 0.0
+   "caption": 38.828,
+   "audio": 38.82,
+   "drift": -0.008
   },
   {
    "w": "AI",
-   "caption": 39.02,
-   "audio": 39.02,
-   "drift": 0.0
+   "caption": 39.008,
+   "audio": 39.0,
+   "drift": -0.008
   },
   {
    "w": "says?",
-   "caption": 39.28,
-   "audio": 39.28,
-   "drift": 0.0
+   "caption": 39.268,
+   "audio": 39.26,
+   "drift": -0.008
   }
  ],
  "pass": false
