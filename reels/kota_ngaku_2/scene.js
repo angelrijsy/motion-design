@@ -291,7 +291,6 @@ function warung(g, t) {
   g.save(); g.strokeStyle = 'rgba(251,246,232,.85)'; g.lineWidth = 6; g.lineCap = 'round';
   for (let i = 0; i < 3; i++) { const ph = C.step(t) * 3 + i * 2.1, ox = -95 + i * 35; g.beginPath(); for (let k = 0; k <= 10; k++) { const yy = -160 - k * 9, xx = ox + Math.sin(ph + k * .6) * 8; k ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); }
   g.restore(); g.restore();
-  g.save(); g.font = `400 22px ${C.F.print}`; g.letterSpacing = '4px'; g.textAlign = 'center'; g.fillStyle = PAL.inkL; g.globalAlpha = Math.min(1, s.sc); g.fillText('● ILUSTRASI', x - 60, y - 322); g.restore();
 }
 // Medan, north Sumatra: the first warung, in its own torn hole of the same patch
 function drawMedan(g, t) {
