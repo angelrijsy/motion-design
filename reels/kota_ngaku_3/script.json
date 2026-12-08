@@ -1,0 +1,29 @@
+{
+  "slug": "kota_ngaku_3",
+  "title": "Brand yang dikira impor, part 3",
+  "lang": "id",
+  "style": "Same paper-map comic page as parts 1 and 2 (series look). Map extends east to North Sulawesi for Bimoli. Visuals decided after script OK.",
+  "passages": [
+    "Lo kira brand-brand ini impor? Atau minimal lahir di Jakarta?",
+    "Ngaku deh, minimal satu pasti nipu lo.",
+    "{SilverQueen.|Silver Kwin.} Namanya kebarat-baratan, tapi lahirnya di Garut.",
+    "Pendirinya nambahin kacang mete, biar cokelatnya gak gampang meleleh di cuaca panas.",
+    "Kalau {HokBen?|Hokben?} Namanya emang dibeli dari Jepang, tapi restoran pertamanya buka di Jakarta, tahun {1985.|sembilan belas delapan puluh lima.}",
+    "Nah, yang paling jago nyamar: Bimoli.",
+    "Kedengerannya kayak merek bule, padahal itu singkatan: {Bitung Manado Oil.|Bitung Manado Oyl.}",
+    "Dua kota di Sulawesi Utara, ngumpet di botol minyak goreng dapur lo.",
+    "Jadi yang kebule-bulean itu cuma namanya. Lahirnya? Ya di sini juga.",
+    "Brand apa yang dari dulu lo kira impor? Komen di bawah."
+  ],
+  "sources": [
+    {"url": "https://finance.detik.com/berita-ekonomi-bisnis/d-6335951/kerap-disangka-dari-luar-negeri-silverqueen-ternyata-asli-garut", "proves": "SilverQueen often mistaken for a foreign brand; originates in Garut (full read, 8 Oct 2022)"},
+    {"url": "https://www.cnbcindonesia.com/entrepreneur/20250206122642-25-608466/cokelat-ini-dicari-saat-valentine-dikira-produk-asing-padahal-asli-ri", "proves": "SilverQueen 'Dikira Produk Asing, Padahal Asli RI'; name 'sangat kebarat-baratan'; Garut; founder Ming Chee Chuang added cashews so the bar holds its shape in the heat (full read, 2025)"},
+    {"url": "https://finance.detik.com/berita-ekonomi-bisnis/d-5593314/kirain-dari-luar-negeri-ternyata-10-brand-ini-lokal-punya", "proves": "SilverQueen 'bukan cokelat dari luar negeri' (full read, 2021)"},
+    {"url": "https://www.cnbcindonesia.com/entrepreneur/20240108103248-25-503675/dikira-dari-jepang-restoran-ini-ternyata-made-in-indonesia", "proves": "HokBen mistaken for Japanese; founder Hendra Arifin bought the Hoka Bento licence in Japan; first outlet Kebon Kacang, Jakarta, 18 April 1985 (full read, Jan 2024)"},
+    {"url": "https://finance.detik.com/berita-ekonomi-bisnis/d-7312034/13-merek-lokal-yang-mendunia-sering-dikira-produk-asing", "proves": "HokBen 18 April 1985, Kebon Kacang, Jakarta; listed as often mistaken for foreign (full read, Apr 2024)"},
+    {"url": "https://www.cnbcindonesia.com/entrepreneur/20231002101442-25-476971/2-taipan-ini-buat-semua-orang-suka-gorengan", "proves": "'Bimoli merupakan singkatan dari Bitung Manado Oil'; started by Eka Tjipta Widjaja, later taken over by Salim (full read, Oct 2023)"},
+    {"url": "https://finance.detik.com/berita-ekonomi-bisnis/d-5126302/kemilau-emas-bibit-kerajaan-bisnis-sinar-mas-grup", "proves": "Bimoli = 'Bitung Manado Oil Limited', factory set up in North Sulawesi (full read, Aug 2020)"}
+  ],
+  "notes": "Part 3 of the 'Kira brand ini lahir di Jakarta' pillar. Angle chosen by the user: 'dikira impor' double fake-out (foreign? or at least Jakarta?), medium playful tease. Brands chosen by the user: SilverQueen (Garut), HokBen (the one that really is Jakarta), Bimoli (twist). No brand or city from parts 1/2 or other pillars; Solo banned. Framing guards: SilverQueen 'lahirnya di Garut' (birth city; production later moved to Bandung, owner group is now Singapore-HQ, so no 'asli 100%' claim; founder was from Burma, so the closing line says 'lahirnya di sini', not 'orang sini'). HokBen: the Hoka Bento name was licensed from Japan, so the line says the name was bought from Japan and only claims the first restaurant opened in Jakarta. Bimoli: founding year conflicts (1968 vs 1969), so no year; the market-share number conflicts (75% vs 60%), so no number; only the acronym and North Sulawesi, both from two full reads.",
+  "voice": "TBD at voice step (series used edge TTS; brief asks for ElevenLabs Will)."
+}
