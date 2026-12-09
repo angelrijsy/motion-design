@@ -1,29 +1,91 @@
 {
-  "slug": "kota_ngaku_3",
-  "title": "Brand yang dikira impor, part 3",
-  "lang": "id",
-  "style": "Same paper-map comic page as parts 1 and 2 (series look). Map extends east to North Sulawesi for Bimoli. Visuals decided after script OK.",
-  "passages": [
-    "Lo kira brand-brand ini impor? Atau minimal lahir di Jakarta?",
-    "Ngaku deh, minimal satu pasti nipu lo.",
-    "{SilverQueen.|Silver Kwin.} Namanya kebarat-baratan, tapi lahirnya di Garut.",
-    "Pendirinya nambahin kacang mete, biar cokelatnya gak gampang meleleh di cuaca panas.",
-    "Kalau {HokBen?|Hokben?} Namanya emang dibeli dari Jepang, tapi restoran pertamanya buka di Jakarta, tahun {1985.|sembilan belas delapan puluh lima.}",
-    "Nah, yang paling jago nyamar: Bimoli.",
-    "Kedengerannya kayak merek bule, padahal itu singkatan: {Bitung Manado Oil.|Bitung Manado Oyl.}",
-    "Dua kota di Sulawesi Utara, ngumpet di botol minyak goreng dapur lo.",
-    "Jadi yang kebule-bulean itu cuma namanya. Lahirnya? Ya di sini juga.",
-    "Brand apa yang dari dulu lo kira impor? Komen di bawah."
-  ],
-  "sources": [
-    {"url": "https://finance.detik.com/berita-ekonomi-bisnis/d-6335951/kerap-disangka-dari-luar-negeri-silverqueen-ternyata-asli-garut", "proves": "SilverQueen often mistaken for a foreign brand; originates in Garut (full read, 8 Oct 2022)"},
-    {"url": "https://www.cnbcindonesia.com/entrepreneur/20250206122642-25-608466/cokelat-ini-dicari-saat-valentine-dikira-produk-asing-padahal-asli-ri", "proves": "SilverQueen 'Dikira Produk Asing, Padahal Asli RI'; name 'sangat kebarat-baratan'; Garut; founder Ming Chee Chuang added cashews so the bar holds its shape in the heat (full read, 2025)"},
-    {"url": "https://finance.detik.com/berita-ekonomi-bisnis/d-5593314/kirain-dari-luar-negeri-ternyata-10-brand-ini-lokal-punya", "proves": "SilverQueen 'bukan cokelat dari luar negeri' (full read, 2021)"},
-    {"url": "https://www.cnbcindonesia.com/entrepreneur/20240108103248-25-503675/dikira-dari-jepang-restoran-ini-ternyata-made-in-indonesia", "proves": "HokBen mistaken for Japanese; founder Hendra Arifin bought the Hoka Bento licence in Japan; first outlet Kebon Kacang, Jakarta, 18 April 1985 (full read, Jan 2024)"},
-    {"url": "https://finance.detik.com/berita-ekonomi-bisnis/d-7312034/13-merek-lokal-yang-mendunia-sering-dikira-produk-asing", "proves": "HokBen 18 April 1985, Kebon Kacang, Jakarta; listed as often mistaken for foreign (full read, Apr 2024)"},
-    {"url": "https://www.cnbcindonesia.com/entrepreneur/20231002101442-25-476971/2-taipan-ini-buat-semua-orang-suka-gorengan", "proves": "'Bimoli merupakan singkatan dari Bitung Manado Oil'; started by Eka Tjipta Widjaja, later taken over by Salim (full read, Oct 2023)"},
-    {"url": "https://finance.detik.com/berita-ekonomi-bisnis/d-5126302/kemilau-emas-bibit-kerajaan-bisnis-sinar-mas-grup", "proves": "Bimoli = 'Bitung Manado Oil Limited', factory set up in North Sulawesi (full read, Aug 2020)"}
-  ],
-  "notes": "Part 3 of the 'Kira brand ini lahir di Jakarta' pillar. Angle chosen by the user: 'dikira impor' double fake-out (foreign? or at least Jakarta?), medium playful tease. Brands chosen by the user: SilverQueen (Garut), HokBen (the one that really is Jakarta), Bimoli (twist). No brand or city from parts 1/2 or other pillars; Solo banned. Framing guards: SilverQueen 'lahirnya di Garut' (birth city; production later moved to Bandung, owner group is now Singapore-HQ, so no 'asli 100%' claim; founder was from Burma, so the closing line says 'lahirnya di sini', not 'orang sini'). HokBen: the Hoka Bento name was licensed from Japan, so the line says the name was bought from Japan and only claims the first restaurant opened in Jakarta. Bimoli: founding year conflicts (1968 vs 1969), so no year; the market-share number conflicts (75% vs 60%), so no number; only the acronym and North Sulawesi, both from two full reads.",
-  "voice": "TBD at voice step (series used edge TTS; brief asks for ElevenLabs Will)."
+ "slug": "kota_ngaku_3",
+ "title": "Brand yang dikira impor, part 3",
+ "lang": "id",
+ "style": "Same paper-map comic page as parts 1 and 2 (series look). Map extends east to North Sulawesi for Bimoli. Visuals decided after script OK.",
+ "passages": [
+  "Lo kira brand-brand ini impor?",
+  "Ngaku deh, minimal satu pasti nipu lo.",
+  "{SilverQueen.|Silver Kwin.} Namanya kebarat-baratan, tapi lahirnya di Garut.",
+  "{HokBen|Hokben} pertama buka di Jakarta tahun {1985.|sembilan belas delapan puluh lima.}",
+  "Bimoli? Itu singkatan: {Bitung Manado Oil.|Bitung Manado Oyl.} Dua kota di Sulawesi Utara.",
+  "Sepeda {Polygon?|Poligon?} Dari Sidoarjo, malah diekspor sampe ke Amerika sama Eropa.",
+  "{Krisbow?|Krisbo?} Singkatan nama orang: Krisnandi Wibowo.",
+  "Terus yang paling jago nyamar? {J.CO.|Jé Ko.}",
+  "Kedengerannya Amerika banget, padahal pendirinya bos salon asal Singkawang. Gerai pertamanya di Tangerang.",
+  "[OPSIONAL] Saking bulenya, {J.CO|Jé Ko} sempet jadi sasaran boikot. Padahal brand Indonesia.",
+  "Brand apa yang dari dulu lo kira impor? Komen di bawah."
+ ],
+ "sources": [
+  {
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-6335951/kerap-disangka-dari-luar-negeri-silverqueen-ternyata-asli-garut",
+   "proves": "SilverQueen often mistaken for a foreign brand; originates in Garut (full read, 8 Oct 2022)"
+  },
+  {
+   "url": "https://www.cnbcindonesia.com/entrepreneur/20250206122642-25-608466/cokelat-ini-dicari-saat-valentine-dikira-produk-asing-padahal-asli-ri",
+   "proves": "SilverQueen 'Dikira Produk Asing, Padahal Asli RI'; name 'sangat kebarat-baratan'; Garut; founder Ming Chee Chuang added cashews so the bar holds its shape in the heat (full read, 2025)"
+  },
+  {
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-5593314/kirain-dari-luar-negeri-ternyata-10-brand-ini-lokal-punya",
+   "proves": "SilverQueen 'bukan cokelat dari luar negeri' (full read, 2021)"
+  },
+  {
+   "url": "https://www.cnbcindonesia.com/entrepreneur/20240108103248-25-503675/dikira-dari-jepang-restoran-ini-ternyata-made-in-indonesia",
+   "proves": "HokBen mistaken for Japanese; founder Hendra Arifin bought the Hoka Bento licence in Japan; first outlet Kebon Kacang, Jakarta, 18 April 1985 (full read, Jan 2024)"
+  },
+  {
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-7312034/13-merek-lokal-yang-mendunia-sering-dikira-produk-asing",
+   "proves": "HokBen 18 April 1985, Kebon Kacang, Jakarta; listed as often mistaken for foreign (full read, Apr 2024)"
+  },
+  {
+   "url": "https://www.cnbcindonesia.com/entrepreneur/20231002101442-25-476971/2-taipan-ini-buat-semua-orang-suka-gorengan",
+   "proves": "'Bimoli merupakan singkatan dari Bitung Manado Oil'; started by Eka Tjipta Widjaja, later taken over by Salim (full read, Oct 2023)"
+  },
+  {
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-5126302/kemilau-emas-bibit-kerajaan-bisnis-sinar-mas-grup",
+   "proves": "Bimoli = 'Bitung Manado Oil Limited', factory set up in North Sulawesi (full read, Aug 2020)"
+  },
+  {
+   "url": "https://www.liputan6.com/jatim/read/5817798/perdana-mendag-budi-lepas-ekspor-sepeda-elektrik-dari-sidoarjo-ke-amerika",
+   "proves": "Polygon e-bikes made by PT Insera Sena, Sidoarjo; CEO Soejanto Widjaja: Polygon e-bike output 40% to the US, 40% to Europe (full read, 3 Dec 2024)"
+  },
+  {
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-7670836/mendag-lepas-ekspor-sepeda-listrik-ke-amerika-dan-eropa-rp-7-8-m",
+   "proves": "Polygon e-bikes by PT Insera Sena exported from Sidoarjo to the US and Europe (full read)"
+  },
+  {
+   "url": "https://ekonomi.bisnis.com/read/20221208/257/1606679/diproduksi-di-sidoarjo-sepeda-polygon-digemari-orang-eropa-hingga-amerika",
+   "proves": "'Diproduksi di Sidoarjo, Sepeda Polygon Digemari Orang Eropa hingga Amerika' (headline, 8 Dec 2022)"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Polygon_Bikes",
+   "proves": "Polygon based in Sidoarjo, began 1989 (tertiary)"
+  },
+  {
+   "url": "https://economy.okezone.com/read/2025/07/31/455/3159533/5-brand-ternama-indonesia-yang-ternyata-berasal-dari-singkatan?page=all",
+   "proves": "'Krisbow adalah singkatan dari Krisnandi Wibowo'; brand since 1998 (full read, 31 Jul 2025)"
+  },
+  {
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-5593314/kirain-dari-luar-negeri-ternyata-10-brand-ini-lokal-punya",
+   "proves": "Krisbow 'disangka dari luar negeri'; J.CO in the same 'dikira asing' list (full read, 2021)"
+  },
+  {
+   "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-7344574/siapa-pemilik-j-co-donat-yang-sering-dikira-merek-asing-ini-orangnya",
+   "proves": "'Banyak yang mengira, J.CO adalah merek milik luar negeri'; founder Johnny Andrean born in Singkawang (full read, 17 May 2024)"
+  },
+  {
+   "url": "https://www.cnbcindonesia.com/entrepreneur/20230626173959-25-449416/cerita-tangan-dingin-tukang-cukur-buat-donat-ri-jadi-raja",
+   "proves": "J.CO founded by Johnny Andrean (salon/barber background), from Singkawang; first outlet Supermall Karawaci, Tangerang, 2005 (full read, 27 Jun 2023)"
+  },
+  {
+   "url": "https://finance.detik.com/sosok/d-6397539/kisah-johnny-andrean-bos-salon-di-balik-suksesnya-j-co-breadtalk",
+   "proves": "Johnny Andrean described as 'bos salon' behind J.CO (headline)"
+  },
+  {
+   "url": "https://www.cnbcindonesia.com/entrepreneur/20231113141113-25-488608/dikira-produk-barat-merek-donat-ini-ternyata-asli-indonesia",
+   "proves": "OPTIONAL LINE: 'J.Co kerap menjadi target boikot karena dianggap berasal dari luar negeri' amid the Palestine conflict; 'J.Co adalah produk asli Indonesia' (full read, 29 Nov 2023). SINGLE SOURCE so far"
+  }
+ ],
+ "notes": "Part 3 v2, user's structure: lines 1-4 are the user's. Reveal = J.CO (user pick). List = Bimoli, Polygon, Krisbow (user pick); Bimoli and Krisbow (both acronym gags) are split by Polygon so the joke doesn't repeat back to back. Guards: J.CO founding year conflicts (2005 vs 2006) so no year; first outlet Tangerang per CNBC + Wikipedia. Krisbow: sources disagree whether Krisnandi is the founder's son or brother, so the line only gives the name. Polygon: only the US+Europe export claim (2 full reads), not the 40% figure (single source). Bimoli: no year, no market share. Optional boycott line rests on one outlet (CNBC) and needs a second source before voice.",
+ "voice": "TBD at voice step (series used edge TTS; brief asks for ElevenLabs Will)."
 }

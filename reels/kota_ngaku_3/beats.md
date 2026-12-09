@@ -1,19 +1,20 @@
-# Kota Ngaku Part 3: beat table v1 (times estimated, real times come from the aligned voice)
+# Kota Ngaku Part 3: beat table v2 (times estimated; real times come from the aligned voice)
 
-Angle: "dikira impor" double fake-out, playful tease. Same paper-map page as parts 1 and 2; the map now stretches east
-to North Sulawesi. One continuous camera move. Visual details are proposals, decided after the script OK.
+Angle: "dikira impor", playful tease. Same paper-map page as parts 1 and 2; the map stretches east to North Sulawesi
+and north to West Kalimantan (Singkawang). One continuous camera move. Visual details get decided after the script OK.
 
 | t (s, est.) | line | on screen | SFX |
 |---|---|---|---|
-| 0.0-2.6 | Lo kira brand-brand ini impor? Atau minimal lahir di Jakarta? | "PART 3" stamp; three logo cards land wearing fake passports/flag stickers (no real flags: generic "IMPOR" customs stamps); on "Jakarta" a JAKARTA? stamp hits | card slaps, stamp |
-| 2.6-4.3 | Ngaku deh, minimal satu pasti nipu lo. | cards shuffle like a shell game; one winks | shuffle, tick |
-| 4.3-7.2 | SilverQueen. Namanya kebarat-baratan, tapi lahirnya di Garut. | IMPOR stamp peels off the SilverQueen card; whip to GARUT (new hole torn in the blue patch); card pins there | peel, tear, pin |
-| 7.2-10.8 | Pendirinya nambahin kacang mete, biar cokelatnya gak gampang meleleh di cuaca panas. | paper sun beats down; a chocolate bar droops, cashews pop in and it stiffens back up | sun shimmer (soft), pop pop |
-| 10.8-16.0 | Kalau HokBen? Namanya emang dibeli dari Jepang, tapi restoran pertamanya buka di Jakarta, tahun 1985. | camera slides to JAKARTA; HokBen card; a paper "nama" label flies in from off-map east (generic, no flag) and sticks on the card; a small storefront pops up; 1985 tag | whoosh, slap, tag |
-| 16.0-17.8 | Nah, yang paling jago nyamar: Bimoli. | last card in a disguise (fake moustache/beret on the card); red ring | wobble, pop |
-| 17.8-21.2 | Kedengerannya kayak merek bule, padahal itu singkatan: Bitung Manado Oil. | disguise rips off; the word splits into BI + M + O + LI, each part stretching into BITUNG / MANADO / OIL / LIMITED (detik gives the full name) | rip, three ticks |
-| 21.2-24.6 | Dua kota di Sulawesi Utara, ngumpet di botol minyak goreng dapur lo. | long whip east across the sea to North Sulawesi; BITUNG and MANADO holes tear open; a bottle stands up between them | long whoosh, two tears |
-| 24.6-28.0 | Jadi yang kebule-bulean itu cuma namanya. Lahirnya? Ya di sini juga. | pull back to the whole map: Garut, Jakarta, Bitung/Manado lit; the IMPOR stamps fall off the page | soft whoosh, flutter |
-| 28.0-31.0 | Brand apa yang dari dulu lo kira impor? Komen di bawah. | blank card "DIKIRA IMPOR: ____", red pen scribble, arrow drops to comments | flip, pop |
+| 0.0-1.6 | Lo kira brand-brand ini impor? | "PART 3" stamp; 6 logo cards land, each with a red "IMPOR" customs stamp | card slaps, stamp |
+| 1.6-3.4 | Ngaku deh, minimal satu pasti nipu lo. | cards shuffle like a shell game; one "?" card stays face-down | shuffle, tick |
+| 3.4-6.6 | SilverQueen. Namanya kebarat-baratan, tapi lahirnya di Garut. | IMPOR stamp peels off; whip to GARUT, the blue patch tears open, card pins | peel, tear, pin |
+| 6.6-9.0 | HokBen pertama buka di Jakarta tahun 1985. | slide to JAKARTA; small storefront pops up; 1985 tag | slap, tag |
+| 9.0-12.6 | Bimoli? Itu singkatan: Bitung Manado Oil. Dua kota di Sulawesi Utara. | long whip east; letters BI / M / O stretch into BITUNG / MANADO / OIL; two holes tear | whoosh, 3 ticks, 2 tears |
+| 12.6-16.2 | Sepeda Polygon? Dari Sidoarjo, malah diekspor sampe ke Amerika sama Eropa. | SIDOARJO tears open; a paper bike rides off the map edge with "USA" and "EROPA" shipping tags | tear, bell ding (soft), whoosh |
+| 16.2-18.6 | Krisbow? Singkatan nama orang: Krisnandi Wibowo. | KRIS + BOW light up inside KRISnandi wiBOWo on a name tag | 2 ticks |
+| 18.6-20.2 | Terus yang paling jago nyamar? J.CO. | back to the "?" card; it wears a cowboy hat; flips to J.CO, red ring | wobble, flip hit |
+| 20.2-25.0 | Kedengerannya Amerika banget, padahal pendirinya bos salon asal Singkawang. Gerai pertamanya di Tangerang. | hat flies off; scissors + comb prop; whip north to SINGKAWANG (West Kalimantan), then a thread to TANGERANG with a storefront | snip, whoosh, slap |
+| 25.0-28.0 | [OPTIONAL] Saking bulenya, J.CO sempet jadi sasaran boikot. Padahal brand Indonesia. | a "BOIKOT?" sign wobbles over the card, then the IMPOR stamp tears off and a plain "INDONESIA" stamp lands | rip, stamp |
+| 28.0-31.0 | Brand apa yang dari dulu lo kira impor? Komen di bawah. | blank card "DIKIRA IMPOR: ____", red pen scribble, arrow to the comments | flip, pop |
 
-Words: about 100 spoken, estimated 30-32 s at tempo 1.1.
+Words: 103 spoken with the optional line (about 32 s), 94 without (about 29 s).
