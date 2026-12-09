@@ -6,7 +6,7 @@
  "passages": [
   "Lo kira ini brand-brand impor?",
   "Ngaku deh, minimal satu pasti nipu lo.",
-  "{SilverQueen...|Silver Kwin...} lahir di Garut.",
+  "{SilverQueen...|Silver Kwin.} lahir di Garut.",
   "{HokBen|Hokben} pertama buka di Jakarta tahun {1985.|sembilan belas delapan puluh lima.}",
   "Bimoli? Itu singkatan, {Bitung Manado Oil,|Bitung Manado Oyl,} dua kota di Sulawesi Utara.",
   "Sepeda {Polygon?|Poligon?} Dari Sidoarjo, malah diekspor sampe ke Amerika dan Eropa.",
@@ -85,6 +85,7 @@
  "voice": {
   "engine": "edge",
   "edge_voice": "id-ID-ArdiNeural",
-  "note": "series voice; prosody (pauses, word timing, pitch contour) transferred from the user's own intonation guide recording, which is NOT stored in the repo"
+  "edge_rate": "+0%",
+  "note": "same setup as part 2: per line, each line at the median syllable rate, uniform pauses (0.40 s after ?/., 0.20 s comma, 0.45 s between lines). No pitch processing."
  }
 }
