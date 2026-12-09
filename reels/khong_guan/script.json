@@ -1,0 +1,33 @@
+{
+  "slug": "khong_guan",
+  "title": "Bapak Khong Guan nggak hilang. Dia cuma nggak belanja.",
+  "lang": "id",
+  "style": "urban sketch pen & wash (vendor/sketch.js), 1080x1920, 30 fps",
+  "passages": [
+    "Tiap Lebaran, keluarga ini mampir ke rumah lo. Tapi bapaknya nggak pernah ikut.",
+    "Ibu, dua anak, satu meja, biskuit sama teh. Bapaknya ke mana?",
+    "Netizen sampai bikin meme dan teori sendiri.",
+    "Biskuitnya sendiri bukan dari sini. Dua kakak beradik dari Fujian bikin Khong Guan di Singapura, tahun {1947.|sembilan belas empat puluh tujuh.}",
+    "Di Indonesia, biskuit pertamanya dibikin di Surabaya, tahun {1971.|sembilan belas tujuh puluh satu.}",
+    "Lukisan keluarganya dibuat pelukis Indonesia, Bernardus Prasodjo.",
+    "Pas ditanya kenapa nggak ada bapaknya, jawabannya santai: nggak ada alasan khusus.",
+    "Yang penting ada ibunya... karena yang belanja ibunya.",
+    "Gambar itu bukan buat yang makan biskuit. Tapi buat yang bayar.",
+    "Dan ibu-ibu nggak cuma beli. Kalengnya disimpen, terus diisi rengginang.",
+    "Jadi bapaknya nggak hilang. Dia cuma nggak belanja."
+  ],
+  "voice": {
+    "engine": "edge-tts",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "gap": 0.22,
+    "gaps_before": {},
+    "pauses": {},
+    "note": "same free TTS voice as tolak_angin (tools/voice_edge.py); end on a falling statement"
+  },
+  "sources": [
+    "https://www.cnbcindonesia.com/lifestyle/20220428120944-33-335697/terungkap-alasan-tak-ada-sosok-ayah-di-kaleng-khong-guan (28 Apr 2022: illustrator Bernadus/Bernardus Prasodjo; 'tidak ada alasan khusus di balik ketiadaan sosok ayah'; 'yang penting ada ibunya di situ karena yang belanja ibunya kok'; sketch approved by the company first; tin reused 'sebagai wadah ... rengginang, kerupuk'; founders Chew Choo Keng & Chew Choo Han, immigrants from Fujian, company from Singapore)",
+    "https://www.cnbcindonesia.com/market/20220701083406-17-351989/langganan-saat-lebaran-siapa-pemilik-biskuit-khong-guan (1 Jul 2022: brothers founded Khong Guan Biscuit Factory in Singapore in 1947; in Indonesia since the 1950s; first Indonesian-made biscuit 1971 in Surabaya; tin shows a mother with a son and a daughter at a dining table; the missing father is a popular meme)",
+    "https://wartaekonomi.co.id/read562867/perjalanan-biskuit-khong-guan-dari-singapura-hingga-jadi-khas-lebaran-di-indonesia (Khong Guan as a Lebaran staple; Singapore origin)"
+  ]
+}
