@@ -4,16 +4,15 @@
  "lang": "id",
  "style": "Same paper-map comic page as parts 1 and 2 (series look). Map extends east to North Sulawesi for Bimoli. Visuals decided after script OK.",
  "passages": [
-  "Lo kira brand-brand ini impor?",
+  "Lo kira ini brand-brand impor?",
   "Ngaku deh, minimal satu pasti nipu lo.",
-  "{SilverQueen.|Silver Kwin.} Namanya kebarat-baratan, tapi lahirnya di Garut.",
+  "{SilverQueen...|Silver Kwin...} lahir di Garut.",
   "{HokBen|Hokben} pertama buka di Jakarta tahun {1985.|sembilan belas delapan puluh lima.}",
-  "Bimoli? Itu singkatan: {Bitung Manado Oil.|Bitung Manado Oyl.} Dua kota di Sulawesi Utara.",
-  "Sepeda {Polygon?|Poligon?} Dari Sidoarjo, malah diekspor sampe ke Amerika sama Eropa.",
-  "{Krisbow?|Krisbo?} Singkatan nama orang: Krisnandi Wibowo.",
+  "Bimoli? Itu singkatan, {Bitung Manado Oil,|Bitung Manado Oyl,} dua kota di Sulawesi Utara.",
+  "Sepeda {Polygon?|Poligon?} Dari Sidoarjo, malah diekspor sampe ke Amerika dan Eropa.",
+  "{Krisbow?|Krisbo?} Singkatan nama orang Indo, Krisnandi Wibowo.",
   "Terus yang paling jago nyamar? {J.CO.|Jé Ko.}",
   "Kedengerannya Amerika banget, padahal pendirinya bos salon asal Singkawang. Gerai pertamanya di Tangerang.",
-  "[OPSIONAL] Saking bulenya, {J.CO|Jé Ko} sempet jadi sasaran boikot. Padahal brand Indonesia.",
   "Brand apa yang dari dulu lo kira impor? Komen di bawah."
  ],
  "sources": [
@@ -80,12 +79,12 @@
   {
    "url": "https://finance.detik.com/sosok/d-6397539/kisah-johnny-andrean-bos-salon-di-balik-suksesnya-j-co-breadtalk",
    "proves": "Johnny Andrean described as 'bos salon' behind J.CO (headline)"
-  },
-  {
-   "url": "https://www.cnbcindonesia.com/entrepreneur/20231113141113-25-488608/dikira-produk-barat-merek-donat-ini-ternyata-asli-indonesia",
-   "proves": "OPTIONAL LINE: 'J.Co kerap menjadi target boikot karena dianggap berasal dari luar negeri' amid the Palestine conflict; 'J.Co adalah produk asli Indonesia' (full read, 29 Nov 2023). SINGLE SOURCE so far"
   }
  ],
- "notes": "Part 3 v2, user's structure: lines 1-4 are the user's. Reveal = J.CO (user pick). List = Bimoli, Polygon, Krisbow (user pick); Bimoli and Krisbow (both acronym gags) are split by Polygon so the joke doesn't repeat back to back. Guards: J.CO founding year conflicts (2005 vs 2006) so no year; first outlet Tangerang per CNBC + Wikipedia. Krisbow: sources disagree whether Krisnandi is the founder's son or brother, so the line only gives the name. Polygon: only the US+Europe export claim (2 full reads), not the 40% figure (single source). Bimoli: no year, no market share. Optional boycott line rests on one outlet (CNBC) and needs a second source before voice.",
- "voice": "TBD at voice step (series used edge TTS; brief asks for ElevenLabs Will)."
+ "notes": "Part 3 v2, user's structure: lines 1-4 are the user's. Reveal = J.CO (user pick). List = Bimoli, Polygon, Krisbow (user pick); Bimoli and Krisbow (both acronym gags) are split by Polygon so the joke doesn't repeat back to back. Guards: J.CO founding year conflicts (2005 vs 2006) so no year; first outlet Tangerang per CNBC + Wikipedia. Krisbow: sources disagree whether Krisnandi is the founder's son or brother, so the line only gives the name. Polygon: only the US+Europe export claim (2 full reads), not the 40% figure (single source). Bimoli: no year, no market share. Optional boycott line rests on one outlet (CNBC) and needs a second source before voice. v3 (user-locked script): boycott line dropped; SilverQueen line shortened by the user.",
+ "voice": {
+  "engine": "edge",
+  "edge_voice": "id-ID-ArdiNeural",
+  "note": "series voice; prosody (pauses, word timing, pitch contour) transferred from the user's own intonation guide recording, which is NOT stored in the repo"
+ }
 }
