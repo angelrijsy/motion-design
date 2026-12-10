@@ -114,9 +114,9 @@ function card(g, b, x, y, s, t) {
   g.save(); g.translate(x, y); g.scale(s, s); g.rotate(wobble(t, tOpen(b) + .3, .05, 1.6, 3));
   rrect(g, -270 + 14, -140 + 16, 540, 280, 30); g.fillStyle = C.ink; g.fill();
   rrect(g, -270, -140, 540, 280, 30); inkFill(g, C.white, 9);
+  if (b.key === 'terry') { const u = prog(t, T('palmerah') - .05, T('palmerah') + .35, ease.out);   // marker swipe behind PALMER
+    if (u > 0) { g.save(); g.rotate(-.02); rrect(g, -72, -22, 300 * u, 58, 10); g.fillStyle = 'rgba(255,196,0,.85)'; g.fill(); g.restore(); } }
   logo(g, b, 0, 0, 440, 190);
-  if (b.key === 'terry') { const u = prog(t, T('palmerah') - .05, T('palmerah') + .35, ease.out);
-    if (u > 0) { g.lineWidth = 12; g.strokeStyle = C.gold; g.lineCap = 'round'; g.beginPath(); g.moveTo(5, 52); g.lineTo(5 + 205 * u, 52); g.stroke(); } }
   g.restore();
 }
 function coin(g, x, y, r, ph, s = 1) {
@@ -214,12 +214,12 @@ function brandStation(g, b, t, tc) {
   // coin: rises on the question, spins through the guess beat, slams down as the stamp
   const t0 = tQ(b) - .12, rise = prog(t, t0, t0 + .3, ease.outBack), sl = prog(t, ta - .07, ta + .02, ease.in);
   if (t > t0 && sl < 1) {
-    const cx = lerp(x, x + 170, sl), cyy = lerp(lerp(-250, -925, rise), -520, sl);
+    const cx = lerp(x, x + 175, sl), cyy = lerp(lerp(-250, -925, rise), -800, sl);
     burst(g, t, t0 + .1, x, -925, 200, C.white, 12);
     coin(g, cx, cyy + Math.sin(t * 9) * 8 * (1 - sl), 112, coinPhase(b, t), lerp(1, .6, sl));
   }
   const A = arrive(t, ta - .02, .2, 1.9);
-  if (A.on) { burst(g, t, ta, x + 170, -520, 260, b.luar ? C.red : C.lime, 16); stamp(g, x + 170, -520, b.luar, A); }
+  if (A.on) { burst(g, t, ta, x + 175, -800, 260, b.luar ? C.red : C.lime, 16); stamp(g, x + 175, -800, b.luar, A); }
   // city pin
   if (b.city) { const P = arrive(t, T(b.cityW) - .06, .26, 1.7);
     pinChip(g, x - 10, -400, b.city, P, { hi: b.key === 'terry' ? 'PALMER' : null, hiK: prog(t, T('palmerah') + .05, T('palmerah') + .35, ease.out), flag: b.key === 'bata' ? czech : null }); }
@@ -242,10 +242,10 @@ function sankenJP(g, b, t) {
   // zigzag split + BEDA stamp
   const z = prog(t, T('beda') - .12, T('beda') + .1, ease.out);
   if (z > 0) { g.save(); g.lineWidth = 12; g.strokeStyle = C.red; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
-    for (let i = 0; i <= 8; i++) { const yy = -820 + i * 70 * z, xx = b.x + 395 + (i % 2 ? 24 : -24); i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); g.restore(); }
+    for (let i = 0; i <= 8; i++) { const yy = -760 + i * 62 * z, xx = b.x + 395 + (i % 2 ? 24 : -24); i ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); g.restore(); }
   const S = arrive(t, T('beda') - .02, .18, 2.2);
-  if (S.on) { burst(g, t, T('beda'), b.x + 395, -860, 220, C.red, 14);
-    g.save(); g.translate(b.x + 395, -860); g.rotate(-.12 + (1 - S.k) * .2); g.scale(S.s, S.s); g.globalAlpha = S.a;
+  if (S.on) { burst(g, t, T('beda'), b.x + 395, -400, 220, C.red, 14);
+    g.save(); g.translate(b.x + 395, -400); g.rotate(-.12 + (1 - S.k) * .2); g.scale(S.s, S.s); g.globalAlpha = S.a;
     rrect(g, -150, -56, 300, 112, 20); g.lineWidth = 12; g.strokeStyle = C.red; g.fillStyle = C.white; g.fill(); g.stroke();
     g.font = `900 78px ${C.font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = C.red; g.fillText('BEDA', 0, 5); g.restore(); }
 }
@@ -356,8 +356,8 @@ function overlay(g, t) {
       g.save(); g.translate(cx, cy); g.scale(A.s, A.s); g.globalAlpha = A.a; g.rotate((hash(i) - .5) * .08);
       rrect(g, -150 + 10, -105 + 12, 300, 210, 24); g.fillStyle = C.ink; g.fill(); rrect(g, -150, -105, 300, 210, 24); inkFill(g, C.white, b.luar ? 12 : 7);
       if (b.luar) { rrect(g, -150, -105, 300, 210, 24); g.lineWidth = 10; g.strokeStyle = C.red; g.stroke(); }
-      logo(g, b, 0, -18, 240, 110); g.restore();
-      stamp(g, cx + 60, cy + 80, b.luar, { k: 1, s: A.s * .62, a: A.a }, -.12); });
+      logo(g, b, 0, -32, 240, 100); g.restore();
+      stamp(g, cx + 62, cy + 90, b.luar, { k: 1, s: A.s * .62, a: A.a }, -.12); });
     const ar = prog(t, T('komen') - .1, T('komen') + .2, ease.outBack);
     if (ar > 0) { g.save(); g.translate(W / 2, 1215 + Math.sin(t * 9) * 12); g.scale(ar, ar); g.beginPath(); g.moveTo(-50, -40); g.lineTo(50, -40); g.lineTo(50, 0); g.lineTo(90, 0); g.lineTo(0, 80); g.lineTo(-90, 0); g.lineTo(-50, 0); g.closePath(); inkFill(g, C.gold, 9); g.restore(); }
   }
