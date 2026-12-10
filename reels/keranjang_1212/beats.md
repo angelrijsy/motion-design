@@ -6,7 +6,7 @@ Pattern per brand: logo -> coin -> stamp -> city pin. No extra props except wher
 
 | t (approx) | line | on screen | camera | SFX |
 |---|---|---|---|---|
-| 0.0-6.6 | Dari enam brand di keranjang 12.12 lo, cuma satu yang brand luar. Tebak yang mana. | paper shopping cart slams in with a swinging "12.12" tag; 6 sealed boxes drop in a row, each with "?"; scoreboard "BRAND LUAR: ?" pins | punch-in, then slow push along the row | thud, tag tick, 6 soft pops |
+| 0.0-4.5 | Dari enam brand ini, cuma satu yang brand luar. Tebak yang mana. | paper shopping cart slams in with a swinging "12.12" tag; 6 sealed boxes drop in a row, each with "?"; scoreboard "BRAND LUAR: ?" pins | punch-in, then slow push along the row | thud, tag tick, 6 soft pops |
 | 6.9-9.2 | Polytron? ... Lokal, dari Kudus. | box 1 opens: Polytron logo; coin spins (beat); LOKAL stamp + pin KUDUS | whip to box 1 | spin tick, stamp |
 | 9.4-12.1 | Jeans Lea? ... Lokal, dari Tangerang. | box 2: Lea logo on folded jeans; LOKAL + TANGERANG | whip right | spin, stamp |
 | 12.3-16.7 | Handuk Terry Palmer? ... Lokal. Pabrik pertamanya di Palmerah, Jakarta. | box 3: Terry Palmer logo on rolled towel; LOKAL + PALMERAH; "PALMER" in the logo and "PALMER-AH" on the pin underline together (a nudge, no claim) | push in | spin, stamp, chime |

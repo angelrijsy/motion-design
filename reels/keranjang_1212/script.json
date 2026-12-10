@@ -3,7 +3,7 @@
  "title": "Keranjang 12.12: cuma satu yang brand luar",
  "lang": "id",
  "passages": [
-  "Dari enam brand di keranjang {12.12|dua belas dua belas} lo, cuma satu yang brand luar. Tebak yang mana.",
+  "Dari enam brand ini, cuma satu yang brand luar. Tebak yang mana.",
   "{Polytron?|Politron?} Lokal, dari Kudus.",
   "Jeans Lea? Lokal, dari Tangerang.",
   "Handuk {Terry Palmer?|Teri Palmer?} Lokal. Pabrik pertamanya di Palmerah, Jakarta.",
@@ -19,7 +19,7 @@
   "note": "series voice (Ardi), same as Kota Ngaku. Guess beat: 0.7 s silence inserted after each 'Brand?' in the voice build, words after it shifted."
  },
  "notes": [
-  "Borrowed attention: Harbolnas 12.12 (10-16 Dec 2026, theme 'Pilih Lokal untuk Nusantara'). Post 11-12 Dec.",
+  "Borrowed attention: Harbolnas 12.12 (10-16 Dec 2026) is carried by the visuals (cart + '12.12' tag) and the post caption, not the VO (client: spoken version felt forced). Post 11-12 Dec.",
   "One hook: a concrete target ('cuma satu yang brand luar') so the viewer commits to a guess in the first 3 s; the loop closes on the last brand.",
   "Pattern per brand: name? -> 0.7 s guess beat -> Lokal/Luar -> where. Foreign one last, and it has the most local-sounding name ('bata' is an Indonesian word), so the payoff flips the pattern.",
   "Wording is 'brand luar', not 'impor': Bata shoes were made in Indonesia for decades, so 'impor' would be inaccurate.",
