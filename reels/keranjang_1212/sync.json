@@ -1,0 +1,428 @@
+{
+ "max_abs_drift": 0.0,
+ "worst": {
+  "w": "Dari",
+  "caption": 0.05,
+  "audio": 0.05,
+  "drift": 0.0
+ },
+ "last_word_present": true,
+ "film_duration": 37.467,
+ "rows": [
+  {
+   "w": "Dari",
+   "caption": 0.05,
+   "audio": 0.05,
+   "drift": 0.0
+  },
+  {
+   "w": "enam",
+   "caption": 0.26,
+   "audio": 0.26,
+   "drift": 0.0
+  },
+  {
+   "w": "brand",
+   "caption": 0.44,
+   "audio": 0.44,
+   "drift": 0.0
+  },
+  {
+   "w": "ini,",
+   "caption": 0.58,
+   "audio": 0.58,
+   "drift": 0.0
+  },
+  {
+   "w": "cuma",
+   "caption": 1.16,
+   "audio": 1.16,
+   "drift": 0.0
+  },
+  {
+   "w": "satu",
+   "caption": 1.28,
+   "audio": 1.28,
+   "drift": 0.0
+  },
+  {
+   "w": "yang",
+   "caption": 1.56,
+   "audio": 1.56,
+   "drift": 0.0
+  },
+  {
+   "w": "brand",
+   "caption": 1.68,
+   "audio": 1.68,
+   "drift": 0.0
+  },
+  {
+   "w": "luar.",
+   "caption": 1.84,
+   "audio": 1.84,
+   "drift": 0.0
+  },
+  {
+   "w": "Tebak",
+   "caption": 2.67,
+   "audio": 2.67,
+   "drift": 0.0
+  },
+  {
+   "w": "yang",
+   "caption": 2.93,
+   "audio": 2.93,
+   "drift": 0.0
+  },
+  {
+   "w": "mana.",
+   "caption": 3.09,
+   "audio": 3.09,
+   "drift": 0.0
+  },
+  {
+   "w": "Polytron?",
+   "caption": 3.97,
+   "audio": 3.97,
+   "drift": 0.0
+  },
+  {
+   "w": "Lokal,",
+   "caption": 5.14,
+   "audio": 5.14,
+   "drift": 0.0
+  },
+  {
+   "w": "dari",
+   "caption": 5.57,
+   "audio": 5.57,
+   "drift": 0.0
+  },
+  {
+   "w": "Kudus.",
+   "caption": 5.91,
+   "audio": 5.91,
+   "drift": 0.0
+  },
+  {
+   "w": "Jeans",
+   "caption": 6.91,
+   "audio": 6.91,
+   "drift": 0.0
+  },
+  {
+   "w": "Lea?",
+   "caption": 7.1,
+   "audio": 7.1,
+   "drift": 0.0
+  },
+  {
+   "w": "Lokal,",
+   "caption": 8.24,
+   "audio": 8.24,
+   "drift": 0.0
+  },
+  {
+   "w": "dari",
+   "caption": 8.67,
+   "audio": 8.67,
+   "drift": 0.0
+  },
+  {
+   "w": "Tangerang.",
+   "caption": 9.05,
+   "audio": 9.05,
+   "drift": -0.0
+  },
+  {
+   "w": "Handuk",
+   "caption": 10.06,
+   "audio": 10.06,
+   "drift": 0.0
+  },
+  {
+   "w": "Terry Palmer?",
+   "caption": 10.32,
+   "audio": 10.32,
+   "drift": 0.0
+  },
+  {
+   "w": "Lokal.",
+   "caption": 11.6,
+   "audio": 11.6,
+   "drift": 0.0
+  },
+  {
+   "w": "Pabrik",
+   "caption": 12.55,
+   "audio": 12.55,
+   "drift": 0.0
+  },
+  {
+   "w": "pertamanya",
+   "caption": 12.79,
+   "audio": 12.79,
+   "drift": 0.0
+  },
+  {
+   "w": "di",
+   "caption": 13.27,
+   "audio": 13.27,
+   "drift": 0.0
+  },
+  {
+   "w": "Palmerah,",
+   "caption": 13.53,
+   "audio": 13.53,
+   "drift": 0.0
+  },
+  {
+   "w": "Jakarta.",
+   "caption": 14.14,
+   "audio": 14.14,
+   "drift": 0.0
+  },
+  {
+   "w": "Sanken?",
+   "caption": 15.26,
+   "audio": 15.26,
+   "drift": 0.0
+  },
+  {
+   "w": "Lokal.",
+   "caption": 16.46,
+   "audio": 16.46,
+   "drift": 0.0
+  },
+  {
+   "w": "Bukan",
+   "caption": 17.34,
+   "audio": 17.34,
+   "drift": 0.0
+  },
+  {
+   "w": "yang",
+   "caption": 17.58,
+   "audio": 17.58,
+   "drift": 0.0
+  },
+  {
+   "w": "Jepang,",
+   "caption": 17.7,
+   "audio": 17.7,
+   "drift": 0.0
+  },
+  {
+   "w": "beda",
+   "caption": 18.31,
+   "audio": 18.31,
+   "drift": 0.0
+  },
+  {
+   "w": "perusahaan.",
+   "caption": 18.6,
+   "audio": 18.6,
+   "drift": 0.0
+  },
+  {
+   "w": "Hanasui?",
+   "caption": 19.68,
+   "audio": 19.68,
+   "drift": 0.0
+  },
+  {
+   "w": "Lokal",
+   "caption": 20.95,
+   "audio": 20.95,
+   "drift": 0.0
+  },
+  {
+   "w": "juga.",
+   "caption": 21.24,
+   "audio": 21.24,
+   "drift": 0.0
+  },
+  {
+   "w": "Malah",
+   "caption": 22.05,
+   "audio": 22.05,
+   "drift": 0.0
+  },
+  {
+   "w": "diekspor",
+   "caption": 22.29,
+   "audio": 22.29,
+   "drift": 0.0
+  },
+  {
+   "w": "ke",
+   "caption": 22.65,
+   "audio": 22.65,
+   "drift": 0.0
+  },
+  {
+   "w": "Jepang.",
+   "caption": 22.75,
+   "audio": 22.75,
+   "drift": 0.0
+  },
+  {
+   "w": "Bata?",
+   "caption": 23.63,
+   "audio": 23.63,
+   "drift": 0.0
+  },
+  {
+   "w": "Nah,",
+   "caption": 24.77,
+   "audio": 24.77,
+   "drift": 0.0
+  },
+  {
+   "w": "ini",
+   "caption": 25.28,
+   "audio": 25.28,
+   "drift": 0.0
+  },
+  {
+   "w": "dia.",
+   "caption": 25.38,
+   "audio": 25.38,
+   "drift": 0.0
+  },
+  {
+   "w": "Brand",
+   "caption": 26.16,
+   "audio": 26.16,
+   "drift": 0.0
+  },
+  {
+   "w": "luar,",
+   "caption": 26.34,
+   "audio": 26.34,
+   "drift": 0.0
+  },
+  {
+   "w": "dari",
+   "caption": 26.68,
+   "audio": 26.68,
+   "drift": 0.0
+  },
+  {
+   "w": "Ceko.",
+   "caption": 27.12,
+   "audio": 27.12,
+   "drift": 0.0
+  },
+  {
+   "w": "Masuk",
+   "caption": 28.07,
+   "audio": 28.07,
+   "drift": 0.0
+  },
+  {
+   "w": "sini",
+   "caption": 28.37,
+   "audio": 28.37,
+   "drift": -0.0
+  },
+  {
+   "w": "tahun",
+   "caption": 28.61,
+   "audio": 28.61,
+   "drift": 0.0
+  },
+  {
+   "w": "1931,",
+   "caption": 28.87,
+   "audio": 28.87,
+   "drift": -0.0
+  },
+  {
+   "w": "sebelum",
+   "caption": 30.89,
+   "audio": 30.89,
+   "drift": 0.0
+  },
+  {
+   "w": "Indonesia",
+   "caption": 31.25,
+   "audio": 31.25,
+   "drift": 0.0
+  },
+  {
+   "w": "merdeka.",
+   "caption": 31.57,
+   "audio": 31.57,
+   "drift": 0.0
+  },
+  {
+   "w": "Pantes",
+   "caption": 32.81,
+   "audio": 32.81,
+   "drift": 0.0
+  },
+  {
+   "w": "berasa",
+   "caption": 33.13,
+   "audio": 33.13,
+   "drift": 0.0
+  },
+  {
+   "w": "lokal.",
+   "caption": 33.49,
+   "audio": 33.49,
+   "drift": 0.0
+  },
+  {
+   "w": "Tebakan",
+   "caption": 34.52,
+   "audio": 34.52,
+   "drift": 0.0
+  },
+  {
+   "w": "lo",
+   "caption": 34.82,
+   "audio": 34.82,
+   "drift": 0.0
+  },
+  {
+   "w": "tadi",
+   "caption": 34.98,
+   "audio": 34.98,
+   "drift": 0.0
+  },
+  {
+   "w": "bener",
+   "caption": 35.18,
+   "audio": 35.18,
+   "drift": 0.0
+  },
+  {
+   "w": "gak?",
+   "caption": 35.5,
+   "audio": 35.5,
+   "drift": 0.0
+  },
+  {
+   "w": "Komen",
+   "caption": 36.12,
+   "audio": 36.12,
+   "drift": 0.0
+  },
+  {
+   "w": "di",
+   "caption": 36.34,
+   "audio": 36.34,
+   "drift": 0.0
+  },
+  {
+   "w": "bawah.",
+   "caption": 36.58,
+   "audio": 36.58,
+   "drift": 0.0
+  }
+ ],
+ "pass": true
+}

@@ -18,7 +18,7 @@ add = lambda t, ty, g, **k: ev.append(dict(t=round(max(0, t), 3), type=ty, gain=
 BR = [("polytron", "lokal", 1, "kudus"), ("lea", "lokal", 2, "tangerang"), ("terrypalmer", "lokal", 3, "palmerah"),
       ("sanken", "lokal", 4, None), ("hanasui", "lokal", 5, None), ("bata", "brand", 3, "ceko")]
 # hook: tag swing in, 6 BRAND slam, finger on cuma, CUMA 1 LUAR slam, TEBAK! + six boxes launch and land
-add(0.05, "whoosh", .2, len=.45); add(T("enam") - .05, "pop", .14); add(T("brand") - .05, "pop", .12)
+add(0.05, "whoosh", .2, len=.45); add(0.0, "pop", .12)
 add(T("cuma") - .05, "boing", .12); add(T("satu") - .05, "pop", .14); add(T("luar") - .05, "stamp", .3)
 add(T("tebak") - .04, "stamp", .32); add(T("tebak") + .1, "whoosh", .3, len=.6)
 for i in range(6): add(T("tebak") + .05 + i * .07 + .55, "pop", .07)
@@ -34,11 +34,12 @@ for w, aw, n, city in BR:
     else:
         add(ta - .02, "stamp", .34)
     if city: add(T(city) - .06, "pop", .14)
+    add(ta + .3, "whoosh", .12, len=.35); add(ta + .8, "pop", .1)   # product hops out of the box, lands on the belt
 add(T("palmerah") - .05, "swish", .14, len=.35)                       # marker swipe behind PALMER
 add(T("bukan") - .04, "pop", .14); add(T("beda") - .02, "stamp", .28)  # Sanken JP card, BEDA stamp
 add(T("malah") - .05, "pop", .14); add(T("jepang", 2) - .05, "pop", .12); add(T("jepang", 2) + .25, "whoosh", .3, len=.7)
 # timeline: whip across, box lands at 1931, flag rises, hop to the flag, peci drops
-add(T("masuk") - .3, "whoosh", .34, len=.6); add(T("masuk") + .3, "stamp", .26); add(T("1931") - .04, "stamp", .32)
+add(T("masuk") - .3, "whoosh", .34, len=.6); add(T("masuk") + .1, "stamp", .26); add(T("1931") - .04, "stamp", .32)
 add(T("sebelum") - .04, "pop", .12); add(T("merdeka") - .04, "pop", .14); add(T("merdeka") + .3, "ding", .07)
 add(T("pantes") - .05, "boing", .14); add(T("lokal", 6) + .03, "stamp", .2)
 # end grid: six cards pop, arrow to the comments

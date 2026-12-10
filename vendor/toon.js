@@ -216,7 +216,7 @@ export function captions(g, t, o = {}) {
   c.forEach((w, i) => { const act = t >= w.s - .03 && t < w.e + .05, on = t >= w.s - .03;
     g.save(); g.translate(x + ws[i] / 2, y); if (act) { g.rotate(-.03); g.scale(1.08, 1.08); }
     g.lineWidth = 16; g.strokeStyle = C.ink; g.strokeText(w.w, -ws[i] / 2, 0);
-    g.fillStyle = act ? C.orange : (on ? C.white : 'rgba(255,255,255,.55)'); g.fillText(w.w, -ws[i] / 2, 0); g.restore();
+    g.fillStyle = act ? C.orange : (on ? C.white : `rgba(255,255,255,${o.dim ?? .55})`); g.fillText(w.w, -ws[i] / 2, 0); g.restore();
     x += ws[i] + sp; });
   g.restore();
 }

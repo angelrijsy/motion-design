@@ -13,7 +13,7 @@ const IMG = {}; let T3, TAG;
 const B = [
   { key: 'polytron', name: 'POLYTRON', word: 'polytron', ansN: 1, luar: false, city: 'KUDUS', cityW: 'kudus', bg: C.blue, box: C.orange, logoCol: '#1C3FAA' },
   { key: 'lea', name: 'Lea', word: 'lea', ansN: 2, luar: false, city: 'TANGERANG', cityW: 'tangerang', bg: PINK, box: C.lime, logoCol: '#C8102E' },
-  { key: 'terry', name: 'Terry Palmer', word: 'terrypalmer', ansN: 3, luar: false, city: 'PALMERAH, JAKARTA', cityW: 'palmerah', bg: TEAL, box: C.gold, logoCol: NAVY },
+  { key: 'terry', name: 'Terry Palmer', word: 'terrypalmer', ansN: 3, luar: false, city: 'PABRIK AWAL: PALMERAH', cityW: 'palmerah', bg: TEAL, box: C.gold, logoCol: NAVY },
   { key: 'sanken', name: 'SANKEN', word: 'sanken', ansN: 4, luar: false, city: null, bg: C.orange, box: C.blue, logoCol: '#0B4EA2' },
   { key: 'hanasui', name: 'hanasui', word: 'hanasui', ansN: 5, luar: false, city: null, bg: C.lime, box: PINK, logoCol: '#E0407B' },
   { key: 'bata', name: 'Bata', word: 'bata', luar: true, city: 'CEKO', cityW: 'ceko', bg: C.red, box: C.gold, logoCol: '#E2001A' },
@@ -26,7 +26,7 @@ const tOpen = b => tName(b) - .1;
 // ---------- camera: whip between stations, slow push while holding ----------
 function cam(t) {
   const k = [
-    { t: 0, x: CART_X, y: -360, z: 1.32, r: -.04 },
+    { t: 0, x: CART_X - 90, y: -320, z: 1.12, r: -.03 },
     { t: .45, x: CART_X - 60, y: -330, z: 1.0, r: 0, e: easeX.land },
     { t: T('cuma') - .05, x: CART_X - 50, y: -330, z: 1.03 },
     { t: T('cuma') + .15, x: CART_X - 40, y: -340, z: 1.08, r: .01, e: easeX.land },
@@ -39,16 +39,16 @@ function cam(t) {
     k.push({ t: tn + .2, x: b.x, y: CY, z: 1.0, r: 0, e: ease.out });                                // settle
     if (b.key === 'sanken') { k.push({ t: T('bukan') - .1, x: b.x, y: CY, z: 1.03 }); k.push({ t: T('bukan') + .3, x: b.x + 290, y: CY - 20, z: .86, e: easeX.land }); k.push({ t: T('perusahaan') + .4, x: b.x + 290, y: CY - 20, z: .89 }); }
     else if (b.key === 'hanasui') { k.push({ t: T('malah') - .1, x: b.x, y: CY, z: 1.04 }); k.push({ t: T('jepang', 2) + .25, x: b.x + 40, y: CY - 90, z: .95 }); }
-    else if (b.key === 'bata') { k.push({ t: T('brand', 3) - .05, x: b.x, y: CY - 40, z: 1.2, e: ease.in });   // creep in through the tease
+    else if (b.key === 'bata') { k.push({ t: T('brand', 3) - .05, x: b.x, y: CY, z: 1.15, e: ease.in });   // creep in through the tease
       k.push({ t: T('brand', 3) + .25, x: b.x, y: CY, z: 1.05, e: easeX.land }); k.push({ t: T('masuk') - .5, x: b.x, y: CY, z: 1.08 }); }
     else k.push({ t: (B[i + 1] ? tName(B[i + 1]) - .6 : tn + 2), x: b.x + 15, y: CY, z: 1.06 });
   });
   const tm = T('masuk');
-  k.push({ t: tm - .08, x: TL_X, y: -420, z: .95, r: -.01, e: ease.inOutExpo });
-  k.push({ t: T('1931') + .1, x: TL_X + 30, y: -420, z: .97, e: ease.out });
-  k.push({ t: T('merdeka') + .2, x: Y1945 - 60, y: -460, z: .92, e: ease.inOut });
-  k.push({ t: T('pantes') + .4, x: Y1945 - 40, y: -400, z: 1.1, e: easeX.land });
-  k.push({ t: T('tebakan'), x: Y1945 - 40, y: -400, z: 1.14 });
+  k.push({ t: tm - .08, x: TL_X, y: -370, z: .95, r: -.01, e: ease.inOutExpo });
+  k.push({ t: T('1931') + .1, x: TL_X + 30, y: -370, z: .97, e: ease.out });
+  k.push({ t: T('merdeka') + .2, x: Y1945 - 60, y: -400, z: .92, e: ease.inOut });
+  k.push({ t: T('pantes') + .4, x: Y1945 - 40, y: -330, z: 1.1, e: easeX.land });
+  k.push({ t: T('tebakan'), x: Y1945 - 40, y: -320, z: 1.14 });
   k.forEach(q => { q.r ??= 0; });
   return track(k, t);
 }
@@ -151,7 +151,7 @@ function pinChip(g, x, y, text, A, o = {}) {
   const px = -w / 2 + 52; g.beginPath(); g.arc(px, -8, 22, Math.PI, 0); g.lineTo(px, 30); g.closePath(); inkFill(g, C.red, 5);   // map pin
   g.beginPath(); g.arc(px, -8, 8, 0, 7); g.fillStyle = C.white; g.fill();
   let tx = px + 42; g.textBaseline = 'middle'; g.textAlign = 'left';
-  if (o.hi) { const hw = g.measureText(o.hi).width, k = o.hiK || 0; if (k > 0) { rrect(g, tx - 6, -32, (hw + 12) * k, 64, 12); g.fillStyle = C.gold; g.fill(); } }
+  if (o.hi) { const hw = g.measureText(o.hi).width, ho = g.measureText(text.slice(0, Math.max(0, text.indexOf(o.hi)))).width, k = o.hiK || 0; if (k > 0) { rrect(g, tx + ho - 6, -32, (hw + 12) * k, 64, 12); g.fillStyle = C.gold; g.fill(); } }
   g.fillStyle = C.ink; g.fillText(text, tx, 3);
   if (o.flag) o.flag(g, -w / 2 + tw + 190, 0);
   g.restore();
@@ -214,8 +214,8 @@ function brandStation(g, b, t, tc) {
   // coin: rises on the question, spins through the guess beat, slams down as the stamp
   const t0 = tQ(b) - .12, rise = prog(t, t0, t0 + .3, ease.outBack), sl = prog(t, ta - .07, ta + .02, ease.in);
   if (t > t0 && sl < 1) {
-    const cx = lerp(x, x + 175, sl), cyy = lerp(lerp(-250, -925, rise), -800, sl);
-    burst(g, t, t0 + .1, x, -925, 200, C.white, 12);
+    const cx = lerp(x, x + 175, sl), cyy = lerp(lerp(-250, -870, rise), -800, sl);
+    burst(g, t, t0 + .1, x, -870, 200, C.white, 12);
     coin(g, cx, cyy + Math.sin(t * 9) * 8 * (1 - sl), 112, coinPhase(b, t), lerp(1, .6, sl));
   }
   const A = arrive(t, ta - .02, .2, 1.9);
@@ -223,6 +223,7 @@ function brandStation(g, b, t, tc) {
   // city pin
   if (b.city) { const P = arrive(t, T(b.cityW) - .06, .26, 1.7);
     pinChip(g, x - 10, -400, b.city, P, { hi: b.key === 'terry' ? 'PALMER' : null, hiK: prog(t, T('palmerah') + .05, T('palmerah') + .35, ease.out), flag: b.key === 'bata' ? czech : null }); }
+  productHop(g, b, t, tc);
   if (b.key === 'sanken' && t < tName(B[4]) - .25) sankenJP(g, b, t);
   if (b.key === 'hanasui') hanasuiFly(g, b, t, tc);
   if (b.key === 'bata') { // host pops in pointing on "nah, ini dia"
@@ -230,6 +231,32 @@ function brandStation(g, b, t, tc) {
     if (hin > 0) host(g, x - 390 - (1 - hin) * 500, t, tc, { y: hp.dy, s: .85, sq: hp.sq + take(tc, ta, .6), lean: .06, hrx: 175, hry: -60, hlx: -60, hly: -150,
       eyes: t > ta ? 'wide' : 'dot', lookX: .9, brow: t > ta ? 0 : -1, smile: t > ta ? -.2 : .9 });
   }
+}
+// ---------- products: each box coughs up what the brand sells, lands on the belt next to it ----------
+function product(g, key) {
+  g.lineJoin = 'round';
+  if (key === 'polytron') { rrect(g, -120, -190, 240, 150, 14); inkFill(g, C.ink, 8); rrect(g, -104, -176, 208, 122, 8); g.fillStyle = C.blue; g.fill();
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.moveTo(-90, -170); g.lineTo(-40, -170); g.lineTo(-80, -62); g.lineTo(-100, -62); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-14, -40); g.lineTo(14, -40); g.lineTo(40, 0); g.lineTo(-40, 0); g.closePath(); inkFill(g, '#4A4440', 6); }
+  else if (key === 'lea') { g.beginPath(); g.moveTo(-72, -190); g.lineTo(72, -190); g.lineTo(86, 0); g.lineTo(14, 0); g.lineTo(0, -110); g.lineTo(-14, 0); g.lineTo(-86, 0); g.closePath(); inkFill(g, '#3767C9', 8);
+    g.lineWidth = 6; g.strokeStyle = C.ink; g.beginPath(); g.moveTo(-72, -158); g.lineTo(72, -158); g.stroke();
+    g.setLineDash([10, 9]); g.strokeStyle = C.gold; g.lineWidth = 4; g.beginPath(); g.moveTo(-40, -150); g.quadraticCurveTo(-34, -112, -8, -110); g.moveTo(40, -150); g.quadraticCurveTo(34, -112, 8, -110); g.stroke(); g.setLineDash([]); }
+  else if (key === 'terry') { [[TEAL, 0], [C.white, -56], [PINK, -112]].forEach(([c, y], i) => { g.save(); g.translate((i - 1) * 6, y); rrect(g, -110, -56, 220, 56, 22); inkFill(g, c, 7);
+    g.fillStyle = 'rgba(27,24,23,.15)'; g.fillRect(-100, -24, 200, 9); g.restore(); }); }
+  else if (key === 'sanken') { rrect(g, -70, -220, 140, 220, 16); inkFill(g, C.white, 8); g.lineWidth = 7; g.strokeStyle = C.ink; g.beginPath(); g.moveTo(-70, -140); g.lineTo(70, -140); g.stroke();
+    g.lineCap = 'round'; g.lineWidth = 10; g.beginPath(); g.moveTo(46, -200); g.lineTo(46, -165); g.moveTo(46, -120); g.lineTo(46, -60); g.stroke(); }
+  else if (key === 'hanasui') { g.scale(1.35, 1.35); rrect(g, -34, -90, 68, 90, 10); inkFill(g, C.gold, 7); g.beginPath(); g.moveTo(-26, -90); g.lineTo(-26, -150); g.lineTo(26, -178); g.lineTo(26, -90); g.closePath(); inkFill(g, '#E0407B', 7);
+    g.fillStyle = 'rgba(255,255,255,.4)'; g.fillRect(-18, -84, 9, 78); }
+  else if (key === 'bata') { g.beginPath(); g.moveTo(-130, -20); g.lineTo(-126, -110); g.quadraticCurveTo(-100, -130, -60, -110); g.quadraticCurveTo(-20, -70, 60, -64); g.quadraticCurveTo(130, -60, 132, -20); g.closePath(); inkFill(g, '#8A3B1E', 8);
+    rrect(g, -136, -24, 272, 24, 10); inkFill(g, C.ink, 4); g.fillStyle = 'rgba(255,255,255,.3)'; g.beginPath(); g.ellipse(50, -78, 34, 8, -.1, 0, 7); g.fill(); }
+}
+function productHop(g, b, t, tc) {
+  const t0 = tAns(b) + .3, u = prog(t, t0, t0 + .5, ease.lin); if (u <= 0) return;
+  const x = lerp(b.x, b.x + 300, u), y = -200 * (1 - u) - Math.sin(u * Math.PI) * 330, s = lerp(.35, .95, Math.min(1, u * 1.6));
+  const d = t - t0 - .5, sq = u >= 1 ? .16 * Math.exp(-9 * d) * Math.cos(d * 26) : 0;
+  if (u >= 1) shadow(g, x, 0, 120);
+  g.save(); g.translate(x, y); g.rotate((1 - u) * -1.2 + (u >= 1 ? wobble(t, t0 + .5, .1, 1.5, 4) : 0)); g.scale(s * (1 + sq), s * (1 - sq)); product(g, b.key); g.restore();
+  if (u >= 1) dust(g, tc, t0 + .5, x, 0, 5, .6);
 }
 function sankenJP(g, b, t) {
   const A = arrive(t, T('bukan') - .04, .3, 1.6); if (!A.on) return;
@@ -284,7 +311,7 @@ function timeline(g, t, tc) {
   g.moveTo(0, 0); g.lineTo(220, wv(1)); g.lineTo(220, 140 + wv(1)); g.lineTo(0, 140); g.closePath(); g.save(); g.clip(); g.fillStyle = C.white; g.fillRect(0, -40, 240, 220); g.fillStyle = '#E70011'; g.fillRect(0, -40, 240, 110); g.restore();
   g.lineWidth = 7; g.strokeStyle = C.ink; g.stroke(); g.restore();
   // the Bata box arrives at 1931, hops to the flag on "pantes", gets a peci on "lokal"
-  const land = arrive(t, tm + .05, .3, 1); if (!land.on) return;
+  const land = arrive(t, tm - .2, .3, 1); if (!land.on) return;
   const hop = prog(tc, tp - .05, tp + .55, ease.inOut), bx = lerp(TL_X, Y1945 - 170, hop), by = -230 - Math.sin(hop * Math.PI) * 220 - (1 - land.k) * 900;
   const sq = antic(tc, tp - .05, .5, .1, .5).sq;
   shadow(g, bx, -230, 90, -by - 230);
@@ -337,11 +364,13 @@ function overlay(g, t) {
     if (!flip) { g.fillStyle = C.gold; g.fillText('?', w - 52, 34 + Math.sin(t * 6) * 3); }
     else { g.save(); g.translate(w - 76, 33); g.scale(F.s, F.s); rrect(g, -62, -24, 124, 48, 12); g.fillStyle = C.red; g.fill(); g.fillStyle = C.white; g.textAlign = 'center'; g.fillText('BATA', 0, 3); g.restore(); }
     // progress dots: one per box, filled when its stamp lands
-    B.forEach((b, i) => { const on = t >= tAns(b); g.beginPath(); g.arc(22 + i * 40, 96, 14, 0, 7); g.fillStyle = on ? (b.luar ? C.red : C.lime) : 'rgba(255,255,255,.75)'; g.fill(); g.lineWidth = 5; g.strokeStyle = C.ink; g.stroke(); });
+    B.forEach((b, i) => { const on = t >= tAns(b); g.beginPath(); g.arc(22 + i * 40, 96, 14, 0, 7); g.fillStyle = on ? (b.luar ? C.red : '#2E9E4A') : C.white; g.fill(); g.lineWidth = 5; g.strokeStyle = C.ink; g.stroke();
+      if (on) { g.save(); g.translate(22 + i * 40, 96); g.lineWidth = 5; g.strokeStyle = C.white; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
+        if (b.luar) { g.moveTo(-6, -6); g.lineTo(6, 6); g.moveTo(6, -6); g.lineTo(-6, 6); } else { g.moveTo(-7, 0); g.lineTo(-2, 6); g.lineTo(7, -6); } g.stroke(); g.restore(); } });
     g.restore(); }
   // hook headlines (land 0-2 frames before they are heard)
   const out1 = T('tebak') - .08;
-  slamLine(g, t, 0, [['6', C.orange], ['BRAND', C.white]], 520, 140, { ts: [T('enam') - .05, T('brand') - .05], t1: out1 });
+  slamLine(g, t, 0, [['6', C.orange], ['BRAND', C.white]], 520, 140, { ts: [-.45, -.38], t1: out1 });   // on frame 1: the claim is the hook
   slamLine(g, t, 0, [['CUMA', C.white], ['1', C.orange], ['LUAR', C.red]], 680, 128, { ts: [T('cuma') - .05, T('satu') - .05, T('luar') - .05], t1: out1 });
   slamLine(g, t, 0, [['TEBAK!', C.gold]], 600, 170, { ts: [T('tebak') - .04], t1: tName(B[0]) - .5, from: 3 });
   slamLine(g, t, 0, [['1931', C.gold]], 560, 220, { ts: [T('1931') - .04], t1: T('sebelum') - .1, from: 3 });
@@ -349,19 +378,24 @@ function overlay(g, t) {
   // end grid: all six, five LOKAL + one LUAR
   const eg = prog(t, te - .15, te + .2, ease.out);
   if (eg > 0) {
-    g.save(); g.globalAlpha = eg * .93; g.fillStyle = FLOOR; g.fillRect(0, 0, W, H); g.restore();
-    slamLine(g, t, 0, [['TEBAKAN', C.white], ['LO?', C.gold]], 520, 132, { ts: [te - .04, T('lo') - .04] });
+    g.save(); g.globalAlpha = eg; g.fillStyle = C.paper; g.fillRect(0, 0, W, H); g.restore(); sunburst(g, W / 2, 780, C.gold, t, eg * .75);   // same sunburst world, not a flat card
+    slamLine(g, t, 0, [['TEBAKAN', C.white], ['LO?', C.orange]], 420, 132, { ts: [te - .04, T('lo') - .04] });
     B.forEach((b, i) => { const A = arrive(t, te + .05 + i * .06, .26, 1.8); if (!A.on) return;
-      const cx = 205 + (i % 3) * 335, cy = 745 + Math.floor(i / 3) * 265;
+      const cx = 205 + (i % 3) * 335, cy = 640 + Math.floor(i / 3) * 265;
       g.save(); g.translate(cx, cy); g.scale(A.s, A.s); g.globalAlpha = A.a; g.rotate((hash(i) - .5) * .08);
       rrect(g, -150 + 10, -105 + 12, 300, 210, 24); g.fillStyle = C.ink; g.fill(); rrect(g, -150, -105, 300, 210, 24); inkFill(g, C.white, b.luar ? 12 : 7);
       if (b.luar) { rrect(g, -150, -105, 300, 210, 24); g.lineWidth = 10; g.strokeStyle = C.red; g.stroke(); }
       logo(g, b, 0, -32, 240, 100); g.restore();
       stamp(g, cx + 62, cy + 90, b.luar, { k: 1, s: A.s * .62, a: A.a }, -.12); });
     const ar = prog(t, T('komen') - .1, T('komen') + .2, ease.outBack);
-    if (ar > 0) { g.save(); g.translate(W / 2, 1215 + Math.sin(t * 9) * 12); g.scale(ar, ar); g.beginPath(); g.moveTo(-50, -40); g.lineTo(50, -40); g.lineTo(50, 0); g.lineTo(90, 0); g.lineTo(0, 80); g.lineTo(-90, 0); g.lineTo(-50, 0); g.closePath(); inkFill(g, C.gold, 9); g.restore(); }
+    const kc = arrive(t, te + .5, .26, 1.8);   // the twist stays on screen under the grid
+    if (kc.on) { g.save(); g.translate(W / 2, 1110); g.scale(kc.s, kc.s); g.globalAlpha = kc.a; g.rotate(-.02); g.font = `900 50px ${C.font}`; const kt = 'BATA: DI SINI SEJAK 1931', kw = g.measureText(kt).width + 150;
+      rrect(g, -kw / 2 + 8, -40 + 10, kw, 80, 40); g.fillStyle = C.ink; g.fill(); rrect(g, -kw / 2, -40, kw, 80, 40); inkFill(g, C.white, 7);
+      g.save(); g.translate(-kw / 2 + 62, 0); g.scale(.62, .62); rrect(g, -50, -34, 100, 68, 6); g.fillStyle = C.white; g.fill(); g.fillStyle = '#E70011'; g.fillRect(-50, -34, 100, 34); rrect(g, -50, -34, 100, 68, 6); g.lineWidth = 7; g.strokeStyle = C.ink; g.stroke(); g.restore();
+      g.fillStyle = C.ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(kt, -kw / 2 + 112, 3); g.restore(); }
+    if (ar > 0) { g.save(); g.translate(W / 2, 1240 + Math.sin(t * 9) * 10); g.scale(ar * .7, ar * .7); g.beginPath(); g.moveTo(-50, -40); g.lineTo(50, -40); g.lineTo(50, 0); g.lineTo(90, 0); g.lineTo(0, 80); g.lineTo(-90, 0); g.lineTo(-50, 0); g.closePath(); inkFill(g, C.gold, 9); g.restore(); }
   }
-  captions(g, t, { y: 1415, size: 56 });
+  captions(g, t, { y: 1415, size: 56, dim: .82 });
   paperFinish(g, t, .06);
 }
 
