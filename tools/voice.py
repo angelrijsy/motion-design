@@ -100,6 +100,12 @@ def _match(target, heard, t0=0.0):
                 s0, s1, c = heard[b0][1], heard[b1 - 1][2], 0
                 for k in range(a0, a1):
                     L = len(norm(target[k])); span[k] = (s0 + (s1 - s0) * c / len(tj), s0 + (s1 - s0) * (c + L) / len(tj)); c += L
+            else:  # mixed block ("dua ribu dua belas toko online" vs "2012, Tokon lain"): pair near-spellings in order
+                j = b0
+                for k in range(a0, a1):
+                    for jj in range(j, b1):
+                        if difflib.SequenceMatcher(None, norm(target[k]), norm(heard[jj][0])).ratio() >= .6:
+                            tmap[k] = jj; j = jj + 1; break
     for k, (st, en) in span.items(): tmap[k] = len(heard); heard = heard + [("", st, en)]
     out = []
     for i, w in enumerate(target):

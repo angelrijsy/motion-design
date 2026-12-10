@@ -35,7 +35,7 @@ function anchors() {
   HITS = [A.d1111a, A.jomblo1, A.y1993, A.d1111b, A.lidi, A.sendiri, A.y2009, A.peluang, A.diskon2, A.d27, A.toko1, A.juta, A.sehari, A.y2012,
     A.kalah, A.harbolnas1, A.d1212, A.rp364, A.harbolnas2, A.rp40, A.angka3, A.jam, A.butuh, A.cantik];
   // snap zooms: [t0, t1, cx, cy, z]
-  SNAPS = [[A.d1111b - .02, CUTS[3], 540, 830, 1.3], [A.jam - .02, CUTS[17], 540, 640, 1.32],
+  SNAPS = [[A.d1111b - .02, CUTS[3], 540, 830, 1.3], [A.jam - .02, CUTS[17], 540, 640, 1.32], [A.rp364 + .9, CUTS[13], 600, 760, 1.22], [A.cantik - .02, 99, 640, 820, 1.18],
     [A.hari1 - .02, A.jomblo1 - .02, 540, 760, 1.16]];
 }
 const sceneAt = t => { let i = 0; while (i < CUTS.length - 1 && t >= CUTS[i + 1]) i++; return i; };
@@ -52,13 +52,13 @@ function camAt(t) {
 
 // ---------- props ----------
 function card(g, t, t0, o) {   // full-bleed round card: set colour + stripes, cream panel, pill, title, big tag (year)
-  setFill(g, o.hue); stripes(g, t, o.hue2, { w: 80, speed: 60 });
-  const s = popS(t, t0 - .03, .24), y = 860;
+  setFill(g, o.hue); stripes(g, t, o.hue2, { w: 80, speed: 60 }); floor(g, FL, o.floor ?? 'rgba(0,0,0,.25)');
+  const s = popS(t, t0 - .16, .24), y = 790;
   g.save(); g.translate(540, y); g.scale(s, s); g.rotate(-.02);
   inked(g, rr(-450, -330, 900, 660, 54), K.cream, { lw: 10, sh: 16 });
   const pw = tw(g, o.pill, 54) + 70; inked(g, rr(-pw / 2, -390, pw, 92, 46), K.ol, { lw: 0 }); gtext(g, o.pill, 0, -344, 54, { fill: o.pillCol ?? K.yellow, stroke: 0 });
   g.restore();
-  if (s > .9) { gpop(g, t, t0 + .06, o.title, 540, y - 150, o.titleSize ?? 104, { fill: o.titleCol ?? K.white, gap: .035 });
+  if (s > .5) { gpop(g, t, t0 - .14, o.title, 540, y - 150, o.titleSize ?? 104, { fill: o.titleCol ?? K.white, gap: .035 });
     gpop(g, t, o.yearT ?? t0 + .2, o.year, 540, y + 90, o.yearSize ?? 230, { fill: o.hue, stroke: 36, gap: .06 }); }
   if (o.sub && t > (o.subT ?? t0 + .3)) gtext(g, o.sub, 540, y + 250, 44, { fill: K.ol, stroke: 0, w: 600 });
 }
@@ -125,7 +125,14 @@ function egg(g, t, x, y, k, crack) {   // k: 0 whole .. 1 opened
     inked(g, g => { g.beginPath(); g.moveTo(-120, -150); g.lineTo(-60, -140); g.lineTo(-20, -180); g.lineTo(20, -138); g.lineTo(70, -176); g.lineTo(120, -150); g.ellipse(0, -150, 120, 155, 0, 0, Math.PI); g.closePath(); }, K.cream, { lw: 8 }); }
   g.restore();
 }
-function srcTag(g, txt, x = 60, y = 1290) { gtext(g, txt, x, y, 28, { align: 'left', fill: 'rgba(255,255,255,.92)', stroke: 7, w: 600 }); }
+function srcTag(g, txt, x = 1030, y = 252) {   // a dark chip, right-aligned at x
+  const w = tw(g, txt, 30, { w: 600 }) + 36; inked(g, rr(x - w, y - 24, w, 48, 24), 'rgba(27,27,27,.88)', { lw: 0 });
+  gtext(g, txt, x - w / 2, y + 2, 30, { fill: K.white, stroke: 0, w: 600 }); }
+function alarm(g, t, x, y, s, t0) {   // a little alarm clock with a sweeping hand
+  if (s <= 0) return; g.save(); g.translate(x, y); g.scale(s, s); g.rotate(Math.sin(t * 40) * .06);
+  for (const sx of [-1, 1]) inked(g, circ(sx * 62, -86, 30), K.yellow, { lw: 7 });
+  inked(g, circ(0, 0, 110), K.white, { lw: 9, sh: 10 }); g.strokeStyle = K.ol; g.lineWidth = 8; g.lineCap = 'round';
+  const a = (t - t0) * 8; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.sin(a) * 80, -Math.cos(a) * 80); g.stroke(); g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -50); g.stroke(); g.restore(); }
 
 // ---------- scenes (screen-space, inside the camera) ----------
 const JOMBLO = { col: K.pink, belly: '#FFD3E1', mark: 'heartBroken', markCol: K.red, name: 'JOMBLO', tagCol: K.ol };
@@ -133,33 +140,33 @@ function S0(g, t) {   // cold open: the 11.11 sale tag flips to its secret side
   setFill(g, K.yellow); rays(g, t, '#FFE27A', { y: 760 }); floor(g, FL, K.orange); curtainTop(g, t, K.red, 120);
   confetti(g, t, -0.6, 36);
   // DISKON sticker (already up on frame 1)
-  { const s = popS(t, -.12, .22); g.save(); g.translate(540, 330); g.rotate(-.07); g.scale(s, s); inked(g, star(14, 210, 175), K.red, { lw: 9, sh: 12 }); gtext(g, 'DISKON!', 0, 6, 92, { fill: K.yellow, stroke: 16 }); g.restore(); }
-  // the price tag drops on "11.11", swings on "awalnya…", flips on "hari"
-  const dy = dropY(t, A.d1111a, 900, .3), sw = t > A.awalnya ? Math.sin((t - A.awalnya) * 6) * .1 * Math.exp(-(t - A.awalnya) * .8) : 0;
+  // the 11.11 tag is up on frame 1, jolts on "11.11", swings on "awalnya…", flips on "hari"
+  burst(g, t, A.d1111a, 540, 730, 260);
+  const dy = -40 * hitSq(t, A.d1111a, 1), sw = t > A.awalnya ? Math.sin((t - A.awalnya) * 6) * .1 * Math.exp(-(t - A.awalnya) * .8) : 0;
   const flip = Math.cos(Math.PI * clamp((t - A.hari1 + .1) / .22)), back = flip < 0;
-  g.save(); g.translate(540, 560 + dy); g.rotate(sw);
+  g.save(); g.translate(540, 400 + dy); g.rotate(sw);
   g.strokeStyle = K.ol; g.lineWidth = 7; g.beginPath(); g.moveTo(0, -700); g.lineTo(0, 0); g.stroke();
-  g.translate(0, 200); g.rotate(Math.PI / 2); g.scale(1, Math.max(.02, Math.abs(flip)) * (1 + hitSq(t, A.d1111a, .08)));
-  priceTag(g, 0, 0, 470, 400, '', { col: back ? K.pink : K.white, sh: 14 });
+  g.translate(0, 310); g.rotate(Math.PI / 2); g.scale(1, Math.max(.02, Math.abs(flip)) * (1 + hitSq(t, A.d1111a, .1)));
+  priceTag(g, 0, 0, 620, 540, '', { col: back ? K.pink : K.white, sh: 16 });
   g.rotate(-Math.PI / 2);
-  if (!back) gtext(g, '11.11', 0, 40, 132, { fill: K.red, stroke: 20 });
-  else { gtext(g, 'HARI', 0, -20, 88, { fill: K.white, stroke: 16 }); gtext(g, 'JOMBLO', 0, 90, 92, { fill: K.white, stroke: 16 }); }
+  if (!back) gtext(g, '11.11', 0, 70, 176, { fill: K.red, stroke: 28 });
+  else { gtext(g, 'HARI', 0, 10, 116, { fill: K.white, stroke: 20 }); gtext(g, 'JOMBLO', 0, 140, 120, { fill: K.white, stroke: 20 }); }
   g.restore();
-  burst(g, t, A.d1111a, 540, 760, 150);
+  { const s = .78 * popS(t, -.12, .22); g.save(); g.translate(225, 300); g.rotate(-.14); g.scale(s, s); inked(g, star(14, 210, 175), K.red, { lw: 9, sh: 12 }); gtext(g, 'DISKON!', 0, 6, 92, { fill: K.yellow, stroke: 16 }); g.restore(); }
   // the lonely bean drops in on "jomblo"
   if (t > A.jomblo1 - .3) { const y = FL + dropY(t, A.jomblo1, 800, .26);
-    bean(g, { ...JOMBLO, x: 800, y, s: 1.35, sq: hitSq(t, A.jomblo1, .2), mouth: 'sad', look: -1, name: null });
-    burst(g, t, A.jomblo1, 800, FL - 130, 150, K.pink); }
+    burst(g, t, A.jomblo1, 860, FL - 120, 170, K.pink);
+    bean(g, { ...JOMBLO, x: 860, y, s: 1.25, sq: hitSq(t, A.jomblo1, .25), mouth: 'sad', look: -1, name: null }); }
 }
-function C1(g, t) { card(g, t, CUTS[1], { hue: K.sky, hue2: '#A9DDFD', pill: 'RONDE 1', title: 'HARI JOMBLO', year: '1993', yearT: A.y1993, titleCol: K.pink, sub: 'konon, versi paling populer', subT: A.y1993 + .3 }); }
+function C1(g, t) { card(g, t, CUTS[1], { hue: K.sky, hue2: '#A9DDFD', floor: K.blue, pill: 'RONDE 1', title: 'HARI JOMBLO', year: '1993', yearT: A.y1993, titleCol: K.pink, sub: 'konon, versi paling populer', subT: A.y1993 + .3 }); }
 function S2(g, t) {   // Nanjing students invent the day
   setFill(g, K.sky); dots(g, t, '#A9DDFD'); floor(g, FL, K.blue);
   const cols = [K.green, K.orange, K.purple, K.coral], xs = [175, 405, 675, 905];
   xs.forEach((x, i) => { const t0 = A.mahasiswa + i * .16; if (t < t0 - .3) return;
     bean(g, { x, y: FL + dropY(t, t0, 800) + hopY(t, 120, 10, i * .5), s: 1.05, col: cols[i], mark: 'cap', markCol: [K.blue, K.red, K.yellow, K.navy][i], sq: hitSq(t, t0, .18),
       arms: t > A.d1111b ? 'up' : 'down', mouth: t > A.hari2 ? 'open' : 'smile', look: i < 2 ? 1 : -1 }); });
-  if (t > A.mahasiswa + .2) nameTag(g, 'MAHASISWA · NANJING', 540, FL + 70, 34, K.ol);
-  if (t > A.hari2 - .05) signBoard(g, 540, 520, 760, 190, 'HARI JOMBLO', { s: popS(t, A.hari2 - .05), heart: true, pole: 60, size: 96 });
+  if (t > A.mahasiswa + .2) nameTag(g, 'MAHASISWA · NANJING', 540, FL + 46, 30, K.ol);
+  if (t > A.hari2 - .05) signBoard(g, 540, 520, 760, 190, 'HARI JOMBLO', { s: popS(t, A.hari2 - .05), heart: true, pole: 60, size: 96, col: K.red, txtCol: K.white, stroke: 16 });
   if (t > A.d1111b - .04) { calendar(g, 540, 830, popS(t, A.d1111b - .04, .2) * .92, 'NOVEMBER', '11'); burst(g, t, A.d1111b, 540, 830, 190); }
   banner(g, t, CUTS[2] + .05, A.d1111b - .12, { big: '1993', small: 'Nanjing, China', col: K.blue });
 }
@@ -179,7 +186,7 @@ function S3(g, t) {   // "angka satunya kayak empat batang lidi. Berdiri sendiri
   if (stick) burst(g, t, A.lidi, 540, 800, 170);
   judge(g, t, A.sendiri + .02, 'SOLO!', 540, 420, { col: K.pink, size: 170 });
 }
-function C2(g, t) { card(g, t, CUTS[4], { hue: K.orange, hue2: '#FFA85A', pill: 'RONDE 2', title: 'HARI DISKON', year: '2009', yearT: A.y2009, titleCol: K.yellow }); }
+function C2(g, t) { card(g, t, CUTS[4], { hue: K.orange, hue2: '#FFA85A', floor: '#D9652B', pill: 'RONDE 2', title: 'HARI DISKON', year: '2009', yearT: A.y2009, titleCol: K.yellow }); }
 const SHOP = { col: K.teal, belly: '#BFEDE9', mark: 'bulb', name: 'ALIBABA', tagCol: K.ol };
 function S5(g, t) {   // the shop sees the chance; Hari Jomblo becomes Hari Diskon
   setFill(g, K.orange); stripes(g, t, '#FFA85A', { w: 80 }); floor(g, FL, '#D9652B');
@@ -201,7 +208,8 @@ function S6(g, t) {   // only 27 shops took part
   const s = 1 + hitSq(t, A.d27, .15) + hitSq(t, A.toko1, .12);
   g.save(); g.translate(540, 370); g.scale(s, s); inked(g, rr(-300, -100, 600, 200, 40), K.ol, { lw: 0, sh: 0 });
   gtext(g, `${landed}`, -110, 6, 150, { fill: K.yellow, stroke: 0 }); gtext(g, 'TOKO', 110, 10, 86, { fill: K.white, stroke: 0 }); g.restore();
-  judge(g, t, A.toko1 + .05, 'CUMA?!', 820, 230, { col: K.pink, size: 96, rot: .12 });
+  judge(g, t, A.toko1 + .05, 'CUMA?!', 250, 285, { col: K.pink, size: 90, rot: -.12 });
+  if (t > A.yang1 + .3) srcTag(g, 'sumber: CNBC, 9 Nov 2018');
 }
 function S7(g, t) {   // about 50 million yuan, in one day
   setFill(g, K.pink); rays(g, t, '#FFA6C2', { y: 640 }); floor(g, FL, '#E0628B');
@@ -212,16 +220,17 @@ function S7(g, t) {   // about 50 million yuan, in one day
   const s = 1 + hitSq(t, A.juta + .35, .1);
   g.save(); g.translate(540, 620); g.scale(s, s);
   inked(g, rr(-420, -190, 840, 380, 50), K.cream, { lw: 10, sh: 16 });
-  gtext(g, t < A.sekitar ? '???' : `${n} JUTA`, 0, -30, 150, { fill: K.ol, stroke: 0 });
-  gtext(g, 'YUAN', 0, 112, 70, { fill: K.red, stroke: 0, sx: t > A.yuan - .05 ? 1 : 0 });
+  gtext(g, t < A.sekitar ? '???' : `${n} JUTA`, 0, -30, 150, { fill: K.yellow, stroke: 26 });
+  gtext(g, 'YUAN', 0, 112, 70, { fill: K.red, stroke: 12, sx: t > A.yuan - .05 ? 1 : 0 });
   g.restore();
   if (t < A.sekitar) judge(g, t, A.hasilnya + .05, '?', 870, 420, { col: K.yellow, size: 200, rot: .15 });
   bean(g, { ...SHOP, x: 540, y: FL + hopY(t, 120, t > A.juta ? 22 : 8), s: 1.2, glow: 1, arms: t > A.juta ? 'up' : 'down', mouth: t > A.juta ? 'open' : 'smile', eyes: t > A.sehari ? 'happy' : 'o' });
   judge(g, t, A.sehari, 'SEHARI!', 540, 330, { col: K.yellow, size: 140 });
+  if (t > A.dalam - .05) { alarm(g, t, 880, 930, .62 * popS(t, A.dalam - .05), A.dalam); gtext(g, '24 JAM', 880, 1050, 46, { fill: K.white, stroke: 10, sx: popS(t, A.dalam) }); }
   burst(g, t, A.juta + .35, 540, 620, 220);
-  if (t > A.juta) srcTag(g, 'sumber: CNN Indonesia (Fortune), 2018', 60, 300);
+  if (t > A.juta) srcTag(g, 'sumber: CNN Indonesia (Fortune), 2018', 1030, 865);
 }
-function C3(g, t) { card(g, t, CUTS[8], { hue: K.green, hue2: '#7FE3A6', pill: 'RONDE 3', title: 'GILIRAN KITA', year: '2012', yearT: A.y2012, titleCol: K.yellow }); }
+function C3(g, t) { card(g, t, CUTS[8], { hue: K.green, hue2: '#7FE3A6', floor: '#2FA866', pill: 'RONDE 3', title: 'GILIRAN KITA', year: '2012', yearT: A.y2012, titleCol: K.yellow }); }
 function S9(g, t) {   // split stage: Cyber Monday (USA) vs our online shops
   g.save(); g.beginPath(); g.rect(-60, -60, 600, H + 120); g.clip(); setFill(g, K.navy); dots(g, t, '#34345E', { r: 9 }); g.restore();
   g.save(); g.beginPath(); g.rect(540, -60, 600, H + 120); g.clip(); setFill(g, K.red); stripes(g, t, '#FF7478', { w: 70, speed: -40 }); g.restore();
@@ -245,14 +254,14 @@ const HB = { col: K.red, belly: '#FFD0D2', mark: 'ball', markCol: K.white };
 function S10(g, t) {   // Harbolnas hatches; its date is 12.12
   setFill(g, K.teal); rays(g, t, '#57CBC2', { y: 900 }); floor(g, FL, K.tealD);
   const k = clamp((t - A.harbolnas1 + .04) / .35);
+  burst(g, t, A.harbolnas1, 540, FL - 200, 230, K.yellow);
   if (k > 0) bean(g, { ...HB, x: 540, y: FL - 6 + dropY(t, A.harbolnas1 + .08, 200, .18) + hopY(t, 120, t > A.d1212 ? 20 : 0), s: 1.3, arms: 'up', mouth: 'open', eyes: t > A.d1212 + .4 ? 'happy' : 'o', sq: hitSq(t, A.harbolnas1 + .1, .2) });
   egg(g, t, 540, FL, k, t > A.lahirlah + .1);
   if (k > 0) { gpop(g, t, A.harbolnas1, 'HARBOLNAS', 540, 360, 136, { fill: K.yellow, gap: .04 });
     if (t > A.harbolnas1 + .45) gtext(g, 'Hari Belanja Online Nasional', 540, 460, 44, { fill: K.white, stroke: 10, w: 600 }); }
   if (t > A.d1212 - .1) { priceTag(g, 540, 640, 470, 200, '12.12', { col: K.yellow, txtCol: K.red, rot: -.05 + hitSq(t, A.d1212, .15), s: popS(t, A.d1212 - .06), size: 110 }); burst(g, t, A.d1212, 540, 640, 200); confetti(g, t, A.d1212, 40); }
-  burst(g, t, A.harbolnas1, 540, FL - 160, 200, K.yellow);
 }
-function C4(g, t) { card(g, t, CUTS[11], { hue: K.blue, hue2: '#6E95FF', pill: 'RONDE 4', title: 'TAHUN LALU', year: '2025', yearT: A.tahun4 + .15, titleCol: K.yellow }); }
+function C4(g, t) { card(g, t, CUTS[11], { hue: K.blue, hue2: '#6E95FF', floor: '#2F57D6', pill: 'RONDE 4', title: 'TAHUN LALU', year: '2025', yearT: A.tahun4 + .15, titleCol: K.yellow }); }
 function bars(g, t, mode) {   // shared chart for 2025 and the 2026 target
   const MAX = 44;
   gtext(g, '2024', 260, FL + 46, 44, { fill: K.white, stroke: 10 }); bar(g, 260, 190, 31.2, MAX, K.gray);
@@ -269,11 +278,11 @@ function S12(g, t) {   // last year: Rp36,4 trillion
   bars(g, t, 0);
   if (t > A.rp364 + .4) { const s = popS(t, A.rp364 + .4); g.save(); g.translate(735, FL - 600 * 36.4 / 44 + 40); g.scale(s, s); g.rotate(.1); inked(g, rr(-70, -40, 140, 80, 40), K.green, { lw: 7, sh: 8 }); gtext(g, '+17%', 0, 3, 42, { fill: K.white, stroke: 0 }); g.restore(); }
   burst(g, t, A.rp364 + .4, 540, FL - 600 * 36.4 / 44, 150);
-  banner(g, t, CUTS[12] + .05, CUTS[13] - .2, { big: '10–16 DES', small: 'transaksi Harbolnas 2025', col: K.red });
-  srcTag(g, 'sumber: CNBC Indonesia, 5 Jan 2026', 60, 430);
+  banner(g, t, CUTS[12] + .05, A.rp364 + .85, { big: '10–16 DES', small: 'transaksi Harbolnas 2025', col: K.red });
+  if (t < A.rp364 + .9) srcTag(g, 'sumber: CNBC Indonesia, 5 Jan 2026', 1030, 440);
 }
 function C5(g, t) {   // FINAL card: December 2026
-  card(g, t, CUTS[13], { hue: K.purple, hue2: '#8065D0', pill: 'FINAL', pillCol: K.gold, title: 'DESEMBER 2026', titleSize: 96, year: 'BALIK!', yearT: A.balik - .02, yearSize: 190, titleCol: K.yellow });
+  card(g, t, CUTS[13], { hue: K.purple, hue2: '#8065D0', floor: K.purpleD, pill: 'FINAL', pillCol: K.gold, title: 'DESEMBER 2026', titleSize: 96, year: 'BALIK!', yearT: A.balik - .02, yearSize: 190, titleCol: K.yellow });
   burst(g, t, A.balik, 540, 950, 220);
 }
 function S14(g, t) {   // a whole week now, aiming for Rp40 trillion
@@ -281,11 +290,11 @@ function S14(g, t) {   // a whole week now, aiming for Rp40 trillion
   bars(g, t, 1);
   // the week strip: 7 tiles light up one by one
   for (let i = 0; i < 7; i++) { const t0 = A.seminggu + i * .065, x = 540 + (i - 3) * 128, lit = t >= t0, s = popS(t, CUTS[14] + .02 + i * .02) * (1 + hitSq(t, t0, .15));
-    g.save(); g.translate(x, 330); g.scale(s, s); inked(g, rr(-56, -64, 112, 128, 20), lit ? K.yellow : K.cream, { lw: 7, sh: 8 });
+    g.save(); g.translate(x, 450); g.scale(s, s); inked(g, rr(-56, -64, 112, 128, 20), lit ? K.yellow : K.cream, { lw: 7, sh: 8 });
     gtext(g, `${10 + i}`, 0, 4, 64, { fill: lit ? K.red : '#B9B0C9', stroke: 0 }); g.restore(); }
-  gtext(g, 'DESEMBER 2026', 540, 236, 50, { fill: K.white, stroke: 11, sx: popS(t, CUTS[14] + .05) });
-  if (t > A.penuh - .05) judge(g, t, A.penuh, 'SEMINGGU!', 540, 495, { col: K.lime, size: 92, rot: -.05, t1: A.targetnya });
-  srcTag(g, 'sumber: CNBC Indonesia, Agu & 7 Des 2026', 60, 450);
+  gtext(g, 'DESEMBER 2026', 540, 345, 50, { fill: K.white, stroke: 11, sx: popS(t, CUTS[14] + .05) });
+  if (t > A.penuh - .05) judge(g, t, A.penuh, 'SEMINGGU!', 540, 572, { col: K.lime, size: 84, rot: -.05, t1: A.targetnya });
+  srcTag(g, 'sumber: CNBC Indonesia, Agu & 7 Des 2026');
 }
 function S15(g, t) {   // the twin numbers are just numbers
   setFill(g, K.sky); stripes(g, t, '#A9DDFD', { w: 80 }); floor(g, FL, K.blue);
@@ -310,6 +319,7 @@ function S16(g, t) {   // the clock that keeps running
   g.save(); g.translate(540, 640); g.scale(s, s);
   inked(g, rr(-400, -170, 800, 340, 60), K.ol, { lw: 0, sh: 0 }); inked(g, rr(-380, -150, 760, 300, 46), '#2A1418', { lw: 6 });
   gtext(g, 'SISA WAKTU', 0, -96, 48, { fill: K.yellow, stroke: 0 });
+  gtext(g, '● ILUSTRASI', 300, 128, 26, { fill: 'rgba(255,255,255,.8)', stroke: 0, w: 600, align: 'right' });
   gtext(g, `00:00:0${left}`, 0, 34, 150, { fill: Math.floor(t * 4) % 2 && t > A.jam ? K.white : '#FF6B6B', stroke: 0 });
   g.restore();
   // a little alarm clock with a sweeping hand
@@ -324,17 +334,17 @@ function S17(g, t) {   // the final question
   const L = t > A.butuh - .03 ? clamp((t - A.butuh + .03) / .1) : 0, R = t > A.cantik - .03 ? clamp((t - A.cantik + .03) / .1) : 0;
   const Lon = L * (t < A.atau ? 1 : .35), Ron = R;
   spotlight(g, 540, 1);
-  bean(g, { ...JOMBLO, x: 540, y: FL - 70, s: 1.5, name: null, mouth: R ? 'open' : 'flat', look: t > A.atau ? 1 : t > A.checkout ? -1 : 0, eyes: R ? 'wide' : 'o', armsL: t > A.butuh && t < A.atau ? 'point' : 'down', armsR: R ? 'up' : 'down', sweat: t > A.tanggalnya, flip: false });
+  burst(g, t, A.butuh, 250, FL - 200, 130, K.green); burst(g, t, A.cantik, 830, FL - 200, 160, K.pink);
+  const lean = ease.out(clamp((t - A.cantik + .12) / .12));
+  bean(g, { ...JOMBLO, x: 540 + 50 * lean, y: FL - 70, s: 1.5, rot: .08 * lean, sq: hitSq(t, A.cantik, .18), name: null, mouth: R ? 'open' : 'flat', look: t > A.atau ? 1 : t > A.checkout ? -1 : 0, eyes: R ? 'wide' : 'o', armsL: t > A.butuh && t < A.atau ? 'point' : 'down', armsR: lean > .2 ? 'side' : 'down', sweat: t > A.tanggalnya, flip: false });
   // desk with two buzzers
   inked(g, rr(40, FL - 120, 1000, 150, 30), K.purple, { lw: 9, sh: 12 });
   buzzer(g, 250, FL - 120, K.green, Lon, hitSq(t, A.butuh, 1) > 0 ? 1 : 0); buzzer(g, 830, FL - 120, K.pink, Ron, hitSq(t, A.cantik, 1) > 0 ? 1 : 0);
   gtext(g, 'BUTUH', 250, FL - 46, 50, { fill: K.white, stroke: 10, sx: popS(t, A.checkout) });
   gtext(g, 'TANGGAL', 830, FL - 64, 40, { fill: K.white, stroke: 9, sx: popS(t, A.atau) }); gtext(g, 'CANTIK', 830, FL - 24, 46, { fill: K.pink, stroke: 10, sx: popS(t, A.atau + .05) });
   if (t > A.checkout - .05) { const s = popS(t, A.checkout - .05); g.save(); g.translate(540, 330); g.scale(s, s); inked(g, rr(-260, -60, 520, 120, 60), K.green, { lw: 8, sh: 10 }); gtext(g, 'CHECKOUT?', 0, 4, 66, { fill: K.white, stroke: 12 }); g.restore(); }
-  judge(g, t, A.cantik + .2, '?', 540, 560, { col: K.yellow, size: 240, rot: .08 });
-  burst(g, t, A.butuh, 250, FL - 200, 120, K.green); burst(g, t, A.cantik, 830, FL - 200, 120, K.pink);
+  judge(g, t, A.cantik + .12, '?', 560, 540, { col: K.yellow, size: 260, rot: .1 });
 }
-const CARDS = new Set([1, 4, 8, 11, 13]);
 function audience(g, t) {   // silhouettes of the studio audience across the bottom, bobbing on the beat
   g.save(); g.fillStyle = 'rgba(20,14,40,.55)';
   for (let r = 0; r < 2; r++) for (let i = -1; i < 9; i++) { const x = i * 130 + (r ? 65 : 0) + 20, y = 1640 + r * 120 + hopY(t, 120, 8, i * .37 + r * .5), rr0 = 66;
@@ -343,16 +353,29 @@ function audience(g, t) {   // silhouettes of the studio audience across the bot
 }
 const SCENES = [S0, C1, S2, S3, C2, S5, S6, S7, C3, S9, S10, C4, S12, C5, S14, S15, S16, S17];
 
-function scene(g, t) {
-  const i = sceneAt(t), c = camAt(t);
-  g.save(); g.translate(540, 960); g.scale(c.z, c.z); g.translate(-c.cx, -c.cy);
+// one long studio: the sets stand side by side and the camera whips sideways from one to the next
+const WHIP = .15;
+function drawSet(g, i, t, dx) {
+  const c = camAt(clamp(t, CUTS[i], (CUTS[i + 1] ?? 99) - .001));
+  g.save(); g.translate(dx, 0); g.beginPath(); g.rect(0, 0, W, H); g.clip();
+  g.translate(540, 960); g.scale(c.z, c.z); g.translate(-c.cx, -c.cy);
   SCENES[i](g, t);
-  if (!CARDS.has(i)) audience(g, t);
+  audience(g, t);
   g.restore();
+}
+function scene(g, t) {
+  const j = CUTS.findIndex((c, k) => k > 0 && Math.abs(t - c) < WHIP);
+  if (j < 0) { drawSet(g, sceneAt(t), t, 0); return; }
+  const p = ease.inOutExpo(clamp((t - CUTS[j] + WHIP) / (2 * WHIP))), dx = -p * (W + 40);
+  drawSet(g, j - 1, t, dx); g.fillStyle = K.ol; g.fillRect(dx + W, 0, 40, H); drawSet(g, j, t, dx + W + 40);
+  // speed streaks while the frame travels
+  const v = Math.sin(Math.PI * p); if (v > .05) { g.save(); g.globalAlpha = .55 * v; g.strokeStyle = '#fff'; g.lineCap = 'round';
+    for (let k = 0; k < 14; k++) { const y = 120 + hash(k * 3.3 + j) * 1680, x = hash(k * 7.1 + j) * W, L = 200 + 400 * v; g.lineWidth = 6 + hash(k) * 10; g.beginPath(); g.moveTo(x, y); g.lineTo(x + L, y); g.stroke(); }
+    g.restore(); }
 }
 
 startShow({
   build: async () => { anchors(); },
   draw: (g, t) => scene(g, t),
-  overlay: (g, t) => { telop(g, t, { keys: KEYS, y: 1395, size: 70 }); flash(g, t, CUTS.slice(1), .07); },
+  overlay: (g, t) => { telop(g, t, { keys: KEYS, y: 1395, size: 70 });  },
 });

@@ -142,6 +142,7 @@ export function burst(g, t, t0, x, y, r = 120, col = K.yellow) {   // star + rin
   const u = (t - t0) / .32; if (u < 0 || u > 1) return;
   g.save(); g.translate(x, y);
   if (u < .5) { const s = backOut(u / .5) * (1 - u); g.save(); g.scale(s, s); inked(g, star(8, r * .9, r * .45), col, { lw: 7 }); g.restore(); }
+  g.strokeStyle = K.ol; g.lineWidth = 10 * (1 - u) + 8; g.beginPath(); g.arc(0, 0, r * (.5 + u), 0, Math.PI * 2); g.stroke();
   g.strokeStyle = K.white; g.lineWidth = 10 * (1 - u); g.beginPath(); g.arc(0, 0, r * (.5 + u), 0, Math.PI * 2); g.stroke();
   g.strokeStyle = K.ol; g.lineWidth = 8; g.lineCap = 'round';
   for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + .2, r0 = r * (.7 + u * .9), r1 = r0 + r * .45 * (1 - u); g.beginPath(); g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); g.stroke(); }
@@ -201,13 +202,13 @@ export function telop(g, t, o = {}) {
   for (let i = 0; i < CH.length; i++) { const s = CH[i][0].s - .1, nx = CH[i + 1], last = CH[i].at(-1).e;
     const e = nx ? (nx[0].s - .1 - last < 1.4 ? nx[0].s - .1 : last + .7) : last + .9; if (t >= s && t < e) { c = CH[i]; cs = s; break; } }
   if (!c) return;
-  const txts = c.map(w => w.w.replace(/\.\.\.$/, '…')), sp = size * .28, ws = txts.map(x => tw(g, x, size)), total = ws.reduce((a, b) => a + b, 0) + sp * (c.length - 1);
+  const txts = c.map(w => w.w.replace(/\.\.\.$/, '…')), sp = size * .44, ws = txts.map(x => tw(g, x, size)), total = ws.reduce((a, b) => a + b, 0) + sp * (c.length - 1);
   const pw = total + 70, ph = size * 1.42, s = .86 + .14 * popS(t, cs, .16);
   g.save(); g.translate(W / 2 + (o.dx ?? 0), y); g.scale(s, s);
   inked(g, rr(-pw / 2, -ph / 2, pw, ph, ph / 2), o.plate ?? K.ol, { lw: 0, sh: 0 });
   let x = -total / 2;
   c.forEach((w, i) => { const on = t >= w.s - .04, key = keys.has(w.w.toLowerCase().replace(/[^\w]/g, ''));
-    const act = on && t < w.e + .08, k = act ? 1.08 : 1;
+    const act = on && t < w.e + .08, k = 1;
     gtext(g, txts[i], x + ws[i] / 2, 3 - (act ? 4 : 0), size, { fill: on ? (key ? K.yellow : K.white) : 'rgba(255,255,255,.42)', stroke: on ? size * .14 : 0, strokeCol: K.ol, sx: k });
     x += ws[i] + sp; });
   g.restore();

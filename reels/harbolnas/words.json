@@ -4,24 +4,24 @@
   {
    "w": "Diskon",
    "s": 0.04,
-   "e": 0.65,
+   "e": 0.35,
    "p": 0
   },
   {
    "w": "11.11",
-   "s": 0.66,
-   "e": 0.92,
+   "s": 0.36,
+   "e": 0.88,
    "p": 0
   },
   {
    "w": "itu",
-   "s": 0.82,
-   "e": 1.1,
+   "s": 0.9,
+   "e": 1.0,
    "p": 0
   },
   {
    "w": "awalnya...",
-   "s": 1.1,
+   "s": 1.04,
    "e": 1.52,
    "p": 0
   },
@@ -608,5 +608,5 @@
    "p": 10
   }
  ],
- "manual_fix": "P5 '27' 16.73-17.30, 'toko.' 17.30-17.72, P6 'Hasilnya?' 18.02-18.60, P7 'toko online kita' 23.15-23.74: set from the voice.wav RMS envelope (whisper glued/misordered them)."
+ "manual_fix": "P5 '27' 16.73-17.30, 'toko.' 17.30-17.72, P6 'Hasilnya?' 18.02-18.60, P7 'toko online kita' 23.15-23.74: set from the voice.wav RMS envelope (whisper glued/misordered them).; P0 from the RMS envelope: Dis .04-.16, k-stop dip .20, kon .24-.35, 11.11 .36-.88, itu .90-1.0, awalnya 1.04 (whisper puts toko/online after kita at 23.7: wrong, audio is silent until 23.15)"
 }

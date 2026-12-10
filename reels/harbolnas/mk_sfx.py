@@ -33,7 +33,7 @@ a(T('sendiri-sendiri') + .02, 'boing', .25)
 # 2009
 a(T('Alibaba') - .02, 'boing', .25); a(T('peluang') - .01, 'ding', .25)
 a(T('Hari', 3) - .05, 'pop', .25); a(T('dijadiin'), 'swish', .16, .3); a(T('diskon', 2) - .02, 'stamp', .3)
-for i in range(27): a(T('Yang') + .1 + i * .027, 'pop', .07)
+for i in range(0, 27, 3): a(T('Yang') + .1 + i * .027, 'pop', .1)
 a(T('toko') + .05, 'boing', .2)
 # 50 juta
 a(T('Hasilnya?') + .05, 'pop', .25); a(T('Sekitar'), 'type', .15, .6); a(T('50 juta') + .35, 'kaching', .3); a(T('sehari.') - .02, 'stamp', .25)
@@ -43,7 +43,7 @@ a(T('kalah') - .02, 'stamp', .22); a(T('Cyber') - .02, 'boing', .22); a(T('Ameri
 a(T('Lahirlah') + .1, 'zip', .25); a(T('Harbolnas,') - .02, 'stamp', .3); a(T('12.12.') - .02, 'kaching', .28)
 # 2025 / 2026 bars
 a(T('transaksinya'), 'type', .14, .9); a(T('Rp36,4 triliun.') + .4, 'ding', .25)
-for i in range(7): a(T('seminggu') + i * .065, 'pop', .12)
+for i in range(0, 7, 2): a(T('seminggu') + i * .065, 'pop', .12)
 a(T('targetnya'), 'zip', .2); a(T('Rp40 triliun.') - .02, 'stamp', .28)
 # twist
 a(T('kembar') - .02, 'ding', .18); a(T('angka.', 2) - .02, 'boing', .25)
