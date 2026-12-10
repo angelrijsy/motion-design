@@ -7,7 +7,7 @@
   "drift": -0.001
  },
  "last_word_present": true,
- "film_duration": 39.533333,
+ "film_duration": 39.733333,
  "rows": [
   {
    "w": "Lo",
@@ -365,158 +365,158 @@
   },
   {
    "w": "J.CO.",
-   "caption": 28.1,
-   "audio": 28.1,
+   "caption": 28.3,
+   "audio": 28.3,
    "drift": 0.0
   },
   {
    "w": "Kedengerannya",
-   "caption": 29.32,
-   "audio": 29.32,
+   "caption": 29.52,
+   "audio": 29.52,
    "drift": 0.0
   },
   {
    "w": "Amerika",
-   "caption": 29.84,
-   "audio": 29.84,
+   "caption": 30.04,
+   "audio": 30.04,
    "drift": 0.0
   },
   {
    "w": "banget,",
-   "caption": 30.16,
-   "audio": 30.16,
-   "drift": -0.0
+   "caption": 30.36,
+   "audio": 30.36,
+   "drift": 0.0
   },
   {
    "w": "padahal",
-   "caption": 31.02,
-   "audio": 31.02,
+   "caption": 31.22,
+   "audio": 31.22,
    "drift": 0.0
   },
   {
    "w": "pendirinya",
-   "caption": 31.4,
-   "audio": 31.4,
-   "drift": 0.0
+   "caption": 31.6,
+   "audio": 31.6,
+   "drift": -0.0
   },
   {
    "w": "bos",
-   "caption": 31.88,
-   "audio": 31.88,
+   "caption": 32.08,
+   "audio": 32.08,
    "drift": 0.0
   },
   {
    "w": "salon",
-   "caption": 32.075,
-   "audio": 32.075,
-   "drift": -0.0
+   "caption": 32.275,
+   "audio": 32.275,
+   "drift": 0.0
   },
   {
    "w": "asal",
-   "caption": 32.4,
-   "audio": 32.4,
+   "caption": 32.6,
+   "audio": 32.6,
    "drift": 0.0
   },
   {
    "w": "Singkawang.",
-   "caption": 32.68,
-   "audio": 32.68,
+   "caption": 32.88,
+   "audio": 32.88,
    "drift": 0.0
   },
   {
    "w": "Gerai",
-   "caption": 33.8,
-   "audio": 33.8,
+   "caption": 34.0,
+   "audio": 34.0,
    "drift": 0.0
   },
   {
    "w": "pertamanya",
-   "caption": 34.12,
-   "audio": 34.12,
+   "caption": 34.32,
+   "audio": 34.32,
    "drift": 0.0
   },
   {
    "w": "buka",
-   "caption": 34.66,
-   "audio": 34.66,
+   "caption": 34.86,
+   "audio": 34.86,
    "drift": 0.0
   },
   {
    "w": "di",
-   "caption": 35.0,
-   "audio": 35.0,
-   "drift": 0.0
+   "caption": 35.2,
+   "audio": 35.2,
+   "drift": -0.0
   },
   {
    "w": "Tangerang.",
-   "caption": 35.1,
-   "audio": 35.1,
+   "caption": 35.3,
+   "audio": 35.3,
    "drift": 0.0
   },
   {
    "w": "Brand",
-   "caption": 36.15,
-   "audio": 36.15,
+   "caption": 36.35,
+   "audio": 36.35,
    "drift": 0.0
   },
   {
    "w": "apa",
-   "caption": 36.33,
-   "audio": 36.33,
+   "caption": 36.53,
+   "audio": 36.53,
    "drift": 0.0
   },
   {
    "w": "yang",
-   "caption": 36.57,
-   "audio": 36.57,
+   "caption": 36.77,
+   "audio": 36.77,
    "drift": -0.0
   },
   {
    "w": "dari",
-   "caption": 36.75,
-   "audio": 36.75,
+   "caption": 36.95,
+   "audio": 36.95,
    "drift": 0.0
   },
   {
    "w": "dulu",
-   "caption": 36.93,
-   "audio": 36.93,
+   "caption": 37.13,
+   "audio": 37.13,
    "drift": 0.0
   },
   {
    "w": "lo",
-   "caption": 37.17,
-   "audio": 37.17,
-   "drift": -0.0
+   "caption": 37.37,
+   "audio": 37.37,
+   "drift": 0.0
   },
   {
    "w": "kira",
-   "caption": 37.31,
-   "audio": 37.31,
-   "drift": -0.0
-  },
-  {
-   "w": "impor?",
    "caption": 37.51,
    "audio": 37.51,
    "drift": 0.0
   },
   {
-   "w": "Komen",
-   "caption": 38.34,
-   "audio": 38.34,
+   "w": "impor?",
+   "caption": 37.71,
+   "audio": 37.71,
    "drift": 0.0
   },
   {
-   "w": "di",
+   "w": "Komen",
    "caption": 38.54,
    "audio": 38.54,
    "drift": 0.0
   },
   {
+   "w": "di",
+   "caption": 38.74,
+   "audio": 38.74,
+   "drift": 0.0
+  },
+  {
    "w": "bawah.",
-   "caption": 38.78,
-   "audio": 38.78,
+   "caption": 38.98,
+   "audio": 38.98,
    "drift": 0.0
   }
  ],

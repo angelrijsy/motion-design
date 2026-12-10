@@ -26,7 +26,7 @@
   },
   {
    "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-5593314/kirain-dari-luar-negeri-ternyata-10-brand-ini-lokal-punya",
-   "proves": "SilverQueen 'bukan cokelat dari luar negeri' (full read, 2021)"
+   "proves": "Krisbow 'disangka dari luar negeri'; 'Krisbow sendiri merupakan member Kawan Lama Group yang juga menaungi Ace Hardware dan Informa'; Krisnandi Wibowo is the son of Kawan Lama founder Wong Jin; J.CO in the same 'dikira asing' list (full read incl. page 2, 4 Jun 2021; re-read Dec 2026)"
   },
   {
    "url": "https://www.cnbcindonesia.com/entrepreneur/20240108103248-25-503675/dikira-dari-jepang-restoran-ini-ternyata-made-in-indonesia",
@@ -66,7 +66,7 @@
   },
   {
    "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-5593314/kirain-dari-luar-negeri-ternyata-10-brand-ini-lokal-punya",
-   "proves": "Krisbow 'disangka dari luar negeri'; J.CO in the same 'dikira asing' list (full read, 2021)"
+   "proves": "Krisbow 'disangka dari luar negeri'; 'Krisbow sendiri merupakan member Kawan Lama Group yang juga menaungi Ace Hardware dan Informa'; Krisnandi Wibowo is the son of Kawan Lama founder Wong Jin; J.CO in the same 'dikira asing' list (full read incl. page 2, 4 Jun 2021; re-read Dec 2026)"
   },
   {
    "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-7344574/siapa-pemilik-j-co-donat-yang-sering-dikira-merek-asing-ini-orangnya",
@@ -79,9 +79,25 @@
   {
    "url": "https://finance.detik.com/sosok/d-6397539/kisah-johnny-andrean-bos-salon-di-balik-suksesnya-j-co-breadtalk",
    "proves": "Johnny Andrean described as 'bos salon' behind J.CO (headline)"
+  },
+  {
+   "url": "https://www.kawanlamagroup.com/en/brand/krisbow",
+   "proves": "Krisbow is a home brand of Kawan Lama Group (search snippet; page blocked from this session, Dec 2026)"
+  },
+  {
+   "url": "https://www.kawanlamagroup.com/en/pages/perjalanan-kami",
+   "proves": "Kawan Lama began in 1955 as a 3x3 m hardware shop in Glodok, Jakarta (search snippet; page blocked, Dec 2026)"
+  },
+  {
+   "url": "https://www.fortuneidn.com/business/luky/kuncoro-wibowo-kawan-lama-group-bertahan-di-tengah-ombak",
+   "proves": "'Bisnis Kawan Lama dimulai pada 1955 dari sebuah toko perkakas ... di Glodok, Jakarta Pusat' (search snippet; page blocked, Dec 2026)"
+  },
+  {
+   "url": "https://industri.kontan.co.id/news/kawan-lama-belum-akan-tambah-brand-ritel-baru",
+   "proves": "Krisbow named as Kawan Lama's private brand for industrial customers (search snippet; page returned 403, 2018 article)"
   }
  ],
- "notes": "Part 3 v2, user's structure: lines 1-4 are the user's. Reveal = J.CO (user pick). List = Bimoli, Polygon, Krisbow (user pick); Bimoli and Krisbow (both acronym gags) are split by Polygon so the joke doesn't repeat back to back. Guards: J.CO founding year conflicts (2005 vs 2006) so no year; first outlet Tangerang per CNBC + Wikipedia. Krisbow: sources disagree whether Krisnandi is the founder's son or brother, so the line only gives the name. Polygon: only the US+Europe export claim (2 full reads), not the 40% figure (single source). Bimoli: no year, no market share. Optional boycott line rests on one outlet (CNBC) and needs a second source before voice. v3 (user-locked script): boycott line dropped; SilverQueen line shortened by the user. Visual v1: end overview stamps 'SEMUA LAHIR DI INDONESIA'. Visual v4: changed to 'SEMUA MULAI DI INDONESIA' because HokBen's founder bought a Japanese licence (CNBC), so 'lahir' overclaims; every brand started (first factory, outlet or company) in Indonesia per the sources above. The recap shows each logo with its city (Krisbow with its namesake, no city is sourced). Not 'lokal' (SilverQueen owner group is Singapore-HQ).",
+ "notes": "Part 3 v2, user's structure: lines 1-4 are the user's. Reveal = J.CO (user pick). List = Bimoli, Polygon, Krisbow (user pick); Bimoli and Krisbow (both acronym gags) are split by Polygon so the joke doesn't repeat back to back. Guards: J.CO founding year conflicts (2005 vs 2006) so no year; first outlet Tangerang per CNBC + Wikipedia. Krisbow: sources disagree whether Krisnandi is the founder's son or brother, so the line only gives the name. Polygon: only the US+Europe export claim (2 full reads), not the 40% figure (single source). Bimoli: no year, no market share. Optional boycott line rests on one outlet (CNBC) and needs a second source before voice. v3 (user-locked script): boycott line dropped; SilverQueen line shortened by the user. Visual v1: end overview stamps 'SEMUA LAHIR DI INDONESIA'. Visual v4: changed to 'SEMUA MULAI DI INDONESIA' because HokBen's founder bought a Japanese licence (CNBC), so 'lahir' overclaims; every brand started (first factory, outlet or company) in Indonesia per the sources above. The recap shows each logo with its city (Krisbow with its namesake, no city is sourced). Not 'lokal' (SilverQueen owner group is Singapore-HQ). Feedback v2 (Dec 2026): recap labels Krisbow 'JAKARTA' at the client's request; it rests on Krisbow being a Kawan Lama Group brand (detik, full read) and Kawan Lama starting in Glodok, Jakarta in 1955 (Kawan Lama's own milestones page, Fortune IDN, Warta Ekonomi: consistent, but snippet level only, pages blocked from this session). Bimoli labelled 'BITUNG · MANADO' (the cities the name stands for) rather than implying the brand started in Bitung.",
  "voice": {
   "engine": "edge",
   "edge_voice": "id-ID-ArdiNeural",

@@ -41,12 +41,11 @@ add(T("asalnya"), "pop", .14); add(T("bukan"), "stamp", .26); add(T("impor", 2),
 add(T("diekspor") + .05, "stamp", .42); add(T("amerika"), "pop", .18); add(T("amerika") + .05, "ding", .08); add(T("eropa"), "pop", .18)
 # Krisbow: whip to the deck, lift, name tag, rip on Indo, KRIS / BOW ticks, KRIS + BOW pop
 add(T("krisbow") - .35 + .2, "whoosh", .3, len=.45); add(T("singkatan", 2), "stamp", .24); add(T("indo") + .05, "zip", .28)
-add(T("krisnandi"), "pop", .14); add(T("wibowo") + .1, "pop", .14); add(E("wibowo") + .15, "boing", .14)
+add(T("krisnandi"), "pop", .14); add(T("wibowo") + .1, "pop", .14)
 # J.CO: camera to the ? card, disguise sticks on, flip on Je, hit + ding on Ko, hat drop, hat off, salon snip, fly, pin, rip
 add(T("terus") - .3 + .2, "whoosh", .3, len=.45); add(T("nyamar"), "boing", .16)
 add(T("jco") - .02, "whoosh", .18, len=.25); add(T("jco") + .5, "stamp", .38); add(T("jco") + .55, "ding", .18)
 add(T("amerika", 2), "pop", .2); add(T("padahal"), "swish", .2, len=.4)
-add(T("pendirinya"), "pop", .12); add(T("salon"), "type", .2, len=.3)
 add(T("asal") - .05 + .3, "whoosh", .34, len=.6); add(T("singkawang") + .15, "stamp", .32); add(T("singkawang") + .3, "zip", .3)
 # Tangerang: thread, shop pops, yank, pin
 add(T("gerai") - .05, "zip", .2); add(T("buka", 2) - .05, "pop", .3); add(T("buka", 2) + .25, "whoosh", .4, len=.6); add(T("tangerang"), "stamp", .42)

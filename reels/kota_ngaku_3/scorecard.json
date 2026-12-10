@@ -1,16 +1,16 @@
 {
-  "rounds": 8,
+  "rounds": 12,
   "scores": {
     "hook_2s": 8,
     "story_twist": 7,
-    "truth_labels": 9,
-    "motion_craft": 8,
+    "truth_labels": 7,
+    "motion_craft": 7,
     "camera_one_take": 8,
-    "every_2s_new": 7,
+    "every_2s_new": 8,
     "readability": 8,
     "style_consistency": 9,
     "audio_mix": 8,
-    "ending": 8
+    "ending": 7
   },
   "evidence": [
     "judge/t000.00.png",
@@ -32,7 +32,12 @@
     "r5 (fresh judge, avg 7.5): repeated framings, Krisbow shown twice at the end, HokBen cut at the end, Singkawang label covered -> camera pushes on the hook, 1985 and EKSPOR beats; Krisbow map card collected into the recap; end camera fits HokBen..Polygon; label offsets",
     "r6 (fresh judge, avg 7.7): bike and parked SilverQueen in the caption band, crowded end frame, off-style KRIS+BOW font -> end map washed back to paper so recap + big DIKIRA IMPOR card + arrow carry the payoff; SilverQueen pin nudged south; KRIS+BOW as a stamp",
     "r7 (fresh judge, avg 7.7, ending 8): J.CO 28-32 s same framing, KRIS+BOW touching '?' card, recap labels on panel border, Krisbow recap label unsourced -> push on 'Amerika', pull on 'salon'; Polygon whip on its caption; 'MEREK LOKAL' (detik 'lokal punya')",
-    "r8 (fresh judge, avg 8.0, none under 7): remaining notes are the list-like structure (locked script), near-repeat framings at t000/t002 and t008/t010, route line behind the caption at t034"
+    "r8 (fresh judge, avg 8.0, none under 7): remaining notes are the list-like structure (locked script), near-repeat framings at t000/t002 and t008/t010, route line behind the caption at t034",
+    "client feedback v2: IG safe zone (captions moved from y 1650 to 1385, world remapped x0.85 into the safe area, page enlarged), US/EU flags on the signposts, tight black box behind the Krisbow logo, creaky 'J' in J.CO smoothed (jitter .112 -> .016), 0.2 s pause before J.CO, KRIS + BOW stamp and scissors/comb removed, Krisbow recap city JAKARTA",
+    "r9 (fresh judge, avg 7.3): Krisbow JAKARTA unsourced in notes, Bimoli BITUNG an inference, PART 3 in the top zone -> Kawan Lama sources added, Bimoli 'BITUNG · MANADO', PART 3 moved, '?' card off the name strip, labels a little larger",
+    "r10 (avg 7.5): repeated framing at Krisbow and J.CO, HokBen courier headless, Polygon whip late -> push on 'Krisnandi', pull-out on 'bos salon', held card raised, faster whip; detik re-read confirms Krisbow is a Kawan Lama Group brand",
+    "r11 (avg 7.3): AMERIKA sign over SIDOARJO and in the button column, '?' card past the right margin, ghost SilverQueen at the end -> camera shifts, SIDOARJO label hidden when the signs come in, stronger end wash",
+    "r12 (avg 7.7, none under 7): remaining notes are the client-requested Krisbow JAKARTA label (Kawan Lama's Glodok origin is snippet-level only), EU flag for Eropa, list structure + CTA (locked), pinned cards in the bottom zone as background. Stopped iterating: scores move about +-0.5 between judges on the same cut"
   ],
-  "gaps": "Story plays as a list with J.CO as climax and ends on a CTA (locked script). Krisbow has no sourced city, so it floats in the sea and reads 'MEREK LOKAL' on the recap. Near-repeat framings remain at 0-2 s and 8-10 s. The overview cannot show Sulawesi and Java together at a readable size, so the end leans on the recap panel."
+  "gaps": "Gate needs avg 8; last fresh judge gave 7.7 (round 8 of the previous cut gave 8.0). Story plays as a list with J.CO as climax and ends on a CTA (locked script). Krisbow's JAKARTA rests on Kawan Lama starting in Glodok, Jakarta (snippet-level sources; the pages are blocked from this session); detik (full read) only confirms Krisbow is a Kawan Lama brand. Krisbow is never pinned to a city on the map itself."
 }
