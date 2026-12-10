@@ -209,7 +209,7 @@ export function telop(g, t, o = {}) {
   let x = -total / 2;
   c.forEach((w, i) => { const on = t >= w.s - .04, key = keys.has(w.w.toLowerCase().replace(/[^\w]/g, ''));
     const act = on && t < w.e + .08, k = 1;
-    gtext(g, txts[i], x + ws[i] / 2, 3 - (act ? 4 : 0), size, { fill: on ? (key ? K.yellow : K.white) : 'rgba(255,255,255,.42)', stroke: on ? size * .14 : 0, strokeCol: K.ol, sx: k });
+    gtext(g, txts[i], x + ws[i] / 2, 3 - (act ? 4 : 0), size, { fill: on ? (key ? K.yellow : K.white) : 'rgba(255,255,255,.62)', stroke: on ? size * .14 : 0, strokeCol: K.ol, sx: k });
     x += ws[i] + sp; });
   g.restore();
 }

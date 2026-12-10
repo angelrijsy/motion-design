@@ -116,7 +116,7 @@ def _match(target, heard, t0=0.0):
     return out, sm.ratio()
 
 
-def align_whisper(wav, text, lang, segments=None):
+def align_whisper(wav, text, lang, segments=None, onset_wav=None):
     """Forced alignment with faster-whisper on the FINAL audio. segments = [(start_s, end_s, n_words), ...] (e.g. the
     passage boundaries voice_edge.py writes): each passage is transcribed on its own short clip, far more robust
     than one long pass (long passes drift and skip)."""
@@ -136,6 +136,9 @@ def align_whisper(wav, text, lang, segments=None):
         print(f"whisper per-passage match ratio {np.mean(rs):.3f} (min {min(rs):.3f})")
     else:
         out, r = _match(target, hear(x)); print(f"whisper match ratio {r:.3f} (below 0.9: fix numbers/brand names, re-run)")
+    if onset_wav is not None:  # snap onsets on the dry voice stem: a music bed in the pauses fools the silence threshold
+        y, sr2 = sf.read(str(onset_wav), dtype="float32"); y = y if y.ndim == 1 else y.mean(1)
+        x = resample_poly(y, 16000, sr2).astype(np.float32) if sr2 != 16000 else y
     return snap_onsets(x, 16000, out), None
 
 

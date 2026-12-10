@@ -85,6 +85,8 @@ voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 win = int(.05 * SR)
 venv = np.sqrt(np.convolve(voice ** 2, np.ones(win) / win, 'same'))
 speech = venv > .02
+hold = int(.4 * SR)   # keep the duck through short pauses: no pumping between words
+speech = np.convolve(speech.astype(float), np.r_[np.zeros(hold), np.ones(hold + 1)], 'same') > 0
 # smooth the duck gain (attack 40 ms, release 250 ms)
 g = np.where(speech, 10 ** (-6 / 20), 1.)
 sm = np.empty_like(g); cur = 1.
@@ -106,10 +108,10 @@ mix = np.pad(mix, (0, max(0, N - len(mix))))[:N]
 out = mix + music
 sf.write(D / 'mix_music_raw.wav', out, SR)
 
-# two-pass loudnorm to about -14 LUFS / -1.5 dBTP
+# gentle de-ess (judge r5: 's' peaks at -3.7 dBFS), then two-pass loudnorm to about -14 LUFS / -1.5 dBTP
 def ln(extra):
     return subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', str(D / 'mix_music_raw.wav'), '-af',
-                           'loudnorm=I=-14:TP=-1.5:LRA=11' + extra, '-ar', str(SR)] +
+                           'highshelf=f=7000:g=-3,loudnorm=I=-14:TP=-1.5:LRA=11' + extra, '-ar', str(SR)] +
                           (['-f', 'null', '-'] if 'print' in extra else [str(D / 'mix.wav'), '-y']),
                           capture_output=True, text=True)
 r = ln(':print_format=json')

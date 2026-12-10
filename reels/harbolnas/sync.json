@@ -1,19 +1,19 @@
 {
- "max_abs_drift": 0.15,
+ "max_abs_drift": 0.132,
  "worst": {
-  "w": "Yang",
-  "caption": 16.22,
-  "audio": 16.07,
-  "drift": -0.15
+  "w": "toko.",
+  "caption": 17.3,
+  "audio": 17.432,
+  "drift": 0.132
  },
  "last_word_present": true,
- "film_duration": 45.567,
+ "film_duration": 45.167,
  "rows": [
   {
    "w": "Diskon",
    "caption": 0.04,
-   "audio": 0.0,
-   "drift": -0.04
+   "audio": 0.04,
+   "drift": 0.0
   },
   {
    "w": "11.11",
@@ -48,8 +48,8 @@
   {
    "w": "Konon",
    "caption": 2.79,
-   "audio": 2.68,
-   "drift": -0.11
+   "audio": 2.79,
+   "drift": 0.0
   },
   {
    "w": "tahun",
@@ -66,8 +66,8 @@
   {
    "w": "mahasiswa",
    "caption": 4.77,
-   "audio": 4.76,
-   "drift": -0.01
+   "audio": 4.77,
+   "drift": 0.0
   },
   {
    "w": "di",
@@ -114,8 +114,8 @@
   {
    "w": "Soalnya",
    "caption": 7.63,
-   "audio": 7.5,
-   "drift": -0.13
+   "audio": 7.63,
+   "drift": 0.0
   },
   {
    "w": "angka",
@@ -132,8 +132,8 @@
   {
    "w": "kayak",
    "caption": 8.537,
-   "audio": 8.537,
-   "drift": -0.0
+   "audio": 8.557,
+   "drift": 0.02
   },
   {
    "w": "empat",
@@ -156,8 +156,8 @@
   {
    "w": "Berdiri",
    "caption": 10.03,
-   "audio": 9.91,
-   "drift": -0.12
+   "audio": 10.03,
+   "drift": 0.0
   },
   {
    "w": "sendiri-sendiri.",
@@ -168,8 +168,8 @@
   {
    "w": "Tahun",
    "caption": 11.54,
-   "audio": 11.52,
-   "drift": -0.02
+   "audio": 11.54,
+   "drift": 0.0
   },
   {
    "w": "2009,",
@@ -180,8 +180,8 @@
   {
    "w": "Alibaba",
    "caption": 12.88,
-   "audio": 12.85,
-   "drift": -0.03
+   "audio": 12.88,
+   "drift": 0.0
   },
   {
    "w": "lihat",
@@ -198,8 +198,8 @@
   {
    "w": "Hari",
    "caption": 14.28,
-   "audio": 14.2,
-   "drift": -0.08
+   "audio": 14.28,
+   "drift": 0.0
   },
   {
    "w": "Jomblo",
@@ -228,8 +228,8 @@
   {
    "w": "Yang",
    "caption": 16.22,
-   "audio": 16.07,
-   "drift": -0.15
+   "audio": 16.22,
+   "drift": 0.0
   },
   {
    "w": "ikut",
@@ -246,8 +246,8 @@
   {
    "w": "27",
    "caption": 16.732,
-   "audio": 16.752,
-   "drift": 0.02
+   "audio": 16.732,
+   "drift": 0.0
   },
   {
    "w": "toko.",
@@ -258,8 +258,8 @@
   {
    "w": "Hasilnya?",
    "caption": 18.02,
-   "audio": 17.95,
-   "drift": -0.07
+   "audio": 18.05,
+   "drift": 0.03
   },
   {
    "w": "Sekitar",
@@ -306,8 +306,8 @@
   {
    "w": "toko",
    "caption": 23.15,
-   "audio": 23.061,
-   "drift": -0.089
+   "audio": 23.18,
+   "drift": 0.03
   },
   {
    "w": "online",
@@ -354,8 +354,8 @@
   {
    "w": "Monday",
    "caption": 24.681,
-   "audio": 24.71,
-   "drift": 0.029
+   "audio": 24.76,
+   "drift": 0.079
   },
   {
    "w": "Amerika.",
@@ -390,8 +390,8 @@
   {
    "w": "Tahun",
    "caption": 28.58,
-   "audio": 28.456,
-   "drift": -0.124
+   "audio": 28.58,
+   "drift": 0.0
   },
   {
    "w": "lalu,",
@@ -402,8 +402,8 @@
   {
    "w": "transaksinya",
    "caption": 29.51,
-   "audio": 29.46,
-   "drift": -0.05
+   "audio": 29.51,
+   "drift": 0.0
   },
   {
    "w": "Rp36,4 triliun.",
@@ -438,14 +438,14 @@
   {
    "w": "lagi.",
    "caption": 33.391,
-   "audio": 33.371,
-   "drift": -0.02
+   "audio": 33.38,
+   "drift": -0.011
   },
   {
    "w": "Sekarang",
    "caption": 34.13,
-   "audio": 34.031,
-   "drift": -0.099
+   "audio": 34.13,
+   "drift": 0.0
   },
   {
    "w": "seminggu",
@@ -462,8 +462,8 @@
   {
    "w": "targetnya",
    "caption": 35.39,
-   "audio": 35.35,
-   "drift": -0.04
+   "audio": 35.39,
+   "drift": 0.0
   },
   {
    "w": "Rp40 triliun.",
@@ -510,8 +510,8 @@
   {
    "w": "Yang",
    "caption": 39.14,
-   "audio": 39.1,
-   "drift": -0.04
+   "audio": 39.14,
+   "drift": 0.0
   },
   {
    "w": "bikin",
@@ -564,8 +564,8 @@
   {
    "w": "Jadi",
    "caption": 41.61,
-   "audio": 41.52,
-   "drift": -0.09
+   "audio": 41.61,
+   "drift": 0.0
   },
   {
    "w": "lo",
@@ -600,8 +600,8 @@
   {
    "w": "karena",
    "caption": 43.41,
-   "audio": 43.4,
-   "drift": -0.01
+   "audio": 43.41,
+   "drift": 0.0
   },
   {
    "w": "tanggalnya",

@@ -60,7 +60,7 @@ function card(g, t, t0, o) {   // full-bleed round card: set colour + stripes, c
   g.restore();
   if (s > .5) { g.save(); g.translate(540, y - 150); g.scale(s, s); gtext(g, o.title, 0, 0, o.titleSize ?? 104, { fill: o.titleCol ?? K.white }); g.restore();
     gpop(g, t, (o.yearT ?? t0 + .35) - o.year.length * .045 - .12, o.year, 540, y + 90, o.yearSize ?? 230, { fill: o.hue, stroke: 36, gap: .045 }); }
-  if (o.sub && t > (o.subT ?? t0 + .3)) gtext(g, o.sub, 540, y + 248, 46, { fill: K.ol, stroke: 0, w: 600 });
+  if (o.sub && t > (o.subT ?? t0 + .3)) gtext(g, o.sub, 540, y + 248, 50, { fill: K.ol, stroke: 0, w: 800 });
 }
 function signBoard(g, x, y, w, h, txt, o = {}) {   // a cream board on two poles
   g.save(); g.translate(x, y); if (o.s != null) g.scale(o.s, o.s); if (o.rot) g.rotate(o.rot);
@@ -279,7 +279,7 @@ function bars(g, t, mode) {   // shared chart for 2025 and the 2026 target
   const MAX = 44;
   gtext(g, '2024', 260, FL + 46, 44, { fill: K.white, stroke: 10 }); bar(g, 260, 190, 31.2, MAX, K.gray);
   gtext(g, 'Rp31,2 T', 260, FL - 600 * 31.2 / MAX - 44, 46, { fill: K.white, stroke: 10 });
-  const g25 = mode === 0 ? ease.out(clamp((t - A.transaksinya) / (A.rp364 - .1 - A.transaksinya))) : 1;
+  const g25 = mode === 0 ? ease.out(clamp((t - A.rp364 + .38) / .34)) : 1;   // hold, then grow fast so 2025 never reads lower than 2024
   gtext(g, '2025', 540, FL + 46, 44, { fill: K.white, stroke: 10 }); bar(g, 540, 190, 36.4 * g25, MAX, K.yellow);
   if (g25 > .02) gtext(g, `Rp${(36.4 * g25).toFixed(1).replace('.', ',')} T`, 540, FL - 600 * 36.4 * g25 / MAX - 46, 54, { fill: K.yellow, stroke: 12 });
   if (mode === 1) { const k = clamp((t - A.targetnya) / .4);
