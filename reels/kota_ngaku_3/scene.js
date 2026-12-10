@@ -53,11 +53,11 @@ function timing() {
 function plans() {
   const k = K, hov = (dx, dy) => [DECK[0] + dx, DECK[1] + dy];
   return {
-    SILVERQUEEN: { lift: k.sq.lift, hover: [1070, 1070], fly0: k.sq.fly0, land: k.sq.land, rip: k.sq.rip, to: SPOT.SILVERQUEEN, big: 60, size: 54 },
-    HOKBEN: { lift: k.hb.lift, hover: null, fly0: k.hb.fly0 - .45, land: k.hb.land, rip: k.hb.rip, to: SPOT.HOKBEN, size: 54 },
-    BIMOLI: { lift: k.bm.lift, hover: null, fly0: k.bm.whip0, land: k.bm.land, rip: k.bm.rip, to: SPOT.BIMOLI, size: 54, arc: -900 },
-    POLYGON: { lift: k.pg.lift, hover: null, fly0: k.pg.whip0, land: k.pg.land, rip: k.pg.rip, to: SPOT.POLYGON, size: 54, arc: -500 },
-    KRISBOW: { lift: k.kb.lift, hover: null, fly0: k.kb.lift + .05, land: k.kb.lift + .5, rip: k.kb.rip, to: SPOT.KRISBOW, size: 66 },
+    SILVERQUEEN: { lift: k.sq.lift, hover: [1070, 1070], fly0: k.sq.fly0, land: k.sq.land, rip: k.sq.rip, to: SPOT.SILVERQUEEN, big: 76, size: 66 },
+    HOKBEN: { lift: k.hb.lift, hover: null, fly0: k.hb.fly0 - .45, land: k.hb.land, rip: k.hb.rip, to: SPOT.HOKBEN, size: 66 },
+    BIMOLI: { lift: k.bm.lift, hover: null, fly0: k.bm.whip0, land: k.bm.land, rip: k.bm.rip, to: SPOT.BIMOLI, size: 66, arc: -900 },
+    POLYGON: { lift: k.pg.lift, hover: null, fly0: k.pg.whip0, land: k.pg.land, rip: k.pg.rip, to: SPOT.POLYGON, size: 66, arc: -500 },
+    KRISBOW: { lift: k.kb.lift, hover: null, fly0: k.kb.lift + .05, land: k.kb.lift + .5, rip: k.kb.rip, to: SPOT.KRISBOW, size: 80 },
   };
 }
 let PLAN = {};
@@ -186,17 +186,17 @@ function cardState(name, t) {
   const i = BR.indexOf(name), H0 = K.hook, P = PLAN[name];
   const [gx, gy] = deckSlot(i), gat = C.eOut5(clamp((t - H0.gather - i * .04) / .32));
   const dx = DECK[0] + (i - 2) * 4, dy = DECK[1] - (4 - i) * 6;    // SILVERQUEEN ends on top
-  let x = lerp(gx, dx, gat), y = lerp(gy, dy, gat), size = 44, h = 0, rot = lerp(i % 2 ? .04 : -.04, (i - 2) * .03, gat), z = 0;
+  let x = lerp(gx, dx, gat), y = lerp(gy, dy, gat), size = 54, h = 0, rot = lerp(i % 2 ? .04 : -.04, (i - 2) * .03, gat), z = 0;
   const wob = t > H0.ngaku - .05 && t < H0.gather ? .06 * Math.sin((t - H0.ngaku) * 18 + i * 1.7) * Math.exp(-(t - H0.ngaku) * 2) : 0; rot += wob;
   if (t < P.lift) return { x, y, size, h, rot, z, stage: 'deck' };
   const lift = C.eOut5(clamp((t - P.lift) / .3));
   let ox = x, oy = y;
-  if (P.hover) { x = lerp(ox, P.hover[0], lift); y = lerp(oy, P.hover[1], lift); size = lerp(44, P.big, lift); h = .6 * lift; rot = lerp(rot, -.03, lift); ox = P.hover[0]; oy = P.hover[1]; }
+  if (P.hover) { x = lerp(ox, P.hover[0], lift); y = lerp(oy, P.hover[1], lift); size = lerp(54, P.big, lift); h = .6 * lift; rot = lerp(rot, -.03, lift); ox = P.hover[0]; oy = P.hover[1]; }
   else { y -= 60 * lift; h = .5 * lift; oy = y; }
   z = 1;
   if (t < P.fly0) return { x, y, size, h, rot, z, stage: 'lift' };
   const u = prog(t, P.fly0, P.land, ease.inOut);
-  if (u < 1) { const arc = P.arc ?? -260; return { x: lerp(ox, P.to[0], u), y: lerp(oy, P.to[1], u) + arc * Math.sin(u * Math.PI), size: lerp(P.hover ? P.big : 44, P.size, u), h: Math.max(.2, Math.sin(u * Math.PI) * .9), rot: lerp(-.03, P.rot ?? -.03, u) + .25 * Math.sin(u * Math.PI), z: 1, stage: 'fly' }; }
+  if (u < 1) { const arc = P.arc ?? -260; return { x: lerp(ox, P.to[0], u), y: lerp(oy, P.to[1], u) + arc * Math.sin(u * Math.PI), size: lerp(P.hover ? P.big : 54, P.size, u), h: Math.max(.2, Math.sin(u * Math.PI) * .9), rot: lerp(-.03, P.rot ?? -.03, u) + .25 * Math.sin(u * Math.PI), z: 1, stage: 'fly' }; }
   const s = C.slap(t, P.land + .001, .001), land = t - P.land, sq = land < .25 ? .14 * (1 - C.eOut5(land / .25)) : 0;
   return { x: P.to[0], y: P.to[1], size: P.size * (1 + sq), h: 0, rot: P.rot ?? -.03, z: 1, stage: 'pinned' };
 }
@@ -235,8 +235,8 @@ function drawJakarta(g, t) {
   if (t >= PLAN.HOKBEN.land) {
     const S = SPOT.HOKBEN, bob = 10 * Math.sin(C.step(t) * 5), land = t - PLAN.HOKBEN.land, sq = land < .25 ? .14 * (1 - C.eOut5(land / .25)) : 0;
     const cy = S[1] - 30 * pf + bob - 34 * hop(t, K.end.hops[1], .34);
-    card(g, S[0], cy, 'HOKBEN', 0, { size: 54 * (1 + sq), rot: -.04, pin: false });
-    const d = dims('HOKBEN', 54); cardTag(g, t, S[0], cy, d.w / 2, d.h / 2, -.04, K.hook.tags + .07, PLAN.HOKBEN.rip, 2);
+    card(g, S[0], cy, 'HOKBEN', 0, { size: 66 * (1 + sq), rot: -.04, pin: false });
+    const d = dims('HOKBEN', 66); cardTag(g, t, S[0], cy, d.w / 2, d.h / 2, -.04, K.hook.tags + .07, PLAN.HOKBEN.rip, 2);
     C.inkBurst(g, S[0], cy, t, PLAN.HOKBEN.land, d.w * .55, 12, 5);
   }
 }
@@ -244,7 +244,7 @@ function drawJakarta(g, t) {
 function hokbenPinned(g, t) {
   if (t <= K.bm.whip0 + .8) return; const S = SPOT.HOKBEN;
   threadTo(g, t, 0, XY.jakarta[0], XY.jakarta[1], S[0], S[1] + 60);
-  card(g, S[0], S[1] - 34 * hop(t, K.end.hops[1], .34), 'HOKBEN', 0, { size: 54, rot: -.04 });
+  card(g, S[0], S[1] - 34 * hop(t, K.end.hops[1], .34), 'HOKBEN', 0, { size: 66, rot: -.04 });
 }
 
 // ---------------- props ----------------
@@ -319,7 +319,7 @@ function mystery(g, t) {
   const f = 1 - prog(t, J.flip, J.flip + .22, ease.inOut);
   const wob = t >= J.dis - .1 && t < J.flip ? .1 * Math.sin((t - J.dis) * 16) * clamp((t - J.dis + .1) * 4) : 0;
   const hit = t >= J.hit ? 1 + .25 * (1 - C.eOut5(clamp((t - J.hit) / .3))) : 1;
-  let size = lerp(44, 56, gat); if (t >= J.cam) size = lerp(56, 62, prog(t, J.cam, J.cam + .4)); if (t >= J.flip) size = 76 * hit;
+  let size = lerp(54, 60, gat); if (t >= J.cam) size = lerp(56, 62, prog(t, J.cam, J.cam + .4)); if (t >= J.flip) size = 76 * hit;
   const rot = -.04 + wob, s0 = C.slap(t, 0, .16), hh = .4 * Math.sin(f * Math.PI);
   card(g, x, y, MYST, f, { size, sc: s0.sc || 1, h: Math.max(s0.h || 0, hh), rot, pin: hh < .05 });
   // 'nipu': red ring on the hidden card
@@ -344,10 +344,10 @@ function mystery(g, t) {
 function jcoCard(g, t) {
   const J = K.jc, S = SPOT; if (t < J.fly0) return;
   let x, y, h = 0, size = 76;
-  if (t < J.land) { const u = prog(t, J.fly0, J.land, ease.inOut); x = lerp(MYS[0], S.JCO1[0], u); y = lerp(MYS[1], S.JCO1[1], u) - 260 * Math.sin(u * Math.PI); h = Math.sin(u * Math.PI) * .9; size = lerp(76, 58, u); }
-  else if (t < J.yank0) { const tug = t >= J.thread + .3 ? Math.sin((t - J.thread) * 40) * 6 * prog(t, J.thread + .3, J.yank0) : 0; x = S.JCO1[0] + tug; y = S.JCO1[1]; size = 58; }
-  else if (t < J.yank1) { const u = prog(t, J.yank0, J.yank1, ease.inOutExpo); x = lerp(S.JCO1[0], S.JCO2[0], u); y = lerp(S.JCO1[1], S.JCO2[1], u); h = Math.sin(u * Math.PI) * .9; size = 58; }
-  else { x = S.JCO2[0]; y = S.JCO2[1] - 34 * hop(t, K.end.hops[5], .34); size = 58; }
+  if (t < J.land) { const u = prog(t, J.fly0, J.land, ease.inOut); x = lerp(MYS[0], S.JCO1[0], u); y = lerp(MYS[1], S.JCO1[1], u) - 260 * Math.sin(u * Math.PI); h = Math.sin(u * Math.PI) * .9; size = lerp(76, 68, u); }
+  else if (t < J.yank0) { const tug = t >= J.thread + .3 ? Math.sin((t - J.thread) * 40) * 6 * prog(t, J.thread + .3, J.yank0) : 0; x = S.JCO1[0] + tug; y = S.JCO1[1]; size = 68; }
+  else if (t < J.yank1) { const u = prog(t, J.yank0, J.yank1, ease.inOutExpo); x = lerp(S.JCO1[0], S.JCO2[0], u); y = lerp(S.JCO1[1], S.JCO2[1], u); h = Math.sin(u * Math.PI) * .9; size = 68; }
+  else { x = S.JCO2[0]; y = S.JCO2[1] - 34 * hop(t, K.end.hops[5], .34); size = 68; }
   const land = t >= J.yank1 ? t - J.yank1 : t >= J.land ? t - J.land : 9, sq = land < .25 ? .14 * (1 - C.eOut5(land / .25)) : 0;
   card(g, x, y, MYST, 0, { size: size * (1 + sq), h, rot: -.04, pin: h < .05 });
   const d = dims(MYST, size); cardTag(g, t, x, y, d.w / 2, d.h / 2, -.04, 0, J.rip, 6);
