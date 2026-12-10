@@ -6,7 +6,7 @@
  "passages": [
   "{Khong|Kong} Guan itu aneh! Udah isi kalengnya rengginang, bapaknya pun ngilang!",
   "Netizen sibuk bikin meme dan teori, padahal pelukisnya pernah ditanya loh soal bapaknya.",
-  "Nggak ada alasan khusus sih, kata Bernardus {Prasodjo,|Prasojo,} pelukisnya.",
+  "Nggak ada alasan khusus sih. Kata Bernardus {Prasodjo,|Prasojo,} pelukisnya.",
   "\"Yang penting ada ibunya... karena yang belanja ibunya.\"",
   "Jadi ibunya sengaja dilukis. Bapaknya? Nggak ikut dilukis.",
   "Rengginang juga bukan ide {Khong|Kong} Guan. Itu emak-emak, yang sayang buang kalengnya.",
@@ -40,6 +40,9 @@
     "cap": 0.5
    },
    "8": {
+    "cap": 0.4
+   },
+   "2": {
     "cap": 0.4
    }
   },

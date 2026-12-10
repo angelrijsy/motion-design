@@ -1,16 +1,16 @@
 {
- "rounds": 6,
+ "rounds": 8,
  "scores": {
   "hook_2s": 8,
   "story_twist": 7,
   "truth_labels": 8,
-  "motion_craft": 7,
-  "camera_one_take": 7,
+  "motion_craft": 6,
+  "camera_one_take": 6,
   "every_2s_new": 8,
-  "readability": 7,
+  "readability": 8,
   "style_consistency": 8,
   "audio_mix": 8,
-  "ending": 8
+  "ending": 7
  },
  "evidence": [
   "judge/t000.00.png",
@@ -29,7 +29,10 @@
   "r4 7.2: readability 6 (sih/BELANJA at edges, credit under caption) -> safe margins, credit moved, ghost dad on a pale patch, 'bapaknya?' + arrow on frame 0",
   "r5 7.6, none below 7.",
   "client round: real rengginang photo pieces (detikFood/Istimewa 2020) replace the drawn ones; credits only on each photo's first scene; 'aneh!' re-voiced (only passage 1 changed); everything 8% smaller and 30 px higher + captions at y 1398, cx 490 to stay inside the Reels safe zone",
-  "r6 7.6, none below 7 -> fixed after scoring (not re-judged): rengginang credit done before 2 s, 'isi meme' clear of notes, darker caption ghost words, P4 push 1.2 -> 1.12, P7 figures no longer peek in before the cut, lighter piece shadows"
+  "r6 7.6, none below 7 -> fixed after scoring (not re-judged): rengginang credit done before 2 s, 'isi meme' clear of notes, darker caption ghost words, P4 push 1.2 -> 1.12, P7 figures no longer peek in before the cut, lighter piece shadows",
+  "client round 2: on-screen '...sih.' -> 'sih.'; passage 3 re-voiced as 'sih.' (falling 105->80 Hz, was rising 136->177 Hz), pause capped .4 s, later passages sample-identical +.213 s; P6 opens close on the empty tin and widens",
+  "r7 7.1 (motion 6): quote mark over the caption at 12 s and a 3/4-empty frame at 28 s, both caught mid-glide -> hard cuts into P3 and P7; tin seated in the mum's hand; chair draws faster; P8 board + tin build on 'Jadi,' instead of an empty page",
+  "r8 7.4 (motion 6, camera 6): plateau (7.6 / 7.1 / 7.4), stopped per the plateau rule"
  ],
- "gaps": "Gate not met (avg 7.6 < 8, flat for 3 rounds). Remaining deductions: debate question + CTA ending (client's call); see-through stick figures next to real photos; sparse frames at 24 s and 28 s; low-res biscuit photo; rengginang composited onto the real tin photo without a 'montase' note; 'emak-emak' rests on an opinion essay."
+ "gaps": "Gate not met (avg 7.4 < 8; motion_craft and camera_one_take 6). Judges ask for: one continuous desk the camera travels instead of separate sets; rengginang seated inside the tin rim; the tin outline aligned to the photo; the 'ide Khong Guan' wipe replaced by a draw-on; a visual payoff on 'Komen di bawah.' and the reframe shown last; sharper painting and biscuit photos; 'emak-emak' rests on an opinion essay."
 }
