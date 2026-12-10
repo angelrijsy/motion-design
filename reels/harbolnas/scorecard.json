@@ -1,11 +1,11 @@
 {
- "rounds": 3,
+ "rounds": 7,
  "scores": {
-  "hook_2s": 9,
+  "hook_2s": 8,
   "story_twist": 8,
-  "truth_labels": 9,
+  "truth_labels": 8,
   "motion_craft": 8,
-  "camera_one_take": 8,
+  "camera_one_take": 7,
   "every_2s_new": 8,
   "readability": 8,
   "style_consistency": 9,
@@ -15,17 +15,23 @@
  "evidence": [
   "judge/t000.00.png",
   "judge/t002.00.png",
-  "judge/t004.00.png",
-  "judge/t020.00.png",
+  "judge/t016.00.png",
+  "judge/t024.00.png",
   "judge/t030.00.png",
-  "judge/t040.00.png",
+  "judge/t034.00.png",
+  "judge/t038.00.png",
   "judge/t044.00.png",
   "judge/sheet.png"
  ],
  "round_log": [
   "r1 6.9 (fresh sub-agent): hook 6 (tag off-frame on frame 1), readability 6 (caption spaces collapse at the highlighted word, SEMINGGU over source), audio 6 (whisper sync flags) -> giant 11.11 tag on frame 0, bursts behind subjects, cards land with their title and stand on the set floor with the audience, source chips 30 px, 31,2 T and +17% sourced, countdown labelled ILUSTRASI, 24 JAM clock planted at 'sehari', ending slams the pink buzzer with a snap zoom, SFX 98 -> 77, aligner pairs near-spellings in mixed blocks (sync OK, max .128 s)",
   "r2 7.3 (fresh sub-agent): audio 6 (SFX 25-45 dB under the VO), count-ups showing 49 JUTA / Rp33,1 T while the true number is spoken, rings over the numbers, late whips, push-ins cropping labels into the caption band -> SFX +12 dB (median -23 dB vs VO -13 dB), count-ups and year type-ons finish before their word, SEKITAR on the 50 JUTA card, rings drawn behind text, whips land .05 s before the first word, snap zooms capped at 1.1 (removed where they cropped), 11.11 tag ~60% of the width with a slam on frame 0 and the flip on 'awalnya', 7 HARI clock on the 2025 bars, 12.12 sticker on TANGGAL CANTIK at 'tanggalnya', brighter spotlights",
-  "r3 8.3 (fresh sub-agent), none below 8. Hook 9 (giant 11.11 on frame 0, HARI JOMBLO by 2 s), truth 9 (source pills, ILUSTRASI on the countdown, 'konon' hedge), style 9."
+  "r3 8.3 (fresh sub-agent), none below 8. Hook 9 (giant 11.11 on frame 0, HARI JOMBLO by 2 s), truth 9 (source pills, ILUSTRASI on the countdown, 'konon' hedge), style 9.",
+  "client round (2026-12-10): place pills (NANJING, CHINA / CHINA / INDONESIA) replace RONDE n; original Cyber Monday emblem (no official logo exists, real logos are banned); ILUSTRASI chip removed from the countdown at the client's request; last line re-voiced as a closing either-or (rises on 'butuh?', falls on 'cantik'); original synthesized music bed + closing chord.",
+  "r4 8.2 (fresh sub-agent): caption on the runners at 40.4 s, empty DESEMBER 2026 card, dead 1 s tail, bed inaudible on phones (-31 dB under VO) -> snap zoom keeps the floor above captions, 12.12 tag fills the card, the tag stamps TANGGAL CANTIK on the closing chord, bed raised to -17 dB, 27 counter lands on its word.",
+  "r5 7.6 (fresh sub-agent): 2025 bar read lower than 2024 mid-count, grey unspoken caption words, sibilance, long tail -> bar holds then grows fast, caption grey .42 -> .62, 7 kHz -3 dB shelf, tail 0.6 s; whisper sync false alarm traced to the bed in pauses -> onsets snapped on the dry voice stem, duck held through short pauses.",
+  "r6 7.9 (fresh sub-agent): 'SEKITAR 6 JUTA' mid-roll, year typed digit by digit, burst ring over the answer, locked camera, 'Sekarang seminggu penuh' implies the week format is new though 2025 also ran 10-16 Dec -> 50 JUTA lands on its word, year stamps as one hit, end burst removed, gentle per-set drift, tail 0.45 s. The 'Sekarang' line is a script issue flagged to the client.",
+  "r7 8.0 (fresh sub-agent): passes (avg 8.0, min 7 camera)."
  ],
- "gaps": "Not fixed (would need another render + judge round): 12.12 twins still cheer under a shiny number until 'angka.'; round cards still type their title in on landing; whip streaks drawn over the HARI DISKON banner; a 5-25 px set seam after some whips; the 2026 target sits on a second chart set; frames 30/34/36 and 42/44 share a composition; floor drops to y~1420 under the 40 s push; ANGKA KEMBAR label touches the caption; '%' tag covers the N of DISKON; a source pill reaches x~1055; 'konon...' and MAHASISWA tags are 16-26 px; mix is -12.8 LUFS / -0.4 dBTP (should be ~-14 LUFS, -1 dBTP); pop trains under 'cuma 27 toko'; ding + boing land on the last word."
+ "gaps": "Open: 'Sekarang seminggu penuh' suggests the week format is new for 2026, but 2025 also ran 10-16 Dec (needs a re-voice, e.g. 'Masih seminggu penuh', client to approve); countdown has no ILUSTRASI chip (client decision, against the brief); camera reads as whip-cut sets rather than one journey (camera 7); card template used 4 times, bar chart twice; small chips touch the caption box (MAHASISWA, ANGKA KEMBAR, ALIBABA); clock idea planted only at 39 s; edge-tts ArdiNeural instead of ElevenLabs Will; 'toko.' caption 0.13 s early (limit 0.15)."
 }
