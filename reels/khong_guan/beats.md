@@ -1,13 +1,11 @@
 | t (approx) | line | on screen (station, hero prop, text) | camera | SFX |
 |---|---|---|---|---|
-| 0.0–3.2 | Tiap Lebaran, keluarga ini mampir ke rumah lo. Tapi bapaknya nggak pernah ikut. | Lebaran living room. Giant hand-drawn biscuit tin (our own drawing: mum + 2 kids at a table). Next to it an empty chair with a red dotted outline "BAPAK?" from frame 0. | slow push on the tin | pen scratch |
-| 3.2–5.6 | Ibu, dua anak, satu meja, biskuit sama teh. Bapaknya ke mana? | Inside the tin's picture: three figures tick in one by one (ibu, anak, anak), teapot steams; a red "?" stamps on the empty chair. | CUT close into the tin picture | pop x3, stamp |
-| 5.6–7.4 | Netizen sampai bikin meme dan teori sendiri. | Phone screens pile up with sketched sticky notes: "kerja?", "merantau?", "beli rokok?" (labelled as jokes) | CUT wide | paper flicks |
-| 7.4–12.0 | ...dua kakak beradik dari Fujian bikin Khong Guan di Singapura, tahun 1947. | Ink-only flashback: two brothers at a small oven, map arrow Fujian → Singapore, "1947" stamps red. | glide down to the next panel | swish, stamp |
-| 12.0–14.6 | Di Indonesia, biskuit pertamanya dibikin di Surabaya, tahun 1971. | Map of Java, a pin drops on Surabaya, a factory chimney puffs, "1971". Colour floods back. | slow push | pin pop |
-| 14.6–17.0 | Lukisan keluarganya dibuat pelukis Indonesia, Bernardus Prasodjo. | An easel; a painter figure paints the mum + kids. Name label handwritten. | CUT medium | brush swish |
-| 17.0–20.4 | Pas ditanya kenapa nggak ada bapaknya, jawabannya santai: nggak ada alasan khusus. | Interview mic in front of the painter; speech bubble "nggak ada alasan khusus." He shrugs. | slow push to the bubble | pop |
-| 20.4–23.0 | Yang penting ada ibunya... karena yang belanja ibunya. | Market scene: the mum with a shopping basket and wallet; the tin goes into her basket. "YANG BELANJA" circled red. | CUT wide | kaching |
-| 23.0–25.8 | Gambar itu bukan buat yang makan biskuit. Tapi buat yang bayar. | Split: left "yang makan" (kids munching, struck through), right "yang bayar" (mum + wallet, red tick). | hold, then CUT on "bayar" | strike, tick |
-| 25.8–28.8 | Dan ibu-ibu nggak cuma beli. Kalengnya disimpen, terus diisi rengginang. | Back in the Lebaran room: lid lifts, rengginang inside, guest's face drops. | slow push into the tin | lid clank (soft), pop |
-| 28.8–31.5 | Jadi bapaknya nggak hilang. Dia cuma nggak belanja. | The empty chair: a dad figure walks in behind it holding nothing, shrugs. Final hold on "nggak belanja." | CUT wide, hold | soft ding |
+| 0.0–2.6 | Kaleng Khong Guan isinya rengginang. Tapi bapaknya ke mana? | Frame 0: our own drawing of the tin (mum + 2 kids at a table), lid half open, rengginang peeking. Empty chair beside the table in the picture, red dotted outline + "?" | slow push to the empty chair | lid clank (soft), pen |
+| 2.6–5.4 | Netizen udah bikin meme dan teori sendiri. Tapi pelukisnya pernah ditanya langsung. | Sticky notes pile up ("kerja?", "merantau?"), then one hand sweeps them off to reveal a mic | CUT wide | paper flicks, swish |
+| 5.4–8.2 | Namanya Bernardus Prasodjo. Jawabannya santai: nggak ada alasan khusus. | Painter at an easel with the mum + kids canvas; name handwritten; bubble "nggak ada alasan khusus", shrug | CUT medium | pop |
+| 8.2–10.6 | Yang penting ada ibunya... karena yang belanja ibunya. | Shop shelf: the mum's hand takes the tin; "YANG BELANJA" circled red | CUT close | kaching |
+| 10.6–13.6 | Anak yang makan biskuitnya. Tapi ibu yang bayar. Jadi gambarnya ngomong ke ibu. | Split: kid munching (left) vs mum with wallet (right); arrow from the tin picture to the mum | hold, cut on "ibu" | pop, tick |
+| 13.6–16.4 | Pelajarannya: jualan itu ngomong ke yang pegang dompet, bukan ke yang pakai. | One big line on paper: "ngomong ke yang pegang DOMPET" (red), "bukan ke yang pakai" struck | slow push | pen, strike |
+| 16.4–18.6 | Jadi bapaknya nggak hilang. Dia cuma nggak pegang dompet. | Dad walks into the empty chair spot, pulls out empty pockets, shrugs | CUT wide | soft ding |
+| 18.6–21.4 | Dan yang pegang dompet, biasanya juga yang ngisi kalengnya... pakai rengginang. | Back to the tin: mum pours rengginang in, closes the lid with a smile | push in | crackle, lid |
+| 21.4–24.5 | Menurut lo, kaleng Khong Guan isi rengginang itu jenius... atau penipuan? | Split board "JENIUS" vs "PENIPUAN" with the tin in the middle; hold for comments | CUT wide, hold | ding |
