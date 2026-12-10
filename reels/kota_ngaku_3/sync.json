@@ -1,0 +1,524 @@
+{
+ "max_abs_drift": 0.001,
+ "worst": {
+  "w": "deh,",
+  "caption": 2.068,
+  "audio": 2.068,
+  "drift": -0.001
+ },
+ "last_word_present": true,
+ "film_duration": 40.033333,
+ "rows": [
+  {
+   "w": "Lo",
+   "caption": 0.05,
+   "audio": 0.05,
+   "drift": 0.0
+  },
+  {
+   "w": "kira",
+   "caption": 0.16,
+   "audio": 0.16,
+   "drift": 0.0
+  },
+  {
+   "w": "ini",
+   "caption": 0.38,
+   "audio": 0.38,
+   "drift": 0.0
+  },
+  {
+   "w": "brand-brand",
+   "caption": 0.54,
+   "audio": 0.54,
+   "drift": 0.0
+  },
+  {
+   "w": "impor?",
+   "caption": 0.9,
+   "audio": 0.9,
+   "drift": 0.0
+  },
+  {
+   "w": "Ngaku",
+   "caption": 1.83,
+   "audio": 1.83,
+   "drift": 0.0
+  },
+  {
+   "w": "deh,",
+   "caption": 2.068,
+   "audio": 2.068,
+   "drift": -0.001
+  },
+  {
+   "w": "minimal",
+   "caption": 2.58,
+   "audio": 2.58,
+   "drift": 0.0
+  },
+  {
+   "w": "satu",
+   "caption": 2.83,
+   "audio": 2.83,
+   "drift": 0.0
+  },
+  {
+   "w": "pasti",
+   "caption": 3.19,
+   "audio": 3.19,
+   "drift": 0.0
+  },
+  {
+   "w": "nipu",
+   "caption": 3.49,
+   "audio": 3.49,
+   "drift": 0.0
+  },
+  {
+   "w": "lo.",
+   "caption": 3.89,
+   "audio": 3.89,
+   "drift": 0.0
+  },
+  {
+   "w": "SilverQueen?",
+   "caption": 4.57,
+   "audio": 4.57,
+   "drift": 0.0
+  },
+  {
+   "w": "Lahir",
+   "caption": 5.54,
+   "audio": 5.54,
+   "drift": 0.0
+  },
+  {
+   "w": "di",
+   "caption": 5.82,
+   "audio": 5.82,
+   "drift": 0.0
+  },
+  {
+   "w": "Garut.",
+   "caption": 5.96,
+   "audio": 5.96,
+   "drift": 0.0
+  },
+  {
+   "w": "HokBen",
+   "caption": 6.7,
+   "audio": 6.7,
+   "drift": 0.0
+  },
+  {
+   "w": "pertama",
+   "caption": 6.99,
+   "audio": 6.99,
+   "drift": 0.0
+  },
+  {
+   "w": "buka",
+   "caption": 7.39,
+   "audio": 7.39,
+   "drift": 0.0
+  },
+  {
+   "w": "di",
+   "caption": 7.73,
+   "audio": 7.73,
+   "drift": -0.0
+  },
+  {
+   "w": "Jakarta",
+   "caption": 7.85,
+   "audio": 7.85,
+   "drift": 0.0
+  },
+  {
+   "w": "tahun",
+   "caption": 8.21,
+   "audio": 8.21,
+   "drift": -0.0
+  },
+  {
+   "w": "1985.",
+   "caption": 8.53,
+   "audio": 8.53,
+   "drift": 0.0
+  },
+  {
+   "w": "Bimoli?",
+   "caption": 10.63,
+   "audio": 10.63,
+   "drift": 0.0
+  },
+  {
+   "w": "Itu",
+   "caption": 11.61,
+   "audio": 11.61,
+   "drift": 0.0
+  },
+  {
+   "w": "singkatan,",
+   "caption": 11.75,
+   "audio": 11.75,
+   "drift": 0.0
+  },
+  {
+   "w": "Bitung Manado Oil.",
+   "caption": 12.58,
+   "audio": 12.58,
+   "drift": 0.0
+  },
+  {
+   "w": "Dua",
+   "caption": 14.04,
+   "audio": 14.04,
+   "drift": 0.0
+  },
+  {
+   "w": "kota",
+   "caption": 14.2,
+   "audio": 14.2,
+   "drift": 0.0
+  },
+  {
+   "w": "di",
+   "caption": 14.46,
+   "audio": 14.46,
+   "drift": -0.0
+  },
+  {
+   "w": "Sulawesi",
+   "caption": 14.6,
+   "audio": 14.6,
+   "drift": 0.0
+  },
+  {
+   "w": "Utara.",
+   "caption": 14.98,
+   "audio": 14.98,
+   "drift": 0.0
+  },
+  {
+   "w": "Sepeda",
+   "caption": 15.96,
+   "audio": 15.96,
+   "drift": 0.0
+  },
+  {
+   "w": "Polygon?",
+   "caption": 16.32,
+   "audio": 16.32,
+   "drift": 0.0
+  },
+  {
+   "w": "Asalnya",
+   "caption": 17.29,
+   "audio": 17.29,
+   "drift": 0.0
+  },
+  {
+   "w": "dari",
+   "caption": 17.67,
+   "audio": 17.67,
+   "drift": -0.0
+  },
+  {
+   "w": "Sidoarjo.",
+   "caption": 17.95,
+   "audio": 17.95,
+   "drift": 0.0
+  },
+  {
+   "w": "Bukan",
+   "caption": 19.07,
+   "audio": 19.07,
+   "drift": 0.0
+  },
+  {
+   "w": "impor,",
+   "caption": 19.29,
+   "audio": 19.29,
+   "drift": 0.0
+  },
+  {
+   "w": "justru",
+   "caption": 19.96,
+   "audio": 19.96,
+   "drift": 0.0
+  },
+  {
+   "w": "malah",
+   "caption": 20.29,
+   "audio": 20.29,
+   "drift": 0.0
+  },
+  {
+   "w": "diekspor",
+   "caption": 20.53,
+   "audio": 20.53,
+   "drift": 0.0
+  },
+  {
+   "w": "sampe",
+   "caption": 20.89,
+   "audio": 20.89,
+   "drift": 0.0
+  },
+  {
+   "w": "ke",
+   "caption": 21.15,
+   "audio": 21.15,
+   "drift": 0.0
+  },
+  {
+   "w": "Amerika",
+   "caption": 21.31,
+   "audio": 21.31,
+   "drift": 0.0
+  },
+  {
+   "w": "dan",
+   "caption": 21.59,
+   "audio": 21.59,
+   "drift": 0.0
+  },
+  {
+   "w": "Eropa.",
+   "caption": 21.85,
+   "audio": 21.85,
+   "drift": 0.0
+  },
+  {
+   "w": "Krisbow?",
+   "caption": 22.84,
+   "audio": 22.84,
+   "drift": 0.0
+  },
+  {
+   "w": "Singkatan",
+   "caption": 23.7,
+   "audio": 23.7,
+   "drift": 0.0
+  },
+  {
+   "w": "nama",
+   "caption": 24.1,
+   "audio": 24.1,
+   "drift": 0.0
+  },
+  {
+   "w": "orang",
+   "caption": 24.22,
+   "audio": 24.22,
+   "drift": 0.0
+  },
+  {
+   "w": "Indo,",
+   "caption": 24.42,
+   "audio": 24.42,
+   "drift": 0.0
+  },
+  {
+   "w": "Krisnandi",
+   "caption": 25.02,
+   "audio": 25.02,
+   "drift": 0.0
+  },
+  {
+   "w": "Wibowo.",
+   "caption": 25.44,
+   "audio": 25.44,
+   "drift": -0.0
+  },
+  {
+   "w": "Terus",
+   "caption": 26.57,
+   "audio": 26.57,
+   "drift": 0.0
+  },
+  {
+   "w": "yang",
+   "caption": 26.75,
+   "audio": 26.75,
+   "drift": 0.0
+  },
+  {
+   "w": "paling",
+   "caption": 26.87,
+   "audio": 26.87,
+   "drift": 0.0
+  },
+  {
+   "w": "jago",
+   "caption": 27.03,
+   "audio": 27.03,
+   "drift": 0.0
+  },
+  {
+   "w": "nyamar?",
+   "caption": 27.33,
+   "audio": 27.33,
+   "drift": 0.0
+  },
+  {
+   "w": "J.CO.",
+   "caption": 28.1,
+   "audio": 28.1,
+   "drift": 0.0
+  },
+  {
+   "w": "Kedengerannya",
+   "caption": 29.32,
+   "audio": 29.32,
+   "drift": 0.0
+  },
+  {
+   "w": "Amerika",
+   "caption": 29.84,
+   "audio": 29.84,
+   "drift": 0.0
+  },
+  {
+   "w": "banget,",
+   "caption": 30.16,
+   "audio": 30.16,
+   "drift": -0.0
+  },
+  {
+   "w": "padahal",
+   "caption": 31.02,
+   "audio": 31.02,
+   "drift": 0.0
+  },
+  {
+   "w": "pendirinya",
+   "caption": 31.4,
+   "audio": 31.4,
+   "drift": 0.0
+  },
+  {
+   "w": "bos",
+   "caption": 31.88,
+   "audio": 31.88,
+   "drift": 0.0
+  },
+  {
+   "w": "salon",
+   "caption": 32.075,
+   "audio": 32.075,
+   "drift": -0.0
+  },
+  {
+   "w": "asal",
+   "caption": 32.4,
+   "audio": 32.4,
+   "drift": 0.0
+  },
+  {
+   "w": "Singkawang.",
+   "caption": 32.68,
+   "audio": 32.68,
+   "drift": 0.0
+  },
+  {
+   "w": "Gerai",
+   "caption": 33.8,
+   "audio": 33.8,
+   "drift": 0.0
+  },
+  {
+   "w": "pertamanya",
+   "caption": 34.12,
+   "audio": 34.12,
+   "drift": 0.0
+  },
+  {
+   "w": "buka",
+   "caption": 34.66,
+   "audio": 34.66,
+   "drift": 0.0
+  },
+  {
+   "w": "di",
+   "caption": 35.0,
+   "audio": 35.0,
+   "drift": 0.0
+  },
+  {
+   "w": "Tangerang.",
+   "caption": 35.1,
+   "audio": 35.1,
+   "drift": 0.0
+  },
+  {
+   "w": "Brand",
+   "caption": 36.15,
+   "audio": 36.15,
+   "drift": 0.0
+  },
+  {
+   "w": "apa",
+   "caption": 36.33,
+   "audio": 36.33,
+   "drift": 0.0
+  },
+  {
+   "w": "yang",
+   "caption": 36.57,
+   "audio": 36.57,
+   "drift": -0.0
+  },
+  {
+   "w": "dari",
+   "caption": 36.75,
+   "audio": 36.75,
+   "drift": 0.0
+  },
+  {
+   "w": "dulu",
+   "caption": 36.93,
+   "audio": 36.93,
+   "drift": 0.0
+  },
+  {
+   "w": "lo",
+   "caption": 37.17,
+   "audio": 37.17,
+   "drift": -0.0
+  },
+  {
+   "w": "kira",
+   "caption": 37.31,
+   "audio": 37.31,
+   "drift": -0.0
+  },
+  {
+   "w": "impor?",
+   "caption": 37.51,
+   "audio": 37.51,
+   "drift": 0.0
+  },
+  {
+   "w": "Komen",
+   "caption": 38.34,
+   "audio": 38.34,
+   "drift": 0.0
+  },
+  {
+   "w": "di",
+   "caption": 38.54,
+   "audio": 38.54,
+   "drift": 0.0
+  },
+  {
+   "w": "bawah.",
+   "caption": 38.78,
+   "audio": 38.78,
+   "drift": 0.0
+  }
+ ],
+ "pass": true
+}
