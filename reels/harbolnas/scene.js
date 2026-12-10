@@ -43,7 +43,8 @@ const sceneAt = t => { let i = 0; while (i < CUTS.length - 1 && t >= CUTS[i + 1]
 // ---------- camera: locked frontal stage, slow push per scene, punches on hits, snap zooms ----------
 function camAt(t) {
   const i = sceneAt(t), t0 = CUTS[i], t1 = CUTS[i + 1] ?? A.end + .5;
-  let cx = 540, cy = 900, z = 1 + .035 * clamp((t - t0) / Math.max(1, t1 - t0));
+  const u = clamp((t - t0) / Math.max(1, t1 - t0));   // slow push + a gentle sideways drift that alternates per set
+  let cx = 540 + (i % 2 ? 1 : -1) * 22 * (u - .5), cy = 900 - 10 * u, z = 1 + .035 * u;
   for (const [s0, s1, x, y, zz] of SNAPS) if (t >= s0 && t < s1) { cx = x; cy = y; z *= zz; }
   let p = 0; for (const h of HITS) if (t >= h - .02 && t < h + .5) p += .045 * Math.exp(-(t - h + .02) * 16);
   z *= 1 + Math.min(.07, p);
@@ -59,7 +60,7 @@ function card(g, t, t0, o) {   // full-bleed round card: set colour + stripes, c
   const pw = tw(g, o.pill, 54) + 70; inked(g, rr(-pw / 2, -390, pw, 92, 46), K.ol, { lw: 0 }); gtext(g, o.pill, 0, -344, 54, { fill: o.pillCol ?? K.yellow, stroke: 0 });
   g.restore();
   if (s > .5) { g.save(); g.translate(540, y - 150); g.scale(s, s); gtext(g, o.title, 0, 0, o.titleSize ?? 104, { fill: o.titleCol ?? K.white }); g.restore();
-    gpop(g, t, (o.yearT ?? t0 + .35) - o.year.length * .045 - .12, o.year, 540, y + 90, o.yearSize ?? 230, { fill: o.hue, stroke: 36, gap: .045 }); }
+    gpop(g, t, (o.yearT ?? t0 + .35) - o.year.length * .02 - .1, o.year, 540, y + 90, o.yearSize ?? 230, { fill: o.hue, stroke: 36, gap: .02 }); }
   if (o.sub && t > (o.subT ?? t0 + .3)) gtext(g, o.sub, 540, y + 248, 50, { fill: K.ol, stroke: 0, w: 800 });
 }
 function signBoard(g, x, y, w, h, txt, o = {}) {   // a cream board on two poles
@@ -229,12 +230,11 @@ function S7(g, t) {   // about 50 million yuan, in one day
   // coins rain after the number lands
   if (t > A.juta) for (let i = 0; i < 26; i++) { const u = t - A.juta - hash(i * 2.7) * .5; if (u < 0) continue; const y = -60 + u * (900 + hash(i) * 500); if (y > FL - 20) continue;
     coin(g, 60 + hash(i * 9.1) * 960, y, 30 + hash(i * 4.4) * 14, u * 6 + i); }
-  const n = Math.round(50 * ease.out(clamp((t - A.sekitar) / (A.juta - .1 - A.sekitar))));
   const s = 1 + hitSq(t, A.juta, .1);
   burst(g, t, A.juta, 540, 620, 220);
   g.save(); g.translate(540, 620); g.scale(s, s);
   inked(g, rr(-420, -190, 840, 380, 50), K.cream, { lw: 10, sh: 16 });
-  gtext(g, t < A.sekitar ? '???' : `${n} JUTA`, 0, -10, 150, { fill: K.yellow, stroke: 26 });
+  gtext(g, t < A.juta - .03 ? '???' : '50 JUTA', 0, -10, 150, { fill: K.yellow, stroke: 26 });
   if (t > A.sekitar - .05) gtext(g, 'SEKITAR', 0, -132, 44, { fill: K.ol, stroke: 0, sx: popS(t, A.sekitar - .05) });
   gtext(g, 'YUAN', 0, 122, 64, { fill: K.red, stroke: 12, sx: t > A.yuan - .05 ? 1 : 0 });
   g.restore();
@@ -297,7 +297,7 @@ function S12(g, t) {   // last year: Rp36,4 trillion
 }
 function C5(g, t) {   // FINAL card: December 2026
   card(g, t, CUTS[13], { hue: K.purple, hue2: '#8065D0', floor: K.purpleD, pill: 'INDONESIA', title: 'DESEMBER 2026', titleSize: 96, year: 'BALIK!', yearT: A.balik - .02, yearSize: 190, titleCol: K.yellow, sub: 'HARBOLNAS 10–16 DES', subT: A.harbolnas2 - .05 });
-  if (t > CUTS[13] + .12 && t < A.balik - .3) { const s = popS(t, CUTS[13] + .12) * (1 - clamp((t - A.balik + .56) / .14));
+  if (t > CUTS[13] - .1 && t < A.balik - .3) { const s = popS(t, CUTS[13] - .1) * (1 - clamp((t - A.balik + .56) / .14));
     priceTag(g, 540, 880, 420, 170, '12.12', { col: K.yellow, txtCol: K.red, rot: -.06, s, size: 110 }); }
 }
 function S14(g, t) {   // a whole week now, aiming for Rp40 trillion
@@ -359,7 +359,6 @@ function S17(g, t) {   // the final question
   if (t > A.checkout - .05) { const s = popS(t, A.checkout - .05); g.save(); g.translate(540, 330); g.scale(s, s); inked(g, rr(-260, -60, 520, 120, 60), K.green, { lw: 8, sh: 10 }); gtext(g, 'CHECKOUT?', 0, 4, 66, { fill: K.white, stroke: 12 }); g.restore(); }
   const fin = A.end + .04, st = ease.out(clamp((t - fin) / .16));   // the closing chord: the 12.12 tag stamps onto TANGGAL CANTIK
   if (t > A.tanggalnya - .05) priceTag(g, 860 - 30 * st, FL - 300 + 70 * st, 230, 100, '12.12', { col: K.yellow, txtCol: K.red, rot: (.18 + hitSq(t, A.tanggalnya, .2)) * (1 - st) - .08 * st, s: popS(t, A.tanggalnya - .05) * (1 + .35 * st - .2 * hitSq(t, fin + .16, .2)), size: 56 });
-  burst(g, t, fin + .16, 830, FL - 230, 190, K.yellow);
   judge(g, t, A.cantik + .12, '?', 560, 540, { col: K.yellow, size: 260, rot: .1 });
 }
 function audience(g, t) {   // silhouettes of the studio audience across the bottom, bobbing on the beat

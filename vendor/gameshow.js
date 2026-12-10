@@ -157,11 +157,11 @@ export function banner(g, t, t0, t1, o) {   // top-left sticker: big line + smal
   if (t < t0 - .01 || t > t1 + .25) return;
   const inn = backOut(clamp((t - t0) / .3)), out = ease.in(clamp((t - t1) / .25));
   const x = lerp(-620, o.x ?? 56, inn), y = (o.y ?? 236) - out * 400;
-  const w = o.w ?? Math.max(tw(g, o.big, 74) + 70, tw(g, o.small ?? '', 38) + 70), h = o.small ? 158 : 110;
+  const w = o.w ?? Math.max(tw(g, o.big, 74) + 70, tw(g, o.small ?? '', 40) + 70), h = o.small ? 158 : 110;
   g.save(); g.translate(x, y); g.rotate(-.025);
   inked(g, rr(0, 0, w, h, 26), o.col ?? K.red, { sh: 10 });
   gtext(g, o.big, 34, 56, 74, { align: 'left', fill: K.white, stroke: 13 });
-  if (o.small) gtext(g, o.small, 36, 122, 38, { align: 'left', fill: K.ol, stroke: 0, w: 600 });
+  if (o.small) gtext(g, o.small, 36, 122, 40, { align: 'left', fill: K.ol, stroke: 0, w: 720 });
   g.restore();
 }
 export function priceTag(g, x, y, w, h, txt, o = {}) {   // a swing tag with a punched hole; centre (x, y)
