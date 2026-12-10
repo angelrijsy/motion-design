@@ -1,0 +1,7 @@
+{
+ "rounds": 1,
+ "scores": {"hook_2s": 6, "story_twist": 7, "truth_labels": 7, "motion_craft": 7, "camera_one_take": 7, "every_2s_new": 8, "readability": 6, "style_consistency": 8, "audio_mix": 6, "ending": 7},
+ "evidence": ["judge/t000.00.png", "judge/t002.00.png", "judge/t010.00.png", "judge/t020.00.png", "judge/t030.00.png", "judge/t040.00.png", "judge/sheet.png"],
+ "round_log": ["r1 6.9 (fresh sub-agent): hook 6 (tag off-frame on frame 1), readability 6 (caption spaces collapse at the highlighted word, SEMINGGU over source), audio 6 (whisper sync flags) -> giant 11.11 tag on frame 0, bursts behind subjects, cards land with their title and stand on the set floor with the audience, source chips 30 px, 31,2 T and +17% sourced, countdown labelled ILUSTRASI, 24 JAM clock planted at 'sehari', ending slams the pink buzzer with a snap zoom, SFX 98 -> 77, aligner pairs near-spellings in mixed blocks (sync OK, max .128 s)"],
+ "gaps": "round 2 pending"
+}
