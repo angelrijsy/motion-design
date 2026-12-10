@@ -131,10 +131,9 @@ function coin(g, x, y, r, ph, s = 1) {
 }
 function coinPhase(b, t) {
   const t0 = tQ(b) - .12, ta = tAns(b) - .07;
-  if (!b.luar) return 2 * Math.PI * 4 * ease.out(prog(t, t0, ta, ease.lin));
-  const tD = T('dia') + .05;                                                            // tease: settles on LOKAL... then tips to LUAR
-  if (t < tD) return 2 * Math.PI * 6 * ease.out(prog(t, t0, tD, ease.lin));
-  return 2 * Math.PI * 6 + Math.PI * easeX.snap(prog(t, ta - .5, ta, ease.lin));
+  // constant fast spin from the question to the slam: both faces flicker equally, no slow-down that gives the answer away
+  const u = Math.max(0, t - t0), spin = 2 * Math.PI * 3.2;
+  return spin * (u < .2 ? u * u / .4 : u - .1) + .7 + hash(b.x) * 2;
 }
 function stamp(g, x, y, luar, A, rot = -.16) {
   g.save(); g.translate(x, y); g.rotate(rot + (1 - A.k) * .2); g.scale(A.s, A.s); g.globalAlpha = A.a;
@@ -222,7 +221,7 @@ function brandStation(g, b, t, tc) {
   if (A.on) { burst(g, t, ta, x + 175, -800, 260, b.luar ? C.red : C.lime, 16); stamp(g, x + 175, -800, b.luar, A); }
   // city pin
   if (b.city) { const P = arrive(t, T(b.cityW) - .06, .26, 1.7);
-    pinChip(g, x - 10, -400, b.city, P, { hi: b.key === 'terry' ? 'PALMER' : null, hiK: prog(t, T('palmerah') + .05, T('palmerah') + .35, ease.out), flag: b.key === 'bata' ? czech : null }); }
+    pinChip(g, x - 10, -400, b.city, P, { hi: b.key === 'terry' ? 'PALMERAH' : null, hiK: prog(t, T('palmerah') + .05, T('palmerah') + .35, ease.out), flag: b.key === 'bata' ? czech : null }); }
   productHop(g, b, t, tc);
   if (b.key === 'sanken' && t < tName(B[4]) - .25) sankenJP(g, b, t);
   if (b.key === 'hanasui') hanasuiFly(g, b, t, tc);
@@ -262,9 +261,9 @@ function sankenJP(g, b, t) {
   const A = arrive(t, T('bukan') - .04, .3, 1.6); if (!A.on) return;
   const x = b.x + 650, y = -620;
   g.save(); g.translate(x + (1 - A.k) * 300, y); g.rotate(.05); g.globalAlpha = A.a;
-  rrect(g, -190 + 12, -120 + 14, 380, 240, 26); g.fillStyle = C.ink; g.fill(); rrect(g, -190, -120, 380, 240, 26); inkFill(g, '#D8D3CC', 8);
-  g.font = `900 66px ${C.font}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#77716A'; g.fillText('SANKEN', 0, -24);
-  japan(g, -70, 62, .9); g.font = `800 38px ${C.font}`; g.fillStyle = '#5C564F'; g.textAlign = 'left'; g.fillText('JEPANG', -16, 64);
+  rrect(g, -200 + 12, -125 + 14, 400, 250, 26); g.fillStyle = C.ink; g.fill(); rrect(g, -200, -125, 400, 250, 26); inkFill(g, C.white, 8);
+  const jp = IMG.sanken_jp; if (jp) { const sc = 330 / jp.width; g.drawImage(jp, -165, -40 - jp.height * sc / 2, 330, jp.height * sc); }
+  japan(g, -70, 72, .9); g.font = `800 38px ${C.font}`; g.fillStyle = '#5C564F'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('JEPANG', -16, 74);
   g.restore();
   // zigzag split + BEDA stamp
   const z = prog(t, T('beda') - .12, T('beda') + .1, ease.out);
@@ -356,9 +355,8 @@ function overlay(g, t) {
   const v = camVel(cam, t); speedLines(g, t, v.vx, v.vy);
   const te = T('tebakan'), tl = T('luar', 2) - .02;
   // quiz chips (inside the IG safe area: y >= 240)
-  chip(g, 56, 244, 'KUIS 12.12', C.orange);
   const sb = prog(t, T('luar') - .1, T('luar') + .2, ease.outBack);
-  if (sb > 0) { g.save(); g.translate(56, 324); g.scale(sb, sb);
+  if (sb > 0) { g.save(); g.translate(56, 244); g.scale(sb, sb);
     const flip = t >= tl, w = chip(g, 0, 0, 'BRAND LUAR:', C.red, { extra: flip ? 130 : 60 });
     const F = arrive(t, tl, .22, 2.2); g.font = `900 36px ${C.font}`; g.textBaseline = 'middle';
     if (!flip) { g.fillStyle = C.gold; g.fillText('?', w - 52, 34 + Math.sin(t * 6) * 3); }
@@ -402,6 +400,7 @@ function overlay(g, t) {
 startToon({
   build: async () => {
     for (const b of B) { try { IMG[b.key] = await loadImg(`./logos/${b.key}.png`); } catch (e) { IMG[b.key] = null; } }
+    try { IMG.sanken_jp = await loadImg('./logos/sanken_jp.png'); } catch (e) { IMG.sanken_jp = null; }
     T3 = new Toon3D(800, 1000);
     TAG = priceTag(T3, { color: C.gold, side: '#C99A2E', print: (x, w, h) => {
       x.fillStyle = C.ink; x.textAlign = 'center'; x.textBaseline = 'middle';

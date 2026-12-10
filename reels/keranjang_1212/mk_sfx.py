@@ -28,7 +28,7 @@ for w, aw, n, city in BR:
     add(tn - .1, "pop", .16)                       # lid pops, card rises
     add(E(w) - .12, "zip", .18)                    # coin rises, starts spinning through the guess beat
     if w == "bata":
-        add(T("nah") - .05, "boing", .16); add(T("dia") + .05, "pop", .1)   # host pops in; coin teases LOKAL
+        add(T("nah") - .05, "boing", .16)   # host pops in
         add(ta - .02, "stamp", .5); add(ta + .02, "kaching", .2)            # LUAR slam
         add(T("luar", 2) - .02, "pop", .14)                                  # chip flips to BATA
     else:

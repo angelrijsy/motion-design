@@ -1,5 +1,5 @@
 {
-  "rounds": 3,
+  "rounds": 4,
   "scores": {
     "hook_2s": 8,
     "story_twist": 7,
@@ -27,7 +27,8 @@
   "round_log": [
     "r1 (fresh sub-agent judge, frames only, avg 7.1): frame 0 had no claim and a cropped host -> 6 BRAND settled on frame 0, camera starts wider; boxes inert -> each brand's product (TV, jeans, towels, fridge, lipstick, shoe) hops out onto the belt after the stamp; Bata creep and timeline camera pushed the belt into the caption band -> camera y raised so the floor stays above y 1340; t028 empty -> Bata box drops in on 'masuk'; end card muddy -> opaque; Terry pin read as current location -> 'PABRIK AWAL: PALMERAH'; tail 0.3 -> 0.45. Dots 'bug' was a misread (semi-transparent white over green rays) -> solid dots.",
     "r2 (fresh sub-agent judge, avg 7.5): story_twist 6, end card was a flat blue set -> end grid now sits in the same cream sunburst world, grid raised, 'BATA: DI SINI SEJAK 1931' chip keeps the twist on screen to the last frame, duplicate KOMEN pill dropped; dimmed karaoke words too faint -> 82% white; filled dots low contrast -> dark green with white check (red X for Bata); coin hover lowered 55 px out of the IG top bar.",
-    "r3 (fresh sub-agent judge, avg 8.0): passes. Remaining notes checked against frames: 'LUAR stamp in flight during the guess' is the coin mid-spin (by design), 'black lump' at t034 is the peci, CEKO + Czech flag pin is on screen from 27.1 s."
+    "r3 (fresh sub-agent judge, avg 8.0): passes. Remaining notes checked against frames: 'LUAR stamp in flight during the guess' is the coin mid-spin (by design), 'black lump' at t034 is the peci, CEKO + Czech flag pin is on screen from 27.1 s.",
+    "r4 (client feedback, checked on the judge sheet): KUIS 12.12 chip removed (BRAND LUAR chip moved to y 244); 'Tebak' re-voiced as {Tebak|Tebbak} (e pepet, F2 ~1000 Hz vs 2150 Hz before), other lines reused from cache; LOKAL/LUAR coin now spins at a constant 3.2 rev/s until the stamp (no slow-down onto the answer, Bata's LOKAL fake-out removed); PALMERAH highlight covers the whole word; Japanese Sanken card uses the real Sanken Environmental Engineering logo. Sync OK, scores unchanged."
   ],
   "gaps": "Middle is still a 5-beat reveal template (list + reveal, not a causal story); the CTA ending caps story_twist and ending at 7; camera cuts feel like new sets at the timeline and end grid instead of one continuous travel; Edge TTS voice, not ElevenLabs Will; 80 words / 37 s vs the 110-130 word brief."
 }
