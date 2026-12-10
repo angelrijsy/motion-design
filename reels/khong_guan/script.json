@@ -4,15 +4,15 @@
  "lang": "id",
  "style": "urban sketch pen & wash (vendor/sketch.js), 1080x1920, 30 fps",
  "passages": [
-  "Khong Guan itu aneh. Udah isi kalengnya rengginang, bapaknya pun ngilang!",
-  "Netizen sibuk bikin meme dan teori, padahal pelukisnya pernah ditanya soal bapaknya.",
-  "Nggak ada alasan khusus, kata pelukisnya, Bernardus {Prasodjo.|Prasojo.}",
+  "{Khong|Kong} Guan itu aneh. Udah isi kalengnya rengginang, bapaknya pun ngilang!",
+  "Netizen sibuk bikin meme dan teori, padahal pelukisnya pernah ditanya loh soal bapaknya.",
+  "Nggak ada alasan khusus sih, kata Bernardus {Prasodjo,|Prasojo,} pelukisnya.",
   "\"Yang penting ada ibunya... karena yang belanja ibunya.\"",
-  "Jadi ibunya sengaja dilukis. Bapaknya? Cuma nggak ikut dilukis.",
-  "Rengginang juga bukan ide Khong Guan. Itu kita sendiri, yang sayang buang kalengnya.",
-  "Kalengnya kosong, kita isi rengginang. Bapaknya kosong, kita isi meme.",
+  "Jadi ibunya sengaja dilukis. Bapaknya? Nggak ikut dilukis.",
+  "Rengginang juga bukan ide {Khong|Kong} Guan. Itu emak-emak, yang sayang buang kalengnya.",
+  "Kalengnya kosong, kita isi rengginang. Bapaknya nggak ada, kita isi meme.",
   "Kesimpulannya? Brand yang ninggalin ruang kosong, sering bikin orang ikut ngisi.",
-  "Lo tim yang ngisi kaleng pake rengginang... atau tim yang ketipu nyari biskuit?"
+  "Jadi, kaleng {Khong|Kong} Guan yang sah isinya {biskuit...|biskuit?} {atau|Atau} rengginang?"
  ],
  "voice": {
   "engine": "edge-tts",
@@ -35,6 +35,9 @@
    },
    "5": {
     "cap": 0.5
+   },
+   "8": {
+    "cap": 0.4
    }
   },
   "note": "same free TTS voice as tolak_angin (tools/voice_edge.py); end on a falling statement"
