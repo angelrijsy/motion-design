@@ -1,5 +1,5 @@
 {
- "duration": 35.654,
+ "duration": 36.847,
  "words": [
   {
    "w": "Khong",
@@ -502,7 +502,7 @@
   {
    "w": "Jadi,",
    "s": 32.16,
-   "e": 32.499,
+   "e": 32.479,
    "p": 8
   },
   {
@@ -558,7 +558,25 @@
    "s": 34.97,
    "e": 35.614,
    "p": 8
+  },
+  {
+   "w": "Komen",
+   "s": 36.0,
+   "e": 36.174,
+   "p": 9
+  },
+  {
+   "w": "di",
+   "s": 36.174,
+   "e": 36.394,
+   "p": 9
+  },
+  {
+   "w": "bawah.",
+   "s": 36.394,
+   "e": 36.734,
+   "p": 9
   }
  ],
- "manual_fix": "Khong/Guan/itu/aneh (P1), ide/Khong/Guan. (P6) and the last word's end set from voice.wav RMS envelope; whisper collapsed them"
+ "manual_fix": "Khong/Guan/itu/aneh (P1), ide/Khong/Guan. (P6) and the end of 'rengginang?' (P9) set from voice.wav RMS envelope; whisper collapsed them"
 }
