@@ -6,13 +6,13 @@
  "passages": [
   "Lo kira ini brand-brand impor?",
   "Ngaku deh, minimal satu pasti nipu lo.",
-  "{SilverQueen...|Silver Kwin.} lahir di Garut.",
+  "{SilverQueen?|Silver Kwin?} Lahir di Garut.",
   "{HokBen|Hokben} pertama buka di Jakarta tahun {1985.|sembilan belas delapan puluh lima.}",
   "Bimoli? Itu singkatan, {Bitung Manado Oil,|Bitung Manado Oyl,} dua kota di Sulawesi Utara.",
   "Sepeda {Polygon?|Poligon?} Dari Sidoarjo, malah diekspor sampe ke Amerika dan Eropa.",
   "{Krisbow?|Krisbo?} Singkatan nama orang Indo, Krisnandi Wibowo.",
   "Terus yang paling jago nyamar? {J.CO.|Jé Ko.}",
-  "Kedengerannya Amerika banget, padahal pendirinya bos salon asal Singkawang. Gerai pertamanya di Tangerang.",
+  "Kedengerannya Amerika {banget,|bangeut,} padahal pendirinya bos salon asal Singkawang. Gerai pertamanya di Tangerang.",
   "Brand apa yang dari dulu lo kira impor? Komen di bawah."
  ],
  "sources": [
@@ -86,6 +86,6 @@
   "engine": "edge",
   "edge_voice": "id-ID-ArdiNeural",
   "edge_rate": "+0%",
-  "note": "same setup as part 2: per line, each line at the median syllable rate, uniform pauses (0.40 s after ?/., 0.20 s comma, 0.45 s between lines). No pitch processing."
+  "note": "same setup as part 2: per line, each line at the median syllable rate, uniform pauses (0.40 s after ?/., 0.20 s comma, 0.45 s between lines). No pitch processing. 'banget': Edge says e taling; spelled 'bangeut' (schwa-like onset) and the trailing 'u' glide (F2 ~850) cut out of the clip so the vowel runs straight into the t (takes/line_08 .wav override)."
  }
 }
