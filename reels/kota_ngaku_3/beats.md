@@ -24,4 +24,4 @@ Bimoli expansion as in the detik source (Bitung Manado Oil Limited).
 v5 notes: a 0.2 s pause was added before "J.CO" (every word after 27.8 s moved +0.2 s; the film is now 39.7 s).
 Captions sit at y 1385 (inside the Instagram safe area); the map view is scaled 0.85 so every shot keeps its framing above
 the caption. Recap cities: GARUT, JAKARTA, BITUNG · MANADO, SIDOARJO, JAKARTA (Krisbow, via Kawan Lama), TANGERANG.
-v6 notes: "Jé" and "Ko" of J.CO replaced with a cleaner Edge take (flat pitch, no 200 Hz jump), same slots. J.CO has no caption: "nyamar?" shows alone, the caption is blank while J.CO is spoken, the logo carries it.
+v6 notes: "Jé" and "Ko" of J.CO replaced with a cleaner Edge take (flat pitch, no 200 Hz jump), same slots. J.CO has no caption: "nyamar?" shows alone, the caption is blank while J.CO is spoken, the logo carries it. v7: "Jé" now comes from a standalone "Jé..." take so it ends open (no K), then a short pause, then the same "Ko".
