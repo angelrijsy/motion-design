@@ -1,0 +1,36 @@
+{
+ "slug": "harbolnas",
+ "title": "Diskon tanggal kembar itu awalnya hari jomblo",
+ "lang": "id",
+ "passages": [
+  "Diskon tanggal kembar itu awalnya... hari jomblo.",
+  "Konon tahun {1993,|sembilan belas sembilan puluh tiga,} mahasiswa di Nanjing bikin Hari Jomblo tiap {11.11.|sebelas sebelas.}",
+  "Soalnya angka satunya kayak empat orang. Sendirian.",
+  "Tahun {2009,|dua ribu sembilan,} Alibaba lagi pusing. Bulan November penjualannya sepi.",
+  "Jadi Hari Jomblo dijadiin hari diskon. Yang ikut cuma {27|dua puluh tujuh} toko.",
+  "Hasilnya? Sekitar {50 juta|lima puluh juta} yuan. Dalam sehari.",
+  "Tanggal {12.12.12,|dua belas dua belas dua belas,} giliran Indonesia. Toko-toko online bikin Harbolnas.",
+  "Tahun lalu, transaksinya {Rp36,4 triliun.|tiga puluh enam koma empat triliun rupiah.}",
+  "Hari ini Harbolnas mulai lagi. Sekarang seminggu penuh, targetnya {Rp40 triliun.|empat puluh triliun rupiah.}",
+  "Padahal tanggalnya nggak ada artinya. Yang bikin kita buru-buru cuma angka kembar dan jam yang jalan terus.",
+  "Jadi lo checkout karena butuh, atau karena tanggalnya cantik?"
+ ],
+ "voice": {
+  "engine": "edge-tts",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+10%",
+  "gap": 0.22,
+  "note": "same free TTS voice as khong_guan; last line must fall, end on a period-like close"
+ },
+ "sources": [
+  "https://www.scmp.com/tech/e-commerce/article/2119309/explainer-why-do-millions-people-choose-shop-online-november-11 (2009 first 11.11 sale: 27 merchants, about 50 million yuan)",
+  "https://lareviewofbooks.org/blog/chinablog/selling-singles-day-origin-story/ (Nanjing University 1993 origin is a widely told story, not proven: hence 'konon')",
+  "https://www.pmi.org/learning/library/top-50-projects-singles-day-11724 (11/11 looks like four single people; Alibaba 2009 on Taobao Mall)",
+  "https://fortune.com/2018/11/09/alibaba-singles-day-china/ (2009: Alibaba used the date to fill the sales lull between October holidays and Chinese New Year)",
+  "https://www.suara.com/news/2022/12/12/175708/sejarah-harbolnas-1212-terinspirasi-dari-perayaan-serupa-di-luar-negeri (first Harbolnas 12 Dec 2012, slogan 12.12.12, inspired by similar events abroad)",
+  "https://katadata.co.id/berita/2019/12/11/asal-usul-harbolnas-festival-belanja-1212-yang-masuki-tahun-ke-8 (started by several e-commerce sites on 12 Dec 2012)",
+  "https://ekonomi.bisnis.com/read/20260105/12/1941712/transaksi-harbolnas-2025-lampaui-target-capai-rp364-triliun (Harbolnas 2025 realised Rp36,4 triliun, 5 Jan 2026)",
+  "https://industri.kontan.co.id/news/harbolnas-2026-bidik-transaksi-rp-40-triliun-naik-hingga-10 (Harbolnas 2026: 10-16 Dec 2026, 7 days, target Rp40 triliun, Mendag Budi Santoso)"
+ ],
+ "verification_note": "Dec 2026: facts confirmed via web search results quoting these pages; the pages themselves are blocked by this session's network allowlist and still need a direct read before render."
+}
