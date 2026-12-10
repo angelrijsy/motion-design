@@ -1,0 +1,50 @@
+{
+ "slug": "keranjang_1212",
+ "title": "Keranjang 12.12: tebak mana yang impor",
+ "lang": "id",
+ "passages": [
+  "Keranjang {12.12|dua belas dua belas} lo pasti ada brand impornya.",
+  "Coba tebak, dari enam brand ini, mana yang impor?",
+  "{Polytron?|Politron?} Lokal. Dari Kudus, tapi dulu sengaja dibikin kesannya brand Eropa.",
+  "Jeans Lea? Lokal. Pabriknya di Tangerang. Kesan Amerikanya? Itu strategi.",
+  "Handuk {Terry Palmer?|Teri Palmer?} Lokal. Pabrik pertamanya di Palmerah, Jakarta.",
+  "Sanken? Lokal. Waktu Sanken Jepang mau tutup pabrik, Kemenperin sampe klarifikasi: beda perusahaan.",
+  "{Kopiko?|Kopiko?} Lokal, punya Mayora. Nongol di drama Korea, padahal waktu itu belum dijual di Korea.",
+  "Berarti yang impor yang terakhir dong?",
+  "{Hanasui?|Hanasuwi?} Lokal juga. Namanya kedengeran Jepang, sekarang malah diekspor ke Jepang.",
+  "Jadi yang impor? Gak ada. Enam-enamnya lokal.",
+  "Tebakan lo tadi yang mana? Komen di bawah."
+ ],
+ "voice": {"engine": "edge", "voice": "id-ID-ArdiNeural", "note": "series voice (Ardi), same as Kota Ngaku. Guess beat: 0.7 s silence inserted after each 'Brand?' in the voice build, words after it shifted."},
+ "notes": [
+  "Borrowed attention: Harbolnas 12.12 (10-16 Dec 2026, official theme 'Pilih Lokal untuk Nusantara', 6 of 7 days for local products). Post 11-12 Dec.",
+  "Open loop: the hook asks 'mana yang impor?'; every reveal says lokal, so the loop only closes at the end ('gak ada'). Line 8 voices the viewer's suspicion to hold them to the finale.",
+  "Terry Palmer: we state only the Palmerah factory (2 sources). The name link is in one source (detik), so the script lets viewers spot 'Palmer / Palmerah' themselves.",
+  "Lea founding year conflicts (1972 production vs 1976 deed): no year on screen. Sanken founding year conflicts (1994/1995/1996): no year on screen.",
+  "Kemenperin is named in VO only; no government logo on screen."
+ ],
+ "sources": [
+  "https://industri.kontan.co.id/news/harbolnas-2026-bidik-transaksi-rp-40-triliun-naik-hingga-10 (Harbolnas 2026 dates and local-product focus)",
+  "https://katadata.co.id/finansial/makro/6b135a0f92ae6/harbolnas-ditargetkan-rp-40-triliun-pemerintah-siapkan-stimulus-daya-beli (Harbolnas 2026 target, theme)",
+  "https://swa.co.id/read/138725/empat-dekade-kiprah-polytron (Polytron 1975, Kudus factory, Djarum-owned, positioned as a European brand early on)",
+  "https://swa.co.id/read/100627/strategi-polytron-membangun-merek-bagian-1 (Polytron still widely thought foreign; European positioning via Philips/Salora tie-ups)",
+  "https://industri.kontan.co.id/news/polytron-rayakan-47-tahun-optimistis-lebih-gemilang-di-tahun-depan (Polytron 1975, Kudus, Djarum)",
+  "https://swa.co.id/read/63236/jeans-lea-konsisten-membangun-citra-merek-amerika (Lea: PT Lea Sanent director interview, Tangerang factory, American image kept on purpose)",
+  "https://finance.detik.com/foto-bisnis/d-6363930/sering-dikira-punya-asing-10-merek-ini-ternyata-asli-lokal (Lea and Terry Palmer listed as local brands thought foreign)",
+  "https://mojok.co/terminal/lea-jeans-dikira-impor-padahal-dari-tangerang/ (Lea from Tangerang, often thought imported; supporting only)",
+  "https://finance.detik.com/berita-ekonomi-bisnis/d-6358826/suka-dikira-produk-asing-terry-palmer-ternyata-asli-ri-nih-yang-punya (Terry Palmer: PT Indah Jaya, 1962, Tangerang)",
+  "https://www.cnbcindonesia.com/tech/20241011121521-37-578839/andalkan-live-streaming-terry-palmer-catat-40-penjualan-di-shopee (Terry Palmer started as a small factory in Palmerah in 1962, moved to Tangerang 1998)",
+  "https://www.pojoksatu.id/bisnis/1085185332/handuk-legendaris-terry-palmer-melejit-berkat-live-streaming-raih-40-persen-penjualan-dari-shopee-live (Palmerah 1962; supporting)",
+  "https://katadata.co.id/ekonopedia/profil/67ba4c4b3ab94 (Sanken: PT Sanken Argadwija, 100% Indonesian, unrelated to Japan's Sanken)",
+  "https://www.cnbcindonesia.com/entrepreneur/20210705104223-25-258253/cerita-sukses-sanken-di-indonesia (Sanken: Indonesian company, started as importer)",
+  "https://industri.kontan.co.id/news/pabrik-sanken-akan-berhenti-beroperasi-kemenperin-sebut-bukan-produsen-elektronik (2025: Japanese Sanken plant closure; Kemenperin clarifies it is not the appliance maker)",
+  "https://www.liputan6.com/bisnis/read/5928983 (same 2025 clarification)",
+  "https://finance.detik.com/berita-ekonomi-bisnis/d-6302432 (Kopiko is Mayora's, Mayora founded in Jakarta 1977)",
+  "https://www.koreatimes.co.kr/amp/entertainment/shows-dramas/20251101/why-are-so-many-actors-eating-kopiko-in-k-dramas-inside-netflixs-genie-make-a-wish-and-the-global-ppl-boom (Kopiko in K-dramas since Vincenzo 2021; not sold in Korea at the time)",
+  "https://www.fortuneidn.com/business/kisah-kopiko-permen-kopi-yang-makin-populer-berkat-drama-korea-00-4pj81-3kc3cd (Mayora's K-drama placement strategy, ~20 titles; snippet level)",
+  "https://ekonomi.republika.co.id/berita/tgtnho370/hanasui-tembus-pasar-jepang-perkuat-ekspor-industri-kecantikan-indonesia (Hanasui first export to Japan, 18 Jun 2026)",
+  "https://swa.co.id/read/473900/sukses-di-malaysia-dan-singapura-hanasui-perluas-ekspor-ke-jepang (Hanasui Power Serum to ~1,500 stores in Japan incl. Don Quijote, AEON)",
+  "https://momsmoney.kontan.co.id/news/tren-skinimalism-meningkat-serum-hanasui-bidik-pasar-jepang (same, '1,500+ stores')",
+  "https://www.idxchannel.com/inspirator/siapa-pemilik-skincare-hanasui-ini-dia-produsen-dan-foundernya (Hanasui: PT Eka Jaya Internasional, Indonesian)"
+ ]
+}
