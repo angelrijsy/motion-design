@@ -1,0 +1,36 @@
+{
+ "rounds": 5,
+ "scores": {
+  "hook_2s": 8,
+  "story_twist": 7,
+  "truth_labels": 8,
+  "motion_craft": 7,
+  "camera_one_take": 7,
+  "every_2s_new": 8,
+  "readability": 8,
+  "style_consistency": 8,
+  "audio_mix": 8,
+  "ending": 7
+ },
+ "evidence": [
+  "judge/t000.00.png",
+  "judge/t002.00.png",
+  "judge/t010.00.png",
+  "judge/t014.00.png",
+  "judge/t018.00.png",
+  "judge/t024.00.png",
+  "judge/t032.00.png",
+  "judge/t034.00.png",
+  "stills/t027.70.png",
+  "stills/t036.60.png",
+  "judge/sheet.png"
+ ],
+ "round_log": [
+  "r1 6.4: truth 5 (real photos uncredited), readability 5 (RENGGINANG clipped, legs/easel behind caption), motion 6 (stray half-written glyphs) -> credits under every real image, all props above the caption band, P8 relayout, komen pops, hard cut into P8",
+  "r2 7.2: camera 6, hook 7, tin credit only in P0, netizen guesses unlabelled -> tin credit on every tin shot, '(contoh tebakan, bukan kutipan)', darker caption ghost words, red ring on the tin painting from frame 0",
+  "r3 6.9: half-grey colour wipe read as a bug, X on the boy, repeated compositions 6/8/10 and 16/18, undated credits -> full colour bloom, ghost+X on the empty chair, cuts on 'Bernardus' and 'bapaknya', dated credits, chair arrives with its line",
+  "r4 7.2: readability 6 (sih/BELANJA at edges, credit under caption) -> safe margins, credit moved, ghost dad on a pale patch, 'bapaknya?' + arrow on frame 0",
+  "r5 7.6, none below 7. Plateau (r3-r5 within +-0.5): stopped and reported to the human."
+ ],
+ "gaps": "Gate not met (avg 7.6 < 8). Remaining deductions: (1) ending is a debate question + CTA, which the checklist scores as a fail pattern (client's choice); (2) stick figures are see-through and stiff next to real photos (engine-level figure fill); (3) some panels still have dead paper (t024, t034); (4) biscuit source photo is only 355 px wide, looks soft; (5) the 'emak-emak' line rests on an opinion essay, not data."
+}

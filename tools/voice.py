@@ -90,10 +90,17 @@ def _match(target, heard, t0=0.0):
     by position when the counts agree (a misheard 'Pokari' still has the right time); the rest are interpolated."""
     import difflib
     sm = difflib.SequenceMatcher(None, [norm(w) for w in target], [norm(h[0]) for h in heard], autojunk=False)
-    tmap = {}
+    tmap, span = {}, {}
     for op, a0, a1, b0, b1 in sm.get_opcodes():
         if op == "equal" or (op == "replace" and a1 - a0 == b1 - b0):
             for k in range(a1 - a0): tmap[a0 + k] = b0 + k
+        elif op == "replace":  # Whisper glues/splits words ("Khong Guan" -> "kongguan"): if the letters agree,
+            tj = "".join(norm(w) for w in target[a0:a1]); hj = "".join(norm(h[0]) for h in heard[b0:b1])
+            if difflib.SequenceMatcher(None, tj, hj).ratio() >= .75:  # share the heard span by letter count
+                s0, s1, c = heard[b0][1], heard[b1 - 1][2], 0
+                for k in range(a0, a1):
+                    L = len(norm(target[k])); span[k] = (s0 + (s1 - s0) * c / len(tj), s0 + (s1 - s0) * (c + L) / len(tj)); c += L
+    for k, (st, en) in span.items(): tmap[k] = len(heard); heard = heard + [("", st, en)]
     out = []
     for i, w in enumerate(target):
         if i in tmap: h = heard[tmap[i]]; out.append((w, h[1] + t0, h[2] + t0)); continue

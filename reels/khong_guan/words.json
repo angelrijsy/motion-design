@@ -166,13 +166,13 @@
   {
    "w": "khusus",
    "s": 8.792,
-   "e": 9.67,
+   "e": 9.03,
    "p": 2
   },
   {
    "w": "sih,",
-   "s": 9.68,
-   "e": 9.78,
+   "s": 9.04,
+   "e": 9.28,
    "p": 2
   },
   {
@@ -200,7 +200,7 @@
    "p": 2
   },
   {
-   "w": "\"Yang",
+   "w": "“Yang",
    "s": 12.02,
    "e": 12.117,
    "p": 3
@@ -242,7 +242,7 @@
    "p": 3
   },
   {
-   "w": "ibunya.\"",
+   "w": "ibunya.”",
    "s": 13.757,
    "e": 14.117,
    "p": 3
@@ -578,5 +578,5 @@
    "p": 9
   }
  ],
- "manual_fix": "Khong/Guan/itu/aneh (P1), ide/Khong/Guan. (P6) and the end of 'rengginang?' (P9) set from voice.wav RMS envelope; whisper collapsed them"
+ "manual_fix": "Khong/Guan/itu/aneh (P1), ide/Khong/Guan. (P6) and the end of 'rengginang?' (P9) set from voice.wav RMS envelope; whisper collapsed them | P3 'khusus' 8.79-9.03, 'sih' 9.04-9.28 from RMS envelope (silence 9.29-9.65, 'kata' onset 9.66)."
 }
