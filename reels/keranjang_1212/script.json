@@ -1,27 +1,31 @@
 {
  "slug": "keranjang_1212",
- "title": "Keranjang 12.12: tebak mana yang impor",
+ "title": "Keranjang 12.12: cuma satu yang brand luar",
  "lang": "id",
  "passages": [
-  "Keranjang {12.12|dua belas dua belas} lo pasti ada brand impornya.",
-  "Coba tebak, dari enam brand ini, mana yang impor?",
-  "{Polytron?|Politron?} Lokal. Dari Kudus, tapi dulu sengaja dibikin kesannya brand Eropa.",
-  "Jeans Lea? Lokal. Pabriknya di Tangerang. Kesan Amerikanya? Itu strategi.",
+  "Dari enam brand di keranjang {12.12|dua belas dua belas} lo, cuma satu yang brand luar. Tebak yang mana.",
+  "{Polytron?|Politron?} Lokal, dari Kudus.",
+  "Jeans Lea? Lokal, dari Tangerang.",
   "Handuk {Terry Palmer?|Teri Palmer?} Lokal. Pabrik pertamanya di Palmerah, Jakarta.",
-  "Sanken? Lokal. Waktu Sanken Jepang mau tutup pabrik, Kemenperin sampe klarifikasi: beda perusahaan.",
-  "{Kopiko?|Kopiko?} Lokal, punya Mayora. Nongol di drama Korea, padahal waktu itu belum dijual di Korea.",
-  "Berarti yang impor yang terakhir dong?",
-  "{Hanasui?|Hanasuwi?} Lokal juga. Namanya kedengeran Jepang, sekarang malah diekspor ke Jepang.",
-  "Jadi yang impor? Gak ada. Enam-enamnya lokal.",
-  "Tebakan lo tadi yang mana? Komen di bawah."
+  "Sanken? Lokal. Bukan yang Jepang, beda perusahaan.",
+  "{Hanasui?|Hanasuwi?} Lokal juga. Malah diekspor ke Jepang.",
+  "Bata? Nah, ini dia. Brand luar, dari Ceko.",
+  "Masuk sini tahun {1931,|sembilan belas tiga puluh satu,} sebelum Indonesia merdeka. Pantes berasa lokal.",
+  "Tebakan lo tadi bener gak? Komen di bawah."
  ],
- "voice": {"engine": "edge", "voice": "id-ID-ArdiNeural", "note": "series voice (Ardi), same as Kota Ngaku. Guess beat: 0.7 s silence inserted after each 'Brand?' in the voice build, words after it shifted."},
+ "voice": {
+  "engine": "edge",
+  "voice": "id-ID-ArdiNeural",
+  "note": "series voice (Ardi), same as Kota Ngaku. Guess beat: 0.7 s silence inserted after each 'Brand?' in the voice build, words after it shifted."
+ },
  "notes": [
-  "Borrowed attention: Harbolnas 12.12 (10-16 Dec 2026, official theme 'Pilih Lokal untuk Nusantara', 6 of 7 days for local products). Post 11-12 Dec.",
-  "Open loop: the hook asks 'mana yang impor?'; every reveal says lokal, so the loop only closes at the end ('gak ada'). Line 8 voices the viewer's suspicion to hold them to the finale.",
-  "Terry Palmer: we state only the Palmerah factory (2 sources). The name link is in one source (detik), so the script lets viewers spot 'Palmer / Palmerah' themselves.",
-  "Lea founding year conflicts (1972 production vs 1976 deed): no year on screen. Sanken founding year conflicts (1994/1995/1996): no year on screen.",
-  "Kemenperin is named in VO only; no government logo on screen."
+  "Borrowed attention: Harbolnas 12.12 (10-16 Dec 2026, theme 'Pilih Lokal untuk Nusantara'). Post 11-12 Dec.",
+  "One hook: a concrete target ('cuma satu yang brand luar') so the viewer commits to a guess in the first 3 s; the loop closes on the last brand.",
+  "Pattern per brand: name? -> 0.7 s guess beat -> Lokal/Luar -> where. Foreign one last, and it has the most local-sounding name ('bata' is an Indonesian word), so the payoff flips the pattern.",
+  "Wording is 'brand luar', not 'impor': Bata shoes were made in Indonesia for decades, so 'impor' would be inaccurate.",
+  "Terry Palmer: only the Palmerah factory is stated (2+ sources); viewers can spot Palmer/Palmerah themselves.",
+  "No founding years on screen for Lea or Sanken (sources conflict). Kemenperin dropped with the shorter Sanken line.",
+  "Cut for pace: Kopiko (widely known as local) and the 'berarti yang terakhir' line. ~35 s."
  ],
  "sources": [
   "https://industri.kontan.co.id/news/harbolnas-2026-bidik-transaksi-rp-40-triliun-naik-hingga-10 (Harbolnas 2026 dates and local-product focus)",
@@ -38,13 +42,14 @@
   "https://katadata.co.id/ekonopedia/profil/67ba4c4b3ab94 (Sanken: PT Sanken Argadwija, 100% Indonesian, unrelated to Japan's Sanken)",
   "https://www.cnbcindonesia.com/entrepreneur/20210705104223-25-258253/cerita-sukses-sanken-di-indonesia (Sanken: Indonesian company, started as importer)",
   "https://industri.kontan.co.id/news/pabrik-sanken-akan-berhenti-beroperasi-kemenperin-sebut-bukan-produsen-elektronik (2025: Japanese Sanken plant closure; Kemenperin clarifies it is not the appliance maker)",
-  "https://www.liputan6.com/bisnis/read/5928983 (same 2025 clarification)",
-  "https://finance.detik.com/berita-ekonomi-bisnis/d-6302432 (Kopiko is Mayora's, Mayora founded in Jakarta 1977)",
-  "https://www.koreatimes.co.kr/amp/entertainment/shows-dramas/20251101/why-are-so-many-actors-eating-kopiko-in-k-dramas-inside-netflixs-genie-make-a-wish-and-the-global-ppl-boom (Kopiko in K-dramas since Vincenzo 2021; not sold in Korea at the time)",
-  "https://www.fortuneidn.com/business/kisah-kopiko-permen-kopi-yang-makin-populer-berkat-drama-korea-00-4pj81-3kc3cd (Mayora's K-drama placement strategy, ~20 titles; snippet level)",
   "https://ekonomi.republika.co.id/berita/tgtnho370/hanasui-tembus-pasar-jepang-perkuat-ekspor-industri-kecantikan-indonesia (Hanasui first export to Japan, 18 Jun 2026)",
   "https://swa.co.id/read/473900/sukses-di-malaysia-dan-singapura-hanasui-perluas-ekspor-ke-jepang (Hanasui Power Serum to ~1,500 stores in Japan incl. Don Quijote, AEON)",
   "https://momsmoney.kontan.co.id/news/tren-skinimalism-meningkat-serum-hanasui-bidik-pasar-jepang (same, '1,500+ stores')",
-  "https://www.idxchannel.com/inspirator/siapa-pemilik-skincare-hanasui-ini-dia-produsen-dan-foundernya (Hanasui: PT Eka Jaya Internasional, Indonesian)"
+  "https://www.idxchannel.com/inspirator/siapa-pemilik-skincare-hanasui-ini-dia-produsen-dan-foundernya (Hanasui: PT Eka Jaya Internasional, Indonesian)",
+  "https://www.bata.com/id/en/companyprofile.html (official: Bata in Indonesia since 1931, importer at Tanjung Priok)",
+  "https://ekonomi.bisnis.com/read/20210621/12/1408047/sejarah-sepatu-bata-ternyata-bukan-asli-indonesia (Bata is not Indonesian: founded in Zlin, Czech lands, 1894; in Indonesia since 1931)",
+  "https://www.cnbcindonesia.com/entrepreneur/20240506113319-25-536011/tutup-pabrik-sepatu-bata-bukan-asli-indonesia-tapi-eropa (Bata is European, not Indonesian; history)",
+  "https://www.merdeka.com/jabar/read/8177413/tutup-pabrik-akibat-merugi-begini-perjalanan-sejarah-sepatu-bata-di-indonesia (Zlin 1894, Indonesia 1931, often thought local because it predates independence)",
+  "https://ekonomi.republika.co.id/berita/qps9ox8217000/sepatu-bata-digugat-pailit-ini-sejarahnya-di-indonesia (Czech origin, 1931 entry; founding date differs: 24 Aug vs 21 Sep 1894, so no date on screen)"
  ]
 }
