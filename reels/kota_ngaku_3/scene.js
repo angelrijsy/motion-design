@@ -521,6 +521,8 @@ const SAFE_K = .85, CAP_Y = 1385;   // world: y' = CAP_Y + (y - 1650) * SAFE_K, 
 function overlay(g, t) {
   t = Math.min(t, K.end.cut - 1 / 30);
   let cur = null; for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], s = c[0].s - .05, e = (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1][0].s - .05, c.at(-1).e + .9) : c.at(-1).e + .9); if (t >= s && t < e) { cur = c; break; } }
+  // J.CO is never captioned: 'nyamar?' stands alone, then the logo alone carries the reveal
+  if (cur && t >= T('jco') - .05 && t < T('kedengerannya') - .05) cur = null;
   // end: wash the map back so the recap, the blank card and the arrow carry the last 2.5 s
   const wa = .94 * C.eOut5(clamp((t - T('dulu') + .05) / .35)); if (wa > 0) { g.fillStyle = `rgba(244,236,214,${wa})`; g.fillRect(0, 0, W, H); }
   if (cur) C.captionBox(g, cur, t, W, CAP_Y, { size: 58 });
@@ -565,7 +567,7 @@ startToon({
     timing(); PLAN = plans();
     await C.loadLogos(BASE, LOGO_FILES);
     MC = document.createElement('canvas').getContext('2d');
-    CHUNKS = C.chunkWords(window.WORDS_DATA.words, 22, []);
+    CHUNKS = C.chunkWords(window.WORDS_DATA.words.filter(w => w.w !== 'J.CO.'), 22, []);
   },
   draw, overlay,
 });
