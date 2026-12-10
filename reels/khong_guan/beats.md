@@ -1,7 +1,7 @@
 # Khong Guan: beat table (locked script, VO 36.9 s)
 
 One concertina sketchbook, 9 panels, camera glides panel to panel and cuts on words. The tin, its painting, the painter and the biscuits are
-real press photos, each credited on screen (client request; ILUSTRASI label dropped). Facts + image credits: script.json.sources.
+real press photos (rengginang too), each credited once, on its first scene (client request; ILUSTRASI label dropped). Small text stays inside the Reels safe zone (top 220, bottom 450, sides 35, icon column bottom-right). Facts + image credits: script.json.sources.
 
 | t (s) | line | on screen | camera | SFX |
 |---|---|---|---|---|

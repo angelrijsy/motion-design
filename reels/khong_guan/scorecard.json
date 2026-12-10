@@ -1,5 +1,5 @@
 {
- "rounds": 5,
+ "rounds": 6,
  "scores": {
   "hook_2s": 8,
   "story_twist": 7,
@@ -7,22 +7,19 @@
   "motion_craft": 7,
   "camera_one_take": 7,
   "every_2s_new": 8,
-  "readability": 8,
+  "readability": 7,
   "style_consistency": 8,
   "audio_mix": 8,
-  "ending": 7
+  "ending": 8
  },
  "evidence": [
   "judge/t000.00.png",
   "judge/t002.00.png",
   "judge/t010.00.png",
-  "judge/t014.00.png",
   "judge/t018.00.png",
   "judge/t024.00.png",
-  "judge/t032.00.png",
-  "judge/t034.00.png",
-  "stills/t027.70.png",
-  "stills/t036.60.png",
+  "judge/t030.00.png",
+  "judge/t036.00.png",
   "judge/sheet.png"
  ],
  "round_log": [
@@ -30,7 +27,9 @@
   "r2 7.2: camera 6, hook 7, tin credit only in P0, netizen guesses unlabelled -> tin credit on every tin shot, '(contoh tebakan, bukan kutipan)', darker caption ghost words, red ring on the tin painting from frame 0",
   "r3 6.9: half-grey colour wipe read as a bug, X on the boy, repeated compositions 6/8/10 and 16/18, undated credits -> full colour bloom, ghost+X on the empty chair, cuts on 'Bernardus' and 'bapaknya', dated credits, chair arrives with its line",
   "r4 7.2: readability 6 (sih/BELANJA at edges, credit under caption) -> safe margins, credit moved, ghost dad on a pale patch, 'bapaknya?' + arrow on frame 0",
-  "r5 7.6, none below 7. Plateau (r3-r5 within +-0.5): stopped and reported to the human."
+  "r5 7.6, none below 7.",
+  "client round: real rengginang photo pieces (detikFood/Istimewa 2020) replace the drawn ones; credits only on each photo's first scene; 'aneh!' re-voiced (only passage 1 changed); everything 8% smaller and 30 px higher + captions at y 1398, cx 490 to stay inside the Reels safe zone",
+  "r6 7.6, none below 7 -> fixed after scoring (not re-judged): rengginang credit done before 2 s, 'isi meme' clear of notes, darker caption ghost words, P4 push 1.2 -> 1.12, P7 figures no longer peek in before the cut, lighter piece shadows"
  ],
- "gaps": "Gate not met (avg 7.6 < 8). Remaining deductions: (1) ending is a debate question + CTA, which the checklist scores as a fail pattern (client's choice); (2) stick figures are see-through and stiff next to real photos (engine-level figure fill); (3) some panels still have dead paper (t024, t034); (4) biscuit source photo is only 355 px wide, looks soft; (5) the 'emak-emak' line rests on an opinion essay, not data."
+ "gaps": "Gate not met (avg 7.6 < 8, flat for 3 rounds). Remaining deductions: debate question + CTA ending (client's call); see-through stick figures next to real photos; sparse frames at 24 s and 28 s; low-res biscuit photo; rengginang composited onto the real tin photo without a 'montase' note; 'emak-emak' rests on an opinion essay."
 }

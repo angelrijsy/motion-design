@@ -1,6 +1,6 @@
 // Khong Guan: "isinya rengginang, bapaknya ngilang". Urban-sketch pen & wash (vendor/sketch.js), the tolak_angin engine.
 // ONE concertina sketchbook; the camera glides panel to panel, cuts inside a panel on a word, one zoom direction per panel.
-// Client brief: the REAL tin, painting, painter and biscuits (press photos, each credited on screen). Keep drawn props above
+// Client brief: the REAL tin, painting, painter, biscuits and rengginang (press photos, credited on their first scene only). Keep drawn props above
 // panel y ~1340 so nothing sits behind the caption card (screen y 1430-1530).
 // Every beat anchored to T('word', n). Facts: script.json.sources.
 import { W, H, clamp, lerp, ease, prog, hash, T, S, twos12, fbm1, paper, pen, pts, penBox, hatch, wash, dab, hand,
@@ -32,7 +32,7 @@ function anchors() {
 function shots() { const o = {
   0: [[K.bapak1 - .05, 540, 860, 1.0, 'cut']],
   2: [[K.nggak1 - .05, 520, 900, 1.08, 'cut'], [K.bern - .05, 470, 930, 1.12, 'cut']],
-  4: [[K.bapak3 - .05, 440, 800, 1.2, 'cut']],
+  4: [[K.bapak3 - .05, 460, 800, 1.12, 'cut']],
   5: [[K.itu2 - .05, 655, 900, 1.12, 'cut']],
   7: [[K.brand - .05, 540, 860, 1.0, 'cut']],
   8: [[K.komen - .05, 540, 900, 1.04, 'cut']],
@@ -64,7 +64,8 @@ function camKeys() {
   return keys.sort((a, b) => a.t - b.t);
 }
 const HITS = () => [.14, K.aneh, K.rg1, K.ngilang, K.khusus, K.belanja, K.rg3, K.meme2, K.ngisi, K.sah, K.rg4, K.komen];
-function camAt(t) { CAMKEYS = CAMKEYS || camKeys(); const c = track(CAMKEYS, t); c.r = Math.sin(t * .7) * .006;
+const ZG = .92, DYG = 30;   // Reels safe zone (top 220, bottom 450, sides 35, icon column bottom-right): everything a bit smaller and higher
+function camAt(t) { CAMKEYS = CAMKEYS || camKeys(); const c = track(CAMKEYS, t); c.z *= ZG; c.y += DYG; c.r = Math.sin(t * .7) * .006;
   for (const h of HITS()) { const u = t - h; if (u < 0 || u > .35) continue; const a = Math.exp(-u * 13);
     c.x += 14 * a * Math.sin(u * 95); c.y += 9 * a * Math.cos(u * 80); c.z *= 1 + .025 * a; c.r += .012 * a * Math.sin(u * 60); }
   return c; }
@@ -77,7 +78,10 @@ const fill = (g, poly, col) => { g.save(); g.fillStyle = col; g.beginPath(); pol
 const tag = (g, txt, x, y, o = {}) => hand(g, txt, x, y, o.size ?? 38, { col: 'rgba(51,36,26,.7)', w: 700, align: o.align ?? 'left', k: o.k ?? 1 });
 
 // ---------- props ----------
-function rg(g, x, y, r, seed) {   // rengginang: a lumpy pale disc of stuck rice
+function rg(g, x, y, r, seed) {   // rengginang: a real photo piece (footage/rg1|rg2.png, cut from detikFood/Istimewa 2020), rotated per seed
+  const im = hash(seed * 1.7) > .5 ? IMG.rg1 : IMG.rg2;
+  if (im) { const s = r * 2.5; if (r > 45) { g.save(); g.globalAlpha = .12; g.fillStyle = S.ink; g.beginPath(); g.ellipse(x + 6, y + r * .55, r * .95, r * .3, 0, 0, Math.PI * 2); g.fill(); g.restore(); }
+    g.save(); g.translate(x, y); g.rotate((hash(seed + 3) - .5) * 1.4); if (hash(seed + 5) > .5) g.scale(-1, 1); g.drawImage(im, -s / 2, -s / 2, s, s); g.restore(); return; }
   fill(g, pts.ell(x, y, r * .97, r * .76, 0, Math.PI * 2, 22), S.cream); dab(g, x, y, r, S.sand, { a: .9, seed, sq: .78 }); pen(g, pts.ell(x, y, r, r * .78, 0, Math.PI * 2, 22), { seed: seed + 1, lw: 2.4, over: 0, gap: false });
   for (let i = 0; i < 8; i++) { const a = hash(seed + i) * 6.28, d = Math.sqrt(hash(seed + i * 3 + 9)) * r * .72, px = x + Math.cos(a) * d, py = y + Math.sin(a) * d * .78, q = hash(seed + i * 7) * 3;
     pen(g, [[px - 5 * Math.cos(q), py - 5 * Math.sin(q)], [px + 5 * Math.cos(q), py + 5 * Math.sin(q)]], { seed: seed + 20 + i, lw: 2.2, col: 'rgba(51,36,26,.55)', over: 0, gap: false, wob: 0 }); }
@@ -230,15 +234,16 @@ function photoPatch(g, im, x, y, w, k, seed) {   // a ragged wash-edged cut of a
 function P0(g, t) {
   const pre = t < Math.ceil((K.bapak1 - .05) * 30) / 30;   // the cut on 'bapaknya' lands on the painting close-up
   if (pre) {
-    wash(g, { poly: [[90, 620], [990, 620], [990, 1310], [90, 1310]] }, S.teal, { a: .14, seed: 1 });
+    wash(g, { poly: [[90, 620], [990, 620], [990, 1270], [90, 1270]] }, S.teal, { a: .14, seed: 1 });
     { const z = pop(t, -.1, .16); g.save(); g.translate(540, 220); g.scale(z, z); hand(g, 'Khong Guan itu...', 0, 0, 118, { align: 'center' }); g.restore(); }
     if (false) for (let i = 0; i < 3; i++) pen(g, [[380 + i * 160, 470 - t * 600], [380 + i * 160, 600 - t * 600]], { seed: 9 + i, lw: 5, over: 0, gap: false, col: 'rgba(51,36,26,.5)' });   // speed lines
-    { const z = pop(t, K.aneh - .04); if (z > 0) { g.save(); g.translate(540, 360); g.scale(z, z); g.rotate(-.04); hand(g, 'ANEH.', 0, 0, 170, { col: S.red, align: 'center' }); g.restore(); } }
-    { const T0 = photoTin(g, t, 540, 1290, 450, { t0: -.2, heap: 'rengginang', n: prog(t, K.rg1 - .12, K.rg1 + .3, ease.lin), rot: .01 });
+    { const z = pop(t, K.aneh - .04); if (z > 0) { g.save(); g.translate(540, 360); g.scale(z, z); g.rotate(-.04); hand(g, 'ANEH!', 0, 0, 170, { col: S.red, align: 'center' }); g.restore(); } }
+    { const T0 = photoTin(g, t, 540, 1250, 430, { t0: -.2, heap: 'rengginang', n: prog(t, K.rg1 - .12, K.rg1 + .3, ease.lin), rot: .01 });
       if (T0) { const [ox, oy, rx, ry] = T0.oval, k = kd(t, -.3, .4), pu = 6 * Math.sin(twos12(t) * 14); ring(g, ox, oy, rx + 12 + pu, ry + 12 + pu, { k, seed: 5, lw: 10 });
-        const z = pop(t, -.04, .16); if (z > 0) { arrow(g, [ox - 150, 655], [ox - rx + 10, oy - ry + 20], { k: clamp(z), col: S.red, seed: 7, bend: -40, lw: 5 }); g.save(); g.translate(330, 620); g.scale(z, z); hand(g, 'bapaknya?', 0, 0, 86, { col: S.red, align: 'center', rot: -.12 }); g.restore(); } } }
+        const z = pop(t, -.04, .16), fa = 1 - prog(t, K.rg1 - .35, K.rg1 - .12); if (z > 0 && fa > 0) { g.save(); g.globalAlpha = fa; arrow(g, [ox - 150, 655], [ox - rx + 10, oy - ry + 20], { k: clamp(z), col: S.red, seed: 7, bend: -40, lw: 5 }); g.save(); g.translate(330, 620); g.scale(z, z); hand(g, 'bapaknya?', 0, 0, 86, { col: S.red, align: 'center', rot: -.12 }); g.restore(); g.restore(); } } }
     { const z = pop(t, K.rg1 - .02); if (z > 0) { g.save(); g.translate(540, 500); g.scale(z, z); hand(g, 'isinya rengginang?!', 0, 0, 80, { col: S.red, align: 'center', rot: -.03 }); g.restore(); } }
-    tag(g, 'foto kaleng: CNN Indonesia, 2024', 540, 1352, { align: 'center', size: 34 });
+    tag(g, 'foto kaleng: CNN Indonesia, 2024', 540, 1300, { align: 'center', size: 32 });
+    tag(g, 'foto rengginang: Istimewa via detikFood, 2020', 540, 1338, { align: 'center', size: 32, k: kd(t, K.rg1 - .4, .25) });
     return; }
   hand(g, 'bapaknya?', 540, 380, 130, { col: S.red, align: 'center', k: kd(t, K.bapak1 - .05, .25) });
   const ghost = prog(t, K.bapak1, K.bapak1 + .2) * (1 - prog(t, K.ngilang, K.ngilang + .12));
@@ -262,7 +267,6 @@ function P2(g, t) {
   for (const [a, b, i] of [[[660, 1320], [760, 700]], [[880, 1320], [780, 700]], [[770, 1320], [772, 980]]].map((p, i) => [...p, i])) pen(g, [a, b], { seed: 72 + i, lw: 4, k: kd(t, t0 - .3, .5) });
   painting(g, t, 770, 840, 430, { ring: kd(t, K.bapak2 - .05, .35) });
   pen(g, [[570, 1000], [970, 996]], { seed: 76, lw: 5 });
-  if (t < K.bern - .05) tag(g, 'foto lukisan: CNBC Indonesia, 2022', 720, 650, { align: 'center', size: 32 });
   const bump = (1 + .05 * Math.exp(-Math.max(0, t - K.sih) * 10) * (t > K.sih ? 1 : 0)) * pop(t, K.pelukis1 - .22, .18);
   if (bump > 0) polaroid(g, IMG.bern, 300, 860, 400, -.035, { mb: 190, z: bump, draw: (g2, w, h) => {
     hand(g2, 'Bernardus Prasodjo', 0, h / 2 + 50, 50, { align: 'center', k: kd(t, K.bern - .1, .25), rot: 0 });
@@ -275,7 +279,7 @@ function P2(g, t) {
   bubble(g, t, 330, 470, 470, 150, 'bapaknya ke mana?', { k: kd(t, K.soal - .15, .45), seed: 82, tail: -.25, a: qa, col: S.red });
   hand(g, 'NGGAK ADA', 70, 300, 130, { k: kd(t, K.nggak1 - .05, .3), col: S.red });
   hand(g, 'alasan khusus', 70, 430, 100, { k: kd(t, K.alasan - .05, .35) });
-  hand(g, '...sih.', 70 + handWidth(g, 'alasan khusus ', 100), 430, 100, { k: kd(t, K.sih - .05, .25), col: S.inkSoft });
+  hand(g, '...sih.', 70 + handWidth(g, 'alasan khusus ', 100), 430, 100, { k: kd(t, K.sih - .05, .25), col: '#5E5248' });
   if (t > K.nggak1) tag(g, 'sumber: CNBC Indonesia, 28/4/2022', 74, 515);
 }
 // ---------- panel 3: the real quote ----------
@@ -305,7 +309,7 @@ function P4(g, t) {
   const ghost = prog(t, K.bapak3 - .05, K.bapak3 + .3) * (1 - prog(t, K.dilukis2 + .15, K.dilukis2 + .7));
   const P = painting(g, t, 540, 870, 900, { gray: 1, col, ghost, x: kd(t, K.nggak2 - .02, .35) });
   pen(g, [[100, 1176], [980, 1172]], { seed: 145, lw: 6 });
-  tag(g, 'lukisan kaleng Khong Guan (foto: CNBC Indonesia, 2022)', 540, 1215, { align: 'center', size: 30, k: t < K.bapak3 - .05 ? 1 : 0 }); if (t > K.bapak3 - .05) tag(g, 'foto: CNBC Indonesia, 2022', 90, 540, { size: 30 });
+
   if (P && col > 0 && col < 1) { const [bx, by] = P.map(...MUM), ox = Math.sin(t * 22) * 60, oy = Math.cos(t * 17) * 80;   // a brush paints her in
     pen(g, [[bx + ox, by + oy], [bx + ox + 170, by + oy - 230]], { seed: 146, lw: 13, over: 0, gap: false, wob: 0, col: '#7A4A2A' }); dab(g, bx + ox, by + oy, 15, S.rose, { a: .95, seed: 147 }); }
   if (t < K.bapak3 - .05) { hand(g, 'ibunya:', 70, 300, 90, { k: kd(t, K.ibunya3 - .05, .3) });
@@ -351,9 +355,9 @@ function P6(g, t) {
   if (t > K.bapak4 - .2) chair(g, 260, 1330, 1.0, 192, kd(t, K.bapak4 - .2, .5));
   g.save(); g.globalAlpha = .3 * kd(t, K.nggak3 - .1, .3); figure(g, t, { x: 270, y: 1350, s: .62, dir: -1, seed: 351, col: 0 }); g.restore();
   arrow(g, [450, 1160], [640, 1160], { k: kd(t, K.kita2 - .05, .25), col: S.red, seed: 193, bend: -30, lw: 6 });
-  hand(g, 'isi meme', 830, 960, 64, { k: kd(t, K.isi3 - .05, .3), align: 'center', col: S.red });
+  hand(g, 'isi meme', 820, 950, 64, { k: kd(t, K.isi3 - .05, .3), align: 'center', col: S.red });
   if (t > K.kita2 - .4) chair(g, 830, 1330, 1.0, 194, kd(t, K.kita2 - .4, .4));
-  [[705, 1055, 'motoin?', -.08], [915, 1040, 'ngelukis!', .06], [710, 1185, 'mudik?', .05], [915, 1180, 'beli rokok?', -.06]].forEach(([x, y, s, r], i) =>
+  [[690, 1080, 'motoin?', -.08], [895, 1068, 'ngelukis!', .06], [695, 1205, 'mudik?', .05], [895, 1195, 'beli rokok?', -.06]].forEach(([x, y, s, r], i) =>
     note(g, t, x, y, s, K.isi3 + i * .09, { rot: r, w: 200, h: 105, size: 40 }));
 }
 // ---------- panel 7: the takeaway ----------
@@ -370,8 +374,8 @@ function P7(g, t) {
     if (u0 < kb) pen(g, [per(u0), per(u1)], { seed: 200 + i, lw: 4, over: 0, gap: false, col: t > K.ngisi ? S.red : S.ink }); }
   hand(g, 'ruang kosong', 540, 820, 70, { k: kd(t, K.ruang - .05, .4), align: 'center', col: `rgba(51,36,26,${.78 * (1 - prog(t, K.sering, K.orang))})` });
   hand(g, 'brand', 540, 560, 76, { k: kd(t, K.brand - .05, .3), align: 'center' });
-  if (t > K.brand - .3) figure(g, t, { x: 150, y: 1330, s: .95, dir: 1, seed: 211, col: kd(t, K.brand - .15, .3), shirt: S.olive, pants: S.violet, expr: 'smile', k: kd(t, K.brand - .3, .6), hl: { x: -64, y: -212 }, hr: { x: 170, y: -470 } });
-  if (t > K.brand - .2) figure(g, t, { x: 930, y: 1330, s: .95, dir: -1, seed: 221, col: kd(t, K.brand - .05, .3), shirt: S.rose, pants: S.violet, bun: true, expr: 'smile', k: kd(t, K.brand - .2, .6), hl: { x: -64, y: -212 }, hr: { x: 170, y: -470 } });
+  if (t > K.brand - .06) figure(g, t, { x: 150, y: 1330, s: .95, dir: 1, seed: 211, col: kd(t, K.brand - .15, .3), shirt: S.olive, pants: S.violet, expr: 'smile', k: kd(t, K.brand - .06, .5), hl: { x: -64, y: -212 }, hr: { x: 170, y: -470 } });
+  if (t > K.brand - .06) figure(g, t, { x: 930, y: 1330, s: .95, dir: -1, seed: 221, col: kd(t, K.brand - .05, .3), shirt: S.rose, pants: S.violet, bun: true, expr: 'smile', k: kd(t, K.brand - .02, .5), hl: { x: -64, y: -212 }, hr: { x: 170, y: -470 } });
   const items = [['rg', 360, 700], ['note', 470, 940], ['heart', 700, 700], ['rg', 620, 950], ['note', 690, 820], ['rg', 400, 860]];
   items.forEach(([k, x, y], i) => { const ts = lerp(K.sering, K.ngisi, i / (items.length - 1)) - .1, p = prog(t, ts - .25, ts, ease.out); if (p <= 0) return;
     const sx = i % 2 ? 790 : 290, sy = 980, cx = lerp(sx, x, p), cy = lerp(sy, y, p) - Math.sin(Math.PI * p) * 140;
@@ -393,7 +397,7 @@ function P8(g, t) {
     polaroid(g, IMG.bisk, 280, 770, 360, -.03, { mb: 30, z: pop(t, K.biskuit + .05, .2) });
     tag(g, 'foto: IG Khong Guan/CNBC, 2022', 70, 945, { size: 30, k: kd(t, K.biskuit + .2, .2) }); } }
   { const z = pop(t, K.rg4 - .03); if (z > 0) { g.save(); g.translate(800, 560); g.scale(z, z); hand(g, 'RENGGINANG', 0, 0, 74, { align: 'center', col: S.red }); g.restore();
-    for (let i = 0; i < 5; i++) { const p = prog(t, K.rg4 + i * .05, K.rg4 + .2 + i * .05, ease.out); if (p > 0) rg(g, 665 + (i % 3) * 135 + (i > 2 ? 68 : 0), 720 + (i > 2 ? 115 : 0) - (1 - p) * 60, 58, 290 + i * 4); } } }
+    for (let i = 0; i < 5; i++) { const p = prog(t, K.rg4 + i * .05, K.rg4 + .2 + i * .05, ease.out); if (p > 0) rg(g, 665 + (i % 3) * 135 + (i > 2 ? 68 : 0), 720 + (i > 2 ? 120 : 0) - (1 - p) * 60, 66, 290 + i * 4); } } }
   photoTin(g, t, 540, 1310, 220, { t0: K.kaleng4 - .1, heap: 'rengginang', n: prog(t, K.rg4, K.rg4 + .3, ease.lin) });
   { const k = kd(t, K.komen - .3, .25), b = Math.sin(Math.max(0, t - K.komen) * 9) * 14 * (t > K.komen ? 1 : 0), z = pop(t, K.komen - .05, .18);
     arrow(g, [900, 1010 + b], [900, 1290 + b], { k, col: S.red, seed: 264, bend: 0, lw: 9 });
@@ -413,7 +417,7 @@ function scene(g, t) {
 
 startSketch({
   build: async () => { anchors(); const L = async (k, f) => { try { IMG[k] = await loadImg('./footage/' + f); } catch (e) { IMG[k] = null; } };
-    await Promise.all([L('tin', 'tin.png'), L('paint', 'painting.jpg'), L('bern', 'bernardus.jpg'), L('bisk', 'biskuit.jpg')]); },
+    await Promise.all([L('rg1', 'rg1.png'), L('rg2', 'rg2.png'), L('tin', 'tin.png'), L('paint', 'painting.jpg'), L('bern', 'bernardus.jpg'), L('bisk', 'biskuit.jpg')]); },
   draw: (g, t) => scene(g, t),
-  overlay: (g, t) => { if (t > K.p[1] - .3 && !(t > K.p[2] - .3 && t < K.yang1 - .3) && !(t > K.jadi1 - .3 && t < K.rg2 - .3) && !(t > K.kesimp - .3 && t < K.jadi2 - .1)) tag(g, 'foto kaleng: CNN Indonesia, 2024', W / 2, 1585, { align: 'center', size: 30 }); if (!(t >= K.kesimp - .2 && t < K.brand - .12)) captionHand(g, t, { keys: KEYS, y: 1480, size: 82, ghostA: .8, ghostCol: '#6E6052' }); finishSketch(g); },   // 'Kesimpulannya?' is already the big title
+  overlay: (g, t) => { if (!(t >= K.kesimp - .2 && t < K.brand - .12)) captionHand(g, t, { keys: KEYS, y: 1398, cx: 490, size: 80, ghostA: .9, ghostCol: '#62564B' }); finishSketch(g); },   // 'Kesimpulannya?' is already the big title
 });

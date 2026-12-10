@@ -185,16 +185,16 @@ function chunks() { const ws = window.WORDS_DATA.words; CH = []; let cur = [], l
     if (!n || n.p !== w.p || /[,.!?:]$/.test(w.w) || cur.length >= 3 || len + (n ? n.w.length : 0) > 18 || n.s - w.e > .35) { CH.push(cur); cur = []; len = 0; } }); }
 export function captionHand(g, t, o = {}) {
   if (!CH) chunks();
-  const y = o.y ?? 1660, size = o.size ?? 74, keys = o.keys ?? new Set();
+  const y = o.y ?? 1660, cx = o.cx ?? W / 2, size = o.size ?? 74, keys = o.keys ?? new Set();
   let c = null;
   for (let i = 0; i < CH.length; i++) { const s = CH[i][0].s - .12, nx = CH[i + 1], last = CH[i].at(-1).e;
     const e = nx ? (nx[0].s - .12 - last < 1.5 ? nx[0].s - .12 : last + .8) : last + .6; if (t >= s && t < e) { c = CH[i]; break; } }
   if (!c) return;
   g.save(); g.font = `700 ${size}px ${HAND}`; const sp = size * .3, ws = c.map(w => g.measureText(w.w).width), tw = ws.reduce((a, b) => a + b, 0) + sp * (c.length - 1); g.restore();
   // pale wash band behind (a strip of paper, not a box)
-  { const Q = [[W / 2 - tw / 2 - 46, y - size * .55], [W / 2 + tw / 2 + 46, y - size * .6], [W / 2 + tw / 2 + 52, y + size * .55], [W / 2 - tw / 2 - 40, y + size * .62]]; g.save(); g.fillStyle = 'rgba(60,40,20,.16)'; g.beginPath(); Q.forEach(([x, yy], k) => k ? g.lineTo(x + 5, yy + 7) : g.moveTo(x + 5, yy + 7)); g.fill();
+  { const Q = [[cx - tw / 2 - 46, y - size * .55], [cx + tw / 2 + 46, y - size * .6], [cx + tw / 2 + 52, y + size * .55], [cx - tw / 2 - 40, y + size * .62]]; g.save(); g.fillStyle = 'rgba(60,40,20,.16)'; g.beginPath(); Q.forEach(([x, yy], k) => k ? g.lineTo(x + 5, yy + 7) : g.moveTo(x + 5, yy + 7)); g.fill();
     g.fillStyle = '#FFFCF3'; g.beginPath(); Q.forEach(([x, yy], k) => k ? g.lineTo(x, yy) : g.moveTo(x, yy)); g.fill(); g.restore(); }   // an opaque paper strip, taped on
-  let x = W / 2 - tw / 2;
+  let x = cx - tw / 2;
   c.forEach((w, i) => { const k = prog(t, w.s - .1, w.s + Math.min(.18, w.e - w.s), ease.lin), key = keys.has(w.w.toLowerCase().replace(/[^\w]/g, ''));
     g.save(); g.globalAlpha = o.ghostA ?? .64; hand(g, w.w, x, y, size, { k: 1, col: o.ghostCol ?? '#8A7B6C', rot: 0 }); g.restore();      // the whole phrase is pencilled in faintly,
     hand(g, w.w, x, y, size, { k, col: key ? S.red : S.ink, rot: 0 }); x += ws[i] + sp; });                // then inked word by word as it is spoken
