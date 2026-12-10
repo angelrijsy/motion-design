@@ -34,12 +34,12 @@ function timing() {
   const t = (w, n = 1) => T(w, n), e = (w, n = 1) => E(w, n);
   const bmo = t('bitungmanadooil');
   K = {
-    hook: { lands: [t('lo'), t('kira'), t('ini'), t('brandbrand'), t('impor', 1) - .06], stamp: t('impor', 1) + .1, tags: t('impor', 1) + .3,
+    hook: { lands: [0, 0, 0, 0, 0], words: [t('lo'), t('kira'), t('ini'), t('brandbrand'), t('impor', 1) - .06], stamp: t('impor', 1) + .1, tags: 0,
       ngaku: t('ngaku'), gather: t('satu') - .05, ring: t('nipu') - .05 },
     sq: { lift: t('silverqueen') - .05, fly0: t('lahir') - .1, land: t('garut'), rip: t('garut') + .12 },
     hb: { pop: t('hokben') - .1, lift: t('hokben'), fly0: t('buka') - .1, land: t('jakarta', 1), rip: t('jakarta', 1) + .12, year: t('1985'), puff: t('1985') + .3 },
     bm: { lift: t('bimoli') - .05, whip0: t('bimoli') + .12, land: t('itu') + .02, rip: bmo - .02, acro: [bmo, bmo + .42, bmo + .72], dua: t('dua'), sul: t('sulawesi') },
-    pg: { lift: t('sepeda') - .2, whip0: t('sepeda') + .05, land: t('sidoarjo'), rip: t('sidoarjo') + .12, bike: t('asalnya'), bukan: t('bukan'), x: t('impor', 2), eks: t('diekspor') + .05, us: t('amerika', 1), eu: t('eropa') },
+    pg: { lift: t('sepeda') - .6, whip0: t('sepeda') - .45, land: t('sidoarjo'), rip: t('sidoarjo') + .12, bike: t('asalnya'), bukan: t('bukan'), x: t('impor', 2), eks: t('diekspor') + .05, us: t('amerika', 1), eu: t('eropa') },
     kb: { cam: t('krisbow') - .35, lift: t('krisbow') - .05, tag: t('singkatan', 2), rip: t('indo') + .05, kris: t('krisnandi'), bow: t('wibowo') + .1, join: e('wibowo') + .15 },
     jc: { cam: t('terus') - .3, dis: t('nyamar'), flip: t('jco') - .02, hit: t('jco') + .5, us: t('amerika', 2), tag: t('banget') + .02, off: t('padahal'), salon: t('pendirinya'), snip: t('salon'),
       fly0: t('asal') - .05, land: t('singkawang') + .15, rip: t('singkawang') + .3, thread: t('gerai') - .05, shop: t('buka', 2) - .05, yank0: t('buka', 2) + .05, yank1: t('tangerang') + .02 },
@@ -69,41 +69,44 @@ function camera(t) {
   const keys = [
     { t: 0, ...view(1067, 1335, 1.4) },
     { t: k.hook.lands[4] + .1, ...view(1067, 1340, 1.14), e: ease.out },
-    { t: k.hook.gather, ...view(1067, 1340, 1.18), e: ease.inOut },
+    { t: k.hook.gather, ...view(1067, 1310, 1.3), e: ease.inOut },
     { t: k.hook.gather + .4, ...view(1100, 1280, 1.3), e: ease.inOutExpo },
     { t: k.sq.lift, ...view(1090, 1260, 1.32), e: ease.out },
     { t: k.sq.fly0, ...view(1060, 1260, 1.28), e: ease.out },
-    { t: k.sq.land + .05, ...view(S.SILVERQUEEN[0] + 40, S.SILVERQUEEN[1] - 230, 1.42), e: ease.inOutExpo },
-    { t: k.hb.pop - .2, ...view(S.SILVERQUEEN[0] + 30, S.SILVERQUEEN[1] - 250, 1.46), e: ease.out },
-    { t: k.hb.pop + .3, ...view(XY.jakarta[0] + 200, XY.jakarta[1] - 135, 1.3), e: ease.inOutExpo },
-    { t: k.hb.year, ...view(XY.jakarta[0] + 200, XY.jakarta[1] - 140, 1.34), e: ease.out },
-    { t: k.bm.whip0, ...view(XY.jakarta[0] + 205, XY.jakarta[1] - 145, 1.38), e: ease.out },
+    { t: k.sq.land + .05, ...view(S.SILVERQUEEN[0] - 130, S.SILVERQUEEN[1] - 170, 1.42), e: ease.inOutExpo },
+    { t: k.hb.pop - .2, ...view(S.SILVERQUEEN[0] - 140, S.SILVERQUEEN[1] - 190, 1.46), e: ease.out },
+    { t: k.hb.pop + .3, ...view(XY.jakarta[0] + 220, XY.jakarta[1] - 360, 1.3), e: ease.inOutExpo },
+    { t: k.hb.year, ...view(700, 1250, 1.55), e: ease.inOut },
+    { t: k.bm.whip0, ...view(705, 1252, 1.58), e: ease.out },
     { t: (k.bm.whip0 + k.bm.land) / 2, ...view((XY.jakarta[0] + S.BIMOLI[0]) / 2, (XY.jakarta[1] + S.BIMOLI[1]) / 2 - 150, .56), e: ease.inOut },
     { t: k.bm.land + .1, ...view(S.BIMOLI[0] - 200, S.BIMOLI[1] + 260, 1.12), e: ease.inOut },
     { t: k.bm.dua, ...view(S.BIMOLI[0] - 200, S.BIMOLI[1] + 270, 1.16), e: ease.out },
     { t: k.bm.dua + .5, ...view(XY.manado[0] - 330, XY.manado[1] + 300, .82), e: ease.inOutExpo },
-    { t: k.pg.whip0, ...view(XY.manado[0] - 340, XY.manado[1] + 310, .86), e: ease.out },
+    { t: k.pg.whip0 - .15, ...view(XY.manado[0] - 340, XY.manado[1] + 310, .86), e: ease.out },
     { t: (k.pg.whip0 + k.pg.land) / 2 - .15, ...view((XY.manado[0] + S.POLYGON[0]) / 2, (XY.manado[1] + S.POLYGON[1]) / 2, .56), e: ease.inOut },
     { t: k.pg.land - .15, ...view(S.POLYGON[0] - 30, S.POLYGON[1] + 140, 1.18), e: ease.inOut },
     { t: k.pg.bukan, ...view(S.POLYGON[0] - 30, S.POLYGON[1] + 150, 1.22), e: ease.out },
+    { t: k.pg.eks, ...view(S.POLYGON[0] + 20, S.POLYGON[1] + 80, 1.3), e: ease.inOut },
     { t: k.pg.us - .3, ...view(S.POLYGON[0] - 30, S.POLYGON[1] + 160, 1.02), e: ease.inOut },
     { t: k.kb.cam, ...view(S.POLYGON[0] - 30, S.POLYGON[1] + 160, 1.04), e: ease.out },
-    { t: k.kb.cam + .45, ...view(DECK[0] + 20, DECK[1] + 135, 1.38), e: ease.inOutExpo },
-    { t: k.kb.join, ...view(DECK[0] + 20, DECK[1] + 135, 1.44), e: ease.out },
-    { t: k.jc.cam, ...view(DECK[0] + 20, DECK[1] + 135, 1.44), e: ease.out },
-    { t: k.jc.cam + .45, ...view(MYS[0], MYS[1] + 60, 1.6), e: ease.inOutExpo },
-    { t: k.jc.flip, ...view(MYS[0], MYS[1] + 60, 1.72), e: ease.inOut },
-    { t: k.jc.flip + .35, ...view(MYS[0], MYS[1] + 40, 1.6), e: ease.outExpo },
-    { t: k.jc.fly0, ...view(MYS[0], MYS[1] + 40, 1.62), e: ease.out },
-    { t: k.jc.land, ...view(S.JCO1[0] - 60, S.JCO1[1] + 230, 1.3), e: ease.inOutExpo },
-    { t: k.jc.thread, ...view(S.JCO1[0] - 60, S.JCO1[1] + 240, 1.34), e: ease.out },
+    { t: k.kb.cam + .45, ...view(DECK[0] + 70, DECK[1] - 265, 1.38), e: ease.inOutExpo },
+    { t: k.kb.join, ...view(DECK[0] + 70, DECK[1] - 270, 1.56), e: ease.inOut },
+    { t: k.jc.cam, ...view(DECK[0] + 70, DECK[1] - 275, 1.6), e: ease.out },
+    { t: k.jc.cam + .45, ...view(MYS[0] - 40, MYS[1] - 140, 1.74), e: ease.inOutExpo },
+    { t: k.jc.flip, ...view(MYS[0] - 40, MYS[1] - 140, 1.86), e: ease.inOut },
+    { t: k.jc.flip + .35, ...view(MYS[0] - 40, MYS[1] - 150, 1.74), e: ease.outExpo },
+    { t: k.jc.us + .15, ...view(MYS[0] - 40, MYS[1] - 70, 1.98), e: ease.inOutExpo },
+    { t: k.jc.salon + .1, ...view(MYS[0] - 45, MYS[1] - 120, 1.58), e: ease.inOutExpo },
+    { t: k.jc.fly0, ...view(MYS[0] - 45, MYS[1] - 125, 1.62), e: ease.out },
+    { t: k.jc.land, ...view(S.JCO1[0] + 100, S.JCO1[1] + 230, 1.3), e: ease.inOutExpo },
+    { t: k.jc.thread, ...view(S.JCO1[0] + 100, S.JCO1[1] + 240, 1.34), e: ease.out },
     { t: (k.jc.yank0 + k.jc.yank1) / 2, ...view((S.JCO1[0] + S.JCO2[0]) / 2, (S.JCO1[1] + S.JCO2[1]) / 2, .62), e: ease.inOut },
-    { t: k.jc.yank1 + .1, ...view(S.JCO2[0] + 150, S.JCO2[1] + 200, 1.25), e: ease.inOut },
-    { t: k.end.cam, ...view(S.JCO2[0] + 150, S.JCO2[1] + 200, 1.3), e: ease.out },
+    { t: k.jc.yank1 + .1, ...view(S.JCO2[0] + 110, S.JCO2[1] + 200, 1.25), e: ease.inOut },
+    { t: k.end.cam, ...view(S.JCO2[0] + 110, S.JCO2[1] + 200, 1.3), e: ease.out },
     { t: k.end.cam + .55, ...view(900, 980, .5), e: ease.inOutExpo },
     { t: k.end.push, ...view(1000, 1060, .52), e: ease.inOut },
-    { t: k.end.push + .5, ...view(1250, 1190, 1.08), e: ease.inOutExpo },
-    { t: k.end.cut + .3, ...view(1250, 1190, 1.12), e: ease.inOut },
+    { t: k.end.push + .5, ...view(1165, 1265, .76), e: ease.inOutExpo },
+    { t: k.end.cut + .3, ...view(1165, 1250, .8), e: ease.inOut },
   ];
   const c = track(keys, t);
   const hits = [[k.hook.stamp, 9], [k.sq.land, 7], [k.hb.land, 7], [k.hb.year, 5], [k.bm.land, 7], [k.pg.land, 7], [k.pg.eks, 8], [k.kb.join, 6],
@@ -131,10 +134,10 @@ function ring(g, x, y, rx, ry, t0, t, rot = -.08) {
   g.save(); g.translate(x, y); g.rotate(rot); g.strokeStyle = PAL.red; g.lineWidth = 10; g.lineCap = 'round';
   g.beginPath(); g.ellipse(0, 0, rx, ry, 0, Math.PI, Math.PI + u * Math.PI * 2.1); g.stroke(); g.restore();
 }
-function qmarks(g, t, t0, t1, cx, cy, spread = 1) {   // little red "?" pop round a card
+function qmarks(g, t, t0, t1, cx, cy, spread = 1, skip = -1) {   // little red "?" pop round a card
   if (t < t0 || t > t1 + .15) return;
   const QM = [[-250, -70, -.25, 70], [240, -95, .2, 84], [-190, 120, .15, 58], [255, 100, -.18, 64]];
-  QM.forEach(([dx, dy, r, sz], i) => { const s = C.slap(t, t0 + i * .09, .14); if (!s.on) return; const out = clamp((t - t1) / .15);
+  QM.forEach(([dx, dy, r, sz], i) => { if (i === skip) return; const s = C.slap(t, t0 + i * .09, .14); if (!s.on) return; const out = clamp((t - t1) / .15);
     g.save(); g.translate(cx + dx * spread * (1 + .4 * out), cy + dy - 40 * out); g.rotate(r + .08 * Math.sin(C.step(t) * 6 + i)); g.scale(s.sc * (1 - out), s.sc * (1 - out));
     g.font = `${sz}px ${C.F.shout}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 8; g.strokeStyle = PAL.cap; g.strokeText('?', 0, 0); g.fillStyle = PAL.red; g.fillText('?', 0, 0); g.restore(); });
 }
@@ -201,11 +204,12 @@ function cardState(name, t) {
   return { x: P.to[0], y: P.to[1], size: P.size * (1 + sq), h: 0, rot: P.rot ?? -.03, z: 1, stage: 'pinned' };
 }
 function drawBrand(g, t, name, idx) {
-  const P = PLAN[name]; if (t < K.hook.lands[BR.indexOf(name)] - .16) return;
+  const P = PLAN[name]; if (t < K.hook.lands[BR.indexOf(name)] - .1) return;
+  if (name === 'KRISBOW' && t >= T('dulu') + .3) return;   // no city: it is collected into the recap panel
   const st = cardState(name, t);
-  const s0 = C.slap(t, K.hook.lands[BR.indexOf(name)], .16);
+  const s0 = C.slap(t, K.hook.lands[BR.indexOf(name)], .1);
   let sc = s0.sc || 1, h = Math.max(st.h, s0.h || 0);
-  const hp = st.stage === 'pinned' ? 34 * hop(t, K.end.hops[idx], .34) : 0;
+  const hp = st.stage === 'pinned' ? 34 * hop(t, K.end.hops[idx], .34) : st.stage === 'deck' ? 40 * hop(t, K.hook.words[BR.indexOf(name)], .3) : 0;
   if (name === 'HOKBEN' && st.stage === 'pinned') return;   // held by Jakarta, drawn with him
   if (name === 'HOKBEN' && st.stage === 'fly') {}
   const y = st.y - hp;
@@ -213,7 +217,7 @@ function drawBrand(g, t, name, idx) {
   const d = dims(name, st.size);
   const topDeck = BR.find(n => cardState(n, t).stage === 'deck');
   if (st.stage !== 'deck' || t < K.hook.gather || name === topDeck) cardTag(g, t, st.x, y, d.w / 2 * sc, d.h / 2 * sc, st.rot, K.hook.tags + BR.indexOf(name) * .07, P.rip, idx + 1);
-  if (st.stage === 'pinned' && t - P.land < .12) C.inkBurst(g, st.x, st.y, t, P.land, d.w * .55, 12, idx + 3);
+  if (st.stage === 'pinned' && t - P.land < .12) C.inkBurst(g, st.x, st.y, t, P.land, d.h * .95, 10, idx + 3);
 }
 // pins and threads from a pinned card to its city dot (drawn under the card)
 function threadTo(g, t, t0, ax, ay, bx, by) {
@@ -237,7 +241,7 @@ function drawJakarta(g, t) {
     const cy = S[1] - 30 * pf + bob - 34 * hop(t, K.end.hops[1], .34);
     card(g, S[0], cy, 'HOKBEN', 0, { size: 66 * (1 + sq), rot: -.04, pin: false });
     const d = dims('HOKBEN', 66); cardTag(g, t, S[0], cy, d.w / 2, d.h / 2, -.04, K.hook.tags + .07, PLAN.HOKBEN.rip, 2);
-    C.inkBurst(g, S[0], cy, t, PLAN.HOKBEN.land, d.w * .55, 12, 5);
+    C.inkBurst(g, S[0], cy, t, PLAN.HOKBEN.land, d.h * .95, 10, 5);
   }
 }
 // after Jakarta leaves, the HokBen card stays pinned where he held it
@@ -308,9 +312,9 @@ function shop(g, x, y, sc, h, t) {   // generic mall shopfront with donuts in th
 
 // ---------------- beats ----------------
 function hookStamp(g, t) {
-  const H0 = K.hook, q = C.slap(t, H0.stamp, .16); if (!q.on || t > H0.gather + .4) return;
-  const fa = 1 - clamp((t - H0.gather - .1) / .25), sc = 1 + .5 * (1 - C.eOut5(clamp((t - H0.stamp) / .16)));
-  g.save(); g.translate(1060, 1060); g.scale(sc, sc); C.stampMark(g, 0, 0, 'IMPOR?', fa, -.06, 80); g.restore();
+  const H0 = K.hook, q = C.slap(t, 0, .1); if (!q.on || t > H0.gather + .4) return;
+  const fa = 1 - clamp((t - H0.gather - .1) / .25), sc = (q.sc || 1) * (t >= H0.stamp ? 1 + .35 * (1 - C.eOut5(clamp((t - H0.stamp) / .2))) : 1);
+  g.save(); g.translate(1060, 975); g.scale(sc, sc); C.stampMark(g, 0, 0, 'IMPOR?', fa, -.06, 100); g.restore();
 }
 function mystery(g, t) {
   const H0 = K.hook, J = K.jc; if (t >= J.fly0) return;
@@ -324,7 +328,7 @@ function mystery(g, t) {
   card(g, x, y, MYST, f, { size, sc: s0.sc || 1, h: Math.max(s0.h || 0, hh), rot, pin: hh < .05 });
   // 'nipu': red ring on the hidden card
   if (t >= H0.ring && t < K.sq.fly0) ring(g, x, y, 165, 115, H0.ring, t, -.1);
-  if (t >= H0.ring) qmarks(g, t, H0.ring + .1, K.sq.lift - .2, x, y, .8);
+  if (t >= H0.ring) qmarks(g, t, H0.ring + .1, K.sq.lift - .2, x, y, .6, 0);
   // 'nyamar?': shades + moustache stuck on the back; blown off on the flip
   const ds = C.slap(t, J.dis, .14);
   if (ds.on && t < J.flip + .5) { const off = clamp((t - J.flip) / .5), o2 = off * off; disguise(g, x + 400 * o2, y - 10 - 500 * off + 800 * o2, .9 * (ds.sc || 1), -.05 + 5 * o2); }
@@ -390,8 +394,8 @@ function polygonExtras(g, t) {
   // 'diekspor': EKSPOR stamp lands where IMPOR was
   const ek = C.slap(t, P.eks, .16);
   if (ek.on) { g.save(); g.translate(S[0] + 40, S[1] - 175); g.scale(ek.sc, ek.sc); C.stampMark(g, 0, 0, 'EKSPOR', 1, -.06, 54); g.restore(); }
-  const us = C.slap(t, P.us, .16); if (us.on) signpost(g, sx + 130, sy + 90, 'AMERIKA', 1, us.sc, us.h);
-  const eu = C.slap(t, P.eu, .16); if (eu.on) signpost(g, sx - 130, sy + 90, 'EROPA', -1, eu.sc, eu.h);
+  const us = C.slap(t, P.us, .16); if (us.on) signpost(g, sx + 195, sy + 90, 'AMERIKA', 1, us.sc, us.h);
+  const eu = C.slap(t, P.eu, .16); if (eu.on) signpost(g, sx - 195, sy + 90, 'EROPA', -1, eu.sc, eu.h);
   g.restore();
 }
 function krisbowExtras(g, t) {
@@ -399,13 +403,13 @@ function krisbowExtras(g, t) {
   const s = C.slap(t, B.tag, .18); if (!s.on) return; const fo = 1 - prog(t, K.jc.cam + .3, K.jc.cam + .6, ease.in); if (fo <= 0) return;
   const parts = [['KRIS', t >= B.kris], ['NANDI ', 0], ['WI', 0], ['BOW', t >= B.bow], ['O', 0]];
   const hl = Math.min(clamp((t - B.kris) / .25) + (t >= B.bow ? 0 : 0), 1);
-  acro(g, S[0], S[1] + 210, parts, 46, { sc: s.sc * fo, h: s.h, rot: .02, head: 'NAMA', hl: 1 });
+  acro(g, S[0], S[1] + 205, parts, 40, { sc: s.sc * fo, h: s.h, rot: .02, hl: 1 });
   const j = C.slap(t, B.join, .16);
-  if (j.on && t < K.jc.cam + .6) { g.save(); g.translate(S[0] + 10, S[1] + 345); g.scale(j.sc, j.sc); g.rotate(-.04);
-    g.font = `52px ${C.F.shout}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 9; g.strokeStyle = PAL.cap; g.strokeText('KRIS + BOW', 0, 0); g.fillStyle = PAL.red; g.fillText('KRIS + BOW', 0, 0); g.restore(); }
+  if (j.on && t < K.jc.cam + .6) { g.save(); g.translate(S[0] - 30, S[1] + 340); g.scale(j.sc, j.sc); g.rotate(-.04);
+    C.stampMark(g, 0, 0, 'KRIS + BOW', 1, 0, 44); g.restore(); }
 }
 // island names in light tracked print, so a gap of sea never reads as a hole in the map
-const REGION = [['SUMATERA', 101.2, .2, 44], ['KALIMANTAN', 113.6, -.6, 44], ['SULAWESI', 120.2, -2.4, 44], ['JAWA', 110.2, -7.35, 30], ['MADURA', 113.95, -7.02, 24], ['BALI', 115.15, -8.4, 22]];
+const REGION = [['SUMATERA', 101.2, .2, 44], ['KALIMANTAN', 113.6, -.6, 44], ['SULAWESI', 120.2, -2.4, 44],];
 function regionLabels(g) {
   g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
   for (const [n, lo, la, sz] of REGION) { const [x, y] = MAP1.proj(lo, la); g.font = `400 ${sz}px ${C.F.print}`; g.letterSpacing = Math.round(sz * .35) + 'px';
@@ -413,14 +417,16 @@ function regionLabels(g) {
   g.restore();
 }
 function cityLabels(g, t) {
-  const L = (k, t0, o) => { if (t >= t0) C.place(g, MAP1, ...CITY[k], k, { size: 30, ls: 6, bg: true, align: 'center', dx: 0, ...o }); };
-  L('garut', K.sq.land - .05, { dy: 44 });
-  L('jakarta', K.hb.land - .05, { dy: 44, dx: 40 });
-  L('bitung', K.bm.acro[0], { dy: 46, dx: 40 });
-  L('manado', K.bm.acro[1], { dy: -44, dx: -60 });
-  L('sidoarjo', K.pg.land - .05, { dy: 44, dx: 10 });
-  L('singkawang', K.jc.land - .05, { dy: 46, dx: -10 });
-  L('tangerang', K.jc.yank1 - .05, { dy: 8, dx: -22, align: 'right' });
+  const rec = K.end.cam + .3;
+  const L = (k, t0, t1, o, t2 = 99) => { if (t < t0) return; const on = t < t1 || t >= rec || t >= t2;
+    C.place(g, MAP1, ...CITY[k], on ? k : '', on ? { size: 30, ls: 6, bg: true, align: 'center', dx: 0, ...o } : { bg: false }); };
+  L('garut', K.sq.land - .05, K.hb.pop + .2, { dy: 44 });
+  L('jakarta', K.hb.land - .05, K.bm.whip0 + .5, { dy: 48, dx: 85 }, K.jc.yank1 - .05);
+  L('bitung', K.bm.acro[0], K.pg.whip0 + .5, { dy: 46, dx: 40 });
+  L('manado', K.bm.acro[1], K.pg.whip0 + .5, { dy: -44, dx: -95 });
+  L('sidoarjo', K.pg.land - .05, K.kb.cam + .4, { dy: 44, dx: 10 });
+  L('singkawang', K.jc.land - .05, K.jc.yank0 + .4, { dy: 46, dx: 50 });
+  L('tangerang', K.jc.yank1 - .05, 99, { dy: 48, dx: -12, align: 'right' });
   // 'Dua kota di Sulawesi Utara': region name printed in ink
   const su = C.slap(t, K.bm.sul, .16);
   if (su.on) { const [x, y] = MAP1.proj(123.4, .35); g.save(); g.translate(x, y); g.scale(su.sc, su.sc); g.rotate(-.12); g.font = `700 40px ${C.F.print}`; g.letterSpacing = '8px'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -442,8 +448,8 @@ function yearHB(g, t) {
 }
 function ending(g, t) {
   const q = C.slap(t, K.end.card, .2); if (!q.on) return;
-  const cx = 1250, cy = 1070;
-  g.save(); g.translate(cx, cy); g.rotate(-.04);
+  const cx = W / 2, cy = 1030;
+  g.save(); g.translate(cx, cy); g.rotate(-.04); g.scale(1.15, 1.15);
   const hit = t >= K.end.bawah ? C.eOut5((t - K.end.bawah) / .18) : 1;
   C.slip(g, 0, 0, 'DIKIRA IMPOR: ______', { size: 64, sc: q.sc * (1 + .15 * (1 - hit)), h: Math.max(q.h, .4 * (1 - hit)), logo: false });
   const u = prog(t, K.end.komen, K.end.bawah + .25, ease.lin);
@@ -455,15 +461,15 @@ function ending(g, t) {
 // ---------------- frame ----------------
 function drawWorld(g, t) {
   C.drawMap(g, MAP1, P1, { gap: 9 });
-  C.compass(g, 1500, 2180, .8);
+  C.compass(g, 2950, 2150, .8);
   g.save(); C.clipRect(g, P1);
   C.landPatch(g, IDN, [], PAL.jak, { h: 0, dilate: 22 });
-  regionLabels(g);
+  if (t < K.end.cam + .3) regionLabels(g);
   threads(g, t);
   jcoRoute(g, t);
   cityLabels(g, t);
   // J.CO's first outlet in Tangerang
-  const sp = C.slap(t, K.jc.shop, .2); if (sp.on) shop(g, SPOT.JCO2[0] + 20, SPOT.JCO2[1] + 330, .62 * sp.sc, sp.h, t);
+  const sp = C.slap(t, K.jc.shop, .2); if (sp.on) shop(g, SPOT.JCO2[0], SPOT.JCO2[1] + 262, .55 * sp.sc, sp.h, t);
   bimoliExtras(g, t);
   polygonExtras(g, t);
   hokbenPinned(g, t);
@@ -473,10 +479,9 @@ function drawWorld(g, t) {
   order.filter(o => o[2] === 'deck').reverse().forEach(([n, i]) => drawBrand(g, t, n, i));
   order.filter(o => o[2] !== 'deck').forEach(([n, i]) => drawBrand(g, t, n, i));
   krisbowExtras(g, t);
-  qmarks(g, t, K.sq.lift + .1, K.sq.fly0, 1070, 1070, 1.15);
+  qmarks(g, t, K.sq.lift + .1, K.sq.fly0, 1070, 1070, 1.0, 1);
   mystery(g, t);
   jcoCard(g, t);
-  ending(g, t);
   hookStamp(g, t);
   g.restore();
 }
@@ -494,10 +499,25 @@ let CHUNKS = [];
 function overlay(g, t) {
   t = Math.min(t, K.end.cut - 1 / 30);
   let cur = null; for (let i = 0; i < CHUNKS.length; i++) { const c = CHUNKS[i], s = c[0].s - .05, e = (CHUNKS[i + 1] ? Math.min(CHUNKS[i + 1][0].s - .05, c.at(-1).e + .9) : c.at(-1).e + .9); if (t >= s && t < e) { cur = c; break; } }
+  // end: wash the map back so the recap, the blank card and the arrow carry the last 2.5 s
+  const wa = .82 * C.eOut5(clamp((t - T('dulu') + .05) / .35)); if (wa > 0) { g.fillStyle = `rgba(244,236,214,${wa})`; g.fillRect(0, 0, W, H); }
   if (cur) C.captionBox(g, cur, t, W, 1650, { size: 60 });
-  if (t < K.hook.gather + .5) { const p3 = C.slap(t, 0, .2), fa = 1 - clamp((t - K.hook.gather - .2) / .3); if (p3.on) { g.save(); g.globalAlpha = fa; C.stampMark(g, 200, 250, 'PART 3', 1, -.07, 64 * p3.sc); g.restore(); } }
+  if (t < K.hook.gather + .5) { const p3 = C.slap(t, 0, .2), fa = 1 - clamp((t - K.hook.gather - .2) / .3); if (p3.on) { g.save(); g.globalAlpha = fa; C.stampMark(g, 170, 230, 'PART 3', 1, -.07, 48 * p3.sc); g.restore(); } }
+  // recap: all six cards under the reframe stamp, so 'semua' is proven on screen
+  const RC = [...BR, MYST], pb = C.slap(t, T('dulu') + .06, .16);
+  if (pb.on) { g.save(); g.translate(W / 2, 622); g.scale(pb.sc, pb.sc); g.rotate(.015); g.fillStyle = 'rgba(30,18,8,.22)'; g.fillRect(-490 + 12, -200 + 14, 980, 400);
+    g.fillStyle = PAL.cap; g.fillRect(-490, -200, 980, 400); g.strokeStyle = 'rgba(60,40,20,.35)'; g.lineWidth = 3; g.setLineDash([10, 8]); g.strokeRect(-475, -185, 950, 370); g.restore(); }
+  RC.forEach((n, i) => { const s = C.slap(t, T('dulu') + .12 + i * .06, .14); if (!s.on) return;
+    const cx = [215, 540, 865][i % 3], cy = [515, 690][i / 3 | 0];
+    card(g, cx, cy, n, 0, { size: 44, sc: s.sc, h: s.h, rot: [-.04, .03, -.02, .02, -.03, .04][i], pin: false });
+    g.save(); g.globalAlpha = s.land ? 1 : 0; g.font = `700 31px ${C.F.print}`; g.letterSpacing = '2px'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = PAL.ink;
+    g.fillText(['GARUT', 'JAKARTA', 'BITUNG', 'SIDOARJO', 'MEREK LOKAL', 'TANGERANG'][i], cx, cy + 80); g.restore(); });
+  ending(g, t);
+  const lh = C.slap(t, T('dulu'), .18);
+  if (lh.on) { g.save(); g.translate(W / 2, 330); g.scale(lh.sc, lh.sc); g.rotate(-.04); g.fillStyle = 'rgba(30,18,8,.25)'; g.fillRect(-470 + 14, -66 + 16, 940, 132);
+    g.fillStyle = PAL.cap; g.fillRect(-470, -66, 940, 132); g.rotate(.04 - .05); C.stampMark(g, 0, 0, 'SEMUA MULAI DI INDONESIA', 1, 0, 52); g.restore(); }
   const ar = C.slap(t, K.end.bawah, .14);
-  if (ar.on) { const bob = 16 * Math.abs(Math.sin(C.step(t) * 7)); g.save(); g.translate(W / 2 - 40, 1420 + bob); g.scale(1.5 * ar.sc, 1.5 * ar.sc); g.fillStyle = PAL.red; g.strokeStyle = PAL.ink; g.lineWidth = 4;
+  if (ar.on) { const bob = 16 * Math.abs(Math.sin(C.step(t) * 7)); g.save(); g.translate(W / 2, 1330 + bob); g.scale(1.5 * ar.sc, 1.5 * ar.sc); g.fillStyle = PAL.red; g.strokeStyle = PAL.ink; g.lineWidth = 4;
     g.beginPath(); g.moveTo(-22, -70); g.lineTo(22, -70); g.lineTo(22, 10); g.lineTo(55, 10); g.lineTo(0, 75); g.lineTo(-55, 10); g.lineTo(-22, 10); g.closePath(); g.fill(); g.stroke(); g.restore(); }
   const v = g.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(60,30,10,0)'); v.addColorStop(1, 'rgba(40,20,8,.32)');
   g.fillStyle = v; g.fillRect(0, 0, W, H);
@@ -511,13 +531,13 @@ startToon({
     MAP1 = C.makeMap([...D.idn, ...D.foreign], M1); IDN = C.makeMap(D.idn, M1).land;
     for (const k in CITY) XY[k] = MAP1.proj(...CITY[k]);
     SPOT = {
-      SILVERQUEEN: [XY.garut[0] + 120, XY.garut[1] + 250],
+      SILVERQUEEN: [XY.garut[0] + 330, XY.garut[1] + 140],
       HOKBEN: [XY.jakarta[0] + 135, XY.jakarta[1] - 420],
       BIMOLI: [XY.bitung[0] - 20, XY.bitung[1] - 330],
       POLYGON: [XY.sidoarjo[0] + 40, XY.sidoarjo[1] - 300],
-      KRISBOW: [DECK[0], DECK[1] - 40],
-      JCO1: [XY.singkawang[0] + 260, XY.singkawang[1] - 180],
-      JCO2: [XY.tangerang[0] - 200, XY.tangerang[1] - 380],
+      KRISBOW: [DECK[0] + 60, DECK[1] - 330],
+      JCO1: [XY.singkawang[0] - 250, XY.singkawang[1] - 70],
+      JCO2: [XY.tangerang[0] - 60, XY.tangerang[1] - 290],
     };
     timing(); PLAN = plans();
     await C.loadLogos(BASE, LOGO_FILES);

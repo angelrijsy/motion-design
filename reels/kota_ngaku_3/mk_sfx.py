@@ -36,7 +36,7 @@ add(T("bimoli") + .12 + .45, "whoosh", .42, len=.9); add(T("itu") + .02, "stamp"
 for d in (0, .42, .72, 1.02): add(bmo + d, "pop", .2)
 add(T("sulawesi"), "pop", .14)
 # Polygon: whip back, pin, rip, bike, IMPOR crossed out, EKSPOR stamp, two signposts, bike rides off
-add(T("sepeda") + .05 + .5, "whoosh", .42, len=.9); add(T("sidoarjo"), "stamp", .32); add(T("sidoarjo") + .12, "zip", .3)
+add(T("sepeda") - .45 + .5, "whoosh", .42, len=.9); add(T("sidoarjo"), "stamp", .32); add(T("sidoarjo") + .12, "zip", .3)
 add(T("asalnya"), "pop", .14); add(T("bukan"), "stamp", .26); add(T("impor", 2), "swish", .2, len=.25)
 add(T("diekspor") + .05, "stamp", .42); add(T("amerika"), "pop", .18); add(T("amerika") + .05, "ding", .08); add(T("eropa"), "pop", .18)
 # Krisbow: whip to the deck, lift, name tag, rip on Indo, KRIS / BOW ticks, KRIS + BOW pop
@@ -53,7 +53,9 @@ add(T("gerai") - .05, "zip", .2); add(T("buka", 2) - .05, "pop", .3); add(T("buk
 # end: pull back, cards hop, end card slap, pen scribble, arrow
 add(T("brand", 1) - .25 + .25, "whoosh", .3, len=.6)
 for i in range(6): add(T("brand", 1) - .25 + .55 + i * .12, "pop", .06)
-add(T("kira", 2) - .3 + .25, "whoosh", .25, len=.5); add(T("impor", 3), "stamp", .4); add(T("komen"), "type", .24, len=.6); add(T("bawah"), "stamp", .4)
+add(T("kira", 2) - .3 + .25, "whoosh", .25, len=.5); add(T("dulu"), "stamp", .3)
+for i in range(6): add(T("dulu") + .12 + i * .06, "pop", .05)
+add(T("impor", 3), "stamp", .4); add(T("komen"), "type", .24, len=.6); add(T("bawah"), "stamp", .4)
 for e in ev: e["gain"] = round(e["gain"] * .75, 3)
 json.dump(sorted(ev, key=lambda e: e["t"]), open("sfx.json", "w"), indent=0)
 print(len(ev), "events")

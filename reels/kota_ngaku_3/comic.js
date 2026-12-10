@@ -471,7 +471,7 @@ export function bubble(g, x, y, text, tail, o = {}) {
 // ---------- scissors: red handles, steel blades, opening angle ----------
 export function scissors(g, x, y, ang, open, s = 1) {
   g.save(); g.translate(x, y); g.rotate(ang); g.scale(s, s);
-  g.save(); g.translate(16, 22); g.fillStyle = 'rgba(30,18,8,.2)'; g.beginPath(); g.ellipse(-40, 0, 150, 34, 0, 0, 7); g.fill(); g.restore();
+  g.save(); g.translate(16, 22); g.fillStyle = 'rgba(30,18,8,.1)'; g.beginPath(); g.ellipse(-40, 0, 140, 24, 0, 0, 7); g.fill(); g.restore();
   for (const sgn of [-1, 1]) { g.save(); g.rotate(sgn * open * .5);
     sheet(g, polyP([[0, -9 * sgn], [150, -2 * sgn], [168, 0], [150, 6 * sgn], [0, 10 * sgn]]), '#C9CDD0', { sh: 2, edge: 4, rim: 4, rimCol: 'rgba(255,255,255,.6)' });
     const hd = new Path2D(); hd.ellipse(-88, 22 * sgn, 46, 30, sgn * .3, 0, 7); hd.ellipse(-88, 22 * sgn, 26, 14, sgn * .3, 0, 7);
