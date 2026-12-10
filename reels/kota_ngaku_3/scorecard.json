@@ -1,0 +1,6 @@
+{"rounds": 1,
+ "scores": {"hook_2s": 8, "story_twist": 8, "truth_labels": 9, "motion_craft": 8, "camera_one_take": 8,
+            "every_2s_new": 8, "readability": 7, "style_consistency": 9, "audio_mix": 8, "ending": 8},
+ "evidence": ["judge/t000.00.png", "judge/t002.00.png", "judge/t008.00.png", "judge/t012.00.png", "judge/t020.00.png", "judge/t028.00.png", "judge/t034.00.png", "judge/t038.00.png", "judge/sheet.png"],
+ "round_log": ["r1 (self, from judge frames): readability 7 (GARUT label half under the caption box at 8-10 s and 24-26 s) -> camera keys for the HokBen and Krisbow beats moved so the caption band clears the label; sync OK max drift 0.001 s"],
+ "gaps": "r1: end frames crowded with half-cropped cards at the edges; hook frame 0 shows only two cards landing"}
