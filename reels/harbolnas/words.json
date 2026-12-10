@@ -1,5 +1,5 @@
 {
- "duration": 44.435,
+ "duration": 44.577,
  "words": [
   {
    "w": "Diskon",
@@ -292,7 +292,7 @@
   {
    "w": "2012,",
    "s": 22.061,
-   "e": 23.711,
+   "e": 23.1,
    "p": 6
   },
   {
@@ -568,45 +568,45 @@
   {
    "w": "checkout",
    "s": 41.953,
-   "e": 42.273,
+   "e": 42.213,
    "p": 10
   },
   {
    "w": "karena",
-   "s": 42.273,
-   "e": 42.453,
+   "s": 42.213,
+   "e": 42.473,
    "p": 10
   },
   {
-   "w": "butuh,",
-   "s": 42.453,
-   "e": 43.213,
+   "w": "butuh?",
+   "s": 42.473,
+   "e": 42.9,
    "p": 10
   },
   {
-   "w": "atau",
-   "s": 43.28,
+   "w": "Atau",
+   "s": 43.27,
    "e": 43.373,
    "p": 10
   },
   {
    "w": "karena",
    "s": 43.41,
-   "e": 43.633,
+   "e": 43.693,
    "p": 10
   },
   {
    "w": "tanggalnya",
-   "s": 43.633,
-   "e": 44.053,
+   "s": 43.693,
+   "e": 44.153,
    "p": 10
   },
   {
    "w": "cantik?",
-   "s": 44.053,
-   "e": 44.373,
+   "s": 44.153,
+   "e": 44.553,
    "p": 10
   }
  ],
- "manual_fix": "P5 '27' 16.73-17.30, 'toko.' 17.30-17.72, P6 'Hasilnya?' 18.02-18.60, P7 'toko online kita' 23.15-23.74: set from the voice.wav RMS envelope (whisper glued/misordered them).; P0 from the RMS envelope: Dis .04-.16, k-stop dip .20, kon .24-.35, 11.11 .36-.88, itu .90-1.0, awalnya 1.04 (whisper puts toko/online after kita at 23.7: wrong, audio is silent until 23.15)"
+ "manual_fix": "P5 '27' 16.73-17.30, 'toko.' 17.30-17.72, P6 'Hasilnya?' 18.02-18.60, P7 'toko online kita' 23.15-23.74: set from the voice.wav RMS envelope (whisper glued/misordered them).; P0 from the RMS envelope: Dis .04-.16, k-stop dip .20, kon .24-.35, 11.11 .36-.88, itu .90-1.0, awalnya 1.04 (whisper puts toko/online after kita at 23.7: wrong, audio is silent until 23.15); P10 re-voiced (either-or question, falling 'cantik.'), aligned alone with whisper on the new clip; earlier passages sample-identical | 2026-12-10: '2012,' end clamped 23.711 -> 23.1 (overlapped 'toko' at 23.15; judge r4)."
 }

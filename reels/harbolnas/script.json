@@ -13,14 +13,14 @@
   "Tahun lalu, transaksinya {Rp36,4 triliun.|tiga puluh enam koma empat triliun rupiah.}",
   "Desember ini Harbolnas balik lagi. Sekarang seminggu penuh, targetnya {Rp40 triliun.|empat puluh triliun rupiah.}",
   "Padahal angka kembar itu cuma angka. Yang bikin kita buru-buru itu jam yang jalan terus.",
-  "Jadi lo checkout karena butuh, atau karena tanggalnya cantik?"
+  "Jadi lo checkout karena butuh? Atau karena tanggalnya {cantik?|cantik.}"
  ],
  "voice": {
   "engine": "edge-tts",
   "voice": "id-ID-ArdiNeural",
   "rate": "+10%",
   "gap": 0.22,
-  "note": "same free TTS voice as khong_guan; last line must fall, end on a period-like close",
+  "note": "same free TTS voice as khong_guan; last line must fall, end on a period-like close; last line re-voiced as an either-or question: 'butuh?' rises, 'cantik.' falls (closes the video, still reads as a question)",
   "pauses": {
    "0": {
     "cap": 0.38

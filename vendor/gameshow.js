@@ -166,7 +166,7 @@ export function banner(g, t, t0, t1, o) {   // top-left sticker: big line + smal
 }
 export function priceTag(g, x, y, w, h, txt, o = {}) {   // a swing tag with a punched hole; centre (x, y)
   const col = o.col ?? K.yellow, r = h * .16;
-  g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); if (o.s) g.scale(o.s, o.s);
+  g.save(); g.translate(x, y); if (o.rot) g.rotate(o.rot); if (o.s != null) { if (o.s <= 0) { g.restore(); return; } g.scale(o.s, o.s); }
   const P = g => { g.beginPath(); g.moveTo(-w / 2 + h * .32, -h / 2); g.lineTo(w / 2 - r, -h / 2); g.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r); g.lineTo(w / 2, h / 2 - r);
     g.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); g.lineTo(-w / 2 + h * .32, h / 2); g.lineTo(-w / 2, 0); g.closePath(); };
   inked(g, P, col, { sh: o.sh ?? 14, lw: 9 });
