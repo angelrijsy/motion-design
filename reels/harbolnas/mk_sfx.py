@@ -14,7 +14,7 @@ def T(w, n=1):
 E = []
 def a(t, typ, gain=None, L=None):
     e = {"t": round(max(0, t), 3), "type": typ}
-    if gain is not None: e["gain"] = gain
+    if gain is not None: e["gain"] = round(min(1.0, gain * (2.0 if typ in ('type', 'swish', 'whoosh') else 4.0)), 3)   # r2: SFX were 25-45 dB under the VO
     if L is not None: e["len"] = L
     E.append(e)
 cut = lambda w, n=1: math.ceil((T(w, n) - .05) * 30) / 30

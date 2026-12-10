@@ -114,8 +114,8 @@
   {
    "w": "Soalnya",
    "caption": 7.63,
-   "audio": 7.62,
-   "drift": -0.01
+   "audio": 7.6,
+   "drift": -0.03
   },
   {
    "w": "angka",
@@ -240,8 +240,8 @@
   {
    "w": "cuma",
    "caption": 16.592,
-   "audio": 16.592,
-   "drift": 0.0
+   "audio": 16.572,
+   "drift": -0.02
   },
   {
    "w": "27",
@@ -306,8 +306,8 @@
   {
    "w": "toko",
    "caption": 23.15,
-   "audio": 23.18,
-   "drift": 0.03
+   "audio": 23.14,
+   "drift": -0.01
   },
   {
    "w": "online",
@@ -318,8 +318,8 @@
   {
    "w": "kita",
    "caption": 23.56,
-   "audio": 23.561,
-   "drift": 0.001
+   "audio": 23.541,
+   "drift": -0.019
   },
   {
    "w": "nggak",
@@ -342,8 +342,8 @@
   {
    "w": "sama",
    "caption": 24.361,
-   "audio": 24.361,
-   "drift": 0.0
+   "audio": 24.341,
+   "drift": -0.02
   },
   {
    "w": "Cyber",
@@ -354,8 +354,8 @@
   {
    "w": "Monday",
    "caption": 24.681,
-   "audio": 24.781,
-   "drift": 0.1
+   "audio": 24.681,
+   "drift": 0.0
   },
   {
    "w": "Amerika.",
@@ -438,8 +438,8 @@
   {
    "w": "lagi.",
    "caption": 33.391,
-   "audio": 33.38,
-   "drift": -0.011
+   "audio": 33.371,
+   "drift": -0.02
   },
   {
    "w": "Sekarang",
@@ -450,8 +450,8 @@
   {
    "w": "seminggu",
    "caption": 34.431,
-   "audio": 34.451,
-   "drift": 0.02
+   "audio": 34.431,
+   "drift": 0.0
   },
   {
    "w": "penuh,",
@@ -486,8 +486,8 @@
   {
    "w": "kembar",
    "caption": 37.743,
-   "audio": 37.723,
-   "drift": -0.02
+   "audio": 37.743,
+   "drift": 0.0
   },
   {
    "w": "itu",
@@ -510,8 +510,8 @@
   {
    "w": "Yang",
    "caption": 39.14,
-   "audio": 39.14,
-   "drift": 0.0
+   "audio": 39.1,
+   "drift": -0.04
   },
   {
    "w": "bikin",
@@ -606,8 +606,8 @@
   {
    "w": "tanggalnya",
    "caption": 43.633,
-   "audio": 43.633,
-   "drift": 0.0
+   "audio": 43.653,
+   "drift": 0.02
   },
   {
    "w": "cantik?",
