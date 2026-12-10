@@ -1,18 +1,18 @@
 {
  "slug": "harbolnas",
- "title": "Diskon tanggal kembar itu awalnya hari jomblo",
+ "title": "Diskon 11.11 itu awalnya hari jomblo",
  "lang": "id",
  "passages": [
-  "Diskon tanggal kembar itu awalnya... hari jomblo.",
+  "Diskon {11.11|sebelas sebelas} itu awalnya... hari jomblo.",
   "Konon tahun {1993,|sembilan belas sembilan puluh tiga,} mahasiswa di Nanjing bikin Hari Jomblo tiap {11.11.|sebelas sebelas.}",
-  "Soalnya angka satunya kayak empat orang. Sendirian.",
-  "Tahun {2009,|dua ribu sembilan,} Alibaba lagi pusing. Bulan November penjualannya sepi.",
-  "Jadi Hari Jomblo dijadiin hari diskon. Yang ikut cuma {27|dua puluh tujuh} toko.",
+  "Soalnya angka satunya kayak empat batang lidi. Berdiri sendiri-sendiri.",
+  "Tahun {2009,|dua ribu sembilan,} Alibaba lihat peluang.",
+  "Hari Jomblo dijadiin hari diskon. Yang ikut cuma {27|dua puluh tujuh} toko.",
   "Hasilnya? Sekitar {50 juta|lima puluh juta} yuan. Dalam sehari.",
-  "Tanggal {12.12.12,|dua belas dua belas dua belas,} giliran Indonesia. Toko-toko online bikin Harbolnas.",
+  "Tahun {2012,|dua ribu dua belas,} toko online kita nggak mau kalah sama Cyber Monday Amerika. Lahirlah Harbolnas, si {12.12.|dua belas dua belas.}",
   "Tahun lalu, transaksinya {Rp36,4 triliun.|tiga puluh enam koma empat triliun rupiah.}",
-  "Hari ini Harbolnas mulai lagi. Sekarang seminggu penuh, targetnya {Rp40 triliun.|empat puluh triliun rupiah.}",
-  "Padahal tanggalnya nggak ada artinya. Yang bikin kita buru-buru cuma angka kembar dan jam yang jalan terus.",
+  "Desember ini Harbolnas balik lagi. Sekarang seminggu penuh, targetnya {Rp40 triliun.|empat puluh triliun rupiah.}",
+  "Padahal angka kembar itu cuma angka. Yang bikin kita buru-buru itu jam yang jalan terus.",
   "Jadi lo checkout karena butuh, atau karena tanggalnya cantik?"
  ],
  "voice": {
@@ -20,17 +20,56 @@
   "voice": "id-ID-ArdiNeural",
   "rate": "+10%",
   "gap": 0.22,
-  "note": "same free TTS voice as khong_guan; last line must fall, end on a period-like close"
+  "note": "same free TTS voice as khong_guan; last line must fall, end on a period-like close",
+  "pauses": {
+   "0": {
+    "cap": 0.38
+   },
+   "1": {
+    "cap": 0.38
+   },
+   "2": {
+    "cap": 0.38
+   },
+   "3": {
+    "cap": 0.38
+   },
+   "4": {
+    "cap": 0.38
+   },
+   "5": {
+    "cap": 0.38
+   },
+   "6": {
+    "cap": 0.38
+   },
+   "7": {
+    "cap": 0.38
+   },
+   "8": {
+    "cap": 0.38
+   },
+   "9": {
+    "cap": 0.38
+   },
+   "10": {
+    "cap": 0.38
+   }
+  },
+  "gaps_before": {
+   "10": 0.3
+  }
  },
  "sources": [
-  "https://www.scmp.com/tech/e-commerce/article/2119309/explainer-why-do-millions-people-choose-shop-online-november-11 (2009 first 11.11 sale: 27 merchants, about 50 million yuan)",
-  "https://lareviewofbooks.org/blog/chinablog/selling-singles-day-origin-story/ (Nanjing University 1993 origin is a widely told story, not proven: hence 'konon')",
-  "https://www.pmi.org/learning/library/top-50-projects-singles-day-11724 (11/11 looks like four single people; Alibaba 2009 on Taobao Mall)",
-  "https://fortune.com/2018/11/09/alibaba-singles-day-china/ (2009: Alibaba used the date to fill the sales lull between October holidays and Chinese New Year)",
-  "https://www.suara.com/news/2022/12/12/175708/sejarah-harbolnas-1212-terinspirasi-dari-perayaan-serupa-di-luar-negeri (first Harbolnas 12 Dec 2012, slogan 12.12.12, inspired by similar events abroad)",
-  "https://katadata.co.id/berita/2019/12/11/asal-usul-harbolnas-festival-belanja-1212-yang-masuki-tahun-ke-8 (started by several e-commerce sites on 12 Dec 2012)",
-  "https://ekonomi.bisnis.com/read/20260105/12/1941712/transaksi-harbolnas-2025-lampaui-target-capai-rp364-triliun (Harbolnas 2025 realised Rp36,4 triliun, 5 Jan 2026)",
-  "https://industri.kontan.co.id/news/harbolnas-2026-bidik-transaksi-rp-40-triliun-naik-hingga-10 (Harbolnas 2026: 10-16 Dec 2026, 7 days, target Rp40 triliun, Mendag Budi Santoso)"
+  "https://www.cnnindonesia.com/gaya-hidup/20141111121614-277-10738/alasan-1111-jadi-hari-lajang (CNN Indonesia 11 Nov 2014: Hari Lajang 'bermula dari empat anak muda dari Nanjing University ... tahun 1993'; 11.11 'terlihat seperti sebuah tongkat yang berdiri sendiri, kesepian')",
+  "https://www.cnnindonesia.com/gaya-hidup/20211110210016-277-719429/sejarah-1111-jadi-hari-jomlo-dan-waktunya-belanja-online (CNN Indonesia 10 Nov 2021: Nanjing since 1993; 'bare sticks holiday', 11-11 'menyerupai empat batang kayu'; 'sejak 2009, perusahaan Alibaba ... mengubah Singles' Day jadi gelaran belanja', 24 jam)",
+  "https://www.cnbc.com/2018/11/09/singles-day-heres-how-the-1111-shopping-event-got-so-big.html (CNBC 9 Nov 2018: 'believed to have been started in 1993 at Nanjing University' -> hence 'Konon'; brands grew 'from 27 in 2009'. Page blocks scripted reads, quoted via search)",
+  "https://www.cnnindonesia.com/gaya-hidup/20181111001317-277-345586/1111-dari-bujang-china-kesepian-hingga-si-gila-belanja (CNN Indonesia 11 Nov 2018, citing Fortune: 'Pada tahun pertama ajang belanja Single's Day, tercatat ada perputaran uang sebesar 50 juta yuan')",
+  "https://www.cnnindonesia.com/gaya-hidup/20151211205513-277-97686/euforia-harbolnas-masih-semu/ (CNN Indonesia 11 Dec 2015: 'Harbolnas pertama kali diselenggarakan pada 2012'; ketua Harbolnas 2015 Indra Yonathan: 'Di Amerika ada cyber monday, kok Indonesia tidak bisa')",
+  "https://www.cnbcindonesia.com/tech/20191212131948-37-122518/awas-harbolnas-bisa-jadi-biang-kerok-banjir-produk-impor (CNBC Indonesia 12 Dec 2019: 'Tanggal 12 Desember ditetapkan sebagai hari belanja online nasional ... Sejak awal diinisiasi tahun 2012')",
+  "https://www.cnbcindonesia.com/tech/20260105103848-37-699635/7-hari-rp34-triliun-cara-warga-ri-belanja-online-sudah-berubah (CNBC Indonesia 5 Jan 2026: 'Sepanjang periode 10-16 Desember 2025, nilai transaksi Harbolnas mencapai Rp36,4 triliun')",
+  "https://www.cnbcindonesia.com/news/20260827133747-4-762748/jelang-harbolnas-2026-warga-ri-ditarget-jajan-rp40-t-selama-7-hari (CNBC Indonesia 27 Aug 2026: target 'sekitar Rp40 triliun'; 'Harbolnas 2026 sendiri akan berlangsung pada 10-16 Desember 2026')",
+  "https://www.cnbcindonesia.com/news/20261207093257-8-791573/airlangga-patok-target-transaksi-harbolnas-2026-capai-rp40-triliun (CNBC Indonesia 7 Dec 2026: target Rp40 triliun vs realisasi Rp36,4 triliun)"
  ],
- "verification_note": "Dec 2026: facts confirmed via web search results quoting these pages; the pages themselves are blocked by this session's network allowlist and still need a direct read before render."
+ "verification_note": "10 Dec 2026: every line checked against the page text above (CNN Indonesia, CNBC Indonesia read directly; CNBC.com via search quotes). Cut: 'November sepi' (not on a readable page), '12.12.12 giliran Indonesia' (Harbolnas was inspired by Cyber Monday and the first one ran a week before 12 Dec 2012), 'hari ini' (goes stale)."
 }
