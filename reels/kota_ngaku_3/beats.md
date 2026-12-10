@@ -1,20 +1,22 @@
-# Kota Ngaku Part 3: beat table v2 (times estimated; real times come from the aligned voice)
+# Kota Ngaku Part 3: beat table v3 (locked VO, times from words.json)
 
-Angle: "dikira impor", playful tease. Same paper-map page as parts 1 and 2; the map stretches east to North Sulawesi
-and north to West Kalimantan (Singkawang). One continuous camera move. Visual details get decided after the script OK.
+Angle: "dikira impor", playful tease. Same paper-map page as parts 1 and 2; the one geographic map now runs from
+Sumatra to North Sulawesi. Six cards land on the Java Sea wearing red/blue airmail "IMPOR" luggage tags. Each card is
+dealt to the city it really comes from, the tag is ripped off, and the card is pinned there with a thread to the dot.
 
-| t (s, est.) | line | on screen | SFX |
+| t (s) | line | on screen | SFX |
 |---|---|---|---|
-| 0.0-1.6 | Lo kira brand-brand ini impor? | "PART 3" stamp; 6 logo cards land, each with a red "IMPOR" customs stamp | card slaps, stamp |
-| 1.6-3.4 | Ngaku deh, minimal satu pasti nipu lo. | cards shuffle like a shell game; one "?" card stays face-down | shuffle, tick |
-| 3.4-6.6 | SilverQueen. Namanya kebarat-baratan, tapi lahirnya di Garut. | IMPOR stamp peels off; whip to GARUT, the blue patch tears open, card pins | peel, tear, pin |
-| 6.6-9.0 | HokBen pertama buka di Jakarta tahun 1985. | slide to JAKARTA; small storefront pops up; 1985 tag | slap, tag |
-| 9.0-12.6 | Bimoli? Itu singkatan: Bitung Manado Oil. Dua kota di Sulawesi Utara. | long whip east; letters BI / M / O stretch into BITUNG / MANADO / OIL; two holes tear | whoosh, 3 ticks, 2 tears |
-| 12.6-16.2 | Sepeda Polygon? Dari Sidoarjo, malah diekspor sampe ke Amerika sama Eropa. | SIDOARJO tears open; a paper bike rides off the map edge with "USA" and "EROPA" shipping tags | tear, bell ding (soft), whoosh |
-| 16.2-18.6 | Krisbow? Singkatan nama orang: Krisnandi Wibowo. | KRIS + BOW light up inside KRISnandi wiBOWo on a name tag | 2 ticks |
-| 18.6-20.2 | Terus yang paling jago nyamar? J.CO. | back to the "?" card; it wears a cowboy hat; flips to J.CO, red ring | wobble, flip hit |
-| 20.2-25.0 | Kedengerannya Amerika banget, padahal pendirinya bos salon asal Singkawang. Gerai pertamanya di Tangerang. | hat flies off; scissors + comb prop; whip north to SINGKAWANG (West Kalimantan), then a thread to TANGERANG with a storefront | snip, whoosh, slap |
-| 25.0-28.0 | [OPTIONAL] Saking bulenya, J.CO sempet jadi sasaran boikot. Padahal brand Indonesia. | a "BOIKOT?" sign wobbles over the card, then the IMPOR stamp tears off and a plain "INDONESIA" stamp lands | rip, stamp |
-| 28.0-31.0 | Brand apa yang dari dulu lo kira impor? Komen di bawah. | blank card "DIKIRA IMPOR: ____", red pen scribble, arrow to the comments | flip, pop |
+| 0.05-1.30 | Lo kira ini brand-brand impor? | "PART 3" stamp; one card slaps per word (5 brands + a face-down "?" card); "IMPOR?" stamp on 'impor', tags pop on every card | 5 card slaps, stamp |
+| 1.83-4.09 | Ngaku deh, minimal satu pasti nipu lo. | cards wobble on 'Ngaku'; on 'satu' they gather into a deck, the "?" card slides aside; red ring + "?" marks on 'nipu' | shuffle, ring scribble |
+| 4.57-6.22 | SilverQueen? Lahir di Garut. | top card lifts, red "?" marks (question tone); flies south, pinned below GARUT; tag ripped off | whoosh, pin, rip |
+| 6.70-9.21 | HokBen pertama buka di Jakarta tahun 1985. | Jakarta (series puppet) pops up, catches the card overhead on 'Jakarta'; tag ripped; "1985" tag | pop, catch, rip, slap |
+| 10.63-15.34 | Bimoli? Itu singkatan, Bitung Manado Oil. Dua kota di Sulawesi Utara. | long whip east over Kalimantan; card pinned between BITUNG and MANADO; slips BI-tung / M-anado / O-il / LI-mited land on each word, letters in red; SULAWESI UTARA printed | whip, pin, 4 ticks, rip |
+| 15.96-22.29 | Sepeda Polygon? Asalnya dari Sidoarjo. Bukan impor, justru malah diekspor sampe ke Amerika dan Eropa. | whip back to East Java; card pinned at SIDOARJO, tag ripped; paper bike; IMPOR stamp crossed out on 'impor', EKSPOR stamp on 'diekspor'; signposts AMERIKA -> and <- EROPA; bike rides off | whip, pin, rip, X scratch, stamp, 2 sign pops, bell |
+| 22.84-25.72 | Krisbow? Singkatan nama orang Indo, Krisnandi Wibowo. | last deck card lifts; name tag "NAMA: KRISNANDI WIBOWO"; tag ripped on 'Indo'; KRIS and BOW light up red; "KRIS + BOW" | lift, rip, 2 ticks, pop |
+| 26.57-28.85 | Terus yang paling jago nyamar? J.CO. | camera to the "?" card; paper shades + moustache stuck on ('nyamar'); flips on 'Jé', ink burst + red ring on 'Ko' | wobble, flip, hit |
+| 29.32-33.28 | Kedengerannya Amerika banget, padahal pendirinya bos salon asal Singkawang. | cowboy hat drops on 'Amerika', IMPOR tag hangs; hat flies off on 'padahal'; scissors snip + comb on 'bos salon'; card flies north, pinned at SINGKAWANG, tag ripped | hat drop, swish, snip, whoosh, rip |
+| 33.80-35.56 | Gerai pertamanya buka di Tangerang. | red thread to TANGERANG; shopfront pops on 'buka'; card yanked down and pinned above it; dashed route Singkawang -> Tangerang stays | thread twang, pop, yank, pin |
+| 36.15-39.16 | Brand apa yang dari dulu lo kira impor? Komen di bawah. | pull back over Java + Kalimantan, every card hops once; push in; blank card "DIKIRA IMPOR: ______" slaps on 'impor', red pen scribble on 'Komen', red arrow on 'bawah' | hops, slap, scribble, pop |
 
-Words: 103 spoken with the optional line (about 32 s), 94 without (about 29 s).
+Guards on screen: no J.CO year, no Krisbow year, "1985" only beside HokBen and gone before Krisbow/J.CO appear,
+Bimoli expansion as in the detik source (Bitung Manado Oil Limited).

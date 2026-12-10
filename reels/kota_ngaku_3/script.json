@@ -2,7 +2,7 @@
  "slug": "kota_ngaku_3",
  "title": "Brand yang dikira impor, part 3",
  "lang": "id",
- "style": "Same paper-map comic page as parts 1 and 2 (series look). Map extends east to North Sulawesi for Bimoli. Visuals decided after script OK.",
+ "style": "Same paper-map comic page as parts 1 and 2 (series look). One plate-carree map from Sumatra to North Sulawesi, every Indonesian island blue, neighbours tan. Brand cards wear IMPOR luggage tags; each is dealt to its real city and the tag is ripped off.",
  "passages": [
   "Lo kira ini brand-brand impor?",
   "Ngaku deh, minimal satu pasti nipu lo.",
@@ -87,5 +87,8 @@
   "edge_voice": "id-ID-ArdiNeural",
   "edge_rate": "+0%",
   "note": "same setup as part 2: per line, each line at the median syllable rate, uniform pauses (0.40 s after ?/., 0.20 s comma, 0.45 s between lines). No pitch processing. 'banget': Edge says e taling; spelled 'bangeut' (schwa-like onset) and the trailing 'u' glide (F2 ~850) cut out of the clip so the vowel runs straight into the t (takes/line_08 .wav override). v4 tweaks: pause after 'Ngaku deh,' 0.20 s; HokBen line 6% faster than the median-rate match; J.CO spoken 'Jé, Ko.' so 'Jé' ends open, comma pause set to 0.20 s; HokBen line 10% faster."
+ },
+ "logo_sources": {
+  "bimoli.png": "https://id.wikipedia.org/wiki/Berkas:Logo_Bimoli.png (248 px source, upscaled; non-free logo used on Wikipedia as fair use)"
  }
 }
