@@ -180,7 +180,6 @@ function P0(g, t) {
     for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2, r0 = 60 + u * 120; pen(g, [[cx + Math.cos(a) * r0, cy - 60 + Math.sin(a) * r0], [cx + Math.cos(a) * (r0 + 40), cy - 60 + Math.sin(a) * (r0 + 40)]], { seed: 20 + i, lw: 5, over: 0, gap: false, col: S.ink }); } }
   { const z = pop(t, K.bapak1 + .1); if (z > 0) { g.save(); g.translate(700, 560); g.scale(z, z); hand(g, 'bapaknya?', 0, 0, 96, { col: S.red, align: 'center', rot: -.03 }); g.restore();
     arrow(g, [800, 620], [A.chair[0] + 30, A.chair[1] - 190], { k: kd(t, K.bapak1 + .2, .2), col: S.red, seed: 31, bend: 40, lw: 5 }); } }
-  if (pre) tag(g, '● ILUSTRASI, bukan gambar asli kaleng', 80, 1392);
 }
 // ---------- panel 1: netizen theories (illustration) ----------
 function P1(g, t) {
@@ -191,7 +190,6 @@ function P1(g, t) {
     [540, 700, 'mudik\nduluan?', -.03, K.meme1], [200, 820, 'ketiduran?', .05, K.dan], [880, 820, 'bapaknya yang\nngelukis!', -.06, K.teori]];
   const sweep = prog(t, K.padahal - .25, K.padahal + .25, ease.in);
   N.forEach(([x, y, s, r, ts], i) => note(g, t, x, y, s, ts, { rot: r, out: clamp(sweep * 1.4 - i * .08) }));
-  tag(g, '● ILUSTRASI: contoh meme', 80, 1392);
 }
 // ---------- panel 2: the painter is asked ----------
 function P2(g, t) {
@@ -350,5 +348,5 @@ function scene(g, t) {
 startSketch({
   build: async () => { anchors(); },
   draw: (g, t) => scene(g, t),
-  overlay: (g, t) => { captionHand(g, t, { keys: KEYS, y: 1480, size: 82 }); finishSketch(g); },
+  overlay: (g, t) => { if (!(t >= K.kesimp - .2 && t < K.brand - .12)) captionHand(g, t, { keys: KEYS, y: 1480, size: 82 }); finishSketch(g); },   // 'Kesimpulannya?' is already the big title
 });
