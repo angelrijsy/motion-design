@@ -7,7 +7,7 @@
   "drift": 0.0
  },
  "last_word_present": true,
- "film_duration": 37.5,
+ "film_duration": 37.233333,
  "rows": [
   {
    "w": "Dari",
@@ -281,147 +281,147 @@
   },
   {
    "w": "ini",
+   "caption": 25.23,
+   "audio": 25.23,
+   "drift": 0.0
+  },
+  {
+   "w": "dia.",
    "caption": 25.29,
    "audio": 25.29,
    "drift": 0.0
   },
   {
-   "w": "dia.",
-   "caption": 25.41,
-   "audio": 25.41,
-   "drift": 0.0
-  },
-  {
    "w": "Brand",
-   "caption": 26.18,
-   "audio": 26.18,
+   "caption": 25.92,
+   "audio": 25.92,
    "drift": 0.0
   },
   {
    "w": "luar,",
-   "caption": 26.36,
-   "audio": 26.36,
+   "caption": 26.09,
+   "audio": 26.09,
    "drift": 0.0
   },
   {
    "w": "dari",
-   "caption": 26.7,
-   "audio": 26.7,
+   "caption": 26.45,
+   "audio": 26.45,
    "drift": 0.0
   },
   {
    "w": "Ceko.",
-   "caption": 27.14,
-   "audio": 27.14,
+   "caption": 26.89,
+   "audio": 26.89,
    "drift": 0.0
   },
   {
    "w": "Masuk",
-   "caption": 28.09,
-   "audio": 28.09,
+   "caption": 27.83,
+   "audio": 27.83,
    "drift": 0.0
   },
   {
    "w": "sini",
-   "caption": 28.39,
-   "audio": 28.39,
+   "caption": 28.13,
+   "audio": 28.13,
    "drift": 0.0
   },
   {
    "w": "tahun",
+   "caption": 28.37,
+   "audio": 28.37,
+   "drift": 0.0
+  },
+  {
+   "w": "1931,",
    "caption": 28.63,
    "audio": 28.63,
    "drift": 0.0
   },
   {
-   "w": "1931,",
-   "caption": 28.89,
-   "audio": 28.89,
-   "drift": 0.0
-  },
-  {
    "w": "sebelum",
-   "caption": 30.91,
-   "audio": 30.91,
+   "caption": 30.65,
+   "audio": 30.65,
    "drift": 0.0
   },
   {
    "w": "Indonesia",
-   "caption": 31.27,
-   "audio": 31.27,
-   "drift": 0.0
+   "caption": 31.01,
+   "audio": 31.01,
+   "drift": -0.0
   },
   {
    "w": "merdeka.",
-   "caption": 31.59,
-   "audio": 31.59,
+   "caption": 31.33,
+   "audio": 31.33,
    "drift": 0.0
   },
   {
    "w": "Pantes",
-   "caption": 32.83,
-   "audio": 32.83,
+   "caption": 32.57,
+   "audio": 32.57,
    "drift": 0.0
   },
   {
    "w": "berasa",
-   "caption": 33.15,
-   "audio": 33.15,
+   "caption": 32.89,
+   "audio": 32.89,
    "drift": 0.0
   },
   {
    "w": "lokal.",
-   "caption": 33.51,
-   "audio": 33.51,
+   "caption": 33.25,
+   "audio": 33.25,
    "drift": 0.0
   },
   {
    "w": "Tebakan",
-   "caption": 34.54,
-   "audio": 34.54,
+   "caption": 34.28,
+   "audio": 34.28,
    "drift": 0.0
   },
   {
    "w": "lo",
-   "caption": 34.84,
-   "audio": 34.84,
-   "drift": -0.0
+   "caption": 34.58,
+   "audio": 34.58,
+   "drift": 0.0
   },
   {
    "w": "tadi",
-   "caption": 35.0,
-   "audio": 35.0,
+   "caption": 34.74,
+   "audio": 34.74,
    "drift": 0.0
   },
   {
    "w": "bener",
-   "caption": 35.2,
-   "audio": 35.2,
-   "drift": -0.0
+   "caption": 34.94,
+   "audio": 34.94,
+   "drift": 0.0
   },
   {
    "w": "gak?",
-   "caption": 35.52,
-   "audio": 35.52,
-   "drift": -0.0
+   "caption": 35.26,
+   "audio": 35.26,
+   "drift": 0.0
   },
   {
    "w": "Komen",
-   "caption": 36.13,
-   "audio": 36.13,
+   "caption": 35.87,
+   "audio": 35.87,
    "drift": 0.0
   },
   {
    "w": "di",
-   "caption": 36.37,
-   "audio": 36.37,
+   "caption": 36.11,
+   "audio": 36.11,
    "drift": 0.0
   },
   {
    "w": "bawah.",
-   "caption": 36.59,
-   "audio": 36.59,
-   "drift": -0.0
+   "caption": 36.33,
+   "audio": 36.33,
+   "drift": 0.0
   }
  ],
  "pass": true

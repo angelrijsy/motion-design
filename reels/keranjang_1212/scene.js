@@ -221,7 +221,7 @@ function brandStation(g, b, t, tc) {
   if (A.on) { burst(g, t, ta, x + 175, -800, 260, b.luar ? C.red : C.lime, 16); stamp(g, x + 175, -800, b.luar, A); }
   // city pin
   if (b.city) { const P = arrive(t, T(b.cityW) - .06, .26, 1.7);
-    pinChip(g, x - 10, -400, b.city, P, { hi: b.key === 'terry' ? 'PALMERAH' : null, hiK: prog(t, T('palmerah') + .05, T('palmerah') + .35, ease.out), flag: b.key === 'bata' ? czech : null }); }
+    pinChip(g, x - 10, -400, b.city, P, { hi: b.key === 'terry' ? 'PALMER' : null, hiK: prog(t, T('palmerah') + .05, T('palmerah') + .35, ease.out), flag: b.key === 'bata' ? czech : null }); }
   productHop(g, b, t, tc);
   if (b.key === 'sanken' && t < tName(B[4]) - .25) sankenJP(g, b, t);
   if (b.key === 'hanasui') hanasuiFly(g, b, t, tc);
