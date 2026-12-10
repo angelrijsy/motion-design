@@ -1,30 +1,47 @@
 {
-  "slug": "khong_guan",
-  "title": "Kaleng Khong Guan isinya rengginang. Tapi bapaknya ke mana?",
-  "lang": "id",
-  "style": "urban sketch pen & wash (vendor/sketch.js), 1080x1920, 30 fps",
-  "passages": [
-    "Kaleng Khong Guan isinya rengginang. Tapi bapaknya ke mana?",
-    "Netizen udah bikin meme dan teori sendiri. Tapi pelukisnya pernah ditanya langsung.",
-    "Namanya Bernardus Prasodjo. Jawabannya santai: nggak ada alasan khusus.",
-    "Yang penting ada ibunya... karena yang belanja ibunya.",
-    "Anak yang makan biskuitnya. Tapi ibu yang bayar. Jadi gambarnya ngomong ke ibu.",
-    "Pelajarannya: jualan itu ngomong ke yang pegang dompet, bukan ke yang pakai.",
-    "Jadi bapaknya nggak hilang. Dia cuma nggak pegang dompet.",
-    "Dan yang pegang dompet, biasanya juga yang ngisi kalengnya... pakai rengginang.",
-    "Menurut lo, kaleng Khong Guan isi rengginang itu jenius... atau penipuan?"
-  ],
-  "voice": {
-    "engine": "edge-tts",
-    "voice": "id-ID-ArdiNeural",
-    "rate": "+10%",
-    "gap": 0.22,
-    "gaps_before": {},
-    "pauses": {},
-    "note": "same free TTS voice as tolak_angin (tools/voice_edge.py); end on a falling statement"
+ "slug": "khong_guan",
+ "title": "Khong Guan itu aneh: isinya rengginang, bapaknya ngilang.",
+ "lang": "id",
+ "style": "urban sketch pen & wash (vendor/sketch.js), 1080x1920, 30 fps",
+ "passages": [
+  "Khong Guan itu aneh. Udah isi kalengnya rengginang, bapaknya pun ngilang!",
+  "Netizen sibuk bikin meme dan teori, padahal pelukisnya pernah ditanya soal bapaknya.",
+  "Nggak ada alasan khusus, kata pelukisnya, Bernardus {Prasodjo.|Prasojo.}",
+  "\"Yang penting ada ibunya... karena yang belanja ibunya.\"",
+  "Jadi ibunya sengaja dilukis. Bapaknya? Cuma nggak ikut dilukis.",
+  "Rengginang juga bukan ide Khong Guan. Itu kita sendiri, yang sayang buang kalengnya.",
+  "Kalengnya kosong, kita isi rengginang. Bapaknya kosong, kita isi meme.",
+  "Kesimpulannya? Brand yang ninggalin ruang kosong, sering bikin orang ikut ngisi.",
+  "Lo tim yang ngisi kaleng pake rengginang... atau tim yang ketipu nyari biskuit?"
+ ],
+ "voice": {
+  "engine": "edge-tts",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+10%",
+  "gap": 0.22,
+  "gaps_before": {},
+  "pauses": {
+   "0": {
+    "cap": 0.45
+   },
+   "4": {
+    "cap": 0.5
+   },
+   "6": {
+    "cap": 0.5
+   },
+   "7": {
+    "cap": 0.5
+   },
+   "5": {
+    "cap": 0.5
+   }
   },
-  "sources": [
-    "https://www.cnbcindonesia.com/lifestyle/20220428120944-33-335697/terungkap-alasan-tak-ada-sosok-ayah-di-kaleng-khong-guan (28 Apr 2022: illustrator Bernadus/Bernardus Prasodjo; 'tidak ada alasan khusus di balik ketiadaan sosok ayah'; 'yang penting ada ibunya di situ karena yang belanja ibunya kok'; sketch approved by the company first; tin reused 'sebagai wadah ... rengginang, kerupuk'; founders Chew Choo Keng & Chew Choo Han, immigrants from Fujian, company from Singapore)",
-    "https://www.cnbcindonesia.com/market/20220701083406-17-351989/langganan-saat-lebaran-siapa-pemilik-biskuit-khong-guan (1 Jul 2022: brothers founded Khong Guan Biscuit Factory in Singapore in 1947; in Indonesia since the 1950s; first Indonesian-made biscuit 1971 in Surabaya; tin shows a mother with a son and a daughter at a dining table; the missing father is a popular meme)"
-  ]
+  "note": "same free TTS voice as tolak_angin (tools/voice_edge.py); end on a falling statement"
+ },
+ "sources": [
+  "https://www.cnbcindonesia.com/lifestyle/20220428120944-33-335697/terungkap-alasan-tak-ada-sosok-ayah-di-kaleng-khong-guan (28 Apr 2022: illustrator Bernadus/Bernardus Prasodjo; 'tidak ada alasan khusus di balik ketiadaan sosok ayah'; 'yang penting ada ibunya di situ karena yang belanja ibunya kok'; sketch approved by the company first; tin reused 'sebagai wadah ... rengginang, kerupuk'; founders Chew Choo Keng & Chew Choo Han, immigrants from Fujian, company from Singapore)",
+  "https://www.cnbcindonesia.com/market/20220701083406-17-351989/langganan-saat-lebaran-siapa-pemilik-biskuit-khong-guan (1 Jul 2022: brothers founded Khong Guan Biscuit Factory in Singapore in 1947; in Indonesia since the 1950s; first Indonesian-made biscuit 1971 in Surabaya; tin shows a mother with a son and a daughter at a dining table; the missing father is a popular meme)"
+ ],
+ "locked": true
 }

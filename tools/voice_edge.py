@@ -21,7 +21,7 @@ def spoken(p):
 
 
 def edit_pause(x, pe, i, hop=.01, thr=.008, min_len=.12):
-    """Set (or shift by delta) the longest internal silence of one passage, e.g. a TTS full-stop pause."""
+    """Set (or shift by delta) the longest internal silence of one passage, or {"cap": s} to cap all of them."""
     n = int(hop * SR); r = np.array([np.sqrt(np.mean(x[k:k + n] ** 2)) for k in range(0, len(x) - n, n)])
     quiet = r < thr; runs, k = [], 0
     while k < len(quiet):
@@ -32,6 +32,14 @@ def edit_pause(x, pe, i, hop=.01, thr=.008, min_len=.12):
             k = j
         else: k += 1
     if not runs: print(f"P{i + 1}: no internal pause found"); return x
+    if "cap" in pe:  # shorten EVERY internal pause longer than cap (keeps both edges), latest first so indices hold
+        for k, j in sorted(runs, reverse=True):
+            cur = (j - k) * hop
+            if cur <= pe["cap"]: continue
+            a0, a1 = k * n, j * n; keep = int(pe["cap"] * SR)
+            x = np.concatenate([x[:a0 + keep // 2], x[a1 - (keep - keep // 2):]])
+            print(f"P{i + 1}: pause at {a0 / SR:.2f}s {cur:.2f}s -> {pe['cap']:.2f}s")
+        return x
     k, j = max(runs, key=lambda q: q[1] - q[0]); cur = (j - k) * hop
     new = max(.05, pe["set"]) if "set" in pe else max(.05, cur + pe.get("delta", 0))
     a0, a1 = k * n, j * n; mid = (a0 + a1) // 2; keep = int(new * SR)
